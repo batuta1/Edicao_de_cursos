@@ -14,10 +14,11 @@ A Onda 2 é feita **trilha por trilha**. Primeiro entram os cursos que faltam pa
 | 6 | [06-ia-para-analise-de-dados-essentials.md](06-ia-para-analise-de-dados-essentials.md) | IA para Análise de Dados | T8 — Planilhas e dados | ✅ publicado |
 | 7 | [07-dados-com-python-e-ia-hands-on.md](07-dados-com-python-e-ia-hands-on.md) | Dados com Python e IA (Onda 3, trazido para fechar a T8) | T8 — Planilhas e dados | ✅ publicado |
 | 8 | [08-construindo-servidores-mcp-hands-on.md](08-construindo-servidores-mcp-hands-on.md) | Construindo Servidores MCP | T6 — Construindo com MCP | ⏳ ementa pronta (28/11); falta Rise |
+| 9 | [09-mcp-com-chatgpt-hands-on.md](09-mcp-com-chatgpt-hands-on.md) | MCP com ChatGPT | T3 — Agentes e MCP | ⏳ ementa pronta (28/11); falta Rise |
 
 ## Próximos: os cursos de MCP do João (R5)
 
-Em 28/11 a checklist passou para o João os três pares de MCP da R5: Construindo Servidores MCP, MCP com ChatGPT e Segurança em MCP. O prompt 08 abre a série; a regra de profundidade foi adaptada ao público técnico (o código do servidor faz parte do curso). A pesquisa do 08 foi feita direto nas fontes (sem o ChatGPT Work), com os servidores do curso executados no SDK Python 2.3.0.
+Em 28/11 a checklist passou para o João os três pares de MCP da R5: Construindo Servidores MCP, MCP com ChatGPT e Segurança em MCP. O prompt 08 abre a série e o 09 (MCP com ChatGPT) vem em seguida; a regra de profundidade foi adaptada ao público técnico (o código do servidor faz parte do curso). A pesquisa do 08 foi feita direto nas fontes (sem o ChatGPT Work), com os servidores do curso executados no SDK Python 2.3.0.
 
 ## Por que a T8 foi a anterior
 
