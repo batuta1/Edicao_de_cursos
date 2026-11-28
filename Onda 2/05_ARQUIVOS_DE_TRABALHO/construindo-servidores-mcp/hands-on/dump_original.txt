@@ -1,0 +1,379 @@
+
+######## licao_01_Preparacao_do_Ambiente_e_Primeiros_Servidores_MCP.json  title='Preparação do Ambiente e Primeiros Servidores MCP'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Preparando o Terreno para Servidores MCP
+items.0.items.0.paragraph = <p>Antes de colocar a mão na massa, é fundamental garantir que seu ambiente de desenvolvimento esteja pronto para receber e executar servidores MCP. Um ambiente bem configurado é o primeiro passo para o sucesso na construção e integração de soluções práticas com Claude. Este curso é totalmente prático: ao final desta jornada, você terá servidores MCP funcionais e prontos para uso real, mesmo sem experiência prévia.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você irá aprender a configurar seu ambiente de desenvolvimento e trabalhar em um projeto prático utilizando diversas ferramentas. Veja os principais objetivos:</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Preparar o ambiente de desenvolvimento com as ferramentas necessárias.</p>
+items.2.items.1.paragraph = <p>Instalar e verificar o funcionamento do uv, Node.js LTS e Claude Desktop.</p>
+items.2.items.2.paragraph = <p>Iniciar um projeto MCP prático para consulta de CEP.</p>
+items.2.items.3.paragraph = <p>Validar entradas e tratar erros no servidor.</p>
+items.2.items.4.paragraph = <p>Testar o servidor usando o MCP Inspector.</p>
+items.2.items.5.paragraph = <p>Identificar e resolver problemas comuns.</p>
+
+--- [3] divider/continue/continue
+items.3.items.0.title = Continue
+
+--- [4] interactive/interactive-fullscreen/process
+items.4.items.0.title = Início da preparação
+items.4.items.0.description = <p>Siga estes passos para garantir que seu ambiente está pronto para criar servidores MCP.</p>
+items.4.items.1.title = Resumo da preparação
+items.4.items.1.description = <p>Com esses passos, seu ambiente estará pronto para criar, testar e validar servidores MCP de forma eficiente.</p>
+items.4.items.2.title = Criar e acessar o projeto
+items.4.items.2.description = <p>No terminal: <code>uv init servidor-brasil</code> e depois <code>cd servidor-brasil</code>.</p>
+items.4.items.3.title = Instalar o SDK oficial
+items.4.items.3.description = <p>Instale o SDK oficial: <code>uv add "mcp[cli]"</code>.</p>
+items.4.items.4.title = Conferir a versão do SDK
+items.4.items.4.description = <p>Confira a versão: <code>uv run python -c "import importlib.metadata as m; print(m.version('mcp'))"</code> → precisa começar com 2.</p>
+items.4.items.5.title = Instalar plugins no Claude Code
+items.4.items.5.description = <p>Rota A: abra o Claude Code na pasta e rode <code>/plugin marketplace add anthropics/claude-plugins-official</code> e <code>/plugin install mcp-server-dev</code>.</p>
+
+--- [5] text/impact/b
+items.5.items.0.paragraph = <p><strong>Regra de ouro:</strong> Servidor que 'está rodando' não é servidor que funciona. Só conta o que o Inspector chamou e o Claude usou.</p>
+
+--- [6] text/text/heading paragraph
+items.6.items.0.heading = Preparação antes de começar
+items.6.items.0.paragraph = <p>Antes de iniciar, siga estas orientações para garantir que está pronto:</p><ul><li>Abra um terminal e um editor de código.</li><li>Verifique se o comando <strong>uv --version</strong> retorna uma resposta.</li><li>Confirme se o comando <strong>node --version</strong> mostra uma versão adequada (v22.23.4+, v24.22.1+ ou v26.12.1+).</li><li>Certifique-se de ter acesso ao <strong>Claude Desktop</strong>, que pode ser usado gratuitamente nas Oficinas 1 a 3.</li><li>Para a <strong>Rota A</strong>, é necessário o <strong>Claude Code</strong> com plano Pro ou superior.</li><li>Para a <strong>Rota B</strong>, utilize o código pronto fornecido no curso.</li><li>Na <strong>Oficina 4</strong>, será preciso uma conta gratuita na Cloudflare.</li></ul>
+
+--- [7] divider/continue/continue
+items.7.items.0.title = Continue
+
+--- [8] text/text/heading paragraph
+items.8.items.0.heading = Seu Primeiro Servidor MCP: Consulta de CEP
+items.8.items.0.paragraph = <p>Imagine acelerar o atendimento ao cliente permitindo consultas rápidas e validadas de CEP diretamente pelo Claude. Nesta etapa, você vai construir um servidor MCP que consulta dados públicos da BrasilAPI, tornando o processo de preenchimento de endereços mais eficiente e confiável.</p>
+
+--- [9] text/text/paragraph
+items.9.items.0.paragraph = <p>Para realizar as atividades propostas, você precisará reunir alguns recursos essenciais. Certifique-se de ter todos eles disponíveis antes de começar.</p>
+
+--- [10] list/list/numbered
+items.10.items.0.paragraph = <p>A pasta <strong>servidor-brasil</strong> da preparação.</p>
+items.10.items.1.paragraph = <p>O <strong>Claude Code</strong> (rota A) ou o código abaixo (rota B).</p>
+items.10.items.2.paragraph = <p>O <strong>MCP Inspector</strong>, que deve ser aberto no navegador.</p>
+
+--- [11] interactive/interactive-fullscreen/process
+items.11.items.0.title = Introdução: Criando e Testando o Servidor de CEP
+items.11.items.0.description = <p>Neste exercício prático, você irá criar, testar e validar um servidor MCP para consulta de CEP utilizando Python e o SDK oficial mcp 2.x. Siga os passos para escolher sua rota de implementação, verificar o código, executar e testar a ferramenta, além de analisar as mensagens trocadas pelo servidor.</p>
+items.11.items.1.title = Resumo do processo
+items.11.items.1.description = <p>Ao seguir esses passos, você terá criado, testado e validado seu primeiro servidor MCP para consulta de CEP, compreendendo o fluxo de implementação, execução e análise das mensagens trocadas pelo servidor.</p>
+items.11.items.2.title = Escolha sua rota
+items.11.items.2.description = <p><strong>Rota A:</strong> Peça ao Claude Code para criar em <code>server.py</code> um servidor MCP em Python com o SDK oficial mcp 2.x (classe MCPServer, não FastMCP). Implemente uma ferramenta somente leitura, <code>consultar_cep(cep)</code>, que consulta <code>https://brasilapi.com.br/api/cep/v2/{cep}</code> e devolve rua, bairro, cidade e uf como TypedDict. O parâmetro deve ter descrição e exigir 8 dígitos (Annotated + Field). CEP não encontrado deve gerar ToolError. Use transporte stdio. Não utilize <code>print()</code>; faça logs com <code>logging</code>.</p><p><strong>Rota B:</strong> Crie <code>server.py</code> com o código do bloco abaixo.</p>
+items.11.items.3.title = Verifique o arquivo
+items.11.items.3.description = <p>Leia o arquivo <code>server.py</code> e confira três itens:</p><ul><li>Importação: <code>from mcp.server import MCPServer</code></li><li>Uso de <code>Field(...)</code> com pattern</li><li>Ausência de <code>print(</code> no código</li></ul>
+items.11.items.4.title = Execute no Inspector
+items.11.items.4.description = <p>Abra o Inspector executando: <code>uv run mcp dev server.py</code>. O navegador abrirá automaticamente, exibindo uma URL com um token de acesso.</p>
+items.11.items.5.title = Teste a ferramenta
+items.11.items.5.description = <p>No MCP Inspector, acesse <strong>Tools &gt; consultar_cep</strong>, digite <code>01310100</code> e clique em <strong>Execute Tool</strong>. Repita o teste com <code>00000000</code> e depois com <code>1234</code>.</p>
+items.11.items.6.title = Analise as mensagens
+items.11.items.6.description = <p>No MCP Inspector, acesse <strong>Protocol</strong> e localize a mensagem <code>tools/call</code> que enviou o CEP, além da resposta recebida com <code>structuredContent</code>.</p>
+
+--- [12] text/impact/b
+items.12.items.0.paragraph = <p><strong>Curiosidade técnica:</strong> httpx2 já vem com o SDK, então não precisa instalar nada além do <code>mcp[cli]</code>.</p>
+
+--- [13] knowledgeCheck/knowledgeCheck/multiple choice
+items.13.items.0.title = O que acontece se você tentar consultar um CEP com menos de 8 dígitos?
+items.13.items.0.answers.0.title = O servidor retorna o endereço normalmente
+items.13.items.0.answers.0.feedback = Esta opção está incorreta porque o servidor não retorna o endereço normalmente quando o CEP está incompleto.
+items.13.items.0.answers.1.title = O Inspector bloqueia a consulta pela validação
+items.13.items.0.answers.1.feedback = Esta opção está correta. O Inspector realiza uma validação e bloqueia a consulta se o CEP tiver menos de 8 dígitos.
+items.13.items.0.answers.2.title = O Claude ignora a requisição
+items.13.items.0.answers.2.feedback = Esta opção está incorreta porque não é o Claude que processa ou ignora a requisição neste contexto.
+items.13.items.0.answers.3.title = O servidor retorna um erro desconhecido
+items.13.items.0.answers.3.feedback = Esta opção está incorreta, pois o erro não é desconhecido; a validação do Inspector impede a consulta.
+
+--- [14] text/text/heading paragraph
+items.14.items.0.heading = Enfrentou algum problema? Veja soluções para os principais obstáculos:
+items.14.items.0.paragraph = <p>Confira abaixo as soluções para os erros mais comuns durante a criação e teste do servidor MCP. Expanda cada item para ver detalhes e dicas práticas.</p>
+
+--- [15] interactive/interactive/accordion
+items.15.items.0.title = ImportError citando fastmcp
+items.15.items.0.description = <p>É código da geração anterior: troque por <code>from mcp.server import MCPServer</code>.</p>
+items.15.items.1.title = O Inspector não abre
+items.15.items.1.description = <p>Confira <code>node --version</code> contra os mínimos e reabra o terminal.</p>
+items.15.items.2.title = Erro só com "Error executing tool", sem mensagem
+items.15.items.2.description = <p>Alguma exceção escapou: trate o caso com <code>ToolError("mensagem")</code>.</p>
+
+--- [16] text/impact/b
+items.16.items.0.paragraph = <p><strong>Dica:</strong> Se aparecer versão 1.x, rode <code>uv add "mcp[cli]&gt;=2"</code>. O tutorial com FastMCP do SDK oficial é da geração anterior: não copie.</p>
+
+--- [17] divider/continue/continue
+items.17.items.0.title = Continue
+
+--- [18] text/text/paragraph
+items.18.items.0.paragraph = <p>Parabéns! Agora que você já criou e validou seu primeiro servidor MCP, está pronto para expandir suas ferramentas e integrar seu servidor ao Claude. Na próxima lição, você irá aprender como adicionar novas funcionalidades, prompts e recursos, além de realizar a integração prática com o assistente Claude.</p>
+
+######## licao_02_Expansao_de_Ferramentas_e_Integracao_ao_Claude.json  title='Expansão de Ferramentas e Integração ao Claude'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Expandindo Seu Servidor MCP: Novas Ferramentas e Integração com Claude
+items.0.items.0.paragraph = <p>Ampliar as funcionalidades do seu servidor MCP é essencial para automatizar tarefas mais complexas e atender demandas reais do dia a dia. Ao adicionar novas ferramentas, prompts e recursos, você transforma seu servidor em uma solução mais poderosa e versátil, pronta para integrar com o Claude e resolver problemas práticos de forma automatizada.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Ao final desta lição, você terá desenvolvido habilidades essenciais para aprimorar e integrar o servidor MCP com novas ferramentas e recursos.</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Adicionar novas ferramentas de consulta e automação ao servidor MCP.</p>
+items.2.items.1.paragraph = <p>Criar prompts e recursos para facilitar tarefas e explicações automáticas.</p>
+items.2.items.2.paragraph = <p>Testar funcionalidades em diferentes versões do protocolo MCP.</p>
+items.2.items.3.paragraph = <p>Integrar e validar o servidor com Claude Desktop e Claude Code.</p>
+
+--- [3] divider/continue/continue
+items.3.items.0.title = Continue
+
+--- [4] text/text/heading paragraph
+items.4.items.0.heading = Adicionando Ferramentas, Prompts e Recursos ao Servidor
+items.4.items.0.paragraph = <p>Agora é hora de enriquecer seu servidor MCP com funcionalidades que vão além do básico. Ao implementar consultas de feriados nacionais e prompts inteligentes, você aumenta o potencial de automação e torna o servidor mais útil para diferentes cenários. Essas adições preparam o terreno para uma integração eficiente com assistentes como o Claude.</p>
+
+--- [5] interactive/interactive-fullscreen/process
+items.5.items.0.title = Introdução à Expansão do Servidor MCP
+items.5.items.0.description = <p>Nesta etapa, você irá adicionar novas funcionalidades ao seu servidor MCP, tornando-o mais completo e pronto para automações avançadas.</p>
+items.5.items.1.title = Resumo da Expansão do Servidor MCP
+items.5.items.1.description = <p>Ao seguir esses passos, seu servidor estará pronto para consultas de feriados, planejamento de prazos e explicações automáticas, testado em diferentes versões do protocolo MCP.</p>
+items.5.items.2.title = Adicione o bloco de código
+items.5.items.2.description = <p>Acrescente ao server.py, antes da linha <code>if __name__ == "__main__":</code>, o bloco de código fornecido (ferramenta listar_feriados, prompt planejar_prazo, recurso como_usar).</p>
+items.5.items.3.title = Teste no Inspector web
+items.5.items.3.description = <p>No MCP Inspector, acesse Tools &gt; listar_feriados com ano 2026; Prompts &gt; planejar_prazo com ano 2026 e uma tarefa; Resources &gt; ajuda://como-usar.</p>
+items.5.items.4.title = Teste nas duas eras do protocolo
+items.5.items.4.description = <p>Execute: <code>npx @modelcontextprotocol/inspector --cli uv --directory . run server.py --protocol-era modern --method tools/list</code> e repita com <code>--protocol-era legacy</code>.</p>
+
+--- [6] text/text/heading paragraph
+items.6.items.0.heading = Veja o que cada novo elemento do servidor faz:
+items.6.items.0.paragraph = <p>Explore cada item para entender o papel das novas funcionalidades adicionadas ao servidor MCP.</p>
+
+--- [7] interactive/interactive/accordion
+items.7.items.0.title = listar_feriados
+items.7.items.0.description = <p>Consulta feriados nacionais de um ano específico, retornando a data e o nome de cada feriado. Ideal para automatizar planejamentos que dependem de datas comemorativas.</p><p></p><p>Permite que outras ferramentas e prompts usem essas informações para cálculos e sugestões automáticas.</p>
+items.7.items.1.title = planejar_prazo
+items.7.items.1.description = <p>Prompt inteligente que sugere um cronograma de tarefa levando em conta os feriados nacionais do ano informado.</p><p></p><p>Facilita o planejamento de prazos e evita surpresas com feriados em dias úteis.</p>
+items.7.items.2.title = como_usar
+items.7.items.2.description = <p>Recurso que explica o funcionamento do servidor e suas ferramentas, servindo como um guia rápido para usuários e integradores.</p><p></p><p>Ajuda a entender rapidamente o propósito e as limitações do servidor MCP.</p>
+
+--- [8] text/impact/b
+items.8.items.0.paragraph = <p><strong>Dica:</strong> a descrição de parâmetros deve ser feita no <code>Field(description=...)</code>, não apenas na docstring.</p>
+
+--- [9] knowledgeCheck/knowledgeCheck/multiple choice
+items.9.items.0.title = O que acontece se você passar o ano 26 para a ferramenta listar_feriados?
+items.9.items.0.answers.0.title = O servidor aceita normalmente
+items.9.items.0.answers.1.title = O servidor retorna erro de validação
+items.9.items.0.answers.2.title = O servidor retorna erro do Banco Central
+items.9.items.0.answers.3.title = O servidor devolve uma lista vazia
+
+--- [10] divider/continue/continue
+items.10.items.0.title = Continue
+
+--- [11] text/text/heading paragraph
+items.11.items.0.heading = Integrando o Servidor MCP ao Claude Desktop e Claude Code
+items.11.items.0.paragraph = <p>Conectar seu servidor MCP ao Claude é o passo que transforma suas ferramentas em soluções realmente úteis. A integração permite que pedidos reais dos usuários sejam atendidos automaticamente, tornando o servidor parte de fluxos de trabalho inteligentes e colaborativos.</p>
+
+--- [12] interactive/interactive-fullscreen/process
+items.12.items.0.title = Introdução à Integração com o Claude
+items.12.items.0.description = <p>Neste guia, você aprenderá como integrar e validar o funcionamento do seu servidor com o Claude, garantindo que tudo esteja configurado corretamente para uso automatizado.</p>
+items.12.items.1.title = Resumo da Integração
+items.12.items.1.description = <p>Após esses passos, seu servidor estará integrado ao Claude e pronto para atender pedidos reais de forma automatizada.</p>
+items.12.items.2.title = Descobrir caminho da pasta
+items.12.items.2.description = <p>Use o comando adequado para descobrir o caminho absoluto da pasta do servidor.</p>
+items.12.items.3.title = Editar configuração do Claude Desktop
+items.12.items.3.description = <p>Abra e edite o arquivo de configuração do Claude Desktop para adicionar o novo servidor.</p>
+items.12.items.4.title = Reiniciar o Claude Desktop
+items.12.items.4.description = <p>Feche e reabra o Claude Desktop para garantir que a nova configuração seja carregada.</p>
+items.12.items.5.title = Verificar no menu Connectors
+items.12.items.5.description = <p>Confirme se o servidor aparece em Claude Desktop &gt; + &gt; Connectors.</p>
+items.12.items.6.title = Realizar pedidos de teste
+items.12.items.6.description = <p>Faça os cinco pedidos da tabela fornecida, aprovando cada chamada de ferramenta.</p>
+items.12.items.7.title = Analisar o arquivo de log
+items.12.items.7.description = <p>Verifique o arquivo mcp-server-servidor-brasil.log para conferir as chamadas e respostas do servidor.</p>
+items.12.items.8.title = Integração opcional com Claude Code
+items.12.items.8.description = <p>(Opcional) Integre também ao Claude Code e verifique a conexão usando os comandos apropriados.</p>
+
+--- [13] text/text/heading paragraph
+items.13.items.0.heading = Exemplos de Pedidos e Respostas do Claude
+items.13.items.0.paragraph = <p>Explore cada aba para ver exemplos práticos de pedidos e as respostas esperadas do Claude, garantindo que a integração está funcionando corretamente.</p>
+
+--- [14] interactive/interactive/tabs
+items.14.items.0.title = Consulta de CEP
+items.14.items.0.description = <p><strong>Pedido:</strong> Qual é o endereço do CEP 01310100?</p><p></p><p><strong>Resposta esperada:</strong> O Claude deve chamar a ferramenta consultar_cep. O resultado esperado é o endereço completo: Avenida Paulista, Bela Vista, São Paulo-SP.</p><p></p><p>Esse teste confirma que a integração está correta e que o servidor MCP responde com dados precisos para consultas de CEP.</p>
+items.14.items.1.title = Feriados em Segunda-feira
+items.14.items.1.description = <p><strong>Pedido:</strong> Quantos feriados nacionais de 2026 caem numa segunda-feira?</p><p></p><p><strong>Resposta esperada:</strong> O Claude utiliza a ferramenta listar_feriados. O gabarito esperado é: 4 feriados, com as datas 16/02, 07/09, 12/10 e 02/11.</p><p></p><p>Esse exemplo mostra como o servidor pode ser usado para cálculos automáticos baseados em datas oficiais.</p>
+items.14.items.2.title = Feriados no Domingo
+items.14.items.2.description = <p><strong>Pedido:</strong> Algum feriado nacional de 2026 cai no domingo?</p><p></p><p><strong>Resposta esperada:</strong> O Claude deve chamar listar_feriados e retornar as datas específicas: 05/04 (Páscoa) e 15/11 (Proclamação da República).</p><p></p><p>Esse teste garante que a ferramenta está filtrando corretamente os feriados por dia da semana.</p>
+items.14.items.3.title = CEP Inválido
+items.14.items.3.description = <p><strong>Pedido:</strong> Complete o endereço do CEP 00000000.</p><p></p><p><strong>Resposta esperada:</strong> A ferramenta consultar_cep é chamada, mas o gabarito esperado é uma mensagem informando que o CEP não foi encontrado.</p><p></p><p>Esse exemplo valida o tratamento de erros e respostas para entradas inválidas.</p>
+items.14.items.4.title = Pergunta Direta (Sem Ferramenta)
+items.14.items.4.description = <p><strong>Pedido:</strong> Qual é a capital da França?</p><p></p><p><strong>Resposta esperada:</strong> Para esse pedido, nenhuma ferramenta deve ser chamada. O Claude responde diretamente, sem acionar o servidor MCP.</p><p></p><p>Esse teste mostra que o Claude sabe quando usar ou não as ferramentas integradas, respondendo de forma inteligente.</p>
+
+--- [15] text/text/heading paragraph
+items.15.items.0.heading = Encontrou dificuldades na integração? Confira soluções comuns:
+items.15.items.0.paragraph = <p>Consulte cada item para resolver rapidamente problemas frequentes durante a integração do servidor MCP ao Claude.</p>
+
+--- [16] interactive/interactive/accordion
+items.16.items.0.title = Servidor não aparece em Connectors
+items.16.items.0.description = <p>Verifique se o JSON está válido, se o caminho é absoluto e se o aplicativo não está apenas minimizado. Consulte o arquivo mcp.log para detalhes.</p><p></p><p>Esses cuidados garantem que o Claude reconheça corretamente o novo servidor.</p>
+items.16.items.1.title = "uv" não encontrado no log
+items.16.items.1.description = <p>Inclua o caminho completo do uv no campo command da configuração.</p><p></p><p>Isso evita erros de execução por comandos não localizados.</p>
+items.16.items.2.title = ✘ Failed to connect no Claude Code
+items.16.items.2.description = <p>Use o comando claude mcp get servidor-brasil para ler detalhes do erro e ajustar a configuração conforme necessário.</p><p></p><p>Assim, você identifica rapidamente a causa da falha de conexão.</p>
+
+--- [17] text/impact/b
+items.17.items.0.paragraph = <p><strong>Não esqueça:</strong> fechar a janela não fecha o Claude Desktop. Sem sair pela bandeja (ou Cmd+Q), a configuração nova não é lida.</p>
+
+--- [18] knowledgeCheck/knowledgeCheck/multiple choice
+items.18.items.0.title = O que indica que a integração entre servidor MCP e Claude está funcionando corretamente?
+items.18.items.0.answers.0.title = O Claude responde a qualquer pedido sem consultar ferramentas
+items.18.items.0.answers.0.feedback = Se Claude responde sem consultar ferramentas, isso indica que a integração não está utilizando as ferramentas corretamente.
+items.18.items.0.answers.1.title = Os pedidos específicos chamam a ferramenta certa e retornam resultados esperados
+items.18.items.0.answers.1.feedback = Quando pedidos específicos acionam a ferramenta correta e retornam os resultados esperados, isso demonstra que a integração está funcionando como deveria.
+items.18.items.0.answers.2.title = O servidor aparece nos Connectors, mas nenhuma ferramenta é chamada
+items.18.items.0.answers.2.feedback = Apenas aparecer nos Connectors não garante que as ferramentas estejam sendo chamadas ou funcionando corretamente.
+items.18.items.0.answers.3.title = O log mostra apenas erros
+items.18.items.0.answers.3.feedback = Se o log mostra apenas erros, isso indica que há problemas na integração.
+
+--- [19] divider/continue/continue
+items.19.items.0.title = Continue
+
+--- [20] text/text/paragraph
+items.20.items.0.paragraph = <p>Excelente! Agora que você expandiu e integrou seu servidor MCP ao Claude, está pronto para publicar suas ferramentas na internet e construir soluções para indicadores econômicos. Na próxima lição, você irá aprender como tornar seu servidor acessível a outros usuários e construir ferramentas avançadas para consultas públicas do Banco Central.</p>
+
+######## licao_03_Publicacao_na_Internet_Indicadores_Economicos_e_Boas_Pratica.json  title='Publicação na Internet, Indicadores Econômicos e Boas Práticas'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Levando Seu Servidor MCP ao Próximo Nível: Publicação, Indicadores e Boas Práticas
+items.0.items.0.paragraph = <p>Publicar seu servidor MCP na internet amplia o alcance das suas ferramentas, permitindo que qualquer pessoa as utilize sem precisar instalar nada localmente. Além disso, construir soluções para indicadores econômicos, como o IPCA, agrega valor real para áreas financeiras e de negócios. Seguir boas práticas é fundamental para garantir segurança, confiabilidade e facilidade de manutenção, tornando seu servidor robusto e pronto para evoluir.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Ao final desta lição, você será capaz de realizar diversas tarefas importantes relacionadas à publicação e segurança de servidores MCP, além de aplicar boas práticas no desenvolvimento e validação de serviços.</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Publicar um servidor MCP na internet usando Cloudflare.</p>
+items.2.items.1.paragraph = <p>Portar ferramentas para servidores remotos e configurar conectores públicos.</p>
+items.2.items.2.paragraph = <p>Garantir segurança ao expor apenas dados públicos.</p>
+items.2.items.3.paragraph = <p>Construir um servidor MCP para indicadores econômicos do Banco Central (IPCA).</p>
+items.2.items.4.paragraph = <p>Validar entradas, saídas e mensagens de erro.</p>
+items.2.items.5.paragraph = <p>Aplicar um checklist de melhores práticas para servidores MCP.</p>
+
+--- [3] divider/continue/continue
+items.3.items.0.title = Continue
+
+--- [4] interactive/interactive-fullscreen/process
+items.4.items.0.title = Introdução à Publicação do Servidor MCP com Cloudflare
+items.4.items.0.description = <p>Neste guia, você aprenderá como publicar seu servidor MCP na internet utilizando Cloudflare, tornando-o acessível para consultas públicas e integrações inteligentes, como o Claude.</p>
+items.4.items.1.title = Resumo da Publicação do Servidor MCP
+items.4.items.1.description = <p>Ao seguir estes passos, seu servidor MCP estará publicado na internet e acessível pelo Claude, pronto para consultas públicas e automações inteligentes.</p>
+items.4.items.2.title = Criação do Projeto Remoto
+items.4.items.2.description = <p>Crie o projeto remoto utilizando o comando <strong>npm create cloudflare@latest</strong>. Siga as instruções para não incluir <strong>AGENTS.md</strong>, git ou deploy automático. Após a criação, acesse a pasta do projeto.</p>
+items.4.items.3.title = Portando a Ferramenta consultar_cep
+items.4.items.3.description = <p>Edite o arquivo <strong>src/index.ts</strong> e adapte a ferramenta <strong>consultar_cep</strong> para o modelo remoto. Utilize <strong>z.string().regex</strong> para validação dos CEPs e <strong>isError</strong> para tratar CEPs inexistentes.</p>
+items.4.items.4.title = Verificação de Tipos
+items.4.items.4.description = <p>Execute <strong>npm run type-check</strong> para garantir que não há erros de tipos no projeto.</p>
+items.4.items.5.title = Teste Local com Inspector CLI
+items.4.items.5.description = <p>Rode o servidor localmente e utilize o Inspector CLI para testar se as ferramentas estão funcionando corretamente.</p>
+items.4.items.6.title = Publicação na Cloudflare
+items.4.items.6.description = <p>Publique o servidor utilizando <strong>npx wrangler@latest deploy</strong> e anote a URL pública gerada pelo serviço.</p>
+items.4.items.7.title = Cadastro do Conector no Claude
+items.4.items.7.description = <p>Cadastre o conector personalizado no Claude, informando a URL pública do seu servidor e configurando a autenticação como "No sign in".</p>
+items.4.items.8.title = Teste do Conector em Conversa
+items.4.items.8.description = <p>Realize um teste do conector em uma conversa no Claude, consultando um CEP para garantir que tudo está integrado corretamente.</p>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Dúvidas e desafios comuns ao publicar e conectar servidores MCP
+items.5.items.0.paragraph = <p>Explore as soluções para os principais obstáculos que podem surgir ao publicar e conectar seu servidor MCP na internet. Cada item traz uma explicação detalhada para ajudar você a superar esses desafios rapidamente.</p>
+
+--- [6] interactive/interactive/accordion
+items.6.items.0.title = O conector não conecta
+items.6.items.0.description = <p>A URL precisa ser HTTPS pública e terminar em /mcp; localhost nunca funciona, porque a conexão parte da nuvem da Anthropic.</p>
+items.6.items.1.title = O plano Free já tem um conector personalizado
+items.6.items.1.description = <p>Remova o antigo em Customize &gt; Connectors (o Free admite um).</p>
+items.6.items.2.title = Abrir a URL no navegador dá erro
+items.6.items.2.description = <p>É normal: /mcp espera um cliente MCP, não um navegador.</p>
+
+--- [7] text/impact/b
+items.7.items.0.paragraph = <strong>⚠️ Cuidado:</strong> este servidor fica público e sem login. Publique assim só ferramentas somente leitura sobre dados públicos.
+
+--- [8] knowledgeCheck/knowledgeCheck/multiple choice
+items.8.items.0.title = O que é fundamental para que o conector personalizado funcione corretamente no Claude?
+items.8.items.0.answers.0.title = A URL deve ser pública, HTTPS e terminar em /mcp
+items.8.items.0.answers.0.feedback = Para que o conector personalizado funcione corretamente no Claude, a URL precisa ser acessível publicamente, utilizar HTTPS para segurança e terminar com /mcp, conforme os requisitos da plataforma.
+items.8.items.0.answers.1.title = O servidor pode rodar em localhost
+items.8.items.0.answers.1.feedback = O servidor não pode rodar em localhost, pois precisa ser acessível publicamente para que o Claude consiga se conectar.
+items.8.items.0.answers.2.title = Qualquer porta pode ser usada
+items.8.items.0.answers.2.feedback = Nem qualquer porta pode ser usada; normalmente, portas padrão como 443 para HTTPS são recomendadas para garantir acessibilidade e segurança.
+items.8.items.0.answers.3.title = Precisa de autenticação OAuth obrigatória
+items.8.items.0.answers.3.feedback = A autenticação OAuth não é obrigatória para o funcionamento básico do conector personalizado, embora possa ser implementada para segurança adicional.
+
+--- [9] divider/continue/continue
+items.9.items.0.title = Continue
+
+--- [10] text/text/heading paragraph
+items.10.items.0.heading = Construindo um Servidor MCP para Indicadores Econômicos do Banco Central
+items.10.items.0.paragraph = <p>Agora é hora de criar um servidor MCP do zero para consultar indicadores oficiais de inflação (IPCA) do Banco Central. Esse desafio envolve validar entradas, tratar erros de forma clara e garantir que as respostas estejam em formato estruturado, tornando as consultas financeiras automatizadas e confiáveis.</p>
+
+--- [11] interactive/interactive-fullscreen/process
+items.11.items.0.title = Introdução ao Processo de Criação do Servidor MCP para IPCA
+items.11.items.0.description = <p>Este guia apresenta um passo a passo para criar um servidor MCP dedicado ao IPCA, desde o planejamento inicial até a validação final, garantindo robustez e integração eficiente.</p>
+items.11.items.1.title = Resumo do Processo
+items.11.items.1.description = <p>Ao seguir esse processo, você terá um servidor MCP robusto para indicadores econômicos, pronto para uso prático e integração com o Claude.</p>
+items.11.items.2.title = Planejamento Inicial
+items.11.items.2.description = <p>Planeje nomes, descrições, faixa de parâmetros e formato de saída antes de programar. Defina claramente o que cada ferramenta fará e como será utilizada.</p>
+items.11.items.3.title = Construção das Ferramentas
+items.11.items.3.description = <p>Implemente as ferramentas <strong>ipca_mensal(ano)</strong> e <strong>ipca_acumulado(ano)</strong> usando o SDK oficial, garantindo validação completa dos parâmetros e tratamento de erros claros para anos sem dados ou fora da faixa.</p>
+items.11.items.4.title = Testes no Inspector
+items.11.items.4.description = <p>Teste o servidor no Inspector, tanto nas eras modern quanto legacy, utilizando anos válidos, anos sem dados e anos fora da faixa permitida.</p>
+items.11.items.5.title = Integração e Pedidos no Claude
+items.11.items.5.description = <p>Integre o servidor ao Claude Desktop ou Claude Code e realize três pedidos de consulta, além de um pedido que não deve chamar ferramenta, para validar o comportamento esperado.</p>
+items.11.items.6.title = Comparação com o Gabarito
+items.11.items.6.description = <p>Compare os resultados obtidos com o gabarito fornecido para garantir que as respostas estejam corretas e os erros sejam tratados adequadamente.</p>
+
+--- [12] text/text/heading paragraph
+items.12.items.0.heading = Exemplos de Pedidos e Respostas do Servidor de Indicadores Econômicos
+items.12.items.0.paragraph = <p>Veja abaixo exemplos reais de pedidos feitos ao servidor MCP de indicadores econômicos e as respostas esperadas. Esses exemplos ilustram como o servidor deve se comportar em diferentes situações, facilitando o entendimento do funcionamento da ferramenta.</p>
+
+--- [13] interactive/interactive/tabs
+items.13.items.0.title = Consulta ao IPCA acumulado de 2025
+items.13.items.0.description = <p>Pedido: Qual foi o IPCA acumulado de 2025?</p><p></p><p>Resposta esperada: O servidor deve retornar o valor de 4,26%. Isso demonstra que a ferramenta está consultando corretamente a série histórica do Banco Central.</p><p></p><p>Esse tipo de consulta é útil para análises financeiras e relatórios econômicos, automatizando o acesso a dados oficiais e atualizados.</p>
+items.13.items.1.title = Identificação do mês com maior inflação em 2025
+items.13.items.1.description = <p>Pedido: Em que mês de 2025 a inflação foi maior?</p><p></p><p>Resposta esperada: O servidor deve responder que o mês de fevereiro apresentou a maior inflação, com 1,31%. Isso mostra que a ferramenta consegue identificar corretamente o pico mensal na série de dados.</p><p></p><p>Esse tipo de análise é essencial para entender variações sazonais e planejar estratégias financeiras com base em dados confiáveis.</p>
+items.13.items.2.title = Detecção de deflação em 2025
+items.13.items.2.description = <p>Pedido: Houve deflação em 2025?</p><p></p><p>Resposta esperada: Para esse pedido, a resposta esperada é que agosto apresentou deflação, com −0,11%. O servidor deve ser capaz de identificar meses com variação negativa no índice.</p><p></p><p>Detectar deflações é importante para análises econômicas detalhadas e para a tomada de decisões em políticas públicas ou privadas.</p>
+items.13.items.3.title = Consulta ao IPCA de 2027 (dados indisponíveis)
+items.13.items.3.description = <p>Pedido: IPCA de 2027</p><p></p><p>Resposta esperada: O servidor deve retornar um erro claro: "O Banco Central não tem dados do IPCA para 2027." Isso garante que o usuário saiba exatamente o motivo da ausência de resposta.</p><p></p><p>Mensagens de erro legíveis são fundamentais para uma boa experiência do usuário e para evitar interpretações equivocadas dos dados.</p>
+items.13.items.4.title = Consulta ao IPCA de 1990 (ano inválido)
+items.13.items.4.description = <p>Pedido: IPCA de 1990</p><p></p><p>Resposta esperada: Se o pedido for para o IPCA de 1990, o servidor deve barrar a consulta pela validação de faixa de anos. Isso mostra que o sistema está protegendo contra entradas inválidas.</p><p></p><p>Validações rigorosas ajudam a manter a integridade dos dados e evitam consultas desnecessárias ou incorretas ao Banco Central.</p>
+
+--- [14] text/text/heading paragraph
+items.14.items.0.heading = Dificuldades comuns ao construir e validar o servidor de indicadores
+items.14.items.0.paragraph = <p>Confira os principais requisitos e soluções para problemas frequentes ao implementar e validar o servidor MCP de indicadores econômicos. Cada item detalha um critério de sucesso ou uma dica para evitar erros comuns.</p>
+
+--- [15] interactive/interactive/accordion
+items.15.items.0.title = tools/list mostra as duas ferramentas com descrição e parâmetro descrito
+items.15.items.0.description = <p>Certifique-se de que ambas as ferramentas aparecem corretamente listadas, com descrições claras e parâmetros bem definidos.</p>
+items.15.items.1.title = ipca_acumulado(2025) devolve 4,26 em structuredContent
+items.15.items.1.description = <p>O resultado da consulta acumulada deve aparecer no campo structuredContent, facilitando o uso automatizado dos dados.</p>
+items.15.items.2.title = O ano 2027 devolve erro legível, e o ano 1990 é barrado pela validação
+items.15.items.2.description = <p>O servidor deve retornar mensagens de erro claras para anos sem dados e impedir consultas fora da faixa permitida.</p>
+items.15.items.3.title = As eras legacy e modern listam as ferramentas
+items.15.items.3.description = <p>Teste o servidor em ambas as eras do protocolo MCP para garantir compatibilidade e visibilidade das ferramentas.</p>
+items.15.items.4.title = O Claude respondeu os três pedidos com a ferramenta certa e não chamou nenhuma no pedido de fora
+items.15.items.4.description = <p>Verifique se o Claude utiliza as ferramentas apenas quando apropriado, sem chamadas desnecessárias em pedidos irrelevantes.</p>
+items.15.items.5.title = Não há print( nem chave no código
+items.15.items.5.description = <p>Evite o uso de print() ou chaves desnecessárias no código, mantendo a implementação limpa e alinhada às boas práticas.</p>
+
+--- [16] text/impact/b
+items.16.items.0.paragraph = Código de referência disponível para consulta após tentar implementar: <a href="materiais/projeto-final-gabarito-indicadores.py">materiais/projeto-final-gabarito-indicadores.py</a>.
+
+--- [17] divider/continue/continue
+items.17.items.0.title = Continue
+
+--- [18] text/text/paragraph
+items.18.items.0.paragraph = <p>Confira abaixo um checklist de boas práticas para servidores MCP. Seguir essas recomendações ajuda a manter o código organizado, compreensível e eficiente.</p>
+
+--- [19] list/list/numbered
+items.19.items.0.paragraph = <p>Planeje a ficha antes do código</p>
+items.19.items.1.paragraph = <p>Use nomes claros e descrições completas</p>
+items.19.items.2.paragraph = <p>Descreva parâmetros com Field(description=...)</p>
+items.19.items.3.paragraph = <p>Retorne dados estruturados sempre que possível</p>
+
+--- [20] text/text/paragraph
+items.20.items.0.paragraph = <p>Parabéns! Você finalizou o curso criando servidores MCP práticos, publicando suas ferramentas na internet e aplicando boas práticas essenciais. Agora, você está apto a transformar consultas públicas em automações inteligentes, ampliando o impacto do Claude e das suas soluções. O próximo passo é aprofundar fluxos de trabalho com conectores MCP e avançar em segurança, garantindo ainda mais autonomia e confiabilidade nos seus projetos.</p>

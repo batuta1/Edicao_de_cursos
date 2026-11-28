@@ -1,0 +1,532 @@
+{
+  "numero_da_licao": 1,
+  "position_original": 0,
+  "title": "Preparação e Verificação Inicial do Ambiente",
+  "lesson": {
+    "description": "",
+    "id": "f4b6ef91-8c3b-4463-8114-680eaa53e0bd",
+    "items": [
+      {
+        "id": "qbxwf5mgn28fquf8asjcu7eg",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "o9py0g9gfxwn8tn97ezedtyi",
+            "heading": "Antes do código: o ambiente e a rota",
+            "paragraph": "<p>Este é o ponto de partida do curso: antes de qualquer código, você confere o ambiente e escolhe a rota de trabalho. Um servidor MCP depende de quatro peças instaladas nas versões certas, e a falha mais comum desta fase é silenciosa: um Node.js que serve para outros programas, mas fica abaixo do mínimo que o MCP Inspector exige. Dez minutos de conferência agora evitam uma tarde de erro sem explicação no Módulo 4.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "42481bef-6af9-4a4a-9053-f20a6c34f7b6"
+      },
+      {
+        "id": "k24zq2j6tfmrasqro7r51lc8",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "u4q0xh8jestkhu0li2i67kkt",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "bb26a28e-8699-4deb-a21e-1d51ae6a7dc5"
+      },
+      {
+        "id": "x7erdzg6n1vp2gv5obu6z96w",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "cnk26nv4ngtat07vawoax2ra",
+            "number": "1",
+            "paragraph": "<p>Identificar as quatro peças do ambiente e a função de cada uma.</p>"
+          },
+          {
+            "id": "zt7idjt11ycsyd9mpk68p99e",
+            "number": "2",
+            "paragraph": "<p>Conferir se as versões instaladas atendem aos mínimos exigidos.</p>"
+          },
+          {
+            "id": "hlhfyftb1rdej8hhbukvbtmn",
+            "number": "3",
+            "paragraph": "<p>Escolher entre a rota com Claude Code e a rota com código pronto.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "55e10f5d-dac5-4760-a26b-a144d867e89e"
+      },
+      {
+        "id": "bgjs7k8j7m7n9u5gd0zgnl25",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "yztlldwsvd621ilnzphc271r",
+            "heading": "As quatro peças do ambiente",
+            "paragraph": "<p>Pense no SDK como um adaptador de tomada: ele permite ligar uma função comum, escrita em Python, a uma rede padronizada, o protocolo MCP. As outras três peças instalam, testam e usam esse servidor. Vire cada cartão para ver o papel de cada uma:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "11352c73-57f9-4d63-a32d-41a44f5fd4dc"
+      },
+      {
+        "id": "s28ysulsm23eyqaek32uy1y5",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "e4jhvl8lychlri1b4jbvyn41",
+            "back": {
+              "type": "description",
+              "description": "<p>O SDK Python oficial, no pacote <strong>mcp</strong> (versão 2.x), transforma funções comuns em ferramentas do protocolo. É o adaptador de tomada entre o seu código e o MCP.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>SDK Python (mcp)</strong>"
+            }
+          },
+          {
+            "id": "wozldfjas7udv4dbds2fv7g0",
+            "back": {
+              "type": "description",
+              "description": "<p>O <strong>uv</strong> instala o Python e as bibliotecas de cada projeto e registra as versões usadas, para o servidor rodar igual em outra máquina.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>uv</strong>"
+            }
+          },
+          {
+            "id": "hktsuf94vq387levkz3p0b6v",
+            "back": {
+              "type": "description",
+              "description": "<p>O <strong>Node.js</strong> é exigido pelo MCP Inspector, a ferramenta oficial de teste. O Inspector aceita só as versões 22.23.4+, 24.22.1+ e 26.12.1+.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Node.js</strong>"
+            }
+          },
+          {
+            "id": "hzn380qamiokvaew0ve4onlu",
+            "back": {
+              "type": "description",
+              "description": "<p>O <strong>Claude Desktop</strong> é o host do servidor local: é nele que o Claude passa a usar as suas ferramentas. Roda em macOS 11+, Windows 10+ e Linux (beta) e funciona no plano gratuito.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Claude Desktop</strong>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "988b9dfb-4321-49af-b22d-c24d8f7490a9"
+      },
+      {
+        "id": "g0qi6uzsl3tpqa9ojjzwzdk2",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "zoqhdrnojw5je6m84hoyy7rb",
+            "heading": "Requisitos e compatibilidade",
+            "paragraph": "<p>Abra cada item para ver os mínimos de cada peça e onde costuma haver tropeço:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "feebd31f-64b2-4f3e-899f-e548c77d9e71"
+      },
+      {
+        "id": "0dcdf4a7-c046-4a5e-802c-a22b0f23a19c",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "f4863221-e048-43a8-830a-954c97a67dbb",
+            "title": "Requisitos mínimos de versão",
+            "description": "<p>SDK Python <strong>mcp</strong> 2.x; uv instalado e respondendo; Python 3.11 ou superior (o uv instala se faltar); Node.js 22.23.4+, 24.22.1+ ou 26.12.1+; Claude Desktop em macOS 11+, Windows 10+ ou Linux (beta).</p><p></p><p>As instalações (uv, Node e Claude Desktop) não entram na carga horária do curso: faça-as antes e use esta lição só para conferir.</p>"
+          },
+          {
+            "id": "27a07a55-b6ad-45da-b204-4d5eec0ac1a6",
+            "title": "Plataformas suportadas",
+            "description": "<p>O uv, o Python e o Node.js funcionam em Windows, macOS e Linux. O Claude Desktop exige macOS 11 ou superior ou Windows 10 ou superior; no Linux, está em fase beta.</p><p></p><p>Abaixo desses mínimos, o servidor até pode ser construído, mas não haverá host local para conectá-lo no Módulo 4.</p>"
+          },
+          {
+            "id": "a4af30f7-8de6-467c-bf04-b080793816f4",
+            "title": "Compatibilidade do Node.js",
+            "description": "<p>O MCP Inspector aceita apenas Node.js 22.23.4 ou superior, 24.22.1 ou superior e 26.12.1 ou superior. Atenção ao número completo: um Node 24.16, por exemplo, roda muitos programas, mas fica abaixo de 24.22.1 e não abre o Inspector.</p><p></p><p>Compare a saída de <strong>node --version</strong> com o mínimo da sua linha (22, 24 ou 26), e não só com o primeiro número.</p>"
+          },
+          {
+            "id": "a69cfb0a-265f-48ea-ab4c-1f0f096c29e4",
+            "title": "Claude Desktop no plano gratuito",
+            "description": "<p>O plano gratuito basta para conectar um servidor local ao Claude Desktop. Plano pago só entra na rota A, porque o Claude Code exige Pro ou superior.</p><p></p><p>Depois de instalado, o Claude Desktop é o host em que você vai ver o seu servidor aparecer, em <strong>+ &gt; Connectors</strong>.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "d23db5fc-8032-4db3-a42a-5da6a779235b"
+      },
+      {
+        "id": "34df54c4-7b95-4841-bebe-0885f1566b22",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "36c0d4a0-91c8-4ab6-8072-de803d1a9270",
+            "paragraph": "<p>⚠️ <strong>Node abaixo do mínimo:</strong> instale a versão LTS atual a partir de <a href=\"https://nodejs.org\" target=\"_blank\">nodejs.org</a> e reabra o terminal. Se o comando <code>uv</code> não for reconhecido logo após a instalação, reabrir o terminal também resolve.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "9285d9c8-c8c7-48fc-a56e-bcb10c43d32f"
+      },
+      {
+        "id": "stawajyg9yfnvsjwitpq3rkn",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ho4pnkuh5mweapk1tv6b4ryq",
+            "heading": "Duas rotas, o mesmo servidor",
+            "paragraph": "<p>O curso admite duas rotas, e você escolhe agora. Compare nas abas:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "402f4291-6ceb-4375-85d4-8fcb6e86bd37"
+      },
+      {
+        "id": "5e0f66cb-bd2a-4893-be00-5e64812aaadb",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "4eaf04d4-c6d7-4722-8026-c7f2a99e5fcc",
+            "title": "Rota A: Claude Code",
+            "description": "<p>O Claude Code escreve o servidor sob a sua orientação, com o plugin oficial <strong>mcp-server-dev</strong>. Exige plano Pro ou superior.</p><p></p><p>Escolha esta rota se você já usa o Claude Code ou quer treinar a descrição de um servidor para um agente: o seu papel passa a ser pedir, ler e conferir o código gerado.</p>"
+          },
+          {
+            "id": "80020f70-d666-4729-a17e-83a2f53f5067",
+            "title": "Rota B: Código pronto",
+            "description": "<p>Você usa o código pronto fornecido no curso, sem custo e sem plano pago.</p><p></p><p>As duas rotas chegam ao mesmo servidor e aos mesmos testes. A diferença está em quem escreve o código: na rota B, ele já vem escrito, e você o lê, executa e testa.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "61516107-2f57-4abc-82ad-bdd9c1b5a475"
+      },
+      {
+        "id": "4e9564a8-0f45-466f-987e-d9f7d61acb5b",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "2fa6af35-0f2a-4db6-9d8c-52baff6dc293",
+            "type": "intro",
+            "title": "Conferência do ambiente (6 min)",
+            "isHidden": false,
+            "description": "<p>Três comandos no terminal dizem se o ambiente está pronto. Avance pelos passos e anote o que cada um responder.</p>"
+          },
+          {
+            "id": "827cd537-1c76-484c-8c40-de2a5334da1f",
+            "type": "summary",
+            "title": "Resumo da conferência",
+            "isHidden": false,
+            "description": "<p>Ambiente pronto: o uv responde, há um Python 3.11+ disponível, o Node está dentro dos mínimos do Inspector e a rota (A ou B) está anotada. Se algo falhou, corrija antes de seguir: o Módulo 4 depende de tudo isso.</p>"
+          },
+          {
+            "id": "319ae9ad-d39e-47d1-92d3-32bb065534b9",
+            "type": "step",
+            "title": "Abra o terminal",
+            "isHidden": false,
+            "description": "<p>Abra o terminal do seu sistema: Terminal no macOS e no Linux; PowerShell ou Prompt de Comando no Windows.</p>"
+          },
+          {
+            "id": "c712d102-d7ff-4067-90b7-7e5d3f7dabe8",
+            "type": "step",
+            "title": "Execute os três comandos",
+            "isHidden": false,
+            "description": "<p>Rode, um de cada vez:</p><ul><li><strong>uv --version</strong>: mostra o número de versão do uv.</li><li><strong>uv python find \"&gt;=3.11\"</strong>: mostra o caminho de um Python 3.11 ou superior. Se falhar, rode <strong>uv python install 3.12</strong>.</li><li><strong>node --version</strong>: deve mostrar v22.23.4+, v24.22.1+ ou v26.12.1+.</li></ul>"
+          },
+          {
+            "id": "e89a5397-58cf-444b-8256-547fa41f1738",
+            "type": "step",
+            "title": "Registre as versões e a rota",
+            "isHidden": false,
+            "description": "<p>Anote as três saídas e a rota escolhida: A (Claude Code, plano Pro ou superior) ou B (código pronto, sem custo).</p>"
+          },
+          {
+            "id": "559ad6ea-b4ae-4f30-a199-276d2873d01e",
+            "type": "step",
+            "title": "Critério de êxito",
+            "isHidden": false,
+            "description": "<p>🏁 Ponto de controle: <strong>node --version</strong> exibe uma versão dentro dos mínimos. Critério de êxito: as três verificações atendem aos mínimos e a rota está definida.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "14a83ed4-3cb0-4fef-a6e3-8aab3c074249"
+      },
+      {
+        "id": "7aa39060-1033-4094-bc6d-dddf4d605d53",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "d853c459-26c1-4283-b78a-cf5e4efaab8e",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Um dos comandos da conferência respondeu v24.16.0. Que comando foi esse e o que a resposta indica?",
+            "answers": [
+              {
+                "id": "8b1d4f9f-eb78-4f75-8978-9d5189408eb8",
+                "title": "uv --version: o uv está instalado",
+                "correct": false,
+                "feedback": "Não. O uv usa outra numeração. Quem responde no formato v24.16.0 é o node --version."
+              },
+              {
+                "id": "7055e210-107b-4938-8d12-ba05f82f808e",
+                "title": "node --version: o Node está abaixo do mínimo do Inspector",
+                "correct": true,
+                "feedback": "Correto. Na linha 24, o Inspector exige 24.22.1 ou superior. O 24.16.0 roda outros programas, mas não abre o Inspector: instale a LTS atual e reabra o terminal."
+              },
+              {
+                "id": "39a86fef-3636-48a8-8463-a74e90b73e78",
+                "title": "uv python find: há um Python compatível",
+                "correct": false,
+                "feedback": "Não. O uv python find devolve o caminho de um Python, e não um número de versão com v na frente."
+              },
+              {
+                "id": "173f2da3-755f-44c3-a708-4fc5706734d7",
+                "title": "node --version: o Node atende aos mínimos",
+                "correct": false,
+                "feedback": "Não. O comando é mesmo o node --version, mas 24.16.0 fica abaixo do mínimo da linha 24, que é 24.22.1."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "b8a9d0e3-4303-4b1e-b90f-ef8f800b1d3b"
+      },
+      {
+        "id": "eb8294a5-a7fa-4665-9385-a244a69fbdab",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "93911108-8ae1-4af5-9f61-390bd56f3332",
+            "paragraph": "<p><strong>Mão na massa:</strong> cole este prompt no Claude, preenchendo os colchetes:</p><p>\"\"\"<br>Estou preparando o computador para construir servidores MCP em Python. Sistema: [Windows / macOS / Linux]. Saídas dos comandos: uv --version → [colar]; node --version → [colar]. O MCP Inspector exige Node 22.23.4+, 24.22.1+ ou 26.12.1+. Diga o que falta instalar ou atualizar, com os comandos oficiais para o meu sistema.<br>\"\"\"</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "7fa08913-8a41-44c6-af59-1f52500a86a1"
+      },
+      {
+        "id": "67fa17b6-7f14-4f59-b903-9a3b655f348a",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "4439dba9-4b54-4e90-bab1-0ff111c840fe",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "ba5d6b7c-ccd7-4efd-a3d1-f50786aa9956"
+      },
+      {
+        "id": "z05xevki8eeswqf12hdcchzh",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "gs2aqprwn5lfr4qhzlfwbkia",
+            "paragraph": "<p>Ambiente conferido e rota escolhida. Na próxima lição, o foco passa para dentro do servidor: os papéis de host, client e server, as três primitivas que um servidor oferece e os dois transportes do protocolo.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "07bab498-43c6-4e27-91dd-371766881844"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Preparação e Verificação Inicial do Ambiente",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "_uyBLsLXu8_843ro1quxl8DPmZa2n5V6",
+    "createdAt": "2026-11-28T19:32:17.996Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 0,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-11-28T19:32:44.077Z"
+  }
+}

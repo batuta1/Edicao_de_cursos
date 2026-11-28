@@ -1,0 +1,39 @@
+<!--titulo: Esse nome de ferramenta passa?-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Laboratório</span>
+  <h1 id="t">Esse nome de ferramenta passa?</h1>
+  <p class="sub">Digite um nome e confira pela regra da especificação: 1 a 128 caracteres, só letras ASCII, dígitos, sublinhado, hífen e ponto, sem espaços. Depois, veja se ele também é expressivo.</p>
+  <div class="linha-entrada">
+    <input type="text" id="n" aria-label="Nome da ferramenta" placeholder="ex.: consultar_cep" autocomplete="off" spellcheck="false">
+    <button type="button" class="btn principal" id="ok">Testar</button>
+  </div>
+  <p class="exemplos">Ou teste um destes:</p>
+  <div class="opcoes" id="ex"></div>
+  <div class="feedback" id="fb" aria-live="polite"></div>
+</section>
+<script>
+  var GENERICOS = ['get', 'set', 'run', 'tool', 'data', 'dados', 'x', 'fazer', 'executar', 'buscar', 'consultar', 'query', 'ferramenta', 'acao'];
+  function testar() {
+    var n = document.getElementById('n').value, fb = document.getElementById('fb');
+    if (!n) { fb.className = 'feedback aviso'; fb.textContent = 'Digite um nome para testar.'; return; }
+    if (n.length > 128) { fb.className = 'feedback erro'; fb.textContent = 'Inválido: tem ' + n.length + ' caracteres, e o limite é 128.'; return; }
+    if (/\s/.test(n)) { fb.className = 'feedback erro'; fb.textContent = 'Inválido: tem espaço. Troque por sublinhado ou hífen, como em consultar_cep.'; return; }
+    var ruins = n.replace(/[A-Za-z0-9_.-]/g, '');
+    if (ruins) {
+      var vistos = [];
+      ruins.split('').forEach(function (c) { if (vistos.indexOf(c) < 0) vistos.push(c); });
+      fb.className = 'feedback erro'; fb.textContent = 'Inválido: usa caractere fora do permitido (' + vistos.join(' ') + '). Só letras ASCII (sem acento), dígitos, _ - e ponto.'; return;
+    }
+    if (GENERICOS.indexOf(n.toLowerCase()) >= 0 || n.length < 4) {
+      fb.className = 'feedback aviso'; fb.textContent = 'Válido, mas pouco expressivo: o modelo não sabe o que a ferramenta faz, e o nome tende a se repetir entre servidores. Diga ação + objeto, como consultar_cep.'; return;
+    }
+    fb.className = 'feedback ok'; fb.textContent = 'Válido. Confira também se ele diz a ação e o objeto e se não repete o nome de outra ferramenta do servidor.';
+  }
+  document.getElementById('ok').addEventListener('click', testar);
+  document.getElementById('n').addEventListener('keydown', function (e) { if (e.key === 'Enter') testar(); });
+  ['get cep', 'consultar_cep', 'consultar/cep', 'Buscar CEP', 'get', 'cep.consultar', 'consultar_endereço'].forEach(function (x) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = x;
+    b.addEventListener('click', function () { document.getElementById('n').value = x; testar(); });
+    document.getElementById('ex').appendChild(b);
+  });
+</script>

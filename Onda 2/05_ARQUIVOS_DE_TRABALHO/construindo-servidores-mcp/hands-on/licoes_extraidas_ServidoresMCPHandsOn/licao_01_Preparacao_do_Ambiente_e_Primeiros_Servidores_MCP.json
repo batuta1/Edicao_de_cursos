@@ -1,0 +1,646 @@
+{
+  "numero_da_licao": 1,
+  "position_original": 0,
+  "title": "Preparação do Ambiente e Primeiros Servidores MCP",
+  "lesson": {
+    "description": "",
+    "id": "ce027447-d69e-4cba-b1ad-9c754a90d07b",
+    "items": [
+      {
+        "id": "as17womcg51gtu9i7zfkkpij",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "omvly3y25cggo3sztua41qjf",
+            "heading": "Antes de arregaçar as mangas",
+            "paragraph": "<p>Aqui você não lê sobre servidores: você faz dois. Um consulta CEP e feriados na BrasilAPI; o outro calcula a inflação oficial com dados do Banco Central. Em menos de duas horas (116 minutos, sem contar instalações e a espera do deploy), você vai construir os dois, testar cada ferramenta, ligar tudo ao Claude e deixar um deles no ar, na internet, de graça.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "e4a6955a-7703-416e-be4f-923eacd9d523"
+      },
+      {
+        "id": "xncl393isewzkwk7mc71caec",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ltdj8d3gohv94y58tev95vbz",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "b509f225-09c6-4d1d-97fd-62d12ba8cf90"
+      },
+      {
+        "id": "xfg299r2ugvok0yn0om2tsw7",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "ff6s0e8n87w5dv1rcxt3s82q",
+            "number": "1",
+            "paragraph": "<p>Preparar o projeto servidor-brasil com o SDK oficial mcp 2.x.</p>"
+          },
+          {
+            "id": "tgl5l34nkd39r0d422pe5lby",
+            "number": "2",
+            "paragraph": "<p>Conferir as versões do uv, do Node.js e do SDK antes de começar.</p>"
+          },
+          {
+            "id": "az58pjpl2xmu1y71jbaqyga4",
+            "number": "3",
+            "paragraph": "<p>Construir a ferramenta consultar_cep sobre a BrasilAPI.</p>"
+          },
+          {
+            "id": "wa56a6wevxlikabytfmk8zjo",
+            "number": "4",
+            "paragraph": "<p>Barrar CEP mal digitado com validação e tratar CEP inexistente com ToolError.</p>"
+          },
+          {
+            "id": "vdb8wiwsp5us76zdly7jl3ki",
+            "number": "5",
+            "paragraph": "<p>Testar a ferramenta no MCP Inspector e ler a mensagem tools/call na aba Protocol.</p>"
+          },
+          {
+            "id": "e4uee5e72prihfuoipnrv15j",
+            "number": "6",
+            "paragraph": "<p>Resolver os três problemas mais comuns desta oficina.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "23e9e52e-f5b5-45da-996f-d4d3fc98382b"
+      },
+      {
+        "id": "65da6d49-a292-43b0-8cfe-b907a5ab4103",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "b8b12748-b9d0-4d26-adfe-a94cffbecb15",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "41c088e2-426d-4546-adb6-625045b46b7c"
+      },
+      {
+        "id": "0044ed73-307c-44f6-955d-dabc03611cef",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "e00d33c9-f6b8-4bd1-9f55-0f9b8bc07b2d",
+            "type": "intro",
+            "title": "Preparação (7 min)",
+            "isHidden": false,
+            "description": "<p>Quatro passos deixam a pasta do projeto pronta para as oficinas. Faça-os no terminal, na ordem.</p>"
+          },
+          {
+            "id": "6ec477b7-7615-4dac-bd2a-463c3cbec540",
+            "type": "summary",
+            "title": "Pronto para a Oficina 1",
+            "isHidden": false,
+            "description": "<p>A pasta <strong>servidor-brasil</strong> existe, o SDK <strong>mcp</strong> está instalado numa versão 2.x e, na rota A, o plugin mcp-server-dev está no Claude Code.</p>"
+          },
+          {
+            "id": "b6a42c87-094f-4247-9e01-3426b7161f7a",
+            "type": "step",
+            "title": "Criar e acessar o projeto",
+            "isHidden": false,
+            "description": "<p>No terminal: <code>uv init servidor-brasil</code> e depois <code>cd servidor-brasil</code>.</p>"
+          },
+          {
+            "id": "e47b2803-56b2-413d-8b12-1980cdc7d2fc",
+            "type": "step",
+            "title": "Instalar o SDK oficial",
+            "isHidden": false,
+            "description": "<p>Instale o SDK oficial: <code>uv add \"mcp[cli]\"</code>.</p>"
+          },
+          {
+            "id": "099cdcda-c551-4cb9-b557-ef7a52817215",
+            "type": "step",
+            "title": "Conferir a versão do SDK",
+            "isHidden": false,
+            "description": "<p>Confira a versão: <code>uv run python -c \"import importlib.metadata as m; print(m.version('mcp'))\"</code> → precisa começar com 2.</p>"
+          },
+          {
+            "id": "2f5431d7-5cb7-40d6-9684-a8afd166c801",
+            "type": "step",
+            "title": "Rota A: instale o plugin",
+            "isHidden": false,
+            "description": "<p>Rota A: abra o Claude Code na pasta e rode <code>/plugin marketplace add anthropics/claude-plugins-official</code> e <code>/plugin install mcp-server-dev</code>.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "4de3b296-b273-42dd-b448-7c8bad03ae87"
+      },
+      {
+        "id": "091d0b4a-68b9-4a61-878b-d61bbd7c2d16",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ba0ee5d7-f849-43d2-a354-b3c9b2cd2545",
+            "paragraph": "<p>🔑 <strong>Regra de ouro:</strong> servidor que \"está rodando\" não é servidor que funciona. Só conta o que o Inspector chamou e o Claude usou.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "df1ff1c0-508f-41c3-9942-2fe2d8d09d0d"
+      },
+      {
+        "id": "g0epen5hhm3zb77eww8uynrr",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ptj4say1t2bsyf1cjcbwskyz",
+            "heading": "O que você precisa ter aberto agora",
+            "paragraph": "<p>Confira antes da Oficina 1:</p><ul><li>Terminal e um editor de código (o VS Code serve).</li><li>uv instalado: <strong>uv --version</strong> responde.</li><li>Node.js LTS: <strong>node --version</strong> mostra v22.23.4+, v24.22.1+ ou v26.12.1+ (o Inspector exige).</li><li>Claude Desktop (o plano Free basta para as Oficinas 1 a 3).</li><li><strong>Rota A:</strong> Claude Code (plano Pro ou superior). <strong>Rota B:</strong> o código pronto deste curso.</li><li>Para a Oficina 4: uma conta gratuita na Cloudflare.</li></ul>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "8ffe7c44-5e19-477b-ab3b-c24fe6c22cfa"
+      },
+      {
+        "id": "f6f46237-ac45-4631-b884-6a93d389b97a",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "5fff3a99-5236-451a-93c2-29ec04ea5195",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "ef35ae8d-33e4-4c54-a3d2-5ff370969a1b"
+      },
+      {
+        "id": "yekt3oyuddjm9jz88pzt3zo1",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "o2yoycjektcgkvpiddnkjvcp",
+            "heading": "Oficina 1: seu primeiro servidor, consultar CEP",
+            "paragraph": "<p>🎯 <strong>O problema:</strong> a equipe de atendimento perde tempo completando endereço. Você vai dar ao Claude uma ferramenta que consulta o CEP na BrasilAPI (pública, sem chave) e que recusa CEP mal digitado antes de gastar uma chamada.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "1705ddf9-d907-47e8-8683-c3f13f9a9a5e"
+      },
+      {
+        "id": "dmww8vtcg3pm90alpt3ob4id",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "co6c5eiha3sdirfjbhqv7c14",
+            "paragraph": "<p>🧰 <strong>O que você vai usar:</strong></p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "7046a2f5-a23d-484c-8e74-819da526a7bb"
+      },
+      {
+        "id": "czzg28kk72ldcnhsf0b7izem",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "pq5wcfw4azcma0d23ww0mi3s",
+            "number": "1",
+            "paragraph": "<p>A pasta <strong>servidor-brasil</strong> da preparação.</p>"
+          },
+          {
+            "id": "mzzinq4oyxmk5shrr7frl627",
+            "number": "2",
+            "paragraph": "<p>O <strong>Claude Code</strong> (rota A) ou o código pronto logo abaixo do passo a passo (rota B).</p>"
+          },
+          {
+            "id": "pmww7ue57cx9hc5c1k6shoa4",
+            "number": "3",
+            "paragraph": "<p>O <strong>MCP Inspector</strong>, que abre no navegador.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "15ddb5bb-b9f5-44b0-a849-aa6b96b25eda"
+      },
+      {
+        "id": "3d42d002-1e77-4505-ba9e-f3053a83ee12",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "ee447113-934c-4c16-9805-4caf68e022f7",
+            "type": "intro",
+            "title": "Mão na massa: o servidor de CEP (22 min)",
+            "isHidden": false,
+            "description": "<p>Seis passos: criar o server.py, conferir o código, abrir no Inspector, testar três CEPs e ler a mensagem trocada. O código da rota B está logo abaixo deste passo a passo.</p>"
+          },
+          {
+            "id": "34c3a736-ebfb-482b-b87f-38c606b13252",
+            "type": "summary",
+            "title": "Ponto de controle",
+            "isHidden": false,
+            "description": "<p>🏁 Em <strong>MCP Inspector &gt; Tools</strong>, 01310100 devolve Avenida Paulista, Bela Vista, São Paulo, SP; 00000000 devolve o erro \"CEP 00000000 não encontrado.\"; 1234 é barrado pela validação.</p>"
+          },
+          {
+            "id": "877255e9-85f5-48d0-b6d9-4e19cbc99d7d",
+            "type": "step",
+            "title": "Crie o server.py",
+            "isHidden": false,
+            "description": "<p><strong>Rota A:</strong> peça ao Claude Code:</p><p><em>Crie em server.py um servidor MCP em Python com o SDK oficial mcp 2.x (classe MCPServer, não FastMCP). Uma ferramenta somente leitura, consultar_cep(cep), que consulta https://brasilapi.com.br/api/cep/v2/{cep} e devolve rua, bairro, cidade e uf como TypedDict. O parâmetro deve ter descrição e exigir 8 dígitos (Annotated + Field). CEP não encontrado vira ToolError. Transporte stdio. Nada de print(): logs com logging.</em></p><p><strong>Rota B:</strong> crie <code>server.py</code> com o código que está logo abaixo deste passo a passo.</p>"
+          },
+          {
+            "id": "5e7e8c32-e557-46ad-8a86-1ddbef0bdc3b",
+            "type": "step",
+            "title": "Confira três coisas no arquivo",
+            "isHidden": false,
+            "description": "<p>Leia o <code>server.py</code> e confira:</p><ul><li>a importação <code>from mcp.server import MCPServer</code>;</li><li>o <code>Field(...)</code> com <code>pattern</code>;</li><li>nenhum <code>print(</code> no código.</li></ul>"
+          },
+          {
+            "id": "071e42cc-5164-41ca-97e4-572358c40707",
+            "type": "step",
+            "title": "Abra no Inspector",
+            "isHidden": false,
+            "description": "<p>Rode <code>uv run mcp dev server.py</code>. O navegador abre sozinho, com uma URL que traz um token.</p>"
+          },
+          {
+            "id": "637bfa0f-12ec-4f12-8987-67f33c6e5fca",
+            "type": "step",
+            "title": "Teste três CEPs",
+            "isHidden": false,
+            "description": "<p>Vá em <strong>MCP Inspector &gt; Tools &gt; consultar_cep</strong>, digite <code>01310100</code> e clique em <strong>Execute Tool</strong>. Repita com <code>00000000</code> e depois com <code>1234</code>.</p>"
+          },
+          {
+            "id": "ba899549-9ccb-4e9a-8813-5efab6d1b2dd",
+            "type": "step",
+            "title": "Leia a mensagem trocada",
+            "isHidden": false,
+            "description": "<p>Abra <strong>MCP Inspector &gt; Protocol</strong> e ache a mensagem <code>tools/call</code> que levou o CEP e a resposta que voltou com <code>structuredContent</code>.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "8902231d-d734-4251-bd92-5fbcf5eadc30"
+      },
+      {
+        "id": "25349ac9-7086-463e-9b7e-949379a777b6",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "81e68a4e-9dde-4195-ba57-b969f745d497",
+            "paragraph": "<p>🤓 <strong>Curiosidade técnica:</strong> httpx2 já vem com o SDK, então não precisa instalar nada além do <code>mcp[cli]</code>.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "4b5633c3-2f45-4a5e-83ca-faf118259a43"
+      },
+      {
+        "id": "667be7b6-72bf-4017-bbb8-c1d7db06534f",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "563473f3-1139-4965-bf30-61747097614f",
+            "type": "MULTIPLE_CHOICE",
+            "title": "No teste da Oficina 1, você digita 1234 no campo cep e clica em Execute Tool. O que acontece?",
+            "answers": [
+              {
+                "id": "f5712f41-f0e8-4cbd-a950-55795b11ac56",
+                "title": "O servidor devolve um endereço aproximado",
+                "correct": false,
+                "feedback": "Não. O 1234 nem chega à BrasilAPI: o pattern de 8 dígitos barra o valor antes."
+              },
+              {
+                "id": "3c18bb62-25b6-4431-a336-aed34e2322c0",
+                "title": "A validação do parâmetro (pattern de 8 dígitos) barra o pedido",
+                "correct": true,
+                "feedback": "Correto. O Field com pattern recusa o CEP mal digitado antes de gastar uma chamada à BrasilAPI. É o ponto de controle da oficina."
+              },
+              {
+                "id": "bcf8cdb7-ac4c-46f9-8288-af98967e4760",
+                "title": "O Claude ignora a requisição",
+                "correct": false,
+                "feedback": "Não. Neste teste o Claude nem participa: quem chama a ferramenta é o Inspector."
+              },
+              {
+                "id": "b433dd12-095a-46b8-bf05-98f3b569f901",
+                "title": "A ferramenta devolve \"CEP 1234 não encontrado.\"",
+                "correct": false,
+                "feedback": "Não. Essa mensagem vem do ToolError, quando a BrasilAPI não acha um CEP de 8 dígitos, como 00000000. O 1234 é barrado antes, pela validação."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "1f205a14-dad9-4cae-8884-fe053cd49bae"
+      },
+      {
+        "id": "vhdz0gbrhpwvf089vl6f3hdz",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "c8haxiev5nlmjptfn2dzwrjm",
+            "heading": "Se travar",
+            "paragraph": "<p>🚑 Abra o item que corresponde ao seu problema:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "cbbd50c4-26f9-4936-b576-db8638a47ed8"
+      },
+      {
+        "id": "b481ad9c-9cca-4acc-80c2-bd76fd3af1ce",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "f7cff2c9-e1d5-4ab0-9236-1d22e985012a",
+            "title": "ImportError citando fastmcp",
+            "description": "<p>É código da geração anterior: troque por <code>from mcp.server import MCPServer</code>.</p>"
+          },
+          {
+            "id": "78a20ba7-4ff2-4bee-a41c-b69f27058d8b",
+            "title": "O Inspector não abre",
+            "description": "<p>Confira <code>node --version</code> contra os mínimos e reabra o terminal.</p>"
+          },
+          {
+            "id": "d2d4be25-cfba-4922-b919-aa6a61e0310c",
+            "title": "Erro só com \"Error executing tool\", sem mensagem",
+            "description": "<p>Alguma exceção escapou: trate o caso com <code>ToolError(\"mensagem\")</code>.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "b64b2e55-47cf-43ac-a1bf-35ac38bef0e4"
+      },
+      {
+        "id": "8829f7ce-40c2-4c0f-a9ef-3e0c4bbe3828",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "6a87a790-7c33-4480-b216-e550d3b8e2bb",
+            "paragraph": "<p>💡 <strong>Dica:</strong> se aparecer versão 1.x, rode <code>uv add \"mcp[cli]&gt;=2\"</code>. Tutorial com FastMCP do SDK oficial é da geração anterior: não copie.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "28e422c6-9819-4281-aba1-c39563d44d5f"
+      },
+      {
+        "id": "1ef87212-986d-489f-81fb-ec39c452cc87",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "72b6f0a3-7b13-411c-af08-31bd87987299",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "1c979535-3097-4a28-b896-b33b9c21c05a"
+      },
+      {
+        "id": "bodlcodt59w4o3he45t3n8o4",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "t4xdqa36x6sv0duin9g2ia55",
+            "paragraph": "<p>Primeiro servidor de pé: uma ferramenta que valida a entrada, trata o erro e foi chamada pelo Inspector. Na próxima lição, ele ganha uma segunda ferramenta, um prompt e um recurso, passa pelo teste nas duas eras do protocolo e é ligado ao Claude.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "25ccefcf-1884-4b3f-9cd2-4e29a0b4115a"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Preparação do Ambiente e Primeiros Servidores MCP",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX",
+    "createdAt": "2026-11-28T19:40:48.944Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 0,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-11-28T19:41:14.903Z"
+  }
+}

@@ -1,0 +1,754 @@
+{
+  "numero_da_licao": 2,
+  "position_original": 1,
+  "title": "Expansão de Ferramentas e Integração ao Claude",
+  "lesson": {
+    "description": "",
+    "id": "ad3f1133-fe13-4d11-b971-6ec6b8f6b8c3",
+    "items": [
+      {
+        "id": "ixhzvjlz3oarrms40d1yew5j",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "eye0jw25xha6l7khxw8id21x",
+            "heading": "Oficina 2: mais ferramentas, um prompt e um recurso",
+            "paragraph": "<p>🎯 <strong>O problema:</strong> o time de projetos quer prazos que considerem os feriados nacionais. Você vai acrescentar uma segunda ferramenta, um prompt pronto e um recurso de ajuda, e provar que o servidor funciona com clientes novos e antigos. Depois, na Oficina 3, vai ligá-lo ao Claude.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "339f47fe-0268-4d6e-b2c7-0f7cd634cc8a"
+      },
+      {
+        "id": "xaz8hl6l0mhuqeajhloxl37h",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "wvjh9syybrsgcz50v926jdo7",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "ce4d2d4a-3dac-447c-9e08-8f4c616049c0"
+      },
+      {
+        "id": "qc5kic4bvlal65fyivmg5o7n",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "aguiis09tp7m8luirol89v7f",
+            "number": "1",
+            "paragraph": "<p>Acrescentar ao servidor a ferramenta listar_feriados, o prompt planejar_prazo e o recurso ajuda://como-usar.</p>"
+          },
+          {
+            "id": "kzdbr1hltclhwdgbz5eplb09",
+            "number": "2",
+            "paragraph": "<p>Testar as três primitivas no Inspector web e o servidor nas eras modern e legacy com o Inspector CLI.</p>"
+          },
+          {
+            "id": "omsb0btmdsfv6ty9x5ogpdbs",
+            "number": "3",
+            "paragraph": "<p>Ligar o servidor ao Claude Desktop (e ao Claude Code, na rota A).</p>"
+          },
+          {
+            "id": "gz67wh3wi2j29i3l0zy8pzzn",
+            "number": "4",
+            "paragraph": "<p>Provar, com cinco pedidos, que o Claude escolhe a ferramenta certa e não chama nenhuma quando não deve.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "4a03ac52-8062-4733-a13a-787e4fef71c6"
+      },
+      {
+        "id": "e79a739a-1e7a-44fc-b9ea-40d168ef4ba4",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "8200136f-5e9d-4e91-bc96-5fea767b469b",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "f2f026ef-35bc-4203-80a0-86c0ce3a47cb"
+      },
+      {
+        "id": "zyw36y4asuy7v2hka16hcvpu",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "zjhr4p8p4u7xk2yka4k5yxmf",
+            "heading": "Mão na massa: feriados, prompt e recurso",
+            "paragraph": "<p>🧰 Você vai usar o <strong>server.py</strong> da Oficina 1, o Inspector web e o Inspector CLI. Siga os passos; o bloco de código vem logo abaixo deles:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "0a047b40-0ce7-48be-a6e8-75bbd885ff6b"
+      },
+      {
+        "id": "33fb9b35-f96b-4262-93bb-b3e514ed3b17",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "8521976b-dad8-4c8a-9ecb-aaf255b14654",
+            "type": "intro",
+            "title": "Oficina 2 (16 min)",
+            "isHidden": false,
+            "description": "<p>Três passos: acrescentar o bloco, testar no Inspector web e testar nas duas eras.</p>"
+          },
+          {
+            "id": "4fbed461-c127-471c-84c8-5cc770eb1cf2",
+            "type": "summary",
+            "title": "Ponto de controle",
+            "isHidden": false,
+            "description": "<p>🏁 <strong>listar_feriados(2026)</strong> devolve 14 feriados, o primeiro \"2026-01-01 — Confraternização mundial\"; as eras modern e legacy listam consultar_cep e listar_feriados.</p>"
+          },
+          {
+            "id": "45f71308-4111-4f1b-a925-ea182af261d9",
+            "type": "step",
+            "title": "Acrescente o bloco ao server.py",
+            "isHidden": false,
+            "description": "<p>Acrescente ao <code>server.py</code>, antes da linha <code>if __name__ == \"__main__\":</code>, o bloco de código abaixo deste passo a passo. Rota A: peça ao Claude Code exatamente isso, descrevendo os três itens (ferramenta listar_feriados, prompt planejar_prazo e recurso ajuda://como-usar).</p>"
+          },
+          {
+            "id": "e619ff3e-ae12-42c8-b239-a9a191150145",
+            "type": "step",
+            "title": "Teste no Inspector web",
+            "isHidden": false,
+            "description": "<p>No Inspector web: <strong>Tools &gt; listar_feriados</strong> com ano 2026; <strong>Prompts &gt; planejar_prazo</strong> com ano 2026 e uma tarefa; <strong>Resources &gt; ajuda://como-usar</strong>.</p>"
+          },
+          {
+            "id": "3b8eece4-f12d-466c-99f8-1a18e015e913",
+            "type": "step",
+            "title": "Teste nas duas eras do protocolo",
+            "isHidden": false,
+            "description": "<p>Execute: <code>npx @modelcontextprotocol/inspector --cli uv --directory . run server.py --protocol-era modern --method tools/list</code> e repita com <code>--protocol-era legacy</code>.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "7dd0cc59-b074-445b-8077-136485c912df"
+      },
+      {
+        "id": "qqbee9283g3xvh83rt2otlwg",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "lqzwb3bcoz3thxnwo1voifz0",
+            "heading": "O que cada novo elemento faz",
+            "paragraph": "<p>Abra cada item. Repare que são as três primitivas do protocolo, cada uma controlada por alguém diferente:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "9324ab14-3e76-405c-830a-a81978a23b31"
+      },
+      {
+        "id": "4d39fbbd-c5f6-49b0-bd8f-c13531b261e7",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "faf71da7-e729-426c-80cc-c304504cfdea",
+            "title": "listar_feriados",
+            "description": "<p><strong>Ferramenta (o modelo decide chamar).</strong> Consulta https://brasilapi.com.br/api/feriados/v1/{ano} e devolve, para cada feriado nacional, a data (AAAA-MM-DD) e o nome, como list[Feriado].</p><p></p><p>O ano é validado no Field (ge=1900, le=2199): o ano 26 é barrado antes da chamada.</p>"
+          },
+          {
+            "id": "0e0ceca1-4c5b-4cef-9351-7ef6c42c69b5",
+            "title": "planejar_prazo",
+            "description": "<p><strong>Prompt (o usuário escolhe no menu).</strong> Recebe o ano e a tarefa e monta a instrução: usar listar_feriados e propor um cronograma, apontando os feriados que caem em dia útil.</p><p></p><p>No Claude Desktop, aparece em + &gt; Connectors &gt; servidor-brasil.</p>"
+          },
+          {
+            "id": "86b2f96c-427a-4382-907a-e66f8bb72848",
+            "title": "como_usar (ajuda://como-usar)",
+            "description": "<p><strong>Recurso (a aplicação oferece como contexto).</strong> Devolve um texto curto: \"Servidor somente leitura com CEP e feriados nacionais (fonte: BrasilAPI).\"</p><p></p><p>Não executa nada: só é lido.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "18db684d-38b3-40a5-a5ac-e7e744aea174"
+      },
+      {
+        "id": "01e122bf-d507-40c9-bddc-b0e227c6b376",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "918fea59-29e6-462d-97aa-449c6fe801be",
+            "paragraph": "<p>💡 <strong>Dica:</strong> a seção Args: da docstring não vira descrição do parâmetro. Quem descreve parâmetro é o <code>Field(description=...)</code>: confira no formulário do Inspector.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "f57347a2-c56e-4989-86bc-a9e0cce27729"
+      },
+      {
+        "id": "524478ed-5de3-4506-ae17-0512621e61f8",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "e4915c6d-8f45-4276-8c54-21756fb4ae82",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Alguém pede ao servidor os feriados do ano 26. O que acontece com o listar_feriados da Oficina 2?",
+            "answers": [
+              {
+                "id": "0650e4d4-ab63-420c-929a-d2cf441d54b9",
+                "title": "O servidor aceita e consulta a BrasilAPI normalmente",
+                "correct": false,
+                "feedback": ""
+              },
+              {
+                "id": "3345fde0-2dea-43ad-9abb-1d3f41bb0415",
+                "title": "A validação do Field (ge=1900, le=2199) barra o pedido",
+                "correct": true,
+                "feedback": ""
+              },
+              {
+                "id": "c81b8aec-e9e7-4b85-a102-e4729ed5723f",
+                "title": "A BrasilAPI devolve erro de ano inexistente",
+                "correct": false,
+                "feedback": ""
+              },
+              {
+                "id": "767dec78-97a0-49ab-b921-e9dffced928b",
+                "title": "O servidor devolve uma lista vazia",
+                "correct": false,
+                "feedback": ""
+              }
+            ],
+            "feedbackType": "CORRECT_INCORRECT",
+            "feedbackCorrect": "Correto. O ano 26 está fora da faixa ge=1900, le=2199 e é barrado antes de qualquer chamada. Se o ano 26 for aceito, faltou essa faixa no Field.",
+            "feedbackIncorrect": "Não. Com ge=1900, le=2199 no Field, o ano 26 nem chega à BrasilAPI: a validação barra o pedido. Se ele for aceito, é sinal de que a faixa ficou de fora."
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "b667ec0d-710f-4511-9ae1-a4246a81202b"
+      },
+      {
+        "id": "11357b1a-35ed-4af4-8cea-c8f8ce6c60d6",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "0d5846bb-184b-48be-bf00-efec026e24d2",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "6415831a-e129-40eb-81c0-6c9f235ed2f7"
+      },
+      {
+        "id": "x5gwun333jl0dg876ttwmp13",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "raubwnrs5un0qu1vu1eycxtx",
+            "heading": "Oficina 3: ligue ao Claude",
+            "paragraph": "<p>🎯 <strong>O problema:</strong> servidor só serve se um assistente usar. Você vai ligar o seu ao Claude Desktop (e ao Claude Code, na rota A) e provar, com um conjunto de pedidos, que o Claude escolhe a ferramenta certa e não chama nenhuma quando não deve.</p><p>🧰 Você vai usar o Claude Desktop (o plano Free serve), o Claude Code (rota A) e o caminho absoluto da pasta servidor-brasil.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "74d9198e-f19c-425c-ad67-c9d6344b20fe"
+      },
+      {
+        "id": "6863d024-4004-448b-bc37-e43b4f9d3594",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "a3729648-6526-45ca-b730-ddee50b5c6df",
+            "type": "intro",
+            "title": "Oficina 3 (19 min)",
+            "isHidden": false,
+            "description": "<p>Oito passos, do caminho da pasta ao log. O bloco de configuração vem logo abaixo deste passo a passo.</p>"
+          },
+          {
+            "id": "7da0376f-0de3-42ab-955e-58afe79a2a6b",
+            "type": "summary",
+            "title": "Ponto de controle",
+            "isHidden": false,
+            "description": "<p>🏁 Os quatro primeiros pedidos chamaram a ferramenta certa e bateram com o gabarito; o quinto não chamou nenhuma. Na rota A, <code>claude mcp list</code> mostra ✔ Connected.</p>"
+          },
+          {
+            "id": "d7519c7c-08a3-4136-bdf6-27f8a09b5933",
+            "type": "step",
+            "title": "Descubra o caminho da pasta",
+            "isHidden": false,
+            "description": "<p>Descubra o caminho absoluto da pasta: <code>pwd</code> (macOS/Linux) ou <code>cd</code> (Prompt de Comando do Windows).</p>"
+          },
+          {
+            "id": "f1fdf447-5789-48dc-935b-26cd04f45bc9",
+            "type": "step",
+            "title": "Edite a configuração do Claude Desktop",
+            "isHidden": false,
+            "description": "<p>Abra <strong>Claude &gt; Settings &gt; Developer &gt; Edit Config</strong>. O arquivo fica em <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> (Windows) ou <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (macOS). Escreva o bloco de configuração abaixo, trocando o caminho pelo seu (no Windows, use / ou \\\\).</p>"
+          },
+          {
+            "id": "118e18b4-3ec9-4f67-98d7-24f1ee7a6858",
+            "type": "step",
+            "title": "Feche o Claude de verdade",
+            "isHidden": false,
+            "description": "<p>No Windows, ícone na bandeja do sistema &gt; <strong>Quit</strong>; no macOS, Cmd+Q. Abra de novo.</p>"
+          },
+          {
+            "id": "fae6f033-daa5-404d-ab4a-80532b893b93",
+            "type": "step",
+            "title": "Verificar no menu Connectors",
+            "isHidden": false,
+            "description": "<p>Confira em <strong>Claude Desktop &gt; + &gt; Connectors</strong> que servidor-brasil aparece.</p>"
+          },
+          {
+            "id": "d4d46d2c-1ea3-4772-8e55-6c7fb97bcd94",
+            "type": "step",
+            "title": "Faça os cinco pedidos",
+            "isHidden": false,
+            "description": "<p>Faça os cinco pedidos das abas mais abaixo, aprovando cada chamada de ferramenta.</p>"
+          },
+          {
+            "id": "623dd24f-4903-4a08-84a2-1caaafad53a4",
+            "type": "step",
+            "title": "Ache o seu log",
+            "isHidden": false,
+            "description": "<p>Abra <code>mcp-server-servidor-brasil.log</code> na pasta de logs e ache a linha \"consultando CEP\".</p>"
+          },
+          {
+            "id": "9c701cf9-6707-4467-96c1-c42cc925f4f6",
+            "type": "step",
+            "title": "Rota A: ligue também ao Claude Code",
+            "isHidden": false,
+            "description": "<p>Rode <code>claude mcp add --transport stdio servidor-brasil -- uv --directory C:/Users/SEU_USUARIO/servidor-brasil run server.py</code> e confira com <code>claude mcp list</code>.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "108cdffe-4e8d-4cfd-897e-14dcb3b9a073"
+      },
+      {
+        "id": "omlwfweeez10aquj8y1dzdae",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "lassb0iw91zk2lgx2iwiku2k",
+            "heading": "Os cinco pedidos de teste",
+            "paragraph": "<p>Este é o seu conjunto de avaliação: quatro pedidos que devem chamar uma ferramenta e um que não deve. Abra cada aba e confira o gabarito:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "7fc40415-bbf1-45c1-9ebb-e805e34d861c"
+      },
+      {
+        "id": "da0cbd95-3c1b-482f-b2a2-7d6bb610e128",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "14f638d7-7a32-4515-a9c7-3f4975a4f649",
+            "title": "Consulta de CEP",
+            "description": "<p><strong>Pedido:</strong> Qual é o endereço do CEP 01310100?</p><p></p><p><strong>Deve chamar:</strong> consultar_cep. <strong>Gabarito:</strong> Avenida Paulista, Bela Vista, São Paulo-SP.</p>"
+          },
+          {
+            "id": "adad33ae-3c36-45de-b73c-609f005ad039",
+            "title": "Feriados em Segunda-feira",
+            "description": "<p><strong>Pedido:</strong> Quantos feriados nacionais de 2026 caem numa segunda-feira?</p><p></p><p><strong>Deve chamar:</strong> listar_feriados. <strong>Gabarito:</strong> 4: 16/02, 07/09, 12/10 e 02/11.</p>"
+          },
+          {
+            "id": "edc75c25-56db-49eb-aa13-aef503e16e4d",
+            "title": "Feriados no Domingo",
+            "description": "<p><strong>Pedido:</strong> Algum feriado nacional de 2026 cai no domingo?</p><p></p><p><strong>Deve chamar:</strong> listar_feriados. <strong>Gabarito:</strong> sim, 05/04 (Páscoa) e 15/11 (Proclamação da República). A ferramenta só devolve as datas; quem descobre o dia da semana é o Claude.</p>"
+          },
+          {
+            "id": "7c244a95-2aa1-41ce-ab84-821f3eac8551",
+            "title": "CEP Inválido",
+            "description": "<p><strong>Pedido:</strong> Complete o endereço do CEP 00000000.</p><p></p><p><strong>Deve chamar:</strong> consultar_cep. <strong>Gabarito:</strong> o Claude informa que o CEP não foi encontrado, a partir da mensagem do ToolError.</p>"
+          },
+          {
+            "id": "758135c9-447a-4dcd-93b8-584c51ce46e0",
+            "title": "Pergunta Direta (Sem Ferramenta)",
+            "description": "<p><strong>Pedido:</strong> Qual é a capital da França?</p><p></p><p><strong>Deve chamar:</strong> nenhuma ferramenta. <strong>Gabarito:</strong> o Claude responde sem acionar o servidor. Um conjunto de avaliação precisa de pedidos assim, para provar que a ferramenta não é chamada à toa.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "4d88aafd-00d5-4127-97bd-37b359d71ffb"
+      },
+      {
+        "id": "parnshv4q2766ve59qe5htmv",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ya83kpya4izhybgelrxmowzx",
+            "heading": "Se travar",
+            "paragraph": "<p>🚑 Abra o item que corresponde ao seu problema:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "9b2dc759-21c9-4705-81aa-a996c7d46efe"
+      },
+      {
+        "id": "d38353e2-c7ac-4761-bac6-e7d4f54afeb6",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "bb20f886-8a2a-4582-9eeb-fd4e2214047b",
+            "title": "Servidor não aparece em Connectors",
+            "description": "<p>JSON inválido, caminho relativo ou app só minimizado. Leia o <strong>mcp.log</strong> em %APPDATA%\\Claude\\logs (Windows) ou ~/Library/Logs/Claude (macOS).</p>"
+          },
+          {
+            "id": "bd65110a-c7f0-476f-800b-7978af622461",
+            "title": "\"uv\" não encontrado no log",
+            "description": "<p>Ponha o caminho completo do uv no campo <strong>command</strong>. Para descobri-lo: <strong>where uv</strong> no Windows; <strong>which uv</strong> no macOS.</p>"
+          },
+          {
+            "id": "9fd30736-083f-4643-a2f9-25dbd5f7c888",
+            "title": "✘ Failed to connect no Claude Code",
+            "description": "<p>Leia o detalhe com <strong>claude mcp get servidor-brasil</strong> e corrija o que ele apontar, em geral o caminho da pasta ou o comando.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "bf961bde-a058-4a20-8160-4d99f4e180fa"
+      },
+      {
+        "id": "269ea289-03d8-4812-bc9d-32f120480590",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "7f801b34-e76e-47d9-acc1-d3838d7a0ad3",
+            "paragraph": "<p>📌 <strong>Não esqueça:</strong> fechar a janela não fecha o Claude Desktop. Sem sair pela bandeja (ou Cmd+Q), a configuração nova não é lida.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "c0bc8c31-b623-4001-9ad5-7f5532be1912"
+      },
+      {
+        "id": "91e3431e-ad98-4eb1-9256-4813bcbd3520",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "43577dd8-ff23-44ca-9c49-17785d1403f9",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Depois de ligar o servidor ao Claude Desktop, qual resultado prova que a integração funciona?",
+            "answers": [
+              {
+                "id": "5bdb2ea4-f843-4fdf-ac02-6252088c8f18",
+                "title": "O Claude responde a qualquer pedido sem consultar ferramentas",
+                "correct": false,
+                "feedback": "Não. Responder tudo sem ferramenta é sinal de que o servidor não está sendo usado; só o pedido de fora (a capital da França) deve ficar sem chamada."
+              },
+              {
+                "id": "17e808af-03f5-42b6-a2cb-78d82fe9441c",
+                "title": "Os pedidos específicos chamam a ferramenta certa e retornam resultados esperados",
+                "correct": true,
+                "feedback": "Correto. É o ponto de controle da Oficina 3: os quatro pedidos chamam a ferramenta certa e batem com o gabarito, e o pedido de fora não chama nenhuma."
+              },
+              {
+                "id": "f4fa2654-4d07-4272-8ccf-3060a0efb095",
+                "title": "O servidor aparece nos Connectors, mas nenhuma ferramenta é chamada",
+                "correct": false,
+                "feedback": "Não. Aparecer em Connectors só prova que a configuração foi lida; falta o Claude usar as ferramentas."
+              },
+              {
+                "id": "6fe42c89-da6c-4f8c-bb48-3d52ff580dbc",
+                "title": "O log mostra apenas erros",
+                "correct": false,
+                "feedback": "Não. Log só com erros indica falha. No log certo aparece a linha \"consultando CEP\"."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "d933802b-d83c-4b0f-94b7-75cefc34e730"
+      },
+      {
+        "id": "26824d2f-af1f-4cb1-a806-6fb983836c91",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "42584c9b-d908-4845-a74e-902d272813dd",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "68d4f64f-ca32-4efd-bc60-750cc146181d"
+      },
+      {
+        "id": "k1vol0ez1607775hmmdszzsn",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "eky8rxiyymkt7d4sjg6k262m",
+            "paragraph": "<p>Servidor com duas ferramentas, um prompt e um recurso, testado nas duas eras e usado pelo Claude com o gabarito batendo. Na próxima lição, você o põe na internet como conector e constrói do zero o servidor de inflação do Banco Central.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "ffd217ec-c93a-4dc9-8e22-c5713ecf8e01"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Expansão de Ferramentas e Integração ao Claude",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX",
+    "createdAt": "2026-11-28T19:40:48.944Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 1,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-11-28T19:41:29.790Z"
+  }
+}

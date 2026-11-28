@@ -1,0 +1,661 @@
+{
+  "numero_da_licao": 6,
+  "position_original": 5,
+  "title": "Publicação de Servidores MCP: Formas e Requisitos",
+  "lesson": {
+    "description": "",
+    "id": "fa999525-28b9-44a6-86a4-a13d00484d34",
+    "items": [
+      {
+        "id": "xnsnfrwmzov242ings78fu4w",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "f3jolw2wz1d5fdudb0xaboc7",
+            "heading": "Publicar: para quem e como",
+            "paragraph": "<p>Publicar um servidor MCP pode significar quatro coisas diferentes, cada uma adequada a um público: um colega sem nada instalado, outro desenvolvedor, um usuário do Claude Desktop ou um cliente que procura servidores num catálogo. Escolher errado custa caro: um servidor que lê arquivos locais não serve na internet, e um endereço que o Claude não alcança nunca vira conector.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "e9c7bd7f-f1d4-4609-aedc-8cfe8213a6be"
+      },
+      {
+        "id": "y0rvbq998jiwn0tfohi2gnpc",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "zlp8gr0819sjl6iy2bbnf73c",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "b95e6c43-0c47-499f-82a8-5e8ad70995c0"
+      },
+      {
+        "id": "b2xe7vzcwxwug4stj87mbzsg",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "nc9hlca0ql6jlj2ordlt0a9q",
+            "number": "1",
+            "paragraph": "<p>Distinguir as quatro formas de publicar um servidor MCP.</p>"
+          },
+          {
+            "id": "q1utwtwm5pipzdy2i3cbdte3",
+            "number": "2",
+            "paragraph": "<p>Explicar os requisitos de rede do conector personalizado do Claude.</p>"
+          },
+          {
+            "id": "nuifaqzia4gf956v46y6rhsr",
+            "number": "3",
+            "paragraph": "<p>Descrever o caminho gratuito de hospedagem adotado no curso.</p>"
+          },
+          {
+            "id": "bydpnlxn5op84la5nnsdp9wr",
+            "number": "4",
+            "paragraph": "<p>Reconhecer quando um servidor exige autenticação.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "01b4ff29-0efa-4df8-84b4-9f00737b23b2"
+      },
+      {
+        "id": "fez85u0uoqsg4twwzwyh5lph",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "h0wrnssmy85l1nor5or3qiup",
+            "heading": "As quatro formas de publicar",
+            "paragraph": "<p>Vire cada cartão para ver para quem serve cada forma:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "6b837469-816f-4781-8a35-143f18854a95"
+      },
+      {
+        "id": "nvqworso2ebx1uy7wjz6sgwp",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "r3nd45uih1le79y12bxhjk67",
+            "back": {
+              "type": "description",
+              "description": "<p><strong>Para:</strong> qualquer pessoa, sem instalação. <strong>Como:</strong> hospedagem com Streamable HTTP. É a forma recomendada.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Servidor remoto (Streamable HTTP)</p>"
+            }
+          },
+          {
+            "id": "xeq02estiw0y4b2znm4p0vqk",
+            "back": {
+              "type": "description",
+              "description": "<p><strong>Para:</strong> desenvolvedores. <strong>Como:</strong> o pacote roda na máquina do usuário com <strong>npx</strong> ou <strong>uvx</strong>, o que exige Node ou Python instalado.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Pacote npm ou PyPI</p>"
+            }
+          },
+          {
+            "id": "aw1nhgepptj60kfw0fz0ctmu",
+            "back": {
+              "type": "description",
+              "description": "<p><strong>Para:</strong> usuários do Claude Desktop. <strong>Como:</strong> <strong>mcpb init</strong> e <strong>mcpb pack</strong> geram um arquivo .mcpb, instalado com um clique. Atende quem não tem Python nem Node e precisa de um servidor que leia arquivos locais.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>MCPB (.mcpb)</p>"
+            }
+          },
+          {
+            "id": "o68zvwaa85fqjim6351wzcdl",
+            "back": {
+              "type": "description",
+              "description": "<p><strong>Para:</strong> descoberta por clientes. <strong>Como:</strong> <strong>server.json</strong> e <strong>mcp-publisher</strong>. Guarda só metadados e não hospeda o servidor; o serviço está em preview.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>MCP Registry</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "c45f1f79-0967-40e4-a380-81979ba0f6ad"
+      },
+      {
+        "id": "y9e65hrb0ujuuzicldzhkre7",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "s7gs1qdjwyqw6q8un9el5xva",
+            "heading": "O que pesa na escolha",
+            "paragraph": "<p>Abra cada item:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "6d6ef9a2-67b0-40e7-9460-2370b11fd26d"
+      },
+      {
+        "id": "3a87630a-f03a-4372-836b-25b03d461923",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "85a17655-c3fb-4d32-8b08-3359e029098b",
+            "title": "Público e infraestrutura",
+            "description": "<p>O servidor remoto dá acesso a qualquer pessoa, mas precisa de hospedagem pública. O pacote npm ou PyPI serve a quem já tem ambiente de desenvolvimento. O MCPB leva o servidor local a quem não tem. O MCP Registry não hospeda nada: só ajuda clientes a encontrar servidores publicados de uma das outras formas.</p><p></p><p>Comece pela pergunta: quem vai usar, e o que essa pessoa tem instalado?</p>"
+          },
+          {
+            "id": "ca406e07-9b1b-4190-8935-1e47d72b3c54",
+            "title": "Requisitos de rede",
+            "description": "<p>O conector personalizado do Claude conecta a partir da nuvem da Anthropic, e não do computador de quem usa. Por isso exige HTTPS público na porta 443, e um endereço localhost não funciona. npm/PyPI e MCPB rodam na máquina do usuário e não têm esse requisito, mas também não viram conector remoto.</p><p></p><p>Servidor hospedado na intranet da empresa não conecta como conector do Claude sem liberar os endereços IP da Anthropic.</p>"
+          },
+          {
+            "id": "a7022235-963f-4528-8eeb-63a0ee7b2022",
+            "title": "Instalação e hosts",
+            "description": "<p>Remoto: nada a instalar, basta a URL. npm/PyPI: o usuário configura o comando (npx ou uvx) no host. MCPB: um clique no Claude Desktop. Registry: só a entrada no catálogo, que aponta para uma das formas anteriores.</p><p></p><p>Confira se a forma escolhida combina com o host de quem vai usar: um .mcpb não serve a quem usa só o Claude na web.</p>"
+          },
+          {
+            "id": "2ee6d2ef-79e5-4d78-9d77-d2645b95fb92",
+            "title": "O que o MCP Registry verifica (e o que não verifica)",
+            "description": "<p>O Registry armazena apenas metadados. Ele verifica o espaço de nomes do servidor (por exemplo, <strong>io.github.usuario/clima</strong>), mas não verifica quem controla a URL remota, e limita a descrição a 100 caracteres.</p><p></p><p>Estar no Registry, portanto, não é selo de confiança: quem instala ainda precisa avaliar o servidor.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "cacb295d-19c3-44a9-9db5-58d776004f55"
+      },
+      {
+        "id": "x4fhc9xc0uuu1dq4p8v3fa6j",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "f4yfu50xr0h2j8ogxdhjeta5",
+            "heading": "O caminho gratuito do curso: Cloudflare Workers",
+            "paragraph": "<p>Para o servidor remoto, o curso usa um caminho sem custo. Abra cada aba:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "b8074d30-2da7-40c0-b331-10e1c68ef8b4"
+      },
+      {
+        "id": "231a4112-aa6d-4989-99b2-b53f28c5e9d9",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "4a4df016-2085-447f-a8ae-76ce64df97d3",
+            "title": "O modelo remote-mcp-authless",
+            "description": "<p>O modelo oficial <strong>remote-mcp-authless</strong> da Cloudflare gera um servidor MCP remoto, sem login, em TypeScript. Depois de publicado, ele fica no endereço <strong>https://&lt;nome&gt;.&lt;conta&gt;.workers.dev/mcp</strong>.</p><p></p><p>Esse endereço já é HTTPS público na porta 443, que é o que o conector personalizado do Claude exige.</p>"
+          },
+          {
+            "id": "f3ee62f2-632f-464f-b547-ffa8ebacc17e",
+            "title": "Como se gera e se publica",
+            "description": "<p>O projeto nasce de <strong>npm create cloudflare@latest</strong> com o modelo remote-mcp-authless; você troca as ferramentas de exemplo pelas suas, testa localmente e publica com <strong>npx wrangler@latest deploy</strong>.</p><p></p><p>O passo a passo completo, com os comandos, está na Oficina 4 do Hands-on.</p>"
+          },
+          {
+            "id": "1138eacf-9313-44d3-9e06-71ad741386a6",
+            "title": "Limites do plano Free",
+            "description": "<p>O plano Free do Cloudflare Workers admite 100.000 requisições por dia, folga de sobra para um servidor de estudo ou de equipe.</p><p></p><p>O outro limite está do lado do Claude: o plano gratuito admite um conector personalizado.</p>"
+          },
+          {
+            "id": "b2bb4164-57a8-4047-9abf-ab85dfa7b8b1",
+            "title": "Editar um conector",
+            "description": "<p>Um conector personalizado não se edita: para trocar a URL ou o nome, é preciso removê-lo e adicioná-lo novamente.</p><p></p><p>E lembre: localhost nunca funciona como conector, porque a conexão parte da nuvem da Anthropic.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "ea0d085c-03d8-41cd-a07b-ac8b2bbfca4d"
+      },
+      {
+        "id": "qwcpzszj51h9zfpzu826ba4z",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "zldibjarpkdpzzsb18984hfh",
+            "paragraph": "<p>Em resumo, o conector personalizado do Claude exige HTTPS público, porta 443 e URL terminada em /mcp. A conexão parte da nuvem da Anthropic, então um servidor em localhost ou só na rede interna não é alcançado. No plano gratuito cabe um conector personalizado, e qualquer mudança exige removê-lo e adicioná-lo de novo.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "322bfbf2-e4b9-4214-8a97-f7e7538e0c38"
+      },
+      {
+        "id": "be80a1b9-47f0-40d7-ae74-a40b80b7ea9f",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "7e11d2e6-02a0-4dc4-8328-dfc0eb9e9936",
+            "paragraph": "<p>🔑 <strong>Regra de ouro:</strong> publique sem login apenas servidores somente leitura sobre dados públicos. Servidor que identifica o usuário ou toca dados internos precisa de autenticação.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "8081107d-e083-4c85-804f-89c0d858c873"
+      },
+      {
+        "id": "v1yhqjfb5r9lmo66vz3s7s2n",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "rvkihkqnecjjkld1nl4w6n8m",
+            "heading": "Quando o servidor exige autenticação",
+            "paragraph": "<p>Abra cada item para ver quando o login é necessário e como ele funciona:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "bb3d3448-a225-46e3-b587-36b914370157"
+      },
+      {
+        "id": "a6eb016f-6790-4bf8-a515-cb8f95923491",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "8a1f8ae9-7cf3-4e91-ba3f-39dd48edd259",
+            "title": "Como funciona o OAuth 2.1",
+            "description": "<p>Servidores que precisam identificar o usuário empregam OAuth 2.1. O cliente faz o pedido e recebe uma resposta 401; descobre o servidor de autorização; conduz o login; e repete o pedido com um token.</p><p></p><p>Com isso, o servidor sabe quem está pedindo e pode limitar o que cada pessoa vê.</p>"
+          },
+          {
+            "id": "49350838-8f63-4265-8c08-d4e14c0e73fc",
+            "title": "Quando dispensar o login",
+            "description": "<p>Publicar sem login é recomendado só para servidores somente leitura sobre dados públicos, como o servidor de CEP e feriados do Hands-on.</p><p></p><p>Se a ferramenta lê dados internos ou pessoais, ou altera alguma coisa, ela precisa de autenticação.</p>"
+          },
+          {
+            "id": "ce99b051-9215-45e5-ba8f-9908405eed8c",
+            "title": "O que muda para quem usa",
+            "description": "<p>Com login, quem conecta passa por um fluxo de autorização antes do primeiro uso, e o servidor recebe um token a cada pedido.</p><p></p><p>Esse token é do cliente: o servidor não pode repassá-lo a outro serviço (o token passthrough visto no Módulo 3).</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "d0576e07-1597-4575-a58f-900d3db89237"
+      },
+      {
+        "id": "5638d596-098d-46cf-b75e-7d20291e05ba",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "76879fb3-0240-468f-867a-87e732280dc6",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Por que http://localhost:8000/mcp não funciona como conector personalizado do Claude?",
+            "answers": [
+              {
+                "id": "939d3bc9-e41d-46ee-a502-3a8e38acbf31",
+                "title": "Porque falta o caminho /mcp",
+                "correct": false,
+                "feedback": "Não. O endereço já termina em /mcp. O problema é onde ele está: no seu computador, fora do alcance da nuvem da Anthropic."
+              },
+              {
+                "id": "824d4122-b212-4557-8b76-8cf08d88a78e",
+                "title": "Porque a conexão parte da nuvem da Anthropic e exige HTTPS público na porta 443",
+                "correct": true,
+                "feedback": "Correto. O conector personalizado conecta a partir da nuvem da Anthropic, que não enxerga o localhost do seu computador. Ele exige HTTPS público na porta 443."
+              },
+              {
+                "id": "dfa729ca-a35c-48e8-a9ca-67fd95ab3c9d",
+                "title": "Porque o plano gratuito não admite conectores",
+                "correct": false,
+                "feedback": "Não. O plano gratuito admite um conector personalizado. O problema é o endereço local, inalcançável a partir da nuvem."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "0b49d9f1-ea02-4ade-99e6-2c8b2df22749"
+      },
+      {
+        "id": "ecdd8c0b-aac6-4df2-9b11-194ff97fce6f",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "6a188e6f-f898-41f8-8036-94d1e0ea7398",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Qual forma atende a quem não tem Python nem Node instalados e precisa que o servidor leia arquivos locais?",
+            "answers": [
+              {
+                "id": "c6dde2ff-bb4f-42fa-860d-24256d8fc599",
+                "title": "servidor remoto",
+                "correct": false,
+                "feedback": "Não. O servidor remoto roda em outra máquina e não alcança os arquivos do computador de quem usa."
+              },
+              {
+                "id": "b0cdcdfa-6bde-42b9-aeb8-dee6596b903a",
+                "title": "pacote PyPI",
+                "correct": false,
+                "feedback": "Não. O pacote PyPI roda com uvx, que exige Python instalado na máquina do usuário."
+              },
+              {
+                "id": "e9f9b1f1-a36c-4650-83ef-1c78f6e21d48",
+                "title": "MCPB",
+                "correct": true,
+                "feedback": "Correto. O MCPB instala o servidor local com um clique no Claude Desktop, sem pedir que a pessoa instale Python ou Node, e ele roda no computador dela, com acesso aos arquivos locais."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "0cdaf524-3264-474e-bb07-34010ac1bac3"
+      },
+      {
+        "id": "f6a67122-4d64-4648-adea-add885e51ef6",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "d66480e1-7f2b-4092-9db1-a1a97ec5bcec",
+            "type": "intro",
+            "title": "Escolha da publicação",
+            "isHidden": false,
+            "description": "<p>Use estes passos para decidir como publicar um servidor seu. O prompt do Mão na massa, logo abaixo, faz a mesma análise com o Claude.</p>"
+          },
+          {
+            "id": "2b9d72d3-3e4f-468e-955d-84fa9eb90aed",
+            "type": "summary",
+            "title": "Resumo da decisão",
+            "isHidden": false,
+            "description": "<p>Registre a forma escolhida e o porquê: quem vai usar, o que essa pessoa tem instalado, se o servidor lê arquivos locais e se precisa de login. Essa decisão entra na ficha de projeto da próxima lição.</p>"
+          },
+          {
+            "id": "cdc3c448-2bcd-4152-a740-8e46abfa97b6",
+            "type": "step",
+            "title": "Descreva o servidor",
+            "isHidden": false,
+            "description": "<p>O que ele faz, se lê arquivos locais, se precisa de login e quem vai usar.</p>"
+          },
+          {
+            "id": "eeb69438-1312-4e2f-a7ed-085ecdac9644",
+            "type": "step",
+            "title": "Compare as quatro formas",
+            "isHidden": false,
+            "description": "<p>Remoto (ninguém instala nada; exige hospedagem pública), npm/PyPI (exige Node ou Python na máquina do usuário), MCPB (um clique no Claude Desktop) e MCP Registry (só descoberta, somado a uma das outras).</p>"
+          },
+          {
+            "id": "a2754c0a-6ea1-472d-9c02-6d41f2afc5c9",
+            "type": "step",
+            "title": "Recomende uma",
+            "isHidden": false,
+            "description": "<p>Escolha considerando custo zero e, se for conector do Claude, HTTPS público na porta 443. Servidor que lê arquivos locais não vai para a internet; servidor sem login, só se for somente leitura sobre dados públicos.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "c6b36a88-2d64-475b-8da8-b85c5fba15a7"
+      },
+      {
+        "id": "8eb598fe-ed84-48e8-b69c-4a9c78b9ab8c",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "72901b40-4563-418e-aead-60691d4b8e08",
+            "paragraph": "<p><strong>Mão na massa:</strong> cole este prompt no Claude, descrevendo o seu servidor nos colchetes:</p><p>\"\"\"<br>Meu servidor MCP [descrever: o que faz, se lê arquivos locais, se precisa de login, quem vai usar]. Compare para ele as quatro formas de publicação (remoto, npm/PyPI, MCPB, MCP Registry) e recomende uma, considerando custo zero e o conector personalizado do Claude (HTTPS público, porta 443).<br>\"\"\"</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "ede2e135-d807-48db-802e-5c29eed3ceb3"
+      },
+      {
+        "id": "8fbb41b8-53ec-41c9-b31a-076af26c5d81",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "b7f312dd-2e70-475e-8fec-42cb3fdd8302",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "ea94b2e8-bc0a-4e1b-9c25-59e0e6008d1c"
+      },
+      {
+        "id": "q954q84b0vjjeptl3nqbxxmr",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ujqjcv0e4egbl96hqvtyljvk",
+            "paragraph": "<p>Formas de publicação, requisitos de rede e autenticação vistos. Na próxima lição, todas as decisões do curso se juntam numa ficha de projeto do seu próprio servidor, a entrada para a trilha Hands-on.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "715d1328-cc7a-45d3-8fd3-9ff44ab78b1b"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Publicação de Servidores MCP: Formas e Requisitos",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "_uyBLsLXu8_843ro1quxl8DPmZa2n5V6",
+    "createdAt": "2026-11-28T19:32:17.996Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 5,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-11-28T19:33:54.197Z"
+  }
+}

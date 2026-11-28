@@ -1,0 +1,601 @@
+{
+  "numero_da_licao": 5,
+  "position_original": 4,
+  "title": "Testes e Conexão de Servidores MCP",
+  "lesson": {
+    "description": "",
+    "id": "8469c543-9829-406a-b30f-a107402ba437",
+    "items": [
+      {
+        "id": "outbzfgy32lunuvc8f4knzff",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "cmr4a5r652or1h5szedhr5gh",
+            "heading": "Testar antes de conectar",
+            "paragraph": "<p>Servidor que \"está rodando\" não é servidor que funciona. Antes de ligar o seu servidor a um assistente, você o testa no MCP Inspector, um cliente de teste oficial que mostra cada ferramenta, cada mensagem e cada erro. Só depois disso vem a conexão com um host, e cada host tem o seu caminho. Quando algo falha, os logs dizem por quê.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "7b5a743a-bd24-4696-add1-61712b0f52ed"
+      },
+      {
+        "id": "wss6sw0komxu6ccu2rc12035",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "xuifnc973zrsyedv91ly18j0",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "add70e24-b9ea-4e54-b56a-3ff49a2f5ecd"
+      },
+      {
+        "id": "q3iuumeab2aclxjs9penfs51",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "llwk4mjf8m809ssg7ofrstuf",
+            "number": "1",
+            "paragraph": "<p>Testar ferramentas, recursos e prompts no MCP Inspector.</p>"
+          },
+          {
+            "id": "wskm71odg5u23wzc0h7tcly7",
+            "number": "2",
+            "paragraph": "<p>Explicar por que o teste deve ocorrer nas eras legacy e modern.</p>"
+          },
+          {
+            "id": "hh6m2h5kehk23ycsj32dow8g",
+            "number": "3",
+            "paragraph": "<p>Escolher o caminho de conexão adequado a cada host.</p>"
+          },
+          {
+            "id": "savrehp87top479hlulrg5w9",
+            "number": "4",
+            "paragraph": "<p>Localizar e interpretar os logs de conexão do Claude Desktop.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "ddf969e8-15be-403b-8942-56fc7d5bdd3a"
+      },
+      {
+        "id": "yunbdlqyscza8vd223xmrboi",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "o5bjizs5yctx5qt7x50b60eh",
+            "heading": "As três formas do MCP Inspector",
+            "paragraph": "<p>O Inspector tem três formas. Vire cada cartão:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "31fec53c-c1be-4b62-a2f9-060924060170"
+      },
+      {
+        "id": "aefoso7o6gb5anbtps4jlrvz",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "kidrhitzo953s88hphmlhhjc",
+            "back": {
+              "type": "description",
+              "description": "<p>A forma padrão, aberta com <strong>npx @modelcontextprotocol/inspector</strong>. No SDK Python, <strong>uv run mcp dev server.py</strong> abre o servidor direto nela, no navegador.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Inspector Web</strong>"
+            }
+          },
+          {
+            "id": "byio3l20ty1qepjbhf49iawt",
+            "back": {
+              "type": "description",
+              "description": "<p>Opção <strong>--cli</strong>: testes por linha de comando, bons para repetir o mesmo teste (por exemplo, nas duas eras) e para automação.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Inspector CLI</strong>"
+            }
+          },
+          {
+            "id": "bh3fwxruzixq9k1ufenv2v7l",
+            "back": {
+              "type": "description",
+              "description": "<p>Opção <strong>--tui</strong>: interface interativa no próprio terminal, navegada pelo teclado.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Inspector TUI</strong>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "1ca647ac-d511-4594-8401-d298f8e70339"
+      },
+      {
+        "id": "lkcookh1z2za1fzhvrbqvnda",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "gbzedovqyk73oc63u4x4oi5i",
+            "heading": "Como testar no Inspector",
+            "paragraph": "<p>Abra cada item para ver o que testar e onde olhar:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "a510d1ce-13b9-4a52-88dd-fff9f4f95594"
+      },
+      {
+        "id": "523e531f-caab-450c-9bf8-c21a36c88d3d",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "97d0d2e7-e816-4bb9-9778-b5314db9e6c2",
+            "title": "Abas Tools, Resources e Prompts",
+            "description": "<p>Na aba <strong>Tools</strong>, escolha uma ferramenta, preencha o formulário gerado a partir do esquema e clique em <strong>Execute Tool</strong>. As abas <strong>Resources</strong> e <strong>Prompts</strong> fazem o mesmo para as outras primitivas.</p><p></p><p>Teste o caso que funciona e pelo menos um caso de erro, como um CEP inexistente ou um ano fora da faixa.</p>"
+          },
+          {
+            "id": "74a639ff-6fa0-4b0f-a644-fb507af1d358",
+            "title": "Abas Protocol e Console",
+            "description": "<p>A aba <strong>Protocol</strong> mostra as mensagens trocadas: o pedido <strong>tools/call</strong> e a resposta, com <strong>structuredContent</strong> quando a saída é tipada. A aba <strong>Console</strong> mostra a saída de erros (stderr) de um servidor stdio, onde aparecem os seus logs.</p><p></p><p>Se uma ferramenta devolve só \"Error executing tool\", sem mensagem, alguma exceção escapou: trate o caso com ToolError.</p>"
+          },
+          {
+            "id": "b466d9b1-0871-4e52-91a7-f6c78c935fb0",
+            "title": "As eras legacy e modern",
+            "description": "<p>Como clientes antigos e novos convivem, o Inspector testa por padrão a era <strong>legacy</strong>, com o aperto de mão das revisões até 2025-11-25. O tutorial oficial recomenda repetir o teste com <strong>--protocol-era modern</strong>, que corresponde à revisão 2026-07-28.</p><p></p><p>É o fio que vem do Módulo 1: um servidor só está pronto quando responde às duas.</p>"
+          },
+          {
+            "id": "90777ff8-ea0d-41da-a1d6-14c877f70196",
+            "title": "Quando o servidor está pronto",
+            "description": "<p>Todas as ferramentas, recursos e prompts responderam no Inspector, inclusive um caso de erro com mensagem legível; as duas eras listam as ferramentas; o Console não mostra exceções.</p><p></p><p>Só então vale a pena conectar a um host.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "dfde553d-7197-4f6c-8de7-9dabe89abcf2"
+      },
+      {
+        "id": "iroevvn1qo0e57blheij4mlh",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "nw2m31mv1u6rgas7bx9dl98r",
+            "heading": "Caminhos de conexão por host",
+            "paragraph": "<p>Cada host tem o seu caminho. Abra cada aba:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "a227ec08-56ed-405a-b721-b0e74b743d99"
+      },
+      {
+        "id": "1a07c300-f035-4473-bd14-c2bc293f57fd",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "ee28eb2a-dd8c-434b-8b52-179000da9253",
+            "title": "Claude Desktop",
+            "description": "<p>Servidor local: <strong>Claude &gt; Settings &gt; Developer &gt; Edit Config</strong> abre o arquivo <strong>claude_desktop_config.json</strong>. Use o caminho absoluto da pasta do servidor e, depois de salvar, encerre o aplicativo de verdade: pela bandeja (Windows) ou com Cmd+Q (macOS).</p><p></p><p>🏁 Ponto de controle: <strong>Claude Desktop &gt; + &gt; Connectors</strong> exibe o nome do servidor configurado.</p>"
+          },
+          {
+            "id": "57c130c0-e350-40bd-bd6d-f19a36124381",
+            "title": "Claude Code",
+            "description": "<p><strong>claude mcp add --transport stdio &lt;nome&gt; -- &lt;comando&gt;</strong>. Escopos: <strong>local</strong> (só você, neste projeto), <strong>project</strong> (grava o .mcp.json, que vai para o repositório da equipe) e <strong>user</strong> (você, em todos os projetos).</p><p></p><p><strong>claude mcp list</strong> mostra o estado de cada servidor; <strong>claude mcp get &lt;nome&gt;</strong> detalha uma falha.</p>"
+          },
+          {
+            "id": "de9d4ca8-d579-459f-8060-9cdc6ee4de71",
+            "title": "Claude (servidor remoto)",
+            "description": "<p>Servidor remoto: <strong>Customize &gt; Connectors &gt; + Add &gt; Add custom connector</strong>. Só aceita HTTPS público na porta 443, porque a conexão parte da nuvem da Anthropic, e não do seu computador.</p><p></p><p>Por isso, um servidor na intranet da empresa não conecta sem liberar os endereços IP da Anthropic. O plano gratuito admite um conector personalizado.</p>"
+          },
+          {
+            "id": "f972fc71-7752-4253-bfbe-bbce21f011d0",
+            "title": "ChatGPT (servidor remoto)",
+            "description": "<p>Servidor remoto: <strong>ChatGPT &gt; Plugins &gt; + &gt; Add custom MCP server</strong>.</p><p></p><p>A disponibilidade depende do plano e da política do workspace: em geral, servidores MCP personalizados são liberados por administradores nos planos de organização.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "58ff09f2-0cfd-4dc0-ae62-5f66fb618b22"
+      },
+      {
+        "id": "zlzysbifxh5dh8c27s2ip9dv",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "tbhuc4oyx3szpi9jpv3d43nc",
+            "paragraph": "<p>Quando o servidor não aparece, os logs do Claude Desktop dizem por quê. O arquivo <strong>mcp.log</strong> registra as conexões, e <strong>mcp-server-NOME.log</strong> guarda a saída de erros de cada servidor, onde aparecem os seus registros de logging. Eles ficam em:</p><ul><li><strong>Windows:</strong> %APPDATA%\\Claude\\logs</li><li><strong>macOS:</strong> ~/Library/Logs/Claude</li><li><strong>Linux:</strong> ~/.config/Claude/logs</li></ul><p>Causas mais comuns: JSON inválido no arquivo de configuração, caminho relativo em vez de absoluto, \"uv\" não encontrado (ponha o caminho completo do uv no campo command) e aplicativo só minimizado, sem ter sido encerrado.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "87817633-6532-418c-b813-98e8baa09530"
+      },
+      {
+        "id": "3552bf0a-1a13-400a-949b-b03968a922f0",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "5898b49f-c06d-44a9-9835-7d61f3c44456",
+            "paragraph": "<p>🏁 <strong>Ponto de controle:</strong> Claude Desktop &gt; + &gt; Connectors exibe o nome do servidor configurado.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "29de7266-fa28-42d1-9d62-6558a2a3405d"
+      },
+      {
+        "id": "518039c9-13ec-43db-8cb0-a4a494e6d72c",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "547aca69-7a6c-4ed9-8b4f-1e0c9c5988d4",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Você construiu um servidor só para uso próprio, que roda no seu computador. Qual caminho de conexão é o adequado?",
+            "answers": [
+              {
+                "id": "56f82650-cc1a-4911-ab7f-63b18883469e",
+                "title": "Conector personalizado no Claude, que exige HTTPS público",
+                "correct": false,
+                "feedback": ""
+              },
+              {
+                "id": "413de3a1-bc4b-4534-a1ba-37113727a6bd",
+                "title": "Arquivo de configuração do Claude Desktop ou claude mcp add",
+                "correct": true,
+                "feedback": ""
+              },
+              {
+                "id": "151518c1-dca3-46b5-9121-5517b7beb8f4",
+                "title": ".mcp.json com escopo project, no repositório da equipe",
+                "correct": false,
+                "feedback": ""
+              },
+              {
+                "id": "fd37e4f0-4ff1-4e2e-98f7-a6915728b191",
+                "title": "Add custom MCP server no ChatGPT",
+                "correct": false,
+                "feedback": ""
+              }
+            ],
+            "feedbackType": "CORRECT_INCORRECT",
+            "feedbackCorrect": "Correto. Servidor pessoal e local se liga pelo claude_desktop_config.json do Claude Desktop ou pelo claude mcp add do Claude Code.",
+            "feedbackIncorrect": "Não. Conector personalizado e ChatGPT exigem servidor remoto em HTTPS público, e o .mcp.json com escopo project serve para compartilhar o servidor com a equipe. Para uso pessoal e local, use o arquivo de configuração do Claude Desktop ou o claude mcp add."
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "62a2f898-fad6-4f4e-ae64-16f5280e793b"
+      },
+      {
+        "id": "12c6ee62-f248-4d73-a7b7-6122ef1a773b",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "d543f8e9-cec9-4f3c-b6c6-ce82808732b0",
+            "type": "intro",
+            "title": "Conectar ao Claude Code (escopo local)",
+            "isHidden": false,
+            "description": "<p>Passo a passo para ligar o servidor ao Claude Code e diagnosticar uma falha. Tenha à mão o caminho absoluto da pasta do servidor.</p>"
+          },
+          {
+            "id": "282d9e7f-5a6b-4df3-a078-07350c89f90a",
+            "type": "summary",
+            "title": "Resultado esperado",
+            "isHidden": false,
+            "description": "<p><strong>claude mcp list</strong> mostra o servidor como Connected. Se não mostrar, o detalhe de <strong>claude mcp get</strong> diz o que corrigir.</p>"
+          },
+          {
+            "id": "59fe761e-ef63-4539-8860-3f15d6668bc4",
+            "type": "step",
+            "title": "Adicione o servidor",
+            "isHidden": false,
+            "description": "<p>Na pasta do projeto, rode <strong>claude mcp add --transport stdio &lt;nome&gt; -- uv --directory [caminho absoluto] run server.py</strong>. Sem a opção --scope, o escopo é local.</p>"
+          },
+          {
+            "id": "163b5b66-5bab-4f39-85d9-337d90255905",
+            "type": "step",
+            "title": "Verifique o estado",
+            "isHidden": false,
+            "description": "<p>Rode <strong>claude mcp list</strong>. O estado deve ser Connected.</p>"
+          },
+          {
+            "id": "50da46e2-5cbd-415d-9caf-f260822b3fa2",
+            "type": "step",
+            "title": "Diagnostique se falhar",
+            "isHidden": false,
+            "description": "<p>Se o estado não for Connected, rode <strong>claude mcp get &lt;nome&gt;</strong>, leia o detalhe (caminho errado, uv não encontrado, erro no servidor) e corrija a configuração.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "0dbd6e0d-aa50-4ff7-a240-8e9fc96785c8"
+      },
+      {
+        "id": "769d8b06-39a2-42fd-8fd7-20a60fa71630",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "4457e610-bb76-433b-8a4b-fca4b6a7d57b",
+            "paragraph": "<p><strong>Mão na massa (rota A):</strong> peça ao Claude Code, aberto na pasta do servidor, preenchendo o caminho:</p><p>\"\"\"<br>Conecte o servidor MCP desta pasta ao Claude Code com escopo local, usando uv --directory [caminho absoluto] run server.py. Depois rode claude mcp list e, se o estado não for Connected, leia o detalhe em claude mcp get e corrija a configuração.<br>\"\"\"</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "b0bab012-d8e8-44e4-8c35-a4007ccd4119"
+      },
+      {
+        "id": "63d2306a-5267-4684-8642-ca33e030f64d",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "478dde8f-b4cd-400d-9075-ae95497d840f",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Um servidor passou em todos os testes do Inspector na configuração padrão. Por que ainda é preciso repeti-los com --protocol-era modern?",
+            "answers": [
+              {
+                "id": "8f5cd6fd-9716-4b4c-bfe4-02a81ad4f7a4",
+                "title": "Para garantir que ele atende tanto clientes antigos quanto os da revisão 2026-07-28",
+                "correct": true,
+                "feedback": "Correto. O padrão do Inspector é a era legacy; a era modern corresponde à revisão 2026-07-28, sem aperto de mão. Clientes das duas convivem, e o servidor precisa responder a ambos."
+              },
+              {
+                "id": "dff88b94-9718-46fe-a694-130b62eabd6f",
+                "title": "Porque o Inspector só funciona na era modern",
+                "correct": false,
+                "feedback": "Não. O Inspector testa por padrão a era legacy; a era modern é justamente a que falta testar."
+              },
+              {
+                "id": "32a55d0b-e327-4cdf-b827-43f34e862e88",
+                "title": "Porque a era legacy não aceita ferramentas",
+                "correct": false,
+                "feedback": "Não. A era legacy aceita ferramentas normalmente; ela usa o aperto de mão das revisões até 2025-11-25."
+              },
+              {
+                "id": "2ccd43cd-066d-4fd9-b960-8f61ad7ad29d",
+                "title": "Para limpar os logs de erro do Console",
+                "correct": false,
+                "feedback": "Não. Repetir o teste não limpa log nenhum. A razão é compatibilidade com as duas gerações de clientes."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "363ec0c4-1506-4197-8d42-454046fbabc3"
+      },
+      {
+        "id": "93c94df6-31f3-42e0-a06e-a292bc11a7a8",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "6291bf48-ec84-4368-b04c-8ac638b3cfda",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "3600a3b6-cb03-4f33-82b8-00f70425c544"
+      },
+      {
+        "id": "vq6p1m2bumoiokfsaadnp9ll",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "stzive03uzyvnl2pcqda4k55",
+            "paragraph": "<p>Servidor testado nas duas eras e conectado a um host local. Na próxima lição, o foco passa a torná-lo utilizável por outras pessoas: as quatro formas de publicar e os requisitos de rede do conector personalizado do Claude.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "1819e62d-5c83-4ff7-b978-708bab3937c8"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Testes e Conexão de Servidores MCP",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "_uyBLsLXu8_843ro1quxl8DPmZa2n5V6",
+    "createdAt": "2026-11-28T19:32:17.996Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 4,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-11-28T19:33:34.100Z"
+  }
+}

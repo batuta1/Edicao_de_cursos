@@ -1,0 +1,24 @@
+<!--titulo: Revisão de um servidor defeituoso-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Exercício · 6 min</span>
+  <h1 id="t">Revisão de um servidor defeituoso</h1>
+  <p class="sub">Quatro trechos do mesmo servidor, quatro problemas diferentes. Para cada trecho, aponte o problema.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid mono" id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  classificador({
+    casos: [
+      { t: 'print("iniciando servidor")  # num servidor stdio', r: 'stdout', p: 'No stdio, o stdout é só do protocolo; o texto impresso corrompe as mensagens. Use logging.' },
+      { t: 'API_KEY = "abc123"  # no início do arquivo', r: 'segredo', p: 'O código vai para o repositório, e a chave vai junto. Use variável de ambiente.' },
+      { t: 'baixar(url)  # busca qualquer endereço recebido', r: 'ssrf', p: 'O modelo pode apontar o servidor para a rede interna. Fixe o endereço no código e receba só o dado.' },
+      { t: '"""faz coisas"""  # descrição da ferramenta', r: 'vaga', p: 'O modelo escolhe pela descrição, e "faz coisas" não diz o que faz, quando usar nem o que devolve.' }
+    ],
+    opcoes: { stdout: 'Corrompe o stdout', segredo: 'Segredo no código', ssrf: 'Risco de SSRF', vaga: 'Descrição vaga' },
+    dicaErro: 'Pergunte-se o que pode dar errado com este trecho: a conexão, o repositório, a rede interna ou a escolha pelo modelo?',
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'defeitos identificados',
+    aoConcluir: function () { concluir('final', 'Revisão completa: os quatro defeitos clássicos que precisam sair antes do primeiro uso real.'); }
+  });
+</script>

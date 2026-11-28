@@ -1,0 +1,21 @@
+<!--titulo: Sua ficha atende aos critérios?-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Checklist</span>
+  <h1 id="t">Sua ficha atende aos critérios?</h1>
+  <p class="sub">Com a sua ficha de projeto aberta ao lado, marque cada critério só depois de conferir. O curso segue com os cinco marcados.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  checklist([
+    'Cada ferramenta tem nome válido, descrição em três partes e parâmetros descritos.',
+    'A escolha de primitivas (tool, resource, prompt) está justificada.',
+    'Os cinco cuidados mínimos de segurança foram considerados.',
+    'O plano de teste prevê as eras legacy e modern e um caso de erro.',
+    'O host e a forma de publicação são compatíveis entre si.'
+  ], 'lista', 'placar', 'barra', 'critérios atendidos', function () {
+    concluir('final', 'Ficha conferida. Ela é a entrada para o Hands-on, no qual o servidor é construído de verdade.');
+  });
+</script>

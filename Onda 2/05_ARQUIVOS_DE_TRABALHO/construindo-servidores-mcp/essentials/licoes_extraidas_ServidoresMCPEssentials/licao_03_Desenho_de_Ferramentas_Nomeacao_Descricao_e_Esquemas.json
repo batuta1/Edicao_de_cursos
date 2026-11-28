@@ -1,0 +1,549 @@
+{
+  "numero_da_licao": 3,
+  "position_original": 2,
+  "title": "Desenho de Ferramentas: Nomeação, Descrição e Esquemas",
+  "lesson": {
+    "description": "",
+    "id": "25c8f16c-4efd-4117-9704-c82e7679a691",
+    "items": [
+      {
+        "id": "b3h7tqex18r9whjersyer8ic",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "rsvv9cfjlsgt31rykgy25tc1",
+            "heading": "O que o modelo lê para escolher uma ferramenta",
+            "paragraph": "<p>O modelo não vê o seu código. Para decidir se chama uma ferramenta, ele lê só três coisas: o nome, a descrição e o esquema de entrada (inputSchema), que é a lista dos parâmetros com seus tipos. Um estudo com 10.831 servidores encontrou falhas de descrição generalizadas (73% com nomes de ferramenta repetidos e milhares de parâmetros descritos de forma incorreta) e mostrou que descrições corretas elevam a probabilidade de escolha de 20% para 72% em disputa com servidores equivalentes (Wang et al., arXiv:2602.18914).</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "12cc0ef2-44f1-4666-ae29-b73be043c958"
+      },
+      {
+        "id": "w3hars4fhtpw4nqxn7kk4gdk",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "s9yg9bgi8uqdt2425s3fy9fr",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "faebbc15-c771-4b8f-b3dd-ae8420946c29"
+      },
+      {
+        "id": "q28155waxfspsce23u4ir0y3",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "jhz8be8ape0vjfwd5qaftwty",
+            "number": "1",
+            "paragraph": "<p>Aplicar as regras de nome de ferramenta da especificação.</p>"
+          },
+          {
+            "id": "bk0tctpf6fqtjhylqpmwgo3h",
+            "number": "2",
+            "paragraph": "<p>Redigir descrições que informem o que a ferramenta faz, quando usá-la e o que devolve.</p>"
+          },
+          {
+            "id": "n82nz5tft1mhrp5ytxxse9dj",
+            "number": "3",
+            "paragraph": "<p>Descrever e limitar parâmetros e tipar a saída no SDK Python.</p>"
+          },
+          {
+            "id": "uhn9xu07zmi8ven1r18gn2jw",
+            "number": "4",
+            "paragraph": "<p>Empregar anotações e erros de execução de forma adequada.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "91ed581d-27ea-4fc7-884f-a25c10003cba"
+      },
+      {
+        "id": "p8pgsf6kae1kmtn9vq3ic68g",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "mr6eos4agspo9iycywxholtw",
+            "heading": "Nome, descrição e esquema",
+            "paragraph": "<p>Outro estudo, sobre 116 servidores oficiais, mostrou que 92% apenas embrulham uma API REST e expõem, em mediana, 19% das operações disponíveis (Mastouri et al., arXiv:2507.16044): escolher o que expor é decisão de desenho, não detalhe. Vire cada cartão para ver o que cada elemento precisa ter:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "6183ea35-4c04-4274-864c-3d11e983f285"
+      },
+      {
+        "id": "lxv6g3r8dt67q9drmz6a8g8h",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "rjckjqcuid3tx86oqa194wkh",
+            "back": {
+              "type": "description",
+              "description": "<p>De 1 a 128 caracteres, só letras ASCII, dígitos, sublinhado, hífen e ponto, sem espaços. Exemplo: <strong>consultar_cep</strong>.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Nome da Ferramenta</strong>"
+            }
+          },
+          {
+            "id": "fuplyd314i5pri3oaij32yqa",
+            "back": {
+              "type": "description",
+              "description": "<p>Diz o que a ferramenta faz, quando usá-la e o que devolve. No SDK Python, é a docstring da função.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Descrição da Ferramenta</strong>"
+            }
+          },
+          {
+            "id": "w03wjjhqpx8kxw9uczu1g6bl",
+            "back": {
+              "type": "description",
+              "description": "<p>Os parâmetros com tipo, descrição, formato e exemplo. No SDK Python, vêm de <strong>Annotated</strong> com <strong>Field</strong>.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Esquema de Entrada (inputSchema)</strong>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "f22a1c03-8a39-4664-a91f-2d142090f220"
+      },
+      {
+        "id": "wqygrzjet8eel6mue6q8w0hu",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "cpr7vglinb9j3ge33qz1y36m",
+            "heading": "Regras e padrões do SDK Python",
+            "paragraph": "<p>Abra cada item para ver a regra e como aplicá-la no código:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "52f7c655-0f98-49d5-86b0-bef0f2a1f070"
+      },
+      {
+        "id": "b4977a85-df56-4a34-ba4e-ee16d09b118b",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "d7549141-8efa-4cbf-a9b9-5ede0c83e211",
+            "title": "Regras de nome",
+            "description": "<p>A especificação recomenda nomes de 1 a 128 caracteres, compostos apenas de letras ASCII (maiúsculas ou minúsculas), dígitos, sublinhado (_), hífen (-) e ponto (.), sem espaços. Válidos: <strong>consultar_cep</strong>, <strong>buscar-endereco</strong>, <strong>cep.consultar</strong>. Inválidos: \"get cep\" e \"Buscar CEP\", por causa do espaço.</p><p></p><p>Além de válido, o nome precisa ser expressivo e único: <strong>get</strong> é válido, mas não diz nada ao modelo e se repete entre servidores.</p>"
+          },
+          {
+            "id": "13767bd7-1f3d-4e78-936b-3f4192bc11c6",
+            "title": "Descrição em três partes",
+            "description": "<p>O que a ferramenta faz, quando usá-la e o que devolve. Exemplo: \"Consulta um CEP brasileiro. Use quando precisar completar um endereço. Devolve rua, bairro, cidade e UF.\"</p><p></p><p>No SDK Python, a docstring da função se torna a descrição. Uma descrição como \"pega dados\" obriga o modelo a adivinhar e reduz a chance de a ferramenta ser escolhida.</p>"
+          },
+          {
+            "id": "fe02c417-a29d-4504-a434-6fa33e42ad13",
+            "title": "Parâmetros: descrever e limitar",
+            "description": "<p>No SDK 2.3.0, a seção <strong>Args:</strong> da docstring não vira descrição dos parâmetros. Para descrever e limitar um parâmetro, use <strong>Annotated</strong> com <strong>Field</strong>, que gera a descrição e os limites no esquema. Exemplo: <strong>Annotated[int, Field(description=\"Ano com quatro dígitos (ex.: 2025)\", ge=1995, le=2100)]</strong>.</p><p></p><p>Para um CEP, use texto com padrão (<strong>pattern=r\"^\\d{8}$\"</strong>), e não número: como inteiro, 01310100 perderia o zero inicial.</p>"
+          },
+          {
+            "id": "f5beab1d-9461-4418-9d8d-2955f6619ad9",
+            "title": "Saída estruturada",
+            "description": "<p>Quando a função devolve um tipo declarado, como um <strong>TypedDict</strong> com os campos rua, bairro, cidade e uf, o SDK gera um esquema de saída (outputSchema) e entrega o resultado em <strong>structuredContent</strong>. Um dicionário sem tipo volta apenas como texto.</p><p></p><p>Com saída tipada, o host recebe campos que pode usar diretamente, em vez de um bloco de texto para interpretar.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "9ad1d5d3-dda8-4959-b01d-370d7fc57e2f"
+      },
+      {
+        "id": "x9cwbqrb3tvbwt24j7tufd00",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "visbv55z2p85mcg1xbxyfgaj",
+            "heading": "Quantas ferramentas expor",
+            "paragraph": "<p>A skill oficial build-mcp-server recomenda dois padrões, conforme o tamanho do serviço. Compare nas abas:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "739c9d03-d310-4420-90ae-0da31668026e"
+      },
+      {
+        "id": "1aab2068-d682-4144-9311-cebabe503f29",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "cd8e37bb-bed3-4526-83dd-e0fd40241f9e",
+            "title": "Até cerca de 15 ações",
+            "description": "<p>Uma ferramenta por ação, com descrição e esquema enxutos. Cada ferramenta tem um propósito claro, e o modelo escolhe entre poucas opções bem nomeadas.</p><p></p><p>É o caso dos servidores deste curso e do Hands-on: consulta de CEP, feriados, indicadores.</p>"
+          },
+          {
+            "id": "7456f3d4-26fb-441b-9809-72bb43d6892d",
+            "title": "Dezenas ou centenas de ações",
+            "description": "<p>Duas ferramentas: uma procura a ação certa, a outra a executa. Isso evita despejar centenas de descrições no contexto do modelo.</p><p></p><p>É o padrão para embrulhar uma API grande inteira, quando uma ferramenta por operação deixaria a escolha confusa.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "0711a45f-de58-46b5-8e1f-8483e1f58926"
+      },
+      {
+        "id": "o0jjlupp8arefrckkiflh8nr",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ydzdkkchs1o81bol9lw1ny5c",
+            "paragraph": "<p>Duas peças completam o desenho. As <strong>anotações</strong> (readOnlyHint, destructiveHint, idempotentHint, openWorldHint) informam o comportamento esperado da ferramenta, mas são dicas: a especificação determina que o cliente não confie nelas quando o servidor não for confiável. Os <strong>erros de execução</strong> voltam com a marca <strong>isError</strong> e uma mensagem útil, para que o modelo se corrija; no SDK Python, isso se faz levantando <strong>ToolError(\"mensagem\")</strong>.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "f871bb76-4305-4673-bb1f-32daab2e4cb1"
+      },
+      {
+        "id": "17f10266-91f4-454e-854f-9b73971af9aa",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "53278185-1569-4e25-b510-1ece9f211348",
+            "paragraph": "<p>⚠️ <strong>Cuidado:</strong> a seção Args: da docstring não vira descrição dos parâmetros (comportamento verificado no SDK 2.3.0). Quem descreve parâmetro é o Field(description=...).</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "196e7092-1d95-4084-ab3d-3af76daa0fe6"
+      },
+      {
+        "id": "a3d9c895-2a2b-40c7-8bc6-9922540bfddc",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "e0923645-84e2-47fd-95ef-903605794ba5",
+            "type": "intro",
+            "title": "Reescrita de uma ferramenta (6 min)",
+            "isHidden": false,
+            "description": "<p>A ferramenta original consulta um CEP, mas se apresenta assim: nome <strong>get</strong>, descrição \"pega dados\", parâmetro <strong>x</strong>. Reescreva os três elementos e escolha a anotação.</p>"
+          },
+          {
+            "id": "3942b859-7415-499e-88cf-62e0be2a9a52",
+            "type": "summary",
+            "title": "Critério de êxito",
+            "isHidden": false,
+            "description": "<p>Nome como <strong>consultar_cep</strong>; descrição com as três partes; parâmetro \"CEP com 8 dígitos, só números (ex.: 01310100)\"; <strong>readOnlyHint</strong> verdadeiro.</p>"
+          },
+          {
+            "id": "2f17ef39-530b-4f95-af2c-3c56961bb9a5",
+            "type": "step",
+            "title": "Proponha um nome válido e expressivo",
+            "isHidden": false,
+            "description": "<p>O nome deve dizer a ação e o objeto, sem espaço. Compare <strong>get</strong> com <strong>consultar_cep</strong>: qual o modelo escolheria para completar um endereço?</p>"
+          },
+          {
+            "id": "6b6a36fd-eee2-4a27-9a27-2b28938087ef",
+            "type": "step",
+            "title": "Redija a descrição em três partes",
+            "isHidden": false,
+            "description": "<p>O que faz, quando usar, o que devolve. Exemplo: \"Consulta um CEP brasileiro. Use quando precisar completar um endereço. Devolve rua, bairro, cidade e UF.\"</p>"
+          },
+          {
+            "id": "964d7a05-d77c-4d4b-86ac-bfae536d9372",
+            "type": "step",
+            "title": "Descreva o parâmetro",
+            "isHidden": false,
+            "description": "<p>Troque <strong>x</strong> por <strong>cep</strong> e dê formato e exemplo: \"CEP com 8 dígitos, só números (ex.: 01310100)\".</p>"
+          },
+          {
+            "id": "e4317a3f-8642-4977-9c92-e2799fad0799",
+            "type": "step",
+            "title": "Indique a anotação",
+            "isHidden": false,
+            "description": "<p><strong>readOnlyHint</strong> verdadeiro: a consulta só lê dados e não altera nada.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "96e4119c-f87d-4de4-9852-df33f41b011d"
+      },
+      {
+        "id": "e3037423-882c-49f0-93b9-bbf11bf3093a",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "0e8b0400-f883-4a96-bfaa-4d3ea06ac248",
+            "type": "MULTIPLE_CHOICE",
+            "title": "A ferramenta consultar_cep recebeu quatro propostas de descrição. Qual informa o que ela faz, quando usá-la e o que devolve?",
+            "answers": [
+              {
+                "id": "bde0d458-b1e4-4517-81d3-1214e9e996cf",
+                "title": "Busca dados.",
+                "correct": false,
+                "feedback": ""
+              },
+              {
+                "id": "339fdecd-c42a-440d-bc18-af0585e29067",
+                "title": "Consulta um CEP brasileiro. Use quando precisar completar um endereço. Devolve rua, bairro, cidade e UF.",
+                "correct": true,
+                "feedback": ""
+              },
+              {
+                "id": "6ffebf87-eae1-48b4-9678-40642a0cd58c",
+                "title": "Consulta CEP.",
+                "correct": false,
+                "feedback": ""
+              },
+              {
+                "id": "fd598924-6a88-4ee7-b25e-df52410bed7a",
+                "title": "Devolve rua, bairro, cidade e UF.",
+                "correct": false,
+                "feedback": ""
+              }
+            ],
+            "feedbackType": "CORRECT_INCORRECT",
+            "feedbackCorrect": "Correto. A descrição diz o que faz (consulta um CEP), quando usar (para completar um endereço) e o que devolve (rua, bairro, cidade e UF).",
+            "feedbackIncorrect": "Não. \"Busca dados\" e \"Consulta CEP\" só dizem o que a ferramenta faz, e de forma vaga; a última diz só o que devolve. A descrição completa traz as três partes: o que faz, quando usar e o que devolve."
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "260449b1-509e-41a7-988e-30ebad4f98b2"
+      },
+      {
+        "id": "e009180e-64c2-4052-b4ed-21a4d90122ad",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "8e91a375-7df5-4ee0-8955-077a33fb4677",
+            "paragraph": "<p><strong>Mão na massa:</strong> cole este prompt no Claude com as ferramentas de um servidor seu (ou de um que você usa):</p><p>\"\"\"<br>Revise as ferramentas abaixo como se você fosse o modelo que vai escolher entre elas. Para cada uma, diga se o nome segue as regras do MCP (1 a 128 caracteres, sem espaço), se a descrição diz o que faz, quando usar e o que devolve, e se cada parâmetro tem formato e exemplo. Proponha a versão corrigida.<br>[colar nome, descrição e parâmetros das ferramentas]<br>\"\"\"</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "a8631f4a-851f-4a19-8531-5d975e396a8e"
+      },
+      {
+        "id": "b7de9dc8-79b6-4868-9acc-a83fed30c93d",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "d37d6fc4-cfe4-4d26-b2fc-dbe94a118bb9",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "c3ceb74d-977e-4f1e-b735-8d72eb14409e"
+      },
+      {
+        "id": "tacnjgzqaznpshzvb3k3xhs9",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "grxe1ddzsqseogezoz855pgk",
+            "paragraph": "<p>Nome, descrição, esquema, anotações e erros definidos. Na próxima lição, o desenho vira código: a estrutura mínima de um servidor em Python e TypeScript, a regra do stdout e os cinco cuidados de segurança antes do primeiro uso real.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "bec5dc78-0e28-4905-8e4a-429cc469967f"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Desenho de Ferramentas: Nomeação, Descrição e Esquemas",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "_uyBLsLXu8_843ro1quxl8DPmZa2n5V6",
+    "createdAt": "2026-11-28T19:32:17.996Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 2,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-11-28T19:33:14.088Z"
+  }
+}

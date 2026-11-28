@@ -1,0 +1,881 @@
+
+######## licao_01_Preparacao_e_Verificacao_Inicial_do_Ambiente.json  title='Preparação e Verificação Inicial do Ambiente'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Preparação e Verificação Inicial do Ambiente
+items.0.items.0.paragraph = <p>Antes de iniciar o desenvolvimento de servidores MCP, é fundamental garantir que o ambiente esteja devidamente preparado. Um ambiente bem configurado é a base para evitar problemas técnicos e garantir que todas as etapas do curso possam ser realizadas com sucesso. Nesta lição, você entenderá a importância de conferir cada componente necessário e como isso impacta diretamente a eficiência e segurança do seu projeto MCP.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Para que você saiba exatamente o que irá conquistar ao final deste módulo, confira os objetivos de aprendizagem abaixo. Eles guiarão seu progresso e indicarão os pontos essenciais que você deve dominar antes de avançar.</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Identificar as quatro peças do ambiente e a função de cada uma.</p>
+items.2.items.1.paragraph = <p>Conferir se as versões instaladas atendem aos mínimos exigidos.</p>
+items.2.items.2.paragraph = <p>Escolher entre a rota com Claude Code e a rota com código pronto.</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Peças Fundamentais do Ambiente MCP
+items.3.items.0.paragraph = <p>Quatro peças fundamentais compõem o ambiente MCP. Revise cada flashcard para conhecer o papel de cada uma e como elas se integram ao processo de desenvolvimento.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <p>O SDK Python oficial, distribuído no pacote mcp (versão 2.x), transforma funções comuns em ferramentas do protocolo MCP, funcionando como um adaptador para a rede padronizada.</p>
+items.4.items.0.front.description = <strong>SDK Python (mcp)</strong>
+items.4.items.1.back.description = <p>O uv é o gerenciador responsável por instalar o Python e as bibliotecas de cada projeto, além de registrar as versões utilizadas, garantindo o controle do ambiente.</p>
+items.4.items.1.front.description = <strong>uv</strong>
+items.4.items.2.back.description = <p>O Node.js é exigido pelo MCP Inspector, a ferramenta oficial de teste. Apenas versões específicas são aceitas para garantir compatibilidade total.</p>
+items.4.items.2.front.description = <strong>Node.js</strong>
+items.4.items.3.back.description = <p>O Claude Desktop atua como host do servidor local, disponível para macOS, Windows e Linux, e pode ser utilizado gratuitamente.</p>
+items.4.items.3.front.description = <strong>Claude Desktop</strong>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Ambiente MCP: Requisitos e Compatibilidade
+items.5.items.0.paragraph = <p>Explore cada seção abaixo para entender os requisitos mínimos, plataformas suportadas e observações importantes sobre cada componente do ambiente MCP.</p>
+
+--- [6] interactive/interactive/accordion
+items.6.items.0.title = Requisitos mínimos de versão
+items.6.items.0.description = <p>O SDK Python (mcp) deve estar na versão 2.x. O uv precisa estar instalado e funcional. Node.js deve ser pelo menos v22.23.4, v24.22.1 ou v26.12.1. O Claude Desktop requer macOS 11+, Windows 10+ ou Linux (beta).</p><p></p><p>Certifique-se de que todas as versões atendem aos mínimos para evitar incompatibilidades durante o desenvolvimento e testes.</p>
+items.6.items.1.title = Plataformas suportadas
+items.6.items.1.description = <p>O Claude Desktop está disponível para macOS 11 ou superior, Windows 10 ou superior, e Linux em fase beta. O SDK Python e o uv funcionam em qualquer sistema operacional que suporte Python 3.11 ou superior.</p><p></p><p>Node.js também está disponível para todas as principais plataformas, mas a versão instalada deve ser compatível com o MCP Inspector.</p>
+items.6.items.2.title = Compatibilidade do Node.js
+items.6.items.2.description = <p>O MCP Inspector aceita apenas Node.js nas versões 22.23.4 ou superior, 24.22.1 ou superior, e 26.12.1 ou superior. Uma versão suficiente para outros programas pode não ser suficiente para o Inspector.</p><p></p><p>Verifique sempre a versão exata instalada para garantir que os testes do MCP Inspector funcionarão corretamente.</p>
+items.6.items.3.title = Instalação e funcionamento do Claude Desktop
+items.6.items.3.description = <p>O Claude Desktop pode ser utilizado gratuitamente, sem necessidade de assinatura paga. Basta instalar a versão correspondente ao seu sistema operacional.</p><p></p><p>Após a instalação, o Claude Desktop funcionará como host do servidor local, facilitando o desenvolvimento e testes.</p>
+
+--- [7] text/impact/b
+items.7.items.0.paragraph = <p><strong>Atenção:</strong> Sua versão do Node está abaixo do mínimo recomendado. Instale a versão LTS atual a partir de <a href="https://nodejs.org" target="_blank">nodejs.org</a> e reabra o terminal. Caso o comando <code>uv</code> não seja reconhecido logo após a instalação, reabrir o terminal também resolve o problema.</p>
+
+--- [8] text/text/heading paragraph
+items.8.items.0.heading = Comparação das Rotas de Desenvolvimento do Servidor MCP
+items.8.items.0.paragraph = <p>Escolha entre duas rotas para criar seu servidor MCP. Expanda cada aba para conhecer pré-requisitos, vantagens e limitações de cada opção.</p>
+
+--- [9] interactive/interactive/tabs
+items.9.items.0.title = Rota A: Claude Code
+items.9.items.0.description = <p>A Rota A utiliza o Claude Code para escrever o servidor sob orientação do participante. É necessário possuir um plano Pro ou superior para acessar essa funcionalidade.</p><p></p><p>Essa rota é indicada para quem deseja acompanhar o processo de desenvolvimento passo a passo, com maior controle sobre cada etapa. Ideal para quem busca aprendizado aprofundado e personalização.</p>
+items.9.items.1.title = Rota B: Código pronto
+items.9.items.1.description = <p>A Rota B utiliza o código pronto fornecido pelo curso, sem custo adicional. Não é necessário nenhum plano pago para seguir por esse caminho.</p><p></p><p>Essa rota é recomendada para quem busca praticidade e rapidez, utilizando um servidor já testado e validado. Ambas as rotas conduzem ao mesmo resultado final: um servidor MCP funcional.</p>
+
+--- [10] interactive/interactive-fullscreen/process
+items.10.items.0.title = Preparação para Conferência do Ambiente MCP
+items.10.items.0.description = <p>Neste guia, você aprenderá como verificar se o seu ambiente está pronto para o desenvolvimento de servidores MCP. Siga cada etapa cuidadosamente para garantir que todos os componentes necessários estejam instalados e configurados corretamente.</p>
+items.10.items.1.title = Resumo da Conferência do Ambiente
+items.10.items.1.description = <p>Após seguir todos os passos, você terá certeza de que seu ambiente está devidamente configurado para o desenvolvimento de servidores MCP. Certifique-se de que todas as versões estejam corretas e que a rota escolhida esteja definida antes de prosseguir.</p>
+items.10.items.2.title = Início da conferência
+items.10.items.2.description = <p>Abra o terminal do seu sistema operacional para iniciar a verificação dos componentes necessários.</p>
+items.10.items.3.title = Execução dos comandos
+items.10.items.3.description = <p>Execute os seguintes comandos, um de cada vez: uv --version, uv python find, node --version. Observe e anote as saídas de cada comando.</p>
+items.10.items.4.title = Registro das versões e escolha da rota
+items.10.items.4.description = <p>Registre as versões obtidas para uv, Python e Node.js. Com base nessas informações, defina se seguirá pela Rota A (Claude Code) ou Rota B (código pronto).</p>
+items.10.items.5.title = Critério de êxito
+items.10.items.5.description = <p>As três verificações devem atender aos requisitos mínimos e a rota escolhida deve estar definida. Se tudo estiver correto, seu ambiente está pronto para avançar.</p>
+
+--- [11] knowledgeCheck/knowledgeCheck/multiple choice
+items.11.items.0.title = Qual comando exibe a versão do Node.js instalada?
+items.11.items.0.answers.0.title = a) uv --version
+items.11.items.0.answers.0.feedback = Este comando mostra a versão do uv, não do Node.js.
+items.11.items.0.answers.1.title = b) node --version
+items.11.items.0.answers.1.feedback = Correto! Este comando exibe a versão do Node.js instalada.
+items.11.items.0.answers.2.title = c) uv python find
+items.11.items.0.answers.2.feedback = Este comando busca o caminho do Python, não do Node.js.
+items.11.items.0.answers.3.title = d) python --version
+items.11.items.0.answers.3.feedback = Este comando mostra a versão do Python, não do Node.js.
+
+--- [12] text/impact/b
+items.12.items.0.paragraph = <p>Para preparar seu computador para construir servidores MCP em Python, siga estas etapas:</p><ol><li>Verifique as versões instaladas dos pacotes necessários usando os comandos:<ul><li><strong>uv --version</strong></li><li><strong>node --version</strong></li></ul></li><li>Compare a versão do Node.js instalada com as versões exigidas pelo MCP Inspector: <strong>22.23.4+</strong>, <strong>24.22.1+</strong> ou <strong>26.12.1+</strong>.</li><li>Se a versão do Node.js for inferior à exigida, você precisará atualizar ou instalar uma versão compatível.</li></ol><p><strong>Comandos oficiais para instalar ou atualizar o Node.js:</strong></p><ul><li><strong>Windows/macOS:</strong> Baixe o instalador oficial em <a href="https://nodejs.org/">https://nodejs.org/</a> e siga as instruções.</li><li><strong>Linux (exemplo para Ubuntu):</strong><br>Para instalar a versão 22.x:<br><code>curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -</code><br><code>sudo apt-get install -y nodejs</code></li></ul><p>Após a instalação, execute novamente <strong>node --version</strong> para confirmar que a versão está correta.</p>
+
+--- [13] divider/continue/continue
+items.13.items.0.title = Continue
+
+--- [14] text/text/paragraph
+items.14.items.0.paragraph = <p>Com o ambiente devidamente verificado e a rota de desenvolvimento escolhida, você está pronto para avançar. No próximo módulo, vamos explorar a anatomia de um servidor MCP, entendendo os conceitos de host, client e server, e como cada um se relaciona no ecossistema MCP.</p>
+
+######## licao_02_Anatomia_de_um_Servidor_MCP_Primitivas_e_Protocolos.json  title='Anatomia de um Servidor MCP: Primitivas e Protocolos'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Anatomia de um Servidor MCP: Primitivas e Protocolos
+items.0.items.0.paragraph = <p>Compreender a arquitetura MCP é essencial para construir servidores seguros e eficientes. Nesta lição, você irá explorar como os papéis de host, client e server se relacionam e por que distinguir suas funções é fundamental para o desenvolvimento de soluções robustas. O domínio desses conceitos é o primeiro passo para criar servidores MCP que atendam às necessidades do seu contexto profissional.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você irá desenvolver competências essenciais para atuar com servidores MCP. Veja os objetivos de aprendizagem que guiarão seu progresso:</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Distinguir host, client e server.</p>
+items.2.items.1.paragraph = <p>Classificar uma necessidade como tool, resource ou prompt, indicando quem controla cada uma.</p>
+items.2.items.2.paragraph = <p>Diferenciar os transportes stdio e Streamable HTTP.</p>
+items.2.items.3.paragraph = <p>Reconhecer código escrito para a geração anterior dos SDKs.</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Papéis Fundamentais do MCP
+items.3.items.0.paragraph = <p>Revise os três papéis centrais da arquitetura MCP. Cada cartão traz uma definição clara, função e exemplo prático para ajudar a fixar esses conceitos essenciais.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <p>O host é o aplicativo de inteligência artificial, como Claude Desktop ou ChatGPT, que executa e gerencia conexões com servidores MCP.</p>
+items.4.items.0.front.description = <strong>Host</strong>
+items.4.items.1.back.description = <p>O client é a conexão individual que o host mantém com cada servidor MCP, permitindo a troca de mensagens e comandos.</p>
+items.4.items.1.front.description = <strong>Client</strong>
+items.4.items.2.back.description = <p>O server é o programa que oferece capacidades ao host, implementando funções, recursos e prompts para uso do modelo.</p>
+items.4.items.2.front.description = <strong>Server</strong>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Primitivas MCP: Definição e Controle
+items.5.items.0.paragraph = <p>Explore as três primitivas MCP — <strong>tool</strong>, <strong>resource</strong> e <strong>prompt</strong> — para entender suas funções, quem as controla e exemplos práticos de aplicação. Expanda cada seção para ver detalhes e a tabela de referência.</p>
+
+--- [6] interactive/interactive/accordion
+items.6.items.0.title = Tool (ferramenta)
+items.6.items.0.description = <p>Função que o modelo decide chamar, como consultar um CEP. O controle é do modelo, que escolhe quando e como utilizar a ferramenta.</p><p></p><p><strong>Exemplo:</strong> consultar um CEP.</p><p></p><p><strong>Quem controla:</strong> Modelo.</p>
+items.6.items.1.title = Resource (recurso)
+items.6.items.1.description = <p>Dado somente leitura oferecido como contexto, como o manual de uma equipe. O controle é da aplicação, que define quais recursos estão disponíveis.</p><p></p><p><strong>Exemplo:</strong> manual da equipe.</p><p></p><p><strong>Quem controla:</strong> Aplicação.</p>
+items.6.items.2.title = Prompt
+items.6.items.2.description = <p>Modelo de instrução escolhido pelo usuário, como um roteiro para planejar prazos. O controle é do usuário, que seleciona o prompt conforme sua necessidade.</p><p></p><p><strong>Exemplo:</strong> planejar um prazo.</p><p></p><p><strong>Quem controla:</strong> Usuário.</p>
+items.6.items.3.title = Tabela de referência
+items.6.items.3.description = <table><thead><tr><th>Primitiva</th><th>O que é</th><th>Quem controla</th><th>Exemplo</th></tr></thead><tbody><tr><td>Tool (ferramenta)</td><td>Função que o modelo decide chamar</td><td>Modelo</td><td>consultar um CEP</td></tr><tr><td>Resource (recurso)</td><td>Dado somente leitura oferecido como contexto</td><td>Aplicação</td><td>manual da equipe</td></tr><tr><td>Prompt</td><td>Modelo de instrução escolhido pelo usuário</td><td>Usuário</td><td>planejar um prazo</td></tr></tbody></table>
+
+--- [7] text/text/heading paragraph
+items.7.items.0.heading = Comparação dos Transportes MCP: stdio vs Streamable HTTP
+items.7.items.0.paragraph = <p>Expanda cada aba para comparar os dois principais transportes MCP. Entenda como cada um funciona, suas principais aplicações e as diferenças fundamentais entre eles.</p>
+
+--- [8] interactive/interactive/tabs
+items.8.items.0.title = stdio
+items.8.items.0.description = <p>No transporte stdio, o host inicia o servidor como um processo local e a comunicação ocorre pela entrada e saída padrão do sistema operacional. Essa abordagem é semelhante a uma linha telefônica direta entre duas salas do mesmo prédio, garantindo uma conexão exclusiva e dedicada.</p><p></p><p>O stdio é indicado para cenários onde o servidor MCP será utilizado localmente, com foco em simplicidade e isolamento. É uma escolha comum para testes, desenvolvimento inicial e ambientes controlados.</p>
+items.8.items.1.title = Streamable HTTP
+items.8.items.1.description = <p>O transporte Streamable HTTP permite que o servidor MCP ocupe um endereço público na internet, geralmente terminado em /mcp, e atenda a múltiplos usuários simultaneamente. Essa abordagem amplia o alcance do servidor, tornando-o acessível de qualquer lugar.</p><p></p><p>Streamable HTTP é ideal para aplicações em produção e ambientes colaborativos. Vale destacar que o antigo HTTP+SSE foi descontinuado em 2025, reforçando a adoção do novo padrão para maior compatibilidade e escalabilidade.</p>
+
+--- [9] text/text/paragraph
+items.9.items.0.paragraph = <p>O protocolo MCP evoluiu significativamente com a revisão de 2026-07-28. A principal mudança foi a eliminação do handshake inicial (initialize) e das sessões, tornando o protocolo sem estado. Agora, cada pedido declara explicitamente sua versão, o que simplifica a comunicação e aumenta a flexibilidade. Essa alteração também marcou a transição para uma nova geração de SDKs, exigindo atenção ao identificar e adaptar códigos legados. O impacto dessas mudanças será retomado em módulos futuros, especialmente ao testar servidores em diferentes "eras" do protocolo.</p>
+
+--- [10] text/text/heading paragraph
+items.10.items.0.heading = Código MCP: Geração Anterior vs Atual
+items.10.items.0.paragraph = <p>Compare exemplos reais de código para reconhecer rapidamente diferenças entre versões do SDK. Use estes cartões para memorizar as principais mudanças.</p>
+
+--- [11] interactive/flashcard/flashcard
+items.11.items.0.back.description = <p>from mcp.server.fastmcp import FastMCP (Python) ou @modelcontextprotocol/sdk (TypeScript v1). Não roda no SDK 2.x.</p>
+items.11.items.0.front.description = <p>Código da geração anterior</p>
+items.11.items.1.back.description = <p>from mcp.server import MCPServer (Python) ou @modelcontextprotocol/server (TypeScript v2). Compatível com o protocolo sem estado.</p>
+items.11.items.1.front.description = <p>Código atual</p>
+
+--- [12] text/text/heading paragraph
+items.12.items.0.heading = Classificação de Necessidades MCP
+items.12.items.0.paragraph = <p>Teste sua habilidade de classificar diferentes necessidades conforme as primitivas MCP. Arraste cada item para a categoria correta: <strong>tool</strong>, <strong>resource</strong> ou <strong>prompt</strong>.</p>
+
+--- [13] interactive/interactive-fullscreen/sorting
+items.13.items.0.title = Consultar o saldo de estoque de um produto.
+items.13.items.1.title = Política de reembolso da empresa.
+items.13.items.2.title = Roteiro "resumir reunião".
+items.13.items.3.title = Abrir um chamado de suporte.
+items.13.items.4.title = Dicionário de dados de um sistema.
+items.13.items.5.title = Modelo de relatório semanal.
+items.13.piles.0.title = tool
+items.13.piles.1.title = resource
+items.13.piles.2.title = prompt
+
+--- [14] text/impact/b
+items.14.items.0.paragraph = <p>Trabalho com <strong>[descrever o sistema ou a área]</strong>. Aqui estão cinco capacidades que um servidor MCP poderia oferecer ao Claude nesse contexto, classificadas como <em>tool</em>, <em>resource</em> ou <em>prompt</em>, com a explicação de quem controla cada uma:</p><ol><li><strong>Consulta de Dados em Tempo Real</strong> <br> <em>Classificação:</em> tool <br> <em>Controle:</em> Aplicação <br> <em>Explicação:</em> A aplicação fornece ao Claude uma ferramenta para acessar e consultar dados atualizados do sistema, permitindo respostas baseadas em informações recentes.</li><li><strong>Documentação Técnica Integrada</strong> <br> <em>Classificação:</em> resource <br> <em>Controle:</em> Usuário <br> <em>Explicação:</em> O usuário pode acessar manuais, guias e documentação técnica diretamente pelo servidor MCP, auxiliando na resolução de dúvidas.</li><li><strong>Execução de Comandos Automatizados</strong> <br> <em>Classificação:</em> tool <br> <em>Controle:</em> Modelo <br> <em>Explicação:</em> O modelo pode acionar scripts ou comandos automatizados via servidor MCP para realizar tarefas específicas no sistema.</li><li><strong>Geração de Relatórios Personalizados</strong> <br> <em>Classificação:</em> prompt <br> <em>Controle:</em> Usuário <br> <em>Explicação:</em> O usuário solicita ao Claude a criação de relatórios personalizados, fornecendo parâmetros e recebendo o resultado processado pelo servidor MCP.</li><li><strong>Monitoramento de Eventos e Alertas</strong> <br> <em>Classificação:</em> resource <br> <em>Controle:</em> Aplicação <br> <em>Explicação:</em> A aplicação disponibiliza ao Claude informações sobre eventos e alertas do sistema, permitindo respostas proativas a situações críticas.</li></ol>
+
+--- [15] knowledgeCheck/knowledgeCheck/multiple choice
+items.15.items.0.title = Qual transporte MCP permite que o servidor atenda a vários usuários pela internet?
+items.15.items.0.answers.0.title = stdio
+items.15.items.0.answers.1.title = Streamable HTTP
+items.15.items.0.answers.2.title = HTTP+SSE
+items.15.items.0.answers.3.title = Localhost
+
+--- [16] divider/continue/continue
+items.16.items.0.title = Continue
+
+--- [17] text/text/paragraph
+items.17.items.0.paragraph = <p>Agora que você domina os papéis, primitivas e transportes MCP, está pronto para avançar para o desenho de ferramentas. No próximo módulo, você irá aprofundar as regras de nomeação, descrição e especificação de parâmetros, essenciais para criar servidores MCP claros, eficientes e compatíveis com o ecossistema atual.</p>
+
+######## licao_03_Desenho_de_Ferramentas_Nomeacao_Descricao_e_Esquemas.json  title='Desenho de Ferramentas: Nomeação, Descrição e Esquemas'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Desenho de Ferramentas: Nomeação, Descrição e Esquemas
+items.0.items.0.paragraph = <p>O desenho cuidadoso de ferramentas MCP é fundamental para garantir que o modelo de IA utilize corretamente as capacidades do servidor. Nomes claros, descrições completas e esquemas bem definidos aumentam significativamente a eficiência e a precisão na escolha das ferramentas pelo modelo. Ao dominar essas práticas, você potencializa o uso do seu servidor MCP e evita erros comuns que podem comprometer a experiência do usuário e a integração com a IA.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Ao longo desta lição, você irá desenvolver competências essenciais para o desenho de ferramentas MCP. Veja os objetivos de aprendizagem que guiarão seu progresso:</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Aplicar as regras de nome de ferramenta da especificação.</p>
+items.2.items.1.paragraph = <p>Redigir descrições que informem o que a ferramenta faz, quando usá-la e o que devolve.</p>
+items.2.items.2.paragraph = <p>Descrever e limitar parâmetros e tipar a saída no SDK Python.</p>
+items.2.items.3.paragraph = <p>Empregar anotações e erros de execução de forma adequada.</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Elementos Fundamentais para Escolha de Ferramenta
+items.3.items.0.paragraph = <p>Revise cada flashcard para entender os três pilares que determinam como o modelo de IA seleciona ferramentas MCP. Cada elemento é decisivo para a correta identificação e uso das capacidades do servidor.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <p>Deve ter entre 1 e 128 caracteres, usar apenas letras ASCII, dígitos, sublinhado, hífen e ponto, sem espaços. Nomes claros evitam ambiguidades e aumentam a chance de escolha correta.</p>
+items.4.items.0.front.description = <strong>Nome da Ferramenta</strong>
+items.4.items.1.back.description = <p>Precisa informar o que a ferramenta faz, quando usá-la e o que devolve. Descrições completas elevam a probabilidade de seleção pelo modelo de 20% para 72%.</p>
+items.4.items.1.front.description = <strong>Descrição da Ferramenta</strong>
+items.4.items.2.back.description = <p>Lista de parâmetros com tipos bem definidos. Parâmetros mal descritos ou sem exemplos dificultam o uso correto da ferramenta.</p>
+items.4.items.2.front.description = <strong>Esquema de Entrada (inputSchema)</strong>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Detalhes Essenciais do Desenho de Ferramentas
+items.5.items.0.paragraph = <p>Explore cada seção para aprofundar seu entendimento sobre as regras e melhores práticas para nomeação, descrição, parâmetros e saída das ferramentas MCP.</p>
+
+--- [6] interactive/interactive/accordion
+items.6.items.0.title = Regras de Nomeação
+items.6.items.0.description = <p>O nome da ferramenta deve ter entre 1 e 128 caracteres, usando apenas letras ASCII, dígitos, sublinhado (_), hífen (-) e ponto (.), sem espaços. Exemplos válidos: consultar_cep, buscar-endereco. Exemplos inválidos: "get cep", "Buscar CEP" (contém espaço ou maiúsculas).</p><p></p><p>Evite nomes genéricos ou repetidos, pois dificultam a identificação pelo modelo. Um nome expressivo facilita a escolha correta em ambientes com múltiplas ferramentas.</p>
+items.6.items.1.title = Estrutura da Descrição
+items.6.items.1.description = <p>A descrição deve ser dividida em três partes: o que a ferramenta faz, quando deve ser usada e o que ela devolve. Exemplo: "Consulta um CEP, quando o usuário informa um endereço, e retorna os dados de localização."</p><p></p><p>Descrições incompletas ou vagas reduzem drasticamente a chance de seleção pelo modelo, conforme demonstrado em estudos recentes.</p>
+items.6.items.2.title = Parâmetros e Tipagem
+items.6.items.2.description = <p>Para descrever e limitar parâmetros no SDK Python, utilize Annotated e Field. Exemplo: Annotated[int, Field(description="CEP com 8 dígitos, só números (ex.: 01310100)", ge=10000000, le=99999999)].</p><p></p><p>Inclua sempre formato e exemplo para cada parâmetro, facilitando o uso correto pela IA e pelo usuário.</p>
+items.6.items.3.title = Esquema de Saída
+items.6.items.3.description = <p>Se a função retorna um tipo declarado, como TypedDict, o SDK gera um outputSchema e entrega o resultado em structuredContent. Se retornar um dicionário sem tipo, o resultado volta apenas como texto.</p><p></p><p>Tipar a saída permite respostas mais estruturadas e previsíveis, melhorando a integração com o modelo.</p>
+
+--- [7] text/text/heading paragraph
+items.7.items.0.heading = Estratégias de Organização de Ferramentas
+items.7.items.0.paragraph = <p>Conheça abordagens recomendadas para organizar ferramentas de acordo com a quantidade de ações expostas pelo servidor MCP. Expanda cada aba para entender as estratégias e escolha a mais adequada ao seu contexto.</p>
+
+--- [8] interactive/interactive/tabs
+items.8.items.0.title = Até 15 Ações
+items.8.items.0.description = <p>Quando o servidor expõe até cerca de 15 ações, recomenda-se criar uma ferramenta para cada ação, com descrições e esquemas enxutos. Essa abordagem facilita a manutenção e a clareza, pois cada ferramenta tem um propósito bem definido.</p><p></p><p>Essa estratégia é indicada para projetos menores ou com escopo bem delimitado, onde a granularidade das ferramentas não compromete a usabilidade.</p>
+items.8.items.1.title = Dezenas ou Centenas de Ações
+items.8.items.1.description = <p>Para servidores que expõem dezenas ou centenas de ações, o padrão recomendado é criar duas ferramentas: uma para buscar a ação desejada e outra para executá-la. Isso reduz a complexidade e evita sobrecarregar o modelo com múltiplas opções semelhantes.</p><p></p><p>Essa abordagem favorece a escalabilidade e a organização, sendo ideal para projetos grandes ou dinâmicos, onde a lista de ações pode crescer com o tempo.</p>
+
+--- [9] text/text/paragraph
+items.9.items.0.paragraph = <p>As anotações readOnlyHint, destructiveHint, idempotentHint e openWorldHint servem como dicas sobre o comportamento esperado da ferramenta. No entanto, a especificação orienta que clientes não confiem nessas dicas se o servidor não for confiável. O tratamento de erros de execução deve ser feito retornando a marca isError e uma mensagem útil, permitindo que o modelo se corrija. No SDK Python, isso é obtido levantando ToolError("mensagem").</p>
+
+--- [10] text/impact/b
+items.10.items.0.paragraph = A seção <strong>Args:</strong> da docstring não é convertida em descrição dos parâmetros no SDK Python 2.3.0. Para descrever e limitar parâmetros, utilize <strong>Annotated</strong> e <strong>Field</strong>.
+
+--- [11] interactive/interactive-fullscreen/process
+items.11.items.0.title = Introdução ao Exercício
+items.11.items.0.description = <p>Você irá transformar uma ferramenta original com nome "get", descrição "pega dados" e parâmetro "x" (consulta um CEP) em uma versão adequada às boas práticas MCP.</p>
+items.11.items.1.title = Resumo do Exercício
+items.11.items.1.description = <p>Critério de êxito: nome como consultar_cep; descrição com as três partes; parâmetro "CEP com 8 dígitos, só números (ex.: 01310100)"; readOnlyHint verdadeiro.</p>
+items.11.items.2.title = Propor Nome Expressivo
+items.11.items.2.description = <p>Escolha um nome válido e descritivo, como "consultar_cep".</p>
+items.11.items.3.title = Redigir Descrição Completa
+items.11.items.3.description = <p>Escreva a descrição em três partes: o que faz, quando usar e o que devolve. Exemplo: "Consulta um CEP, quando o usuário informa um endereço, e retorna os dados de localização."</p>
+items.11.items.4.title = Descrever Parâmetro
+items.11.items.4.description = <p>Defina o parâmetro com formato e exemplo: "CEP com 8 dígitos, só números (ex.: 01310100)".</p>
+items.11.items.5.title = Indicar Anotação Adequada
+items.11.items.5.description = <p>Utilize readOnlyHint verdadeiro, pois a consulta não altera dados.</p>
+
+--- [12] knowledgeCheck/knowledgeCheck/multiple choice
+items.12.items.0.title = Qual destas descrições atende às três partes recomendadas (o que faz, quando usar, o que devolve)?
+items.12.items.0.answers.0.title = a) Busca dados.
+items.12.items.0.answers.1.title = b) Consulta um CEP, quando o usuário informa um endereço, e retorna os dados de localização.
+items.12.items.0.answers.2.title = c) Consulta CEP.
+items.12.items.0.answers.3.title = d) Retorna informações do CEP.
+
+--- [13] text/impact/b
+items.13.items.0.paragraph = <p>Revise as ferramentas abaixo como se você fosse o modelo responsável por escolher entre elas. Para cada ferramenta, siga os passos:</p><ol><li>Verifique se o <strong>nome</strong> segue as regras do MCP (de 1 a 128 caracteres, sem espaços).</li><li>Analise se a <strong>descrição</strong> explica claramente o que a ferramenta faz, quando deve ser usada e o que ela retorna.</li><li>Confira se <strong>cada parâmetro</strong> possui o formato especificado e um exemplo de uso.</li><li>Proponha uma versão corrigida para cada item que não estiver conforme as regras, incluindo nome, descrição e parâmetros revisados.</li></ol><p>Para realizar a revisão, cole abaixo o nome, a descrição e os parâmetros das ferramentas a serem avaliadas.</p>
+
+--- [14] divider/continue/continue
+items.14.items.0.title = Continue
+
+--- [15] text/text/paragraph
+items.15.items.0.paragraph = <p>Com o domínio das regras de nomeação, descrição e esquemas, você está pronto para avançar para a próxima etapa: a construção segura do servidor MCP. Na próxima lição, vamos abordar práticas essenciais para garantir segurança e robustez desde o início do desenvolvimento.</p>
+
+######## licao_04_Construcao_Segura_de_Servidores_MCP.json  title='Construção Segura de Servidores MCP'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Construção Segura de Servidores MCP
+items.0.items.0.paragraph = <p>Construir servidores MCP de forma segura é fundamental para garantir a integridade dos dados, a confiabilidade do serviço e a prevenção de falhas que podem comprometer todo o sistema. Nesta lição, você irá aprender como implementar servidores robustos, adotando práticas que evitam vulnerabilidades comuns e asseguram o correto funcionamento do protocolo MCP. O foco será em estruturas mínimas, restrições técnicas e, principalmente, nos cuidados essenciais de segurança que todo desenvolvedor deve adotar.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você irá explorar os principais objetivos de aprendizagem relacionados à construção e compreensão de servidores utilizando SDKs em Python e TypeScript, além de práticas de segurança essenciais.</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Reconhecer a estrutura mínima de um servidor nos SDKs Python e TypeScript.</p>
+items.2.items.1.paragraph = <p>Explicar por que um servidor stdio não pode escrever na saída padrão.</p>
+items.2.items.2.paragraph = <p>Descrever como o Claude Code, com o plugin oficial, conduz a construção de um servidor.</p>
+items.2.items.3.paragraph = <p>Aplicar os cinco cuidados mínimos de segurança.</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Principais Elementos da Estrutura Mínima
+items.3.items.0.paragraph = <p>Revise cada flashcard para conhecer os componentes essenciais de um servidor MCP seguro e moderno.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <p>Um servidor MCP em Python nasce de <strong>mcp = MCPServer("nome")</strong>; cada ferramenta é uma função decorada com <strong>@mcp.tool()</strong>; a execução termina em <strong>mcp.run(transport="stdio")</strong>.</p>
+items.4.items.0.front.description = <p>Estrutura mínima em Python</p>
+items.4.items.1.back.description = <p>No SDK TypeScript v2, cria-se <strong>new McpServer(&#123;...&#125;)</strong> dentro de <strong>createServer()</strong>, registra-se cada ferramenta com <strong>server.registerTool(...)</strong> e serve-se com <strong>serveStdio(createServer)</strong>.</p>
+items.4.items.1.front.description = <p>Estrutura mínima em TypeScript</p>
+items.4.items.2.back.description = <p>O SDK 2.x atende clientes das duas eras do protocolo; a função <strong>createServer</strong> precisa devolver uma instância nova a cada chamada.</p>
+items.4.items.2.front.description = <p>Diferença entre gerações do SDK</p>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Detalhes Técnicos e Operacionais
+items.5.items.0.paragraph = <p>Explore cada seção para entender restrições, automação e diferenças entre SDKs.</p>
+
+--- [6] interactive/interactive/accordion
+items.6.items.0.title = Restrições do transporte stdio
+items.6.items.0.description = <p>Num servidor stdio, a saída padrão (stdout) transporta exclusivamente as mensagens do protocolo MCP. Qualquer texto impresso nela — como print() em Python ou console.log() em TypeScript — corrompe essas mensagens e interrompe a conexão.</p><p></p><p>Para registrar logs ou mensagens de acompanhamento, utilize a saída de erros (stderr): use o módulo logging em Python ou console.error() em TypeScript.</p>
+items.6.items.1.title = Claude Code e plugin mcp-server-dev
+items.6.items.1.description = <p>O Claude Code oferece o plugin oficial mcp-server-dev, instalado com /plugin marketplace add anthropics/claude-plugins-official e /plugin install mcp-server-dev. A skill build-mcp-server conduz o processo com perguntas sobre conexão, usuários, ações, interação e autenticação.</p><p></p><p>Após responder, o assistente propõe o modelo de implantação e gera o código adequado. Recomenda-se exigir o SDK 2.x, pois grande parte do código público ainda segue a geração anterior.</p>
+items.6.items.2.title = Gerações do SDK e múltiplas eras
+items.6.items.2.description = <p>O SDK 2.x foi projetado para atender clientes das duas eras do protocolo MCP. Por isso, a função createServer deve sempre retornar uma nova instância do servidor a cada chamada, garantindo compatibilidade e isolamento entre sessões.</p><p></p><p>Essa abordagem previne conflitos e permite que o servidor atenda tanto clientes antigos quanto os mais recentes, sem comprometer a segurança ou a estabilidade.</p>
+
+--- [7] text/impact/b
+items.7.items.0.paragraph = <p>Nunca use <code>print()</code> ou <code>console.log()</code> em servidores stdio: isso corrompe a comunicação do protocolo e derruba a conexão.</p>
+
+--- [8] text/text/heading paragraph
+items.8.items.0.heading = Cinco Cuidados Mínimos de Segurança
+items.8.items.0.paragraph = <p>Expanda cada aba para conhecer os fundamentos e exemplos práticos de cada cuidado essencial para servidores MCP.</p>
+
+--- [9] interactive/interactive/tabs
+items.9.items.0.title = Ferramentas somente leitura
+items.9.items.0.description = <p>Comece sempre com ferramentas configuradas como somente leitura (readOnlyHint). Assim, mesmo que o modelo escolha a ferramenta errada, dados não serão alterados inadvertidamente.</p><p></p><p>Essa abordagem reduz o risco de danos causados por erros de configuração ou uso indevido, protegendo informações sensíveis e evitando alterações não autorizadas.</p>
+items.9.items.1.title = Validação de toda entrada
+items.9.items.1.description = <p>Valide rigorosamente o formato e a faixa de todos os parâmetros recebidos. O modelo pode enviar valores inesperados, e a ausência de validação pode abrir portas para falhas e ataques.</p><p></p><p>Utilize Annotated e Field para descrever e limitar parâmetros, garantindo que apenas dados válidos sejam processados pelas ferramentas do servidor.</p>
+items.9.items.2.title = Segredos em variáveis de ambiente
+items.9.items.2.description = <p>Nunca armazene chaves ou segredos diretamente no código. O código pode ser enviado para repositórios públicos ou compartilhados inadvertidamente.</p><p></p><p>Guarde segredos em variáveis de ambiente, acessando-os de forma segura durante a execução do servidor, conforme as melhores práticas de segurança.</p>
+items.9.items.3.title = Não buscar endereços arbitrários
+items.9.items.3.description = <p>Evite que o servidor busque endereços fornecidos diretamente pelo modelo. Isso previne ataques de SSRF (Server-Side Request Forgery), onde o servidor pode ser usado para acessar redes internas ou recursos restritos.</p><p></p><p>Sempre valide e restrinja os destinos permitidos, evitando que URLs arbitrárias sejam aceitas como entrada.</p>
+items.9.items.4.title = Não repassar tokens do cliente
+items.9.items.4.description = <p>Nunca repasse a outro serviço o token recebido do cliente. O "token passthrough" é expressamente proibido pelo guia oficial de segurança do MCP.</p><p></p><p>Essa prática protege a identidade e os dados do usuário, evitando vazamentos e uso indevido de credenciais.</p>
+
+--- [10] text/text/heading paragraph
+items.10.items.0.heading = Exemplos de Falhas Comuns
+items.10.items.0.paragraph = <p>Revise estes cartões para identificar rapidamente erros críticos em servidores MCP e suas consequências.</p>
+
+--- [11] interactive/flashcard/flashcard
+items.11.items.0.back.description = <p>Corrompe as mensagens do protocolo MCP e interrompe a conexão com o cliente.</p>
+items.11.items.0.front.description = <p>Uso de print() em stdio</p>
+items.11.items.1.back.description = <p>Armazenar chaves diretamente no código facilita vazamentos e compromete a segurança do servidor.</p>
+items.11.items.1.front.description = <p>Segredo exposto no código</p>
+items.11.items.2.back.description = <p>Permitir URLs arbitrárias abre risco de SSRF, expondo o servidor a ataques e acesso indevido à rede interna.</p>
+items.11.items.2.front.description = <p>Ferramenta que aceita qualquer URL</p>
+items.11.items.3.back.description = <p>Descrições imprecisas dificultam a escolha correta pelo modelo, prejudicando a eficiência e a segurança.</p>
+items.11.items.3.front.description = <p>Descrição vaga de ferramenta</p>
+
+--- [12] knowledgeCheck/knowledgeCheck/multiple choice
+items.12.items.0.title = Qual das opções a seguir representa um risco de SSRF em servidores MCP?
+items.12.items.0.answers.0.title = Utilizar print() em servidores stdio
+items.12.items.0.answers.0.feedback = Utilizar print() em servidores stdio não está relacionado a SSRF (Server-Side Request Forgery). Isso apenas exibe informações no console.
+items.12.items.0.answers.1.title = Aceitar URLs arbitrárias enviadas pelo modelo
+items.12.items.0.answers.1.feedback = Aceitar URLs arbitrárias enviadas pelo modelo pode permitir que um atacante force o servidor a fazer requisições para destinos controlados por ele, caracterizando um risco de SSRF.
+items.12.items.0.answers.2.title = Não validar parâmetros de entrada
+items.12.items.0.answers.2.feedback = Embora não validar parâmetros de entrada seja um risco de segurança, não está diretamente relacionado ao SSRF, a menos que envolva URLs.
+items.12.items.0.answers.3.title = Armazenar segredos em variáveis de ambiente
+items.12.items.0.answers.3.feedback = Armazenar segredos em variáveis de ambiente é uma prática comum e não está relacionado ao risco de SSRF.
+
+--- [13] interactive/interactive-fullscreen/process
+items.13.items.0.title = Introdução à revisão
+items.13.items.0.description = <p>Antes de publicar um servidor MCP, é fundamental revisar o código em busca de falhas comuns e violações das boas práticas de segurança.</p>
+items.13.items.1.title = Resumo da revisão
+items.13.items.1.description = <p>Ao final, o servidor deve estar livre de prints/logs indevidos, segredos expostos, validações ausentes, SSRF e descrições vagas. Isso garante segurança e conformidade com as melhores práticas.</p>
+items.13.items.2.title = Verifique logs e saídas
+items.13.items.2.description = <p>Confirme que não há comandos print() ou console.log() em servidores stdio. Todos os registros devem ir para stderr usando logging ou console.error().</p>
+items.13.items.3.title = Analise o armazenamento de segredos
+items.13.items.3.description = <p>Procure por chaves, tokens ou segredos no código-fonte. Eles devem estar em variáveis de ambiente, nunca hardcoded.</p>
+items.13.items.4.title = Revise validação de entrada
+items.13.items.4.description = <p>Garanta que todos os parâmetros recebidos pelas ferramentas sejam validados quanto ao formato e à faixa de valores, usando Annotated e Field.</p>
+items.13.items.5.title = Restrinja destinos de URLs
+items.13.items.5.description = <p>Se houver ferramentas que recebem URLs, certifique-se de que apenas destinos autorizados sejam aceitos, prevenindo SSRF.</p>
+items.13.items.6.title = Avalie descrições e anotações
+items.13.items.6.description = <p>As descrições das ferramentas devem ser completas e claras. Parâmetros precisam de exemplos e formatos definidos, e as anotações de segurança devem estar corretas.</p>
+
+--- [14] text/impact/b
+items.14.items.0.paragraph = <p>Plano das ferramentas para o servidor MCP em Python utilizando o SDK oficial mcp 2.x (classe MCPServer):</p><ul><li><strong>Fonte de dados pública:</strong> Descrever a fonte de dados pública que será utilizada para consulta.</li><li><strong>Ferramentas somente leitura:</strong> Todas as ferramentas implementadas terão operações apenas de leitura sobre a fonte de dados.</li><li><strong>Parâmetros:</strong> Os parâmetros de entrada das ferramentas serão descritos utilizando <code>Annotated</code> e <code>Field</code> para garantir clareza e validação.</li><li><strong>Saída tipada:</strong> As respostas das ferramentas serão estruturadas utilizando <code>TypedDict</code> para garantir tipagem estática e documentação automática.</li><li><strong>Tratamento de erros:</strong> Todos os erros serão tratados utilizando a exceção <code>ToolError</code> do SDK, garantindo padronização no tratamento de falhas.</li><li><strong>Sem prints:</strong> O código não utilizará a função <code>print()</code> em nenhuma parte, seguindo as boas práticas do SDK.</li><li><strong>Transporte:</strong> O transporte utilizado será <code>stdio</code>, conforme especificado.</li></ul><p>Após a aprovação deste plano, o código será desenvolvido conforme as diretrizes acima.</p>
+
+--- [15] divider/continue/continue
+items.15.items.0.title = Continue
+
+--- [16] text/text/paragraph
+items.16.items.0.paragraph = <p>Compreender a estrutura, as restrições e as práticas de segurança é o que diferencia um servidor MCP confiável de um vulnerável. Agora que você domina esses fundamentos, está pronto para avançar para a próxima etapa: testar e conectar seu servidor MCP, garantindo que tudo funcione corretamente antes da publicação.</p>
+
+######## licao_05_Testes_e_Conexao_de_Servidores_MCP.json  title='Testes e Conexão de Servidores MCP'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Testes e Conexão de Servidores MCP
+items.0.items.0.paragraph = <p>Antes de publicar um servidor MCP, é fundamental garantir que todas as funcionalidades estejam validadas e que a conexão com diferentes hosts seja realizada corretamente. O processo de teste e conexão é essencial para assegurar a segurança, eficiência e interoperabilidade do servidor, evitando falhas e problemas de integração. Nesta lição, você aprenderá como testar seu servidor MCP de forma completa e conectar-se aos principais ambientes, preparando-se para a etapa de publicação.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você irá desenvolver competências essenciais para garantir a qualidade e a integração do seu servidor MCP. Veja os objetivos de aprendizagem que guiarão seu progresso:</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Testar ferramentas, recursos e prompts no MCP Inspector.</p>
+items.2.items.1.paragraph = <p>Explicar por que o teste deve ocorrer nas eras legacy e modern.</p>
+items.2.items.2.paragraph = <p>Escolher o caminho de conexão adequado a cada host.</p>
+items.2.items.3.paragraph = <p>Localizar e interpretar os logs de conexão do Claude Desktop.</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Modos do MCP Inspector
+items.3.items.0.paragraph = <p>Revise cada flashcard para conhecer os principais modos de uso do MCP Inspector e como cada um pode ser utilizado nos testes do seu servidor MCP.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = Interface padrão acessada via npx @modelcontextprotocol/inspector, permite testes rápidos em ambiente gráfico pelo navegador.
+items.4.items.0.front.description = <strong>Inspector Web</strong>
+items.4.items.1.back.description = Executado com a opção --cli, oferece testes por linha de comando, ideal para automação e ambientes sem interface gráfica.
+items.4.items.1.front.description = <strong>Inspector CLI</strong>
+items.4.items.2.back.description = Acessado com --tui, apresenta uma interface de terminal interativa, útil para quem prefere navegação por teclado e ambientes remotos.
+items.4.items.2.front.description = <strong>Inspector TUI</strong>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Processo de Teste no MCP Inspector
+items.5.items.0.paragraph = <p>Explore cada seção para entender como testar, interpretar resultados e garantir que seu servidor MCP está pronto para publicação.</p>
+
+--- [6] interactive/interactive/accordion
+items.6.items.0.title = Testando ferramentas, recursos e prompts
+items.6.items.0.description = <p>No MCP Inspector, utilize a aba Tools para selecionar uma ferramenta, preencher o formulário gerado e executar o teste pelo botão Execute Tool. As abas Resources e Prompts funcionam de maneira semelhante para testar outros tipos de primitivas. A aba Protocol exibe as mensagens trocadas entre cliente e servidor, enquanto a aba Console mostra a saída de erros do servidor.</p><p></p><p>Essas abas permitem validar o funcionamento de cada componente do servidor de forma detalhada, facilitando a identificação de falhas ou comportamentos inesperados.</p>
+items.6.items.1.title = Interpretando mensagens e logs
+items.6.items.1.description = <p>Durante os testes, o Inspector apresenta logs e mensagens detalhadas sobre cada requisição e resposta. Analise atentamente as mensagens na aba Protocol para verificar se o servidor responde corretamente aos comandos e se há erros de comunicação.</p><p></p><p>Na aba Console, observe eventuais mensagens de erro ou falhas de execução, que podem indicar problemas de configuração ou implementação no servidor MCP.</p>
+items.6.items.2.title = Testando nas eras legacy e modern
+items.6.items.2.description = <p>Por padrão, o MCP Inspector testa a era legacy, que corresponde ao protocolo com handshake das revisões até 2025-11-25. O tutorial oficial recomenda repetir o teste com a opção --protocol-era modern, referente à revisão 2026-07-28.</p><p></p><p>Um servidor só está pronto para publicação quando responde corretamente em ambas as eras, garantindo compatibilidade com clientes antigos e novos.</p>
+items.6.items.3.title = Critérios para servidor pronto
+items.6.items.3.description = <p>Considere o servidor pronto para publicação apenas se todas as ferramentas, recursos e prompts forem testados com sucesso nas duas eras do protocolo. Não devem haver erros persistentes nos logs e todas as mensagens trocadas devem estar de acordo com o esperado.</p><p></p><p>Essa validação completa é fundamental para evitar problemas após a publicação e garantir a robustez do servidor MCP.</p>
+
+--- [7] text/text/heading paragraph
+items.7.items.0.heading = Caminhos de Conexão para Diferentes Hosts
+items.7.items.0.paragraph = <p>Explore cada aba para conhecer o passo a passo de conexão do servidor MCP em diferentes ambientes e entender as particularidades de cada host.</p>
+
+--- [8] interactive/interactive/tabs
+items.8.items.0.title = Claude Desktop
+items.8.items.0.description = <p>Para conectar ao Claude Desktop, acesse Claude &gt; Settings &gt; Developer &gt; Edit Config e edite o arquivo claude_desktop_config.json. O caminho é absoluto e, ao finalizar, encerre o aplicativo pela bandeja (Windows) ou com Cmd+Q (macOS).</p><p></p><p>Esse método é indicado para servidores locais. O nome do servidor configurado aparecerá em Claude Desktop &gt; + &gt; Connectors, facilitando a verificação da conexão.</p>
+items.8.items.1.title = Claude Code
+items.8.items.1.description = <p>No Claude Code, utilize o comando claude mcp add --transport stdio &lt;nome&gt; -- &lt;comando&gt; para adicionar o servidor. O escopo pode ser local, project (.mcp.json) ou user, e o comando claude mcp list mostra o estado da conexão.</p><p></p><p>Esse caminho é ideal para desenvolvimento e testes locais, permitindo rápida alternância entre servidores e fácil diagnóstico de problemas.</p>
+items.8.items.2.title = Claude (servidor remoto)
+items.8.items.2.description = <p>Para servidores remotos, acesse Customize &gt; Connectors &gt; + Add &gt; Add custom connector. Apenas conexões HTTPS públicas na porta 443 são aceitas, garantindo segurança e acessibilidade.</p><p></p><p>Esse método é recomendado para disponibilizar o servidor a outros usuários pela internet, respeitando as restrições de rede e autenticação.</p>
+items.8.items.3.title = ChatGPT
+items.8.items.3.description = <p>No ChatGPT, vá em ChatGPT &gt; Plugins &gt; + &gt; Add custom MCP server. A disponibilidade depende do plano contratado e da política do workspace.</p><p></p><p>Esse caminho permite integrar servidores MCP a fluxos de trabalho no ChatGPT, ampliando as possibilidades de uso em ambientes colaborativos.</p>
+
+--- [9] text/text/paragraph
+items.9.items.0.paragraph = <p>Os registros de conexão do Claude Desktop são essenciais para diagnosticar e resolver problemas de integração. O arquivo <strong>mcp.log</strong> armazena os logs gerais de conexão, enquanto cada servidor possui um arquivo próprio chamado <strong>mcp-server-NOME.log</strong>. Os caminhos dos arquivos de log variam conforme o sistema operacional:</p><ul><li><strong>Windows:</strong> %APPDATA%\Claude\logs</li><li><strong>macOS:</strong> ~/Library/Logs/Claude</li><li><strong>Linux:</strong> ~/.config/Claude/logs</li></ul><p>Ao analisar esses logs, é possível identificar falhas de autenticação, erros de configuração e detalhes sobre o fluxo de conexão, facilitando a solução de problemas antes da publicação.</p>
+
+--- [10] text/impact/b
+items.10.items.0.paragraph = <p><strong>🏁 Claude Desktop &gt; + &gt; Connectors</strong> exibe o nome do servidor configurado.</p>
+
+--- [11] knowledgeCheck/knowledgeCheck/multiple choice
+items.11.items.0.title = Qual o caminho recomendado para conectar um servidor MCP pessoal no próprio computador?
+items.11.items.0.answers.0.title = Conector personalizado no Claude (HTTPS público)
+items.11.items.0.answers.1.title = claude mcp add ou arquivo de configuração do Claude Desktop
+items.11.items.0.answers.2.title = .mcp.json com escopo project
+items.11.items.0.answers.3.title = Adicionar via ChatGPT Plugins
+
+--- [12] interactive/interactive-fullscreen/process
+items.12.items.0.title = Introdução: Conectando o Servidor MCP ao Claude Code
+items.12.items.0.description = <p>Siga este passo a passo para conectar seu servidor MCP ao Claude Code com escopo local e garantir que tudo está funcionando corretamente.</p>
+items.12.items.1.title = Resumo do processo
+items.12.items.1.description = <p>Ao final, certifique-se de que o servidor está listado como Connected e que não há erros nos logs. Esse processo garante que o servidor MCP está pronto para ser utilizado em ambiente local.</p>
+items.12.items.2.title = Iniciar o servidor MCP
+items.12.items.2.description = <p>Abra o terminal e execute o comando uv --directory [caminho absoluto] run server.py para iniciar o servidor MCP no diretório desejado.</p>
+items.12.items.3.title = Verificar o estado da conexão
+items.12.items.3.description = <p>Rode o comando claude mcp list para visualizar o estado atual do servidor MCP. O status deve ser Connected para indicar que a conexão foi realizada com sucesso.</p>
+items.12.items.4.title = Diagnosticar e corrigir falhas
+items.12.items.4.description = <p>Se o estado não for Connected, utilize o comando claude mcp get para obter detalhes sobre a configuração e identificar possíveis erros. Revise as informações apresentadas e ajuste a configuração conforme necessário.</p>
+
+--- [13] text/impact/b
+items.13.items.0.paragraph = <p>Conecte o servidor MCP desta pasta ao Claude Code com escopo local, usando o comando:</p><ul><li><strong>uv --directory [caminho absoluto] run server.py</strong></li></ul><p>Depois, execute:</p><ul><li><strong>claude mcp list</strong></li></ul><p>Se o estado não for <strong>Connected</strong>, leia o detalhe em:</p><ul><li><strong>claude mcp get</strong></li></ul><p>e corrija a configuração conforme necessário.</p>
+
+--- [14] knowledgeCheck/knowledgeCheck/multiple choice
+items.14.items.0.title = Por que é importante testar o servidor MCP tanto na era legacy quanto na modern?
+items.14.items.0.answers.0.title = Para garantir compatibilidade com diferentes clientes e revisões do protocolo
+items.14.items.0.answers.0.feedback = Testar em ambas as eras assegura que o servidor funcione corretamente com diferentes versões de clientes e revisões do protocolo, evitando problemas de compatibilidade.
+items.14.items.0.answers.1.title = Porque o Inspector só funciona em modo modern
+items.14.items.0.answers.1.feedback = O Inspector não é o único motivo para testar em ambos os modos; a compatibilidade é mais abrangente.
+items.14.items.0.answers.2.title = Porque o legacy não aceita ferramentas
+items.14.items.0.answers.2.feedback = Essa afirmação não é verdadeira e não justifica a necessidade de testes em ambos os modos.
+items.14.items.0.answers.3.title = Para evitar logs de erro
+items.14.items.0.answers.3.feedback = Evitar logs de erro não é o principal motivo para testar em ambas as eras; o foco é garantir compatibilidade.
+
+--- [15] divider/continue/continue
+items.15.items.0.title = Continue
+
+--- [16] text/text/paragraph
+items.16.items.0.paragraph = <p>Com o domínio dos testes e da conexão em diferentes ambientes e eras do protocolo, você está pronto para avançar para a publicação do seu servidor MCP. Na próxima lição, você aprenderá a escolher e configurar a forma mais adequada de disponibilização, garantindo que seu servidor seja acessível e seguro para outros usuários.</p>
+
+######## licao_06_Publicacao_de_Servidores_MCP_Formas_e_Requisitos.json  title='Publicação de Servidores MCP: Formas e Requisitos'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Publicação de Servidores MCP: Formas e Requisitos
+items.0.items.0.paragraph = <p>Escolher como publicar um servidor MCP é uma decisão estratégica que influencia diretamente a acessibilidade, a segurança e o alcance do seu projeto. Cada forma de publicação atende a públicos e necessidades diferentes, impactando desde a facilidade de instalação até os requisitos de infraestrutura e autenticação. Compreender essas opções é fundamental para alinhar o servidor ao contexto de uso e garantir que ele seja utilizado de forma eficiente e segura.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você irá explorar as principais opções de publicação de servidores MCP e entender os requisitos técnicos e de rede envolvidos. Confira os objetivos de aprendizagem para orientar seu foco durante o estudo:</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Distinguir as quatro formas de publicar um servidor MCP.</p>
+items.2.items.1.paragraph = <p>Explicar os requisitos de rede do conector personalizado do Claude.</p>
+items.2.items.2.paragraph = <p>Descrever o caminho gratuito de hospedagem adotado no curso.</p>
+items.2.items.3.paragraph = <p>Reconhecer quando um servidor exige autenticação.</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Formas de Publicação de Servidor MCP
+items.3.items.0.paragraph = <p>Revise cada flashcard para conhecer as quatro principais formas de publicar um servidor MCP, suas indicações e características essenciais.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <p>Hospedado em um endereço público, acessível por qualquer pessoa sem instalação local. Recomendado para maior acessibilidade.</p>
+items.4.items.0.front.description = <p>Servidor remoto (Streamable HTTP)</p>
+items.4.items.1.back.description = <p>Distribuído como pacote para desenvolvedores, executado via npx ou uvx na máquina do usuário. Exige ambiente de desenvolvimento.</p>
+items.4.items.1.front.description = <p>Pacote npm ou PyPI</p>
+items.4.items.2.back.description = <p>Instalado com um clique por usuários do Claude Desktop, usando mcpb init e mcpb pack. Ideal para quem não tem Python ou Node.</p>
+items.4.items.2.front.description = <p>MCPB (.mcpb)</p>
+items.4.items.3.back.description = <p>Permite descoberta por clientes via server.json e mcp-publisher, armazenando apenas metadados. Indicado para servidores públicos.</p>
+items.4.items.3.front.description = <p>MCP Registry</p>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Detalhes Técnicos das Formas de Publicação
+items.5.items.0.paragraph = <p>Explore cada seção para entender as características técnicas, requisitos de rede e integração de cada forma de publicação.</p>
+
+--- [6] interactive/interactive/accordion
+items.6.items.0.title = Características e limitações técnicas
+items.6.items.0.description = <p>Cada forma de publicação possui vantagens e restrições. O servidor remoto oferece acesso universal, mas exige hospedagem pública. Pacotes npm/PyPI são voltados para desenvolvedores, enquanto MCPB facilita a instalação para usuários finais. O MCP Registry serve para descoberta, mas não hospeda o servidor em si.</p><p></p><p>Considere o público-alvo e a infraestrutura disponível ao escolher a forma de publicação, pois isso impacta diretamente a experiência do usuário e a manutenção do servidor.</p>
+items.6.items.1.title = Requisitos de rede para cada forma
+items.6.items.1.description = <p>Servidores remotos precisam de HTTPS público na porta 443 para integração com o conector personalizado do Claude. Pacotes npm/PyPI e MCPB dependem do ambiente local do usuário, enquanto o MCP Registry apenas referencia URLs públicas. O acesso via localhost não é suportado pelo conector do Claude.</p><p></p><p>Verifique sempre se o ambiente de publicação atende aos requisitos de rede, especialmente quando o objetivo é permitir acesso externo seguro e confiável.</p>
+items.6.items.2.title = Instalação, escopos e integração
+items.6.items.2.description = <p>O servidor remoto é acessado diretamente por URL, sem instalação. Pacotes npm/PyPI requerem comandos específicos para execução. MCPB permite instalação com um clique no Claude Desktop. O MCP Registry facilita a integração com hosts como Claude Desktop, Claude Code e ChatGPT, mas não garante controle sobre a URL remota.</p><p></p><p>Escolha a forma de publicação que melhor se integra ao fluxo de trabalho do seu público, considerando facilidade de uso e compatibilidade com os hosts desejados.</p>
+items.6.items.3.title = Observações sobre o MCP Registry
+items.6.items.3.description = <p>O MCP Registry armazena apenas metadados do servidor, como nome e descrição (limitada a 100 caracteres). Não verifica quem controla a URL remota, o que pode gerar riscos de segurança se não for usado corretamente.</p><p></p><p>Recomenda-se utilizar o MCP Registry apenas para servidores somente leitura sobre dados públicos, sem exigir autenticação.</p>
+
+--- [7] text/text/heading paragraph
+items.7.items.0.heading = Caminho Gratuito: Cloudflare Workers
+items.7.items.0.paragraph = <p>Expanda cada aba para conhecer o funcionamento, etapas e limitações do caminho gratuito de publicação com Cloudflare Workers.</p>
+
+--- [8] interactive/interactive/tabs
+items.8.items.0.title = Funcionamento do remote-mcp-authless
+items.8.items.0.description = <p>O modelo remote-mcp-authless permite criar um servidor MCP hospedado gratuitamente na plataforma Cloudflare Workers. O servidor é acessível por meio de um endereço público HTTPS, como https://&lt;nome&gt;.&lt;conta&gt;.workers.dev/mcp, facilitando a integração com o conector personalizado do Claude.</p><p></p><p>Esse modelo elimina a necessidade de infraestrutura própria, tornando a publicação acessível mesmo para quem não possui servidores dedicados ou conhecimento avançado de redes.</p>
+items.8.items.1.title = Passos para gerar o servidor
+items.8.items.1.description = <p>Para publicar usando Cloudflare Workers, basta seguir o fluxo oficial: gerar o código do servidor, configurar o endereço desejado e implantar o projeto na conta Cloudflare. O processo é guiado e permite rápida disponibilização do serviço.</p><p></p><p>Após a implantação, o servidor estará disponível em HTTPS público, pronto para ser conectado ao Claude via conector personalizado.</p>
+items.8.items.2.title = Limitações do plano Free
+items.8.items.2.description = <p>O plano gratuito do Cloudflare Workers permite até 100.000 requisições por dia, o que atende à maioria dos usos iniciais. No entanto, há restrições quanto ao número de conectores personalizados e à necessidade de HTTPS público na porta 443.</p><p></p><p>Se o limite for atingido ou houver necessidade de múltiplos conectores, será necessário avaliar planos pagos ou alternativas de hospedagem.</p>
+items.8.items.3.title = Observações para publicação gratuita
+items.8.items.3.description = <p>O uso do Cloudflare Workers é especialmente indicado para quem busca custo zero e integração rápida com o Claude. Lembre-se de que o conector personalizado exige HTTPS público e não aceita localhost.</p><p></p><p>Para editar um conector personalizado, é preciso removê-lo e adicioná-lo novamente, devido às limitações do plano gratuito.</p>
+
+--- [9] text/text/paragraph
+items.9.items.0.paragraph = <p>O conector personalizado do Claude possui requisitos de rede específicos: a conexão é iniciada a partir da nuvem da Anthropic, exigindo que o servidor esteja disponível em HTTPS público na porta 443. Isso significa que servidores locais ou em localhost não são compatíveis. O plano gratuito do Claude permite apenas um conector personalizado por vez, e qualquer alteração exige a remoção e recriação do conector. Para ambientes que não atendem a esses requisitos, recomenda-se optar por soluções de publicação que garantam acesso público seguro.</p>
+
+--- [10] text/impact/b
+items.10.items.0.paragraph = O MCP Registry armazena apenas metadados, não verifica o controle da URL remota e limita a descrição a 100 caracteres. Publique apenas servidores somente leitura sobre dados públicos sem login.
+
+--- [11] text/text/heading paragraph
+items.11.items.0.heading = Autenticação e Publicação de Servidores
+items.11.items.0.paragraph = <p>Explore as situações em que a autenticação é necessária e as recomendações para publicação segura.</p>
+
+--- [12] interactive/interactive/accordion
+items.12.items.0.title = Quando o servidor exige autenticação
+items.12.items.0.description = <p>Servidores que precisam identificar usuários utilizam OAuth 2.1. Nesses casos, o cliente recebe uma resposta 401, descobre o servidor de autorização, conduz o login e repete o pedido com um token de acesso.</p><p></p><p>Esse fluxo garante que apenas usuários autenticados possam acessar dados sensíveis ou realizar operações restritas.</p>
+items.12.items.1.title = Publicação sem login recomendada
+items.12.items.1.description = <p>É recomendado publicar sem login apenas servidores que oferecem acesso somente leitura a dados públicos. Isso reduz riscos de segurança e simplifica o uso para o público geral.</p><p></p><p>Servidores que não exigem autenticação são mais fáceis de integrar e manter, desde que não exponham informações confidenciais.</p>
+items.12.items.2.title = Implicações para usuários e hosts
+items.12.items.2.description = <p>A exigência de autenticação impacta a experiência do usuário, podendo exigir etapas adicionais de login e configuração. Hosts como Claude Desktop e Claude Code devem ser configurados para lidar com fluxos de autenticação quando necessário.</p><p></p><p>Considere sempre o equilíbrio entre segurança e facilidade de acesso ao decidir sobre a necessidade de autenticação.</p>
+
+--- [13] knowledgeCheck/knowledgeCheck/multiple choice
+items.13.items.0.title = Por que http://localhost:8000/mcp não funciona como conector personalizado do Claude?
+items.13.items.0.answers.0.title = Porque falta o caminho /mcp
+items.13.items.0.answers.0.feedback = O caminho /mcp está presente na URL, então esse não é o motivo pelo qual a conexão falha.
+items.13.items.0.answers.1.title = Porque a conexão parte da nuvem da Anthropic e exige HTTPS público na porta 443
+items.13.items.0.answers.1.feedback = A Anthropic faz a conexão a partir de sua nuvem, exigindo um endpoint público acessível via HTTPS na porta 443. 'localhost' não é acessível externamente.
+items.13.items.0.answers.2.title = Porque o plano gratuito não admite conectores
+items.13.items.0.answers.2.feedback = O plano gratuito pode ter limitações, mas não é esse o motivo principal para a URL local não funcionar como conector personalizado.
+
+--- [14] knowledgeCheck/knowledgeCheck/multiple choice
+items.14.items.0.title = Qual forma atende a quem não tem Python nem Node instalados e precisa que o servidor leia arquivos locais?
+items.14.items.0.answers.0.title = servidor remoto
+items.14.items.0.answers.0.feedback = O servidor remoto não permite que o servidor leia arquivos locais do usuário, pois está hospedado em outro ambiente.
+items.14.items.0.answers.1.title = pacote PyPI
+items.14.items.0.answers.1.feedback = O pacote PyPI requer que o Python esteja instalado para ser utilizado, o que não atende quem não tem Python instalado.
+items.14.items.0.answers.2.title = MCPB
+items.14.items.0.answers.2.feedback = O MCPB é a forma que atende quem não tem Python nem Node instalados e precisa que o servidor leia arquivos locais.
+
+--- [15] interactive/interactive-fullscreen/process
+items.15.items.0.title = Introdução à Comparação de Formas de Publicação
+items.15.items.0.description = <p>Neste módulo, você aprenderá como analisar e escolher a melhor forma de publicação para um servidor MCP em um caso prático. O processo envolve descrever o servidor, comparar alternativas, recomendar a melhor opção e resumir a decisão.</p>
+items.15.items.1.title = Resumo da decisão
+items.15.items.1.description = <p>Finalize resumindo os motivos da escolha, destacando como ela atende ao público, aos requisitos técnicos e à segurança do servidor MCP.</p>
+items.15.items.2.title = Descrever o servidor
+items.15.items.2.description = <p>Comece detalhando o que seu servidor MCP faz, se ele precisa ler arquivos locais, se exige login e quem será o público usuário. Essas informações são essenciais para comparar as opções de publicação.</p>
+items.15.items.3.title = Comparar as quatro formas
+items.15.items.3.description = <p>Analise as alternativas: servidor remoto (acessível via HTTP público), pacote npm/PyPI (exige ambiente de desenvolvimento), MCPB (instalação fácil para usuários finais) e MCP Registry (descoberta por clientes, sem hospedagem própria). Considere requisitos técnicos, facilidade de uso e segurança.</p>
+items.15.items.4.title = Recomendar a melhor opção
+items.15.items.4.description = <p>Com base na análise, indique a forma de publicação mais adequada, priorizando custo zero e compatibilidade com o conector personalizado do Claude (HTTPS público, porta 443). Justifique sua escolha considerando os critérios levantados.</p>
+
+--- [16] text/impact/b
+items.16.items.0.paragraph = <p>Meu servidor MCP é responsável por fornecer funcionalidades específicas para usuários definidos, podendo ler arquivos locais conforme necessário. Ele pode ou não exigir login, dependendo da configuração de segurança desejada. O público-alvo são desenvolvedores ou sistemas que precisam acessar os serviços do servidor MCP.</p><p>Comparação das quatro formas de publicação:</p><ul><li><strong>Remoto:</strong> Publicação direta em um servidor próprio, acessível via HTTPS público na porta 443. Não há custos adicionais, mas exige configuração e manutenção do servidor.</li><li><strong>npm/PyPI:</strong> Publicação em repositórios públicos de pacotes (JavaScript ou Python). Ideal para bibliotecas reutilizáveis, mas não para servidores completos. Pode expor código-fonte e não é indicado para serviços que precisam rodar continuamente.</li><li><strong>MCPB:</strong> Plataforma de publicação da MosaicML, voltada para modelos e pipelines. Pode ter limitações de personalização e custos associados, dependendo do uso.</li><li><strong>MCP Registry:</strong> Registro centralizado para componentes MCP. Facilita o compartilhamento e controle de versões, mas pode exigir adequação ao padrão do registry e possíveis custos.</li></ul><p><strong>Recomendação:</strong> Para custo zero e integração com um conector personalizado do Claude via HTTPS público na porta 443, a melhor opção é a publicação <strong>remota</strong> em seu próprio servidor. Assim, você mantém controle total, não há custos de publicação, e o acesso externo é garantido conforme necessário.</p>
+
+--- [17] divider/continue/continue
+items.17.items.0.title = Continue
+
+--- [18] text/text/paragraph
+items.18.items.0.paragraph = <p>Agora que você domina as formas de publicação, os requisitos técnicos e os critérios de seleção, está pronto para consolidar todas as decisões do curso em uma ficha de projeto de servidor MCP. Na próxima lição, você irá reunir e justificar cada escolha feita, preparando-se para a etapa prática de construção e publicação do seu servidor.</p>
+
+######## licao_07_Sintese_e_Aplicacao_Integrada_Ficha_de_Projeto.json  title='Síntese e Aplicação Integrada: Ficha de Projeto'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Síntese e Aplicação Integrada: Ficha de Projeto
+items.0.items.0.paragraph = <p>Consolidar todas as decisões do ciclo de vida do servidor MCP em uma ficha de projeto é fundamental para garantir resultados seguros, eficientes e alinhados ao seu contexto profissional. Um planejamento detalhado permite antecipar desafios, justificar escolhas e facilitar a execução prática, tornando o desenvolvimento do servidor mais estruturado e assertivo.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Ao concluir este módulo, você desenvolverá habilidades essenciais para planejar, justificar e avaliar um servidor MCP no seu contexto profissional.</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Planejar um servidor MCP completo para o próprio contexto profissional.</p>
+items.2.items.1.paragraph = <p>Justificar cada decisão de desenho, segurança, teste e publicação.</p>
+items.2.items.2.paragraph = <p>Avaliar a própria ficha pelos critérios do curso.</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Principais Elementos da Ficha de Projeto
+items.3.items.0.paragraph = <p>Revise cada flashcard para conhecer os componentes essenciais que devem estar presentes em uma ficha de projeto de servidor MCP.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <p>Define de onde as informações serão extraídas, podendo ser uma base pública ou interna, e influencia todas as decisões seguintes.</p>
+items.4.items.0.front.description = <p>Fonte de dados</p>
+items.4.items.1.back.description = <p>Cada ferramenta deve ter nome válido, descrição clara em três partes, parâmetros bem definidos e anotações relevantes para uso e segurança.</p>
+items.4.items.1.front.description = <p>Ferramentas (nome, descrição, parâmetros, anotações)</p>
+items.4.items.2.back.description = <p>Incluem funcionalidades adicionais e instruções específicas para o modelo, detalhando como e quando devem ser acionados.</p>
+items.4.items.2.front.description = <p>Recursos e prompts</p>
+items.4.items.3.back.description = <p>Especifica o meio de comunicação do servidor, como stdio ou Streamable HTTP, impactando compatibilidade e requisitos de rede.</p>
+items.4.items.3.front.description = <p>Transporte</p>
+items.4.items.4.back.description = <p>Lista as práticas adotadas para proteger dados e operações, como somente leitura, validação de entrada e proteção de segredos.</p>
+items.4.items.4.front.description = <p>Cuidados de segurança</p>
+items.4.items.5.back.description = <p>Detalha como o servidor será validado, incluindo testes nas eras legacy e modern e pelo menos um caso de erro.</p>
+items.4.items.5.front.description = <p>Plano de teste</p>
+items.4.items.6.back.description = <p>Define onde e como o servidor será disponibilizado, considerando compatibilidade, acessibilidade e requisitos técnicos.</p>
+items.4.items.6.front.description = <p>Host e forma de publicação</p>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Como Justificar e Detalhar a Ficha de Projeto
+items.5.items.0.paragraph = <p>Explore cada seção para entender como elaborar justificativas e detalhamentos essenciais para sua ficha de projeto.</p>
+
+--- [6] interactive/interactive/accordion
+items.6.items.0.title = Justificativa das ferramentas, recursos e prompts
+items.6.items.0.description = <p>Explique a necessidade de cada ferramenta, recurso e prompt, indicando quem controla (modelo, aplicação ou usuário) e por que são adequados ao contexto. Relacione cada escolha ao objetivo do servidor e ao perfil dos usuários.</p><p></p><p>Exemplo: "A ferramenta consultar_cep é necessária para obter dados de localização a partir de um CEP informado pelo usuário, controlada pelo modelo, e atende à demanda de consultas rápidas sem alteração de dados."</p>
+items.6.items.1.title = Detalhamento dos cuidados de segurança
+items.6.items.1.description = <p>Descreva quais práticas de segurança foram adotadas e por que são relevantes para o contexto do servidor. Justifique a escolha de ferramentas somente leitura, validação de parâmetros, uso de variáveis de ambiente para segredos, restrição de URLs e não repasse de tokens.</p><p></p><p>Exemplo: "Ferramentas somente leitura foram adotadas para evitar alterações indevidas; parâmetros são validados para prevenir entradas maliciosas; segredos ficam fora do código para evitar exposição."</p>
+items.6.items.2.title = Descrição do plano de teste
+items.6.items.2.description = <p>Explique como o servidor será testado, detalhando a execução nas eras legacy e modern e incluindo pelo menos um caso de erro. Indique ferramentas e critérios usados para validar o funcionamento e a robustez do servidor.</p><p></p><p>Exemplo: "O plano de teste prevê execução no MCP Inspector nas duas eras e simulação de erro ao enviar parâmetro inválido, garantindo cobertura completa."</p>
+items.6.items.3.title = Compatibilidade entre host e publicação
+items.6.items.3.description = <p>Garanta que o host escolhido seja compatível com a forma de publicação selecionada. Justifique a escolha considerando requisitos de rede, acessibilidade e limitações do ambiente.</p><p></p><p>Exemplo: "O servidor será publicado via Cloudflare Workers, garantindo HTTPS público na porta 443, compatível com o conector personalizado do Claude."</p>
+
+--- [7] text/text/heading paragraph
+items.7.items.0.heading = Exemplos de Fichas de Projeto
+items.7.items.0.paragraph = <p>Analise exemplos práticos de fichas de projeto para diferentes contextos profissionais. Expanda cada aba para ver como cada elemento foi preenchido e justificado.</p>
+
+--- [8] interactive/interactive/tabs
+items.8.items.0.title = Servidor de dados públicos
+items.8.items.0.description = <p><strong>Fonte de dados:</strong> Base de dados aberta de endereços.<br><strong>Ferramentas:</strong> consultar_cep (consulta CEP, somente leitura, parâmetros validados).<br><strong>Transporte:</strong> Streamable HTTP.<br><strong>Cuidados de segurança:</strong> somente leitura, validação de entrada, segredos em variáveis de ambiente, sem URLs arbitrárias, sem repasse de token.</p><p></p><p><strong>Plano de teste:</strong> MCP Inspector nas eras legacy e modern, teste de erro com CEP inválido.<br><strong>Host:</strong> Claude Desktop.<br><strong>Publicação:</strong> Cloudflare Workers (HTTPS público, porta 443).</p>
+items.8.items.1.title = Servidor interno de equipe
+items.8.items.1.description = <p><strong>Fonte de dados:</strong> Sistema interno de RH.<br><strong>Ferramentas:</strong> consultar_funcionario (consulta dados, somente leitura), atualizar_cadastro (atualiza dados, requer autenticação).<br><strong>Transporte:</strong> stdio.<br><strong>Cuidados de segurança:</strong> validação rigorosa de entrada, segredos fora do código, autenticação obrigatória.</p><p></p><p><strong>Plano de teste:</strong> Testes automatizados nas duas eras, simulação de erro de autenticação.<br><strong>Host:</strong> Claude Code.<br><strong>Publicação:</strong> Pacote npm para uso interno.</p>
+items.8.items.2.title = Servidor com autenticação
+items.8.items.2.description = <p><strong>Fonte de dados:</strong> API privada de relatórios financeiros.<br><strong>Ferramentas:</strong> gerar_relatorio (gera relatório, requer login), consultar_saldo (consulta saldo, somente leitura).<br><strong>Transporte:</strong> Streamable HTTP.<br><strong>Cuidados de segurança:</strong> OAuth 2.1, validação de entrada, segredos em variáveis de ambiente, restrição de escopo.</p><p></p><p><strong>Plano de teste:</strong> Teste de login, execução nas duas eras, caso de erro de permissão.<br><strong>Host:</strong> Claude (servidor remoto).<br><strong>Publicação:</strong> MCP Registry (apenas metadados, acesso restrito).</p>
+
+--- [9] text/text/heading paragraph
+items.9.items.0.heading = Critérios de Avaliação da Ficha de Projeto
+items.9.items.0.paragraph = <p>Antes de avançar, revise sua ficha de projeto para garantir que está completa e atende aos padrões do curso. Certifique-se de que cada ferramenta possui um nome válido, uma descrição dividida em três partes e parâmetros detalhados. Verifique se a escolha entre primitivas está devidamente justificada. Considere os cinco cuidados mínimos de segurança. O plano de teste deve abranger tanto as eras legacy quanto modern, além de prever um caso de erro. Por fim, confirme que o host e a forma de publicação são compatíveis entre si.</p>
+
+--- [10] interactive/interactive-fullscreen/process
+items.10.items.0.title = Introdução à Elaboração da Ficha de Projeto
+items.10.items.0.description = <p>Este guia apresenta um passo a passo para criar uma ficha de projeto de servidor MCP, detalhando desde a escolha da fonte de dados até a revisão final do documento.</p>
+items.10.items.1.title = Resumo e Revisão Final
+items.10.items.1.description = <p>Após concluir todas as etapas, revise sua ficha utilizando o checklist apresentado anteriormente para garantir que todos os critérios foram atendidos.</p>
+items.10.items.2.title = Escolha da Fonte de Dados
+items.10.items.2.description = <p>Selecione uma fonte de dados pública ou interna relevante para seu contexto profissional. Descreva brevemente sua escolha e o motivo da seleção.</p>
+items.10.items.3.title = Definição das Ferramentas
+items.10.items.3.description = <p>Liste até quatro ferramentas. Para cada uma, forneça:</p><ul><li>Nome válido</li><li>Descrição em três partes: o que faz, quando usar, o que devolve</li><li>Parâmetros detalhados</li><li>Anotações de segurança</li></ul>
+items.10.items.4.title = Indicação de Transporte, Host e Publicação
+items.10.items.4.description = <p>Defina:</p><ul><li>Transporte (stdio ou Streamable HTTP)</li><li>Host (Claude Desktop, Claude Code, etc.)</li><li>Forma de publicação (Cloudflare Workers, npm, MCP Registry, etc.)</li></ul><p>Justifique cada escolha feita.</p>
+items.10.items.5.title = Listagem dos Cuidados de Segurança e Plano de Teste
+items.10.items.5.description = <p>Descreva os cuidados de segurança adotados e detalhe o plano de teste, incluindo:</p><ul><li>Testes nas eras legacy e modern</li><li>Pelo menos um caso de erro</li></ul>
+
+--- [11] text/impact/b
+items.11.items.0.paragraph = <p>Para avaliar a ficha de projeto do seu servidor MCP, utilize os seguintes critérios:</p><ul><li><strong>Nomes válidos e descrições em três partes:</strong> Verifique se todos os nomes de recursos, endpoints e variáveis seguem convenções claras e possuem descrições divididas em introdução, detalhes e exemplos de uso.</li><li><strong>Primitivas justificadas:</strong> Certifique-se de que os tipos de dados utilizados (strings, números, booleanos, etc.) são apropriados e justificados para cada campo.</li><li><strong>Somente leitura:</strong> Campos que não devem ser alterados pelo usuário estão devidamente marcados como somente leitura?</li><li><strong>Validação de entrada:</strong> Há validação adequada para todos os dados recebidos, prevenindo entradas inválidas ou maliciosas?</li><li><strong>Segredos fora do código:</strong> Informações sensíveis (como senhas e chaves de API) estão armazenadas fora do código-fonte, por exemplo, em variáveis de ambiente?</li><li><strong>Nenhuma URL arbitrária:</strong> O sistema impede que URLs externas arbitrárias sejam aceitas ou utilizadas sem validação?</li><li><strong>Nenhum repasse de token:</strong> Tokens de autenticação não são repassados para sistemas externos inadvertidamente?</li><li><strong>Teste nas eras legacy e modern com um caso de erro:</strong> Existem testes cobrindo tanto ambientes legados quanto modernos, incluindo pelo menos um caso de erro?</li><li><strong>Host e publicação compatíveis:</strong> O projeto está configurado para ser hospedado e publicado em ambientes compatíveis?</li></ul><p>Para apontar o que falta, cole a ficha de projeto conforme solicitado. Assim, poderei analisar cada critério e indicar os pontos ausentes ou que precisam de melhorias.</p>
+
+--- [12] knowledgeCheck/knowledgeCheck/multiple choice
+items.12.items.0.title = Qual dos itens a seguir NÃO é um critério obrigatório para a ficha de projeto de um servidor MCP?
+items.12.items.0.answers.0.title = Todos os parâmetros descritos e validados
+items.12.items.0.answers.0.feedback = Descrever e validar todos os parâmetros é um critério obrigatório para a ficha de projeto.
+items.12.items.0.answers.1.title = Justificativa das primitivas utilizadas
+items.12.items.0.answers.1.feedback = A justificativa das primitivas utilizadas é um critério obrigatório para a ficha de projeto.
+items.12.items.0.answers.2.title = Implementação completa do código-fonte
+items.12.items.0.answers.2.feedback = A implementação completa do código-fonte não é um critério obrigatório para a ficha de projeto, pois a ficha de projeto foca no planejamento e não na execução do código.
+items.12.items.0.answers.3.title = Plano de teste abrangendo eras legacy e modern
+items.12.items.0.answers.3.feedback = Ter um plano de teste abrangente é um critério obrigatório para a ficha de projeto.
+
+--- [13] divider/continue/continue
+items.13.items.0.title = Continue
+
+--- [14] text/text/paragraph
+items.14.items.0.paragraph = <p>A construção de um servidor MCP bem-sucedido depende de decisões tomadas antes do código: o planejamento detalhado, reunido na ficha de projeto, é o ponto de partida para a trilha Hands-on. Pratique com fontes de dados públicas e ferramentas somente leitura, revisando sempre as boas práticas de segurança, teste e publicação.</p><p>Para aprofundar, siga para a trilha Hands-on deste tema, explore a documentação oficial do protocolo e utilize o plugin mcp-server-dev como referência para recursos avançados. Lembre-se: um bom servidor MCP é decidido antes de ser programado — o modelo só usa bem aquilo que está bem nomeado, bem descrito e bem protegido.</p>
+
+######## licao_08_Quiz.json  title='Quiz'
+
+--- [0] MULTIPLE_CHOICE/None/None
+items.0.answers.0.title = O host é o servidor publicado na internet, o client é o processo local do sistema, e o server é o aplicativo de inteligência artificial.
+items.0.answers.0.feedback = A opção confunde papéis da arquitetura com características de implantação e transporte. Publicação na internet ou processo local dizem respeito ao modo de execução, não à definição de host, client e server.
+items.0.answers.1.title = O host consulta dados externos, o client fornece recursos de leitura, e o server seleciona comandos conforme a necessidade do usuário.
+items.0.answers.1.feedback = A opção desloca para os papéis funções ligadas a primitivas e ações do modelo ou da aplicação. Consultar dados, fornecer recursos e selecionar comandos podem ocorrer no ecossistema MCP, mas não definem corretamente host, client e server.
+items.0.answers.2.title = O host oferece capacidades ao modelo, o client escolhe prompts do usuário, e o server mantém a conexão individual com cada aplicativo.
+items.0.answers.2.feedback = A opção parece plausível porque usa os mesmos termos do ecossistema MCP, mas troca as responsabilidades entre os papéis. O server não é a conexão individual, e o client não é quem escolhe prompts do usuário.
+items.0.answers.3.title = O host executa e gerencia conexões com servidores MCP, o client é a conexão individual com cada servidor, e o server oferece capacidades ao host.
+items.0.answers.3.feedback = Essa opção define corretamente os três papéis e preserva a relação entre eles na arquitetura MCP.
+items.0.title = Na arquitetura MCP, qual opção descreve corretamente os papéis de host, client e server em uma interação típica?
+
+--- [1] MULTIPLE_CHOICE/None/None
+items.1.answers.0.title = Escolher a ferramenta de interface antes de identificar a finalidade do servidor
+items.1.answers.0.feedback = A escolha de ferramentas faz parte do projeto, mas definir tecnologia antes de entender a finalidade do servidor compromete o alinhamento funcional e a segurança desde o início.
+items.1.answers.1.title = Publicar o servidor em produção para validar rapidamente a arquitetura definida
+items.1.answers.1.feedback = Validar arquitetura diretamente em produção pode parecer ágil, mas não representa a primeira etapa adequada. Antes da publicação, é necessário planejar requisitos, escopo e segurança para evitar falhas de implementação e exposição desnecessária de riscos.
+items.1.answers.2.title = Definir os requisitos, o escopo e os cuidados de segurança antes de iniciar a implementação
+items.1.answers.2.feedback = Essa é a melhor primeira ação porque estabelece a base funcional e de segurança do servidor MCP antes do desenvolvimento.
+items.1.answers.3.title = Conectar o servidor a serviços externos antes de documentar o escopo do projeto
+items.1.answers.3.feedback = A integração com serviços externos é uma etapa possível do processo, porém fazê-la antes de documentar o escopo aumenta o risco de decisões mal orientadas e controles de segurança insuficientes.
+items.1.title = Ao planejar e construir um servidor MCP para uso em um ambiente profissional, qual ação deve vir primeiro para garantir uma implementação segura e alinhada ao objetivo do projeto?
+
+--- [2] MULTIPLE_CHOICE/None/None
+items.2.answers.0.title = Usar o SDK oficial para documentar a ideia inicial e recorrer ao Claude Code somente após a publicação do servidor.
+items.2.answers.0.feedback = Embora planejamento e documentação sejam importantes, o foco do SDK oficial e do Claude Code está no suporte ao desenvolvimento e às etapas práticas antes da publicação, não apenas depois dela.
+items.2.answers.1.title = Usar o SDK oficial apenas na publicação final e deixar construção, testes e conexão fora do fluxo principal do servidor.
+items.2.answers.1.feedback = O SDK oficial não se restringe à publicação; ele é parte central da construção do servidor e do trabalho técnico ao longo do ciclo de vida.
+items.2.answers.2.title = Usar o SDK oficial para implementar o servidor MCP e empregar o Claude Code como apoio nas etapas de desenvolvimento, validação e preparação para publicação.
+items.2.answers.2.feedback = Essa opção relaciona corretamente o SDK oficial à implementação do servidor e o Claude Code ao suporte prático nas etapas do ciclo de vida.
+items.2.answers.3.title = Usar o Claude Code para substituir o SDK oficial e publicar o servidor MCP sem etapa formal de validação.
+items.2.answers.3.feedback = O Claude Code pode apoiar o processo, mas não substitui o papel do SDK oficial na implementação do servidor. Além disso, eliminar a validação compromete o ciclo de vida adequado do servidor.
+items.2.title = Ao estruturar o ciclo de vida de um servidor MCP, qual abordagem utiliza corretamente o SDK oficial e as ferramentas Claude Code para apoiar a construção, os testes, a conexão e a publicação do servidor?
+
+--- [3] MULTIPLE_CHOICE/None/None
+items.3.answers.0.title = consultar_cep
+items.3.answers.0.feedback = Este nome usa apenas letras ASCII e sublinhado, não contém espaços e está dentro do limite de 1 a 128 caracteres.
+items.3.answers.1.title = get cep
+items.3.answers.1.feedback = Parece plausível por descrever uma ação simples, mas contém espaço, o que viola as regras de nomeação da especificação.
+items.3.answers.2.title = consultar/cep
+items.3.answers.2.feedback = O nome é descritivo e sem espaços, mas usa barra, caractere que não faz parte do conjunto permitido para nomes de ferramentas MCP.
+items.3.answers.3.title = Buscar CEP
+items.3.answers.3.feedback = Relaciona-se ao propósito da ferramenta, porém usa letras maiúsculas e espaço, o que a torna inválida segundo as regras apresentadas.
+items.3.title = Qual nome de ferramenta está de acordo com as regras de nomeação da especificação MCP?
+
+--- [4] MULTIPLE_CHOICE/None/None
+items.4.answers.0.title = Armazenar os parâmetros aceitos em variáveis de ambiente para garantir que apenas valores seguros sejam utilizados.
+items.4.answers.0.feedback = Variáveis de ambiente são apropriadas para segredos e configurações, não para validar parâmetros de entrada recebidos em tempo de execução.
+items.4.answers.1.title = Marcar a ferramenta como somente leitura para evitar que parâmetros inválidos afetem o comportamento do servidor.
+items.4.answers.1.feedback = Configurar uma ferramenta como somente leitura reduz riscos de alteração de dados, mas não impede falhas causadas por entradas malformadas ou fora da faixa esperada.
+items.4.answers.2.title = Registrar os parâmetros recebidos em stderr antes de processá-los, usando mensagens claras para auditoria.
+items.4.answers.2.feedback = Registrar em stderr pode ser útil para observabilidade, mas não substitui a validação do formato e da faixa dos dados recebidos.
+items.4.answers.3.title = Validar o formato e a faixa de todos os parâmetros antes de processá-los, usando restrições explícitas nos campos de entrada.
+items.4.answers.3.feedback = Essa é a prática correta porque garante que apenas valores esperados e permitidos sejam aceitos pela ferramenta.
+items.4.title = Ao construir uma ferramenta de servidor MCP que recebe parâmetros do modelo, qual prática aplica corretamente a validação de toda entrada para reduzir falhas e ataques?
+
+--- [5] MULTIPLE_CHOICE/None/None
+items.5.answers.0.title = False
+items.5.answers.0.feedback = Incorreto. Em servidores MCP com transporte stdio, a stdout deve carregar apenas as mensagens do protocolo MCP. Se o servidor escrever texto comum nessa saída, a comunicação é corrompida e a conexão pode ser interrompida.
+items.5.answers.1.title = True
+items.5.answers.1.feedback = Correto. Em servidores MCP com transporte stdio, a stdout é usada exclusivamente para as mensagens do protocolo. Qualquer texto extra enviado por ela corrompe essa comunicação e pode derrubar a conexão.
+items.5.title = Em um servidor MCP com transporte stdio, escrever texto na saída padrão corrompe as mensagens do protocolo e pode interromper a conexão.
+
+--- [6] MULTIPLE_CHOICE/None/None
+items.6.answers.0.title = Criar `mcp = MCPServer("nome")`, registrar cada ferramenta com `server.registerTool(...)` e finalizar com `mcp.run(transport="stdio")`.
+items.6.answers.0.feedback = A opção começa corretamente com a criação do servidor e termina com a execução em stdio, mas mistura o padrão de Python com um método associado ao fluxo típico de TypeScript.
+items.6.answers.1.title = Criar `mcp = MCPServer("nome")`, definir cada ferramenta como função comum e finalizar com `console.error()` para iniciar o transporte.
+items.6.answers.1.feedback = A opção usa a criação correta do servidor, mas remove o decorador necessário para registrar ferramentas e introduz uma função de log como se fosse mecanismo de execução.
+items.6.answers.2.title = Criar `mcp = MCPServer("nome")`, decorar cada ferramenta com `@mcp.tool()` e finalizar com `serveStdio(createServer)`.
+items.6.answers.2.feedback = A opção acerta a criação do servidor e o uso do decorador, mas troca a etapa final por uma forma de execução associada ao SDK TypeScript.
+items.6.answers.3.title = Criar `mcp = MCPServer("nome")`, decorar cada ferramenta com `@mcp.tool()` e finalizar com `mcp.run(transport="stdio")`.
+items.6.answers.3.feedback = Essa opção reúne corretamente os três elementos essenciais da estrutura mínima de um servidor MCP em Python.
+items.6.title = Em Python, qual opção representa corretamente a estrutura mínima de um servidor MCP usando o SDK oficial?
+
+--- [7] MULTIPLE_CHOICE/None/None
+items.7.answers.0.title = Claude Desktop: editar o claude_desktop_config.json; Claude Code: usar claude mcp add; servidor remoto: adicionar conector personalizado com HTTPS público na porta 443.
+items.7.answers.0.feedback = Essa opção relaciona corretamente cada host ao procedimento indicado para conexão do servidor MCP.
+items.7.answers.1.title = Claude Desktop: usar .mcp.json com escopo project; Claude Code: adicionar conector personalizado com HTTPS público na porta 443; servidor remoto: usar claude mcp add.
+items.7.answers.1.feedback = Todos os métodos citados são relacionados ao ecossistema de conexão, mas foram atribuídos aos hosts incorretos. O escopo project em .mcp.json está ligado ao uso no Claude Code, o conector HTTPS público é para servidor remoto e claude mcp add também é usado no Claude Code, não em servidor remoto.
+items.7.answers.2.title = Claude Desktop: adicionar conector personalizado com HTTPS público na porta 443; Claude Code: usar claude mcp add; servidor remoto: editar o claude_desktop_config.json.
+items.7.answers.2.feedback = A alternativa mistura corretamente o método de Claude Code com associações incorretas para os outros hosts. O conector personalizado com HTTPS público é indicado para servidor remoto, e não para Claude Desktop; já o arquivo de configuração pertence ao Claude Desktop, não ao servidor remoto.
+items.7.answers.3.title = Claude Desktop: usar claude mcp add; Claude Code: editar o claude_desktop_config.json; servidor remoto: adicionar conector personalizado com HTTPS público na porta 443.
+items.7.answers.3.feedback = A opção parece plausível porque mantém o método correto para servidor remoto, mas troca os procedimentos de Claude Desktop e Claude Code. Claude Desktop usa arquivo de configuração, enquanto Claude Code usa o comando de linha de comando para adicionar o servidor.
+items.7.title = Você precisa escolher o caminho de conexão adequado para cada host ao configurar um servidor MCP. Qual opção associa corretamente o host ao método de conexão recomendado?
+
+--- [8] MATCHING/None/None
+items.8.answers.0.title = Annotated
+items.8.answers.1.title = Field
+items.8.answers.2.title = Formato e exemplo no parâmetro
+items.8.answers.3.title = Saída tipada com TypedDict
+items.8.title = Relacione cada elemento usado no desenho de parâmetros e saída no SDK Python ao resultado prático mais diretamente associado a ele. Considere como cada recurso ajuda a orientar o modelo de IA e a estruturar melhor o uso da ferramenta.
+
+--- [9] MATCHING/None/None
+items.9.answers.0.title = Rota A: Claude Code
+items.9.answers.1.title = Rota B: Código pronto
+items.9.title = Associe cada rota de desenvolvimento do servidor MCP ao cenário que melhor justifica sua escolha. Considere custo, pré-requisitos e o tipo de experiência de aprendizagem desejada antes de fazer as correspondências.
+
+--- [10] MULTIPLE_CHOICE/None/None
+items.10.answers.0.title = Servidor remoto, pacote npm ou PyPI, MCPB e MCP Registry.
+items.10.answers.0.feedback = Essa alternativa reúne exatamente as quatro formas principais de publicação de um servidor MCP.
+items.10.answers.1.title = Servidor remoto, Claude Desktop, MCPB e MCP Registry.
+items.10.answers.1.feedback = Claude Desktop é um host ou cliente de uso do servidor, não uma forma de publicação. A alternativa confunde ambiente de integração com método de distribuição.
+items.10.answers.2.title = Servidor remoto, pacote npm ou PyPI, Cloudflare Workers e MCP Registry.
+items.10.answers.2.feedback = Cloudflare Workers é uma opção de hospedagem para viabilizar um servidor remoto, não uma categoria principal de forma de publicação. A alternativa troca a forma por uma infraestrutura específica.
+items.10.answers.3.title = Servidor remoto, pacote npm ou PyPI, OAuth 2.1 e MCP Registry.
+items.10.answers.3.feedback = OAuth 2.1 está relacionado à autenticação de acesso, não a uma forma de publicação de servidor MCP. A alternativa mistura um conceito válido do tema com um item de categoria diferente.
+items.10.title = Qual opção lista corretamente as quatro formas principais de publicar um servidor MCP?
+
+--- [11] MULTIPLE_CHOICE/None/None
+items.11.answers.0.title = Para identificar erros apenas na aba Console durante a execução de prompts e recursos.
+items.11.answers.0.feedback = A aba Console é útil para observar falhas, mas o teste nas duas eras não existe para analisar somente esse ponto específico.
+items.11.answers.1.title = Para verificar se o servidor aparece em Connectors no Claude Desktop após a configuração.
+items.11.answers.1.feedback = A exibição do nome do servidor em Connectors ajuda a confirmar a conexão no Claude Desktop, mas não explica por que o teste deve ocorrer nas duas eras.
+items.11.answers.2.title = Para habilitar a conexão pública via HTTPS na porta 443 em qualquer host.
+items.11.answers.2.feedback = HTTPS público na porta 443 está relacionado a conexões remotas em certos hosts, não ao motivo de testar nas eras legacy e modern.
+items.11.answers.3.title = Para garantir compatibilidade com clientes antigos e novos em diferentes revisões do protocolo.
+items.11.answers.3.feedback = Essa é a razão principal para repetir os testes nas eras legacy e modern antes da publicação.
+items.11.title = Por que um servidor MCP deve ser testado tanto na era legacy quanto na era modern antes da publicação?
+
+--- [12] MULTIPLE_CHOICE/None/None
+items.12.answers.0.title = Consulta um CEP para uso em integrações de sistema com resposta eficiente.
+items.12.answers.0.feedback = A alternativa menciona o que a ferramenta faz, mas substitui o momento de uso e o retorno por informações genéricas que não cumprem a estrutura recomendada.
+items.12.answers.1.title = Consulta um CEP e retorna os dados de localização.
+items.12.answers.1.feedback = A alternativa informa o que a ferramenta faz e o que devolve, mas não indica quando deve ser usada.
+items.12.answers.2.title = Consulta um CEP, quando o usuário informa um endereço, e retorna os dados de localização.
+items.12.answers.2.feedback = A alternativa apresenta claramente o que a ferramenta faz, quando deve ser usada e o que devolve.
+items.12.answers.3.title = Quando o usuário informa um endereço, retorna os dados de localização do CEP.
+items.12.answers.3.feedback = A alternativa informa quando usar e o que devolve, mas não descreve explicitamente o que a ferramenta faz.
+items.12.title = Qual descrição de ferramenta atende corretamente à estrutura recomendada, informando o que a ferramenta faz, quando deve ser usada e o que devolve?
+
+--- [13] MULTIPLE_CHOICE/None/None
+items.13.answers.0.title = Antecipar desafios, justificar escolhas e orientar uma execução mais segura e eficiente.
+items.13.answers.0.feedback = Essa é a principal vantagem da ficha de projeto, pois ela organiza decisões do servidor antes da implementação e melhora a qualidade da execução.
+items.13.answers.1.title = Definir o código final do servidor antes de escolher a fonte de dados e os testes.
+items.13.answers.1.feedback = Planejar o servidor não significa concluir o código antes das decisões de projeto. A ficha de projeto vem antes da implementação e depende da definição da fonte de dados, dos testes e de outros elementos essenciais.
+items.13.answers.2.title = Registrar apenas o host e a publicação para acelerar a entrega do servidor.
+items.13.answers.2.feedback = Host e publicação são importantes, mas a ficha de projeto precisa consolidar várias decisões, como segurança, ferramentas, testes e fonte de dados. Limitar-se a esses itens não garante planejamento completo.
+items.13.answers.3.title = Concentrar o planejamento em ferramentas e prompts, deixando segurança e validação para depois.
+items.13.answers.3.feedback = Ferramentas e prompts fazem parte do planejamento, mas segurança e validação devem ser consideradas desde a ficha de projeto para garantir resultados seguros e consistentes.
+items.13.title = Ao planejar um servidor MCP para o seu contexto profissional, qual é a principal vantagem de consolidar as decisões em uma ficha de projeto antes da implementação?
+
+--- [14] MULTIPLE_CHOICE/None/None
+items.14.answers.0.title = Executar a abertura automática de um chamado técnico no sistema.
+items.14.answers.0.feedback = Essa opção parece plausível porque envolve suporte operacional, mas descreve uma ação executável, característica de tool, e não um dado de referência.
+items.14.answers.1.title = Permitir consultar o saldo atual de estoque de um produto.
+items.14.answers.1.feedback = Essa opção é relacionada ao uso de MCP, porém trata de uma função consultiva acionada para obter informação atual, o que caracteriza tool e não resource.
+items.14.answers.2.title = Oferecer um roteiro de instruções para redigir um relatório semanal.
+items.14.answers.2.feedback = Essa opção pode confundir por também servir de apoio ao trabalho, mas se refere a um modelo de instrução selecionado conforme a necessidade, característica de prompt.
+items.14.answers.3.title = Disponibilizar o manual interno de procedimentos para consulta do modelo.
+items.14.answers.3.feedback = Essa opção descreve um dado somente leitura oferecido como contexto, que caracteriza um resource.
+items.14.title = Ao projetar um servidor MCP para uma equipe de operações, você precisa classificar corretamente cada necessidade. Qual opção representa um caso de uso que deve ser modelado como **resource**?
+
+--- [15] MULTIPLE_CHOICE/None/None
+items.15.answers.0.title = False
+items.15.answers.0.feedback = Incorreto. O conteúdo informa que o conector personalizado do Claude só funciona com servidores disponíveis em HTTPS público na porta 443, não com endereços locais ou sem esse requisito.
+items.15.answers.1.title = True
+items.15.answers.1.feedback = Correto. O conector personalizado do Claude exige que o servidor esteja acessível por HTTPS público na porta 443.
+items.15.title = O conector personalizado do Claude requer que o servidor esteja disponível em HTTPS público na porta 443.
+
+--- [16] MULTIPLE_CHOICE/None/None
+items.16.answers.0.title = SDK Python (mcp) 2.x, Node.js 22.20.0 e Claude Desktop no Windows 10
+items.16.answers.0.feedback = O SDK Python e a plataforma do Claude Desktop estão adequados, porém a versão do Node.js está abaixo das faixas mínimas aceitas pelo MCP Inspector.
+items.16.answers.1.title = SDK Python (mcp) 2.x, Node.js 24.22.1 e Claude Desktop no Windows 10
+items.16.answers.1.feedback = Esse conjunto atende aos mínimos: o SDK está na linha 2.x, o Node.js está em uma versão aceita pelo MCP Inspector e o Claude Desktop está em uma plataforma compatível.
+items.16.answers.2.title = SDK Python (mcp) 1.x, Node.js 24.22.1 e Claude Desktop no Windows 10
+items.16.answers.2.feedback = Node.js e sistema operacional estão adequados, mas o SDK Python não atende ao requisito mínimo, que exige versão 2.x.
+items.16.answers.3.title = SDK Python (mcp) 2.x, Node.js 24.22.1 e Claude Desktop no macOS 10
+items.16.answers.3.feedback = O SDK Python e o Node.js atendem aos requisitos, mas o Claude Desktop exige macOS 11 ou superior nessa plataforma.
+items.16.title = Ao verificar se o ambiente está pronto para desenvolver um servidor MCP, qual conjunto atende aos mínimos exigidos de versão e compatibilidade?
+
+--- [17] FILL_IN_THE_BLANK/None/None
+items.17.answers.0.title = justificativa
+items.17.title = A necessidade de cada ferramenta, recurso e cuidado de segurança adotado deve ser explicada por meio de uma __________ detalhada.
+
+--- [18] FILL_IN_THE_BLANK/None/None
+items.18.answers.0.title = Streamable HTTP
+items.18.title = O transporte MCP que permite que o servidor ocupe um endereço público na internet e atenda a múltiplos usuários simultaneamente é o __________.
+
+--- [19] FILL_IN_THE_BLANK/None/None
+items.19.answers.0.title = Tools
+items.19.title = No MCP Inspector, a aba __________ permite selecionar uma ferramenta, preencher o formulário gerado e executar o teste para validar esse componente do servidor.
+
+--- [20] MULTIPLE_CHOICE/None/None
+items.20.answers.0.title = True
+items.20.answers.0.feedback = Correto. O material identifica exatamente essas quatro peças como fundamentais para o ambiente MCP: SDK Python (mcp), uv, Node.js e Claude Desktop.
+items.20.answers.1.title = False
+items.20.answers.1.feedback = Incorreto. A afirmação é verdadeira, pois o conteúdo apresenta como quatro peças fundamentais do ambiente MCP o SDK Python (mcp), o uv, o Node.js e o Claude Desktop.
+items.20.title = As quatro peças fundamentais do ambiente MCP são SDK Python (mcp), uv, Node.js e Claude Desktop.

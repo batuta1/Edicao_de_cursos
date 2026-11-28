@@ -1,0 +1,836 @@
+{
+  "numero_da_licao": 8,
+  "position_original": 7,
+  "title": "Quiz",
+  "lesson": {
+    "description": "Teste seu entendimento sobre como planejar, construir e testar servidores MCP com o SDK oficial e o MCP Inspector, além de distinguir host, client e server na arquitetura. Veja como você aplica regras práticas como nomeação de ferramentas, validação segura de parâmetros e a escolha entre transportes stdio e Streamable HTTP.",
+    "id": "n3-sjNkWsEeBhDXFZnZjhJlfzIReEXnV",
+    "items": [
+      {
+        "answers": [
+          {
+            "id": "3dede64e-a0e1-4c03-82f2-1345206930e3",
+            "title": "O host é o servidor publicado na internet, o client é o processo local do sistema, e o server é o aplicativo de inteligência artificial.",
+            "correct": false,
+            "feedback": "A opção confunde papéis da arquitetura com características de implantação e transporte. Publicação na internet ou processo local dizem respeito ao modo de execução, não à definição de host, client e server."
+          },
+          {
+            "id": "bf2b4a06-97b9-446c-aec0-0ec65a6a408e",
+            "title": "O host consulta dados externos, o client fornece recursos de leitura, e o server seleciona comandos conforme a necessidade do usuário.",
+            "correct": false,
+            "feedback": "A opção desloca para os papéis funções ligadas a primitivas e ações do modelo ou da aplicação. Consultar dados, fornecer recursos e selecionar comandos podem ocorrer no ecossistema MCP, mas não definem corretamente host, client e server."
+          },
+          {
+            "id": "460d6cf1-721d-4d58-882b-12c5af901923",
+            "title": "O host oferece capacidades ao modelo, o client escolhe prompts do usuário, e o server mantém a conexão individual com cada aplicativo.",
+            "correct": false,
+            "feedback": "A opção parece plausível porque usa os mesmos termos do ecossistema MCP, mas troca as responsabilidades entre os papéis. O server não é a conexão individual, e o client não é quem escolhe prompts do usuário."
+          },
+          {
+            "id": "a32aa741-a3bb-45bd-a07e-df332d68f56e",
+            "title": "O host executa e gerencia conexões com servidores MCP, o client é a conexão individual com cada servidor, e o server oferece capacidades ao host.",
+            "correct": true,
+            "feedback": "Essa opção define corretamente os três papéis e preserva a relação entre eles na arquitetura MCP."
+          }
+        ],
+        "correct": "a32aa741-a3bb-45bd-a07e-df332d68f56e",
+        "corrects": [
+          "a32aa741-a3bb-45bd-a07e-df332d68f56e"
+        ],
+        "id": "c1599af5-bdd8-41d6-8a8d-ae8eed89ed4a",
+        "title": "Na arquitetura MCP, qual opção descreve corretamente os papéis de host, client e server em uma interação típica?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "708edbea-3ca9-4ee5-8e81-556dd6ff3ed7"
+      },
+      {
+        "answers": [
+          {
+            "id": "591a036b-d880-49b2-85b0-08c6ed16cb61",
+            "title": "Escolher a ferramenta de interface antes de identificar a finalidade do servidor",
+            "correct": false,
+            "feedback": "A escolha de ferramentas faz parte do projeto, mas definir tecnologia antes de entender a finalidade do servidor compromete o alinhamento funcional e a segurança desde o início."
+          },
+          {
+            "id": "8c7d53ac-0e25-4d8b-ab91-3510b8a36952",
+            "title": "Publicar o servidor em produção para validar rapidamente a arquitetura definida",
+            "correct": false,
+            "feedback": "Validar arquitetura diretamente em produção pode parecer ágil, mas não representa a primeira etapa adequada. Antes da publicação, é necessário planejar requisitos, escopo e segurança para evitar falhas de implementação e exposição desnecessária de riscos."
+          },
+          {
+            "id": "ec29f0cf-e1cd-4509-9070-f112c879f9de",
+            "title": "Definir os requisitos, o escopo e os cuidados de segurança antes de iniciar a implementação",
+            "correct": true,
+            "feedback": "Essa é a melhor primeira ação porque estabelece a base funcional e de segurança do servidor MCP antes do desenvolvimento."
+          },
+          {
+            "id": "6bff11bc-8b11-4078-8acf-34665d882cc6",
+            "title": "Conectar o servidor a serviços externos antes de documentar o escopo do projeto",
+            "correct": false,
+            "feedback": "A integração com serviços externos é uma etapa possível do processo, porém fazê-la antes de documentar o escopo aumenta o risco de decisões mal orientadas e controles de segurança insuficientes."
+          }
+        ],
+        "correct": "ec29f0cf-e1cd-4509-9070-f112c879f9de",
+        "corrects": [
+          "ec29f0cf-e1cd-4509-9070-f112c879f9de"
+        ],
+        "id": "c88fd0d0-cfed-4b99-8e6c-36323863099b",
+        "title": "Ao planejar e construir um servidor MCP para uso em um ambiente profissional, qual ação deve vir primeiro para garantir uma implementação segura e alinhada ao objetivo do projeto?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "867d167b-a3d2-4596-bc58-12b73130a0fb"
+      },
+      {
+        "answers": [
+          {
+            "id": "c0677ceb-e141-4106-9894-94f529f852df",
+            "title": "Usar o SDK oficial para documentar a ideia inicial e recorrer ao Claude Code somente após a publicação do servidor.",
+            "correct": false,
+            "feedback": "Embora planejamento e documentação sejam importantes, o foco do SDK oficial e do Claude Code está no suporte ao desenvolvimento e às etapas práticas antes da publicação, não apenas depois dela."
+          },
+          {
+            "id": "33c2d62a-5a44-4d0d-8196-be267ae6736d",
+            "title": "Usar o SDK oficial apenas na publicação final e deixar construção, testes e conexão fora do fluxo principal do servidor.",
+            "correct": false,
+            "feedback": "O SDK oficial não se restringe à publicação; ele é parte central da construção do servidor e do trabalho técnico ao longo do ciclo de vida."
+          },
+          {
+            "id": "38f0e092-f3ac-4ead-b4aa-618b36fc9a9e",
+            "title": "Usar o SDK oficial para implementar o servidor MCP e empregar o Claude Code como apoio nas etapas de desenvolvimento, validação e preparação para publicação.",
+            "correct": true,
+            "feedback": "Essa opção relaciona corretamente o SDK oficial à implementação do servidor e o Claude Code ao suporte prático nas etapas do ciclo de vida."
+          },
+          {
+            "id": "db2d7cc9-ee0e-4b91-ab0f-962940da544a",
+            "title": "Usar o Claude Code para substituir o SDK oficial e publicar o servidor MCP sem etapa formal de validação.",
+            "correct": false,
+            "feedback": "O Claude Code pode apoiar o processo, mas não substitui o papel do SDK oficial na implementação do servidor. Além disso, eliminar a validação compromete o ciclo de vida adequado do servidor."
+          }
+        ],
+        "correct": "38f0e092-f3ac-4ead-b4aa-618b36fc9a9e",
+        "corrects": [
+          "38f0e092-f3ac-4ead-b4aa-618b36fc9a9e"
+        ],
+        "id": "28dec84f-314f-4275-847f-5a4604e80d40",
+        "title": "Ao estruturar o ciclo de vida de um servidor MCP, qual abordagem utiliza corretamente o SDK oficial e as ferramentas Claude Code para apoiar a construção, os testes, a conexão e a publicação do servidor?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "754588e3-c4b7-4167-b066-6a61f76ccf75"
+      },
+      {
+        "answers": [
+          {
+            "id": "f71009db-9043-43a0-a8e1-20fdb99e13be",
+            "title": "consultar_cep",
+            "correct": true,
+            "feedback": "Este nome usa apenas letras ASCII e sublinhado, não contém espaços e está dentro do limite de 1 a 128 caracteres."
+          },
+          {
+            "id": "5d89f3e7-f99d-4797-9141-344fc44bb3d4",
+            "title": "get cep",
+            "correct": false,
+            "feedback": "Parece plausível por descrever uma ação simples, mas contém espaço, o que viola as regras de nomeação da especificação."
+          },
+          {
+            "id": "5c0c963b-d99e-47e7-b88b-3ed8235c54ac",
+            "title": "consultar/cep",
+            "correct": false,
+            "feedback": "O nome é descritivo e sem espaços, mas usa barra, caractere que não faz parte do conjunto permitido para nomes de ferramentas MCP."
+          },
+          {
+            "id": "9ffdc158-a280-4491-b9b9-205b96244f6d",
+            "title": "Buscar CEP",
+            "correct": false,
+            "feedback": "É inválido por causa do espaço. Letras maiúsculas são permitidas pela especificação; o que ela não admite é espaço."
+          }
+        ],
+        "correct": "f71009db-9043-43a0-a8e1-20fdb99e13be",
+        "corrects": [
+          "f71009db-9043-43a0-a8e1-20fdb99e13be"
+        ],
+        "id": "a6adfc3f-c670-440d-b957-6b8d1298b18e",
+        "title": "Qual nome de ferramenta está de acordo com as regras de nomeação da especificação MCP?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "b696dc8d-68b3-446e-ad21-6345ab4394b9"
+      },
+      {
+        "answers": [
+          {
+            "id": "df470905-0939-4f26-b100-9940d5617713",
+            "title": "Armazenar os parâmetros aceitos em variáveis de ambiente para garantir que apenas valores seguros sejam utilizados.",
+            "correct": false,
+            "feedback": "Variáveis de ambiente são apropriadas para segredos e configurações, não para validar parâmetros de entrada recebidos em tempo de execução."
+          },
+          {
+            "id": "831b5ac9-a295-431f-8894-577f28fdd4b0",
+            "title": "Marcar a ferramenta como somente leitura para evitar que parâmetros inválidos afetem o comportamento do servidor.",
+            "correct": false,
+            "feedback": "Configurar uma ferramenta como somente leitura reduz riscos de alteração de dados, mas não impede falhas causadas por entradas malformadas ou fora da faixa esperada."
+          },
+          {
+            "id": "0d9e272d-88f9-4c86-a865-cf89a940a14e",
+            "title": "Registrar os parâmetros recebidos em stderr antes de processá-los, usando mensagens claras para auditoria.",
+            "correct": false,
+            "feedback": "Registrar em stderr pode ser útil para observabilidade, mas não substitui a validação do formato e da faixa dos dados recebidos."
+          },
+          {
+            "id": "6a463a75-18fd-4654-8c35-1cde62edef05",
+            "title": "Validar o formato e a faixa de todos os parâmetros antes de processá-los, usando restrições explícitas nos campos de entrada.",
+            "correct": true,
+            "feedback": "Essa é a prática correta porque garante que apenas valores esperados e permitidos sejam aceitos pela ferramenta."
+          }
+        ],
+        "correct": "6a463a75-18fd-4654-8c35-1cde62edef05",
+        "corrects": [
+          "6a463a75-18fd-4654-8c35-1cde62edef05"
+        ],
+        "id": "b6625c30-ef74-4b1d-8ee7-887b55c00c6d",
+        "title": "Ao construir uma ferramenta de servidor MCP que recebe parâmetros do modelo, qual prática aplica corretamente a validação de toda entrada para reduzir falhas e ataques?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "2569b4fc-7358-4772-9f02-d81e99aea5aa"
+      },
+      {
+        "answers": [
+          {
+            "id": "db0a1132-7434-4246-9def-a20db4542300",
+            "title": "False",
+            "correct": false,
+            "feedback": "Incorreto. Em servidores MCP com transporte stdio, a stdout deve carregar apenas as mensagens do protocolo MCP. Se o servidor escrever texto comum nessa saída, a comunicação é corrompida e a conexão pode ser interrompida."
+          },
+          {
+            "id": "85d01e9a-6a2c-45e1-a9fd-596a4e615853",
+            "title": "True",
+            "correct": true,
+            "feedback": "Correto. Em servidores MCP com transporte stdio, a stdout é usada exclusivamente para as mensagens do protocolo. Qualquer texto extra enviado por ela corrompe essa comunicação e pode derrubar a conexão."
+          }
+        ],
+        "correct": "85d01e9a-6a2c-45e1-a9fd-596a4e615853",
+        "corrects": [
+          "85d01e9a-6a2c-45e1-a9fd-596a4e615853"
+        ],
+        "id": "527daa57-c11c-4de2-a6b9-f22d6fb5e98b",
+        "title": "Em um servidor MCP com transporte stdio, escrever texto na saída padrão corrompe as mensagens do protocolo e pode interromper a conexão.",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "27d04d5f-9322-4220-a622-4b243aa51c91"
+      },
+      {
+        "answers": [
+          {
+            "id": "65eeca9d-ff79-4053-b988-da61f9cf535a",
+            "title": "Criar `mcp = MCPServer(\"nome\")`, registrar cada ferramenta com `server.registerTool(...)` e finalizar com `mcp.run(transport=\"stdio\")`.",
+            "correct": false,
+            "feedback": "A opção começa corretamente com a criação do servidor e termina com a execução em stdio, mas mistura o padrão de Python com um método associado ao fluxo típico de TypeScript."
+          },
+          {
+            "id": "bb14d2d6-800a-4512-9a3a-b3d9b742becc",
+            "title": "Criar `mcp = MCPServer(\"nome\")`, definir cada ferramenta como função comum e finalizar com `console.error()` para iniciar o transporte.",
+            "correct": false,
+            "feedback": "A opção usa a criação correta do servidor, mas remove o decorador necessário para registrar ferramentas e introduz uma função de log como se fosse mecanismo de execução."
+          },
+          {
+            "id": "f78e46f7-519d-4ba6-8b33-f15b6d50c6ec",
+            "title": "Criar `mcp = MCPServer(\"nome\")`, decorar cada ferramenta com `@mcp.tool()` e finalizar com `serveStdio(createServer)`.",
+            "correct": false,
+            "feedback": "A opção acerta a criação do servidor e o uso do decorador, mas troca a etapa final por uma forma de execução associada ao SDK TypeScript."
+          },
+          {
+            "id": "a57751b6-66b4-44e3-99a6-6bef4fa0cbb7",
+            "title": "Criar `mcp = MCPServer(\"nome\")`, decorar cada ferramenta com `@mcp.tool()` e finalizar com `mcp.run(transport=\"stdio\")`.",
+            "correct": true,
+            "feedback": "Essa opção reúne corretamente os três elementos essenciais da estrutura mínima de um servidor MCP em Python."
+          }
+        ],
+        "correct": "a57751b6-66b4-44e3-99a6-6bef4fa0cbb7",
+        "corrects": [
+          "a57751b6-66b4-44e3-99a6-6bef4fa0cbb7"
+        ],
+        "id": "41903385-0a80-46bd-8850-f258ff07d16c",
+        "title": "Em Python, qual opção representa corretamente a estrutura mínima de um servidor MCP usando o SDK oficial?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "6f70c88c-fd0f-4ae3-bb44-fc35e5f200b0"
+      },
+      {
+        "answers": [
+          {
+            "id": "375caa40-379a-478c-863c-08369ba66094",
+            "title": "Claude Desktop: editar o claude_desktop_config.json; Claude Code: usar claude mcp add; servidor remoto: adicionar conector personalizado com HTTPS público na porta 443.",
+            "correct": true,
+            "feedback": "Essa opção relaciona corretamente cada host ao procedimento indicado para conexão do servidor MCP."
+          },
+          {
+            "id": "67423a6f-f0c9-48fe-bf2c-1b82da579c50",
+            "title": "Claude Desktop: usar .mcp.json com escopo project; Claude Code: adicionar conector personalizado com HTTPS público na porta 443; servidor remoto: usar claude mcp add.",
+            "correct": false,
+            "feedback": "Todos os métodos citados são relacionados ao ecossistema de conexão, mas foram atribuídos aos hosts incorretos. O escopo project em .mcp.json está ligado ao uso no Claude Code, o conector HTTPS público é para servidor remoto e claude mcp add também é usado no Claude Code, não em servidor remoto."
+          },
+          {
+            "id": "f52f01c0-6750-4666-9b08-9de9ce2ceec4",
+            "title": "Claude Desktop: adicionar conector personalizado com HTTPS público na porta 443; Claude Code: usar claude mcp add; servidor remoto: editar o claude_desktop_config.json.",
+            "correct": false,
+            "feedback": "A alternativa mistura corretamente o método de Claude Code com associações incorretas para os outros hosts. O conector personalizado com HTTPS público é indicado para servidor remoto, e não para Claude Desktop; já o arquivo de configuração pertence ao Claude Desktop, não ao servidor remoto."
+          },
+          {
+            "id": "2274ae0f-b6de-4405-b570-8c22155db54c",
+            "title": "Claude Desktop: usar claude mcp add; Claude Code: editar o claude_desktop_config.json; servidor remoto: adicionar conector personalizado com HTTPS público na porta 443.",
+            "correct": false,
+            "feedback": "A opção parece plausível porque mantém o método correto para servidor remoto, mas troca os procedimentos de Claude Desktop e Claude Code. Claude Desktop usa arquivo de configuração, enquanto Claude Code usa o comando de linha de comando para adicionar o servidor."
+          }
+        ],
+        "correct": "375caa40-379a-478c-863c-08369ba66094",
+        "corrects": [
+          "375caa40-379a-478c-863c-08369ba66094"
+        ],
+        "id": "f549fe58-449d-4b3b-8b13-38ba98b0705b",
+        "title": "Você precisa escolher o caminho de conexão adequado para cada host ao configurar um servidor MCP. Qual opção associa corretamente o host ao método de conexão recomendado?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "11becdde-6843-40f7-9584-2dbb600c4c29"
+      },
+      {
+        "answers": [
+          {
+            "id": "f3ebd0a3-997d-4b2d-81cc-8ed6daa156d6",
+            "matchTitle": "Permite declarar o tipo do parâmetro junto de metadados usados para descrever e restringir a entrada.",
+            "title": "Annotated"
+          },
+          {
+            "id": "38fd04f2-da40-44b3-a673-f88f8b2f7aeb",
+            "matchTitle": "Define detalhes como descrição do parâmetro e limites de validação, como quantidade de dígitos ou faixa numérica.",
+            "title": "Field"
+          },
+          {
+            "id": "5ac2ed5e-6d56-42f1-91cf-5e95ae866995",
+            "matchTitle": "Ajuda a IA e o usuário a entender como preencher a entrada corretamente, reduzindo ambiguidades na chamada da ferramenta.",
+            "title": "Formato e exemplo no parâmetro"
+          },
+          {
+            "id": "da868ef8-ce2b-4678-8062-5e0e574a53ad",
+            "matchTitle": "Favorece respostas mais estruturadas e previsíveis, com geração de outputSchema e entrega em structuredContent.",
+            "title": "Saída tipada com TypedDict"
+          }
+        ],
+        "id": "4df511a2-dee3-4fa1-8223-73aff1e49ccf",
+        "title": "Relacione cada elemento usado no desenho de parâmetros e saída no SDK Python ao resultado prático mais diretamente associado a ele. Considere como cada recurso ajuda a orientar o modelo de IA e a estruturar melhor o uso da ferramenta.",
+        "type": "MATCHING",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "f874c8d1-6693-4463-8edb-582ca5cd95b9",
+        "feedbackCorrect": "Correto! Annotated permite combinar tipagem e metadados, Field descreve e limita o parâmetro, formato e exemplo tornam a entrada mais clara para uso correto, e uma saída tipada como TypedDict produz resultados mais estruturados e previsíveis no SDK Python.",
+        "feedbackIncorrect": "Ainda não. As associações corretas dependem do papel de cada elemento: Annotated conecta tipo e metadados, Field detalha descrição e restrições, formato e exemplo esclarecem o preenchimento do parâmetro, e a saída tipada organiza melhor o retorno da ferramenta."
+      },
+      {
+        "answers": [
+          {
+            "id": "b520870e-5821-4d43-b748-244df5a02106",
+            "matchTitle": "Indicada para quem tem plano Pro ou superior e quer que o Claude Code escreva o servidor sob a sua orientação.",
+            "title": "Rota A: Claude Code"
+          },
+          {
+            "id": "56cb346d-ac1d-4148-b3bd-3deea508e9da",
+            "matchTitle": "Indicada para quem quer seguir sem custo, lendo e executando o código pronto fornecido no curso.",
+            "title": "Rota B: Código pronto"
+          }
+        ],
+        "id": "11e60735-0d80-4c95-b7a0-dd759a35fcc8",
+        "title": "Associe cada rota de desenvolvimento do servidor MCP ao cenário que melhor justifica sua escolha. Considere custo, pré-requisitos e o tipo de experiência de aprendizagem desejada antes de fazer as correspondências.",
+        "type": "MATCHING",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "5ed0d6a5-b52f-4723-84c8-5322cdb6f164",
+        "feedbackCorrect": "Correto. A rota A usa o Claude Code, que exige plano Pro ou superior, para escrever o servidor sob a sua orientação; a rota B usa o código pronto do curso, sem custo. As duas chegam ao mesmo servidor.",
+        "feedbackIncorrect": "Ainda não. A rota A depende do Claude Code (plano Pro ou superior), que escreve o servidor sob a sua orientação; a rota B usa o código pronto do curso, sem custo."
+      },
+      {
+        "answers": [
+          {
+            "id": "c06fffea-5502-405a-a925-081f9506fbdb",
+            "title": "Servidor remoto, pacote npm ou PyPI, MCPB e MCP Registry.",
+            "correct": true,
+            "feedback": "Essa alternativa reúne exatamente as quatro formas principais de publicação de um servidor MCP."
+          },
+          {
+            "id": "a37f2a10-2281-4afa-aa5b-2e48223b1db6",
+            "title": "Servidor remoto, Claude Desktop, MCPB e MCP Registry.",
+            "correct": false,
+            "feedback": "Claude Desktop é um host ou cliente de uso do servidor, não uma forma de publicação. A alternativa confunde ambiente de integração com método de distribuição."
+          },
+          {
+            "id": "80f49353-1617-4c7c-b722-b3cb2c4b968c",
+            "title": "Servidor remoto, pacote npm ou PyPI, Cloudflare Workers e MCP Registry.",
+            "correct": false,
+            "feedback": "Cloudflare Workers é uma opção de hospedagem para viabilizar um servidor remoto, não uma categoria principal de forma de publicação. A alternativa troca a forma por uma infraestrutura específica."
+          },
+          {
+            "id": "bcad2394-e629-41f6-a699-318f31166e40",
+            "title": "Servidor remoto, pacote npm ou PyPI, OAuth 2.1 e MCP Registry.",
+            "correct": false,
+            "feedback": "OAuth 2.1 está relacionado à autenticação de acesso, não a uma forma de publicação de servidor MCP. A alternativa mistura um conceito válido do tema com um item de categoria diferente."
+          }
+        ],
+        "correct": "c06fffea-5502-405a-a925-081f9506fbdb",
+        "corrects": [
+          "c06fffea-5502-405a-a925-081f9506fbdb"
+        ],
+        "id": "3f075452-97e5-41be-b0c5-ad98e5dd82ae",
+        "title": "Qual opção lista corretamente as quatro formas principais de publicar um servidor MCP?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "e71c0547-1dfa-47da-9a90-366b34f8168f"
+      },
+      {
+        "answers": [
+          {
+            "id": "584e4d78-970a-4968-9673-78ca5170c4c3",
+            "title": "Para identificar erros apenas na aba Console durante a execução de prompts e recursos.",
+            "correct": false,
+            "feedback": "A aba Console é útil para observar falhas, mas o teste nas duas eras não existe para analisar somente esse ponto específico."
+          },
+          {
+            "id": "2f03ac83-efc6-43fb-8097-3ebb69044d2b",
+            "title": "Para verificar se o servidor aparece em Connectors no Claude Desktop após a configuração.",
+            "correct": false,
+            "feedback": "A exibição do nome do servidor em Connectors ajuda a confirmar a conexão no Claude Desktop, mas não explica por que o teste deve ocorrer nas duas eras."
+          },
+          {
+            "id": "e6eac89f-5d5e-496a-b2fc-2b4ade763ac3",
+            "title": "Para habilitar a conexão pública via HTTPS na porta 443 em qualquer host.",
+            "correct": false,
+            "feedback": "HTTPS público na porta 443 está relacionado a conexões remotas em certos hosts, não ao motivo de testar nas eras legacy e modern."
+          },
+          {
+            "id": "ef92b8f7-bbca-48ae-b831-9203b2f2e23a",
+            "title": "Para garantir compatibilidade com clientes antigos e novos em diferentes revisões do protocolo.",
+            "correct": true,
+            "feedback": "Essa é a razão principal para repetir os testes nas eras legacy e modern antes da publicação."
+          }
+        ],
+        "correct": "ef92b8f7-bbca-48ae-b831-9203b2f2e23a",
+        "corrects": [
+          "ef92b8f7-bbca-48ae-b831-9203b2f2e23a"
+        ],
+        "id": "a4b3e503-5582-4559-9e34-116d20c7d794",
+        "title": "Por que um servidor MCP deve ser testado tanto na era legacy quanto na era modern antes da publicação?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "ddbdc971-af43-4653-9fa3-37b505d747b1"
+      },
+      {
+        "answers": [
+          {
+            "id": "10921ca4-d8b3-458f-8a65-2ed4e733a653",
+            "title": "Consulta um CEP para integrações de sistema, com resposta eficiente.",
+            "correct": false,
+            "feedback": "A alternativa menciona o que a ferramenta faz, mas substitui o momento de uso e o retorno por informações genéricas que não cumprem a estrutura recomendada."
+          },
+          {
+            "id": "ce0dc497-bc75-4a04-abc1-ce04fe8f013d",
+            "title": "Consulta um CEP brasileiro e devolve rua, bairro, cidade e UF.",
+            "correct": false,
+            "feedback": "A alternativa informa o que a ferramenta faz e o que devolve, mas não indica quando deve ser usada."
+          },
+          {
+            "id": "268f91d6-b82e-4488-9ac0-44beec14a3e8",
+            "title": "Consulta um CEP brasileiro. Use quando precisar completar um endereço. Devolve rua, bairro, cidade e UF.",
+            "correct": true,
+            "feedback": "A alternativa apresenta claramente o que a ferramenta faz, quando deve ser usada e o que devolve."
+          },
+          {
+            "id": "309c3417-c139-432b-88e4-2560bb0e0fb2",
+            "title": "Use quando precisar completar um endereço. Devolve rua, bairro, cidade e UF.",
+            "correct": false,
+            "feedback": "A alternativa informa quando usar e o que devolve, mas não descreve explicitamente o que a ferramenta faz."
+          }
+        ],
+        "correct": "268f91d6-b82e-4488-9ac0-44beec14a3e8",
+        "corrects": [
+          "268f91d6-b82e-4488-9ac0-44beec14a3e8"
+        ],
+        "id": "ab982145-3b8f-4076-98dc-b473fa856bf9",
+        "title": "Qual descrição de ferramenta atende corretamente à estrutura recomendada, informando o que a ferramenta faz, quando deve ser usada e o que devolve?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "a7f38ad0-11cc-4aca-8b37-e02af95d165f"
+      },
+      {
+        "answers": [
+          {
+            "id": "70ce91f7-bc88-4e04-a01d-7cabe81ec72c",
+            "title": "Antecipar desafios, justificar escolhas e orientar uma execução mais segura e eficiente.",
+            "correct": true,
+            "feedback": "Essa é a principal vantagem da ficha de projeto, pois ela organiza decisões do servidor antes da implementação e melhora a qualidade da execução."
+          },
+          {
+            "id": "dde9009e-87c3-456c-8980-60d61bf12045",
+            "title": "Definir o código final do servidor antes de escolher a fonte de dados e os testes.",
+            "correct": false,
+            "feedback": "Planejar o servidor não significa concluir o código antes das decisões de projeto. A ficha de projeto vem antes da implementação e depende da definição da fonte de dados, dos testes e de outros elementos essenciais."
+          },
+          {
+            "id": "a07263f3-0765-4756-97d7-e951486f6bca",
+            "title": "Registrar apenas o host e a publicação para acelerar a entrega do servidor.",
+            "correct": false,
+            "feedback": "Host e publicação são importantes, mas a ficha de projeto precisa consolidar várias decisões, como segurança, ferramentas, testes e fonte de dados. Limitar-se a esses itens não garante planejamento completo."
+          },
+          {
+            "id": "cc5175d2-56e7-4654-a535-99f969f8a8e6",
+            "title": "Concentrar o planejamento em ferramentas e prompts, deixando segurança e validação para depois.",
+            "correct": false,
+            "feedback": "Ferramentas e prompts fazem parte do planejamento, mas segurança e validação devem ser consideradas desde a ficha de projeto para garantir resultados seguros e consistentes."
+          }
+        ],
+        "correct": "70ce91f7-bc88-4e04-a01d-7cabe81ec72c",
+        "corrects": [
+          "70ce91f7-bc88-4e04-a01d-7cabe81ec72c"
+        ],
+        "id": "166281c3-9b06-444d-9dbe-ec9fd6830d31",
+        "title": "Ao planejar um servidor MCP para o seu contexto profissional, qual é a principal vantagem de consolidar as decisões em uma ficha de projeto antes da implementação?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "ff37065f-356a-4bb6-8f51-08a2de0b3d4a"
+      },
+      {
+        "answers": [
+          {
+            "id": "e6f9b822-5ad1-41c0-9b0a-bd3200293855",
+            "title": "Executar a abertura automática de um chamado técnico no sistema.",
+            "correct": false,
+            "feedback": "Essa opção parece plausível porque envolve suporte operacional, mas descreve uma ação executável, característica de tool, e não um dado de referência."
+          },
+          {
+            "id": "b7058214-40ce-483d-9530-f73777f70b14",
+            "title": "Permitir consultar o saldo atual de estoque de um produto.",
+            "correct": false,
+            "feedback": "Essa opção é relacionada ao uso de MCP, porém trata de uma função consultiva acionada para obter informação atual, o que caracteriza tool e não resource."
+          },
+          {
+            "id": "69583fc9-1eb2-4d50-aec3-ceeb9607dcb1",
+            "title": "Oferecer um roteiro de instruções para redigir um relatório semanal.",
+            "correct": false,
+            "feedback": "Essa opção pode confundir por também servir de apoio ao trabalho, mas se refere a um modelo de instrução selecionado conforme a necessidade, característica de prompt."
+          },
+          {
+            "id": "5865a1da-6b28-4d3e-9f27-cbea16f27f2c",
+            "title": "Disponibilizar o manual interno de procedimentos para consulta do modelo.",
+            "correct": true,
+            "feedback": "Essa opção descreve um dado somente leitura oferecido como contexto, que caracteriza um resource."
+          }
+        ],
+        "correct": "5865a1da-6b28-4d3e-9f27-cbea16f27f2c",
+        "corrects": [
+          "5865a1da-6b28-4d3e-9f27-cbea16f27f2c"
+        ],
+        "id": "c2bced34-883c-4801-9ad0-03af66432495",
+        "title": "Ao projetar um servidor MCP para uma equipe de operações, você precisa classificar corretamente cada necessidade. Qual opção representa um caso de uso que deve ser modelado como **resource**?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "2bdffee1-cebb-4987-906c-8ffc87e4ceb4"
+      },
+      {
+        "answers": [
+          {
+            "id": "e611ccb2-b693-4c08-b1fa-cb8bece80b91",
+            "title": "False",
+            "correct": false,
+            "feedback": "Incorreto. O conteúdo informa que o conector personalizado do Claude só funciona com servidores disponíveis em HTTPS público na porta 443, não com endereços locais ou sem esse requisito."
+          },
+          {
+            "id": "33aca0e2-e46d-4981-95c0-69dbfe6145b5",
+            "title": "True",
+            "correct": true,
+            "feedback": "Correto. O conector personalizado do Claude exige que o servidor esteja acessível por HTTPS público na porta 443."
+          }
+        ],
+        "correct": "33aca0e2-e46d-4981-95c0-69dbfe6145b5",
+        "corrects": [
+          "33aca0e2-e46d-4981-95c0-69dbfe6145b5"
+        ],
+        "id": "1b7300f1-be3a-4df0-9460-83b4ecb3d400",
+        "title": "O conector personalizado do Claude requer que o servidor esteja disponível em HTTPS público na porta 443.",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "0626053c-74f3-41a8-bfae-1640e513683f"
+      },
+      {
+        "answers": [
+          {
+            "id": "636273de-dfbc-4df3-adab-a18ee00a4e14",
+            "title": "SDK Python (mcp) 2.x, Node.js 22.20.0 e Claude Desktop no Windows 10",
+            "correct": false,
+            "feedback": "O SDK Python e a plataforma do Claude Desktop estão adequados, porém a versão do Node.js está abaixo das faixas mínimas aceitas pelo MCP Inspector."
+          },
+          {
+            "id": "8880f787-46a1-4e00-9d95-f898b354c1bb",
+            "title": "SDK Python (mcp) 2.x, Node.js 24.22.1 e Claude Desktop no Windows 10",
+            "correct": true,
+            "feedback": "Esse conjunto atende aos mínimos: o SDK está na linha 2.x, o Node.js está em uma versão aceita pelo MCP Inspector e o Claude Desktop está em uma plataforma compatível."
+          },
+          {
+            "id": "b3264287-bdb9-4140-a634-415efe7f6114",
+            "title": "SDK Python (mcp) 1.x, Node.js 24.22.1 e Claude Desktop no Windows 10",
+            "correct": false,
+            "feedback": "Node.js e sistema operacional estão adequados, mas o SDK Python não atende ao requisito mínimo, que exige versão 2.x."
+          },
+          {
+            "id": "ac6d9f80-be23-4dab-ae6c-6c69f4fc61ff",
+            "title": "SDK Python (mcp) 2.x, Node.js 24.22.1 e Claude Desktop no macOS 10",
+            "correct": false,
+            "feedback": "O SDK Python e o Node.js atendem aos requisitos, mas o Claude Desktop exige macOS 11 ou superior nessa plataforma."
+          }
+        ],
+        "correct": "8880f787-46a1-4e00-9d95-f898b354c1bb",
+        "corrects": [
+          "8880f787-46a1-4e00-9d95-f898b354c1bb"
+        ],
+        "id": "fe507180-e171-4c5d-b979-7a538a3c3fa0",
+        "title": "Ao verificar se o ambiente está pronto para desenvolver um servidor MCP, qual conjunto atende aos mínimos exigidos de versão e compatibilidade?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "84f2832d-7322-4eec-9ff2-d8abcb374e84"
+      },
+      {
+        "answers": [
+          {
+            "id": "b9aaeb8b-7493-4316-860a-daa2d87a9931",
+            "title": "justificativa"
+          }
+        ],
+        "id": "ad98ae58-0b72-44b1-882f-4b23de2df7eb",
+        "title": "A necessidade de cada ferramenta, recurso e cuidado de segurança adotado deve ser explicada por meio de uma __________ detalhada.",
+        "type": "FILL_IN_THE_BLANK",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "0cdf7cac-faae-4419-a774-4f4084f67736",
+        "feedbackCorrect": "Correto! \"Justificativa\" é o termo adequado porque o material destaca que cada escolha de desenho, segurança, teste e publicação deve ser explicada de forma clara e relacionada ao contexto do servidor.",
+        "feedbackIncorrect": "Incorreto. O termo esperado é \"justificativa\", pois o conteúdo enfatiza que as ferramentas, os recursos e os cuidados de segurança precisam ter sua necessidade explicada de forma detalhada e alinhada ao contexto."
+      },
+      {
+        "answers": [
+          {
+            "id": "0d8915ae-3558-469e-91ec-8e5fd56d71bd",
+            "title": "Streamable HTTP"
+          }
+        ],
+        "id": "1b6a1b04-1400-4a57-9d32-bd0235dd0705",
+        "title": "O transporte MCP que permite que o servidor ocupe um endereço público na internet e atenda a múltiplos usuários simultaneamente é o __________.",
+        "type": "FILL_IN_THE_BLANK",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "4b0480ca-8411-41b5-aba9-f7c8a7bf57ba",
+        "feedbackCorrect": "Correto. Streamable HTTP é o transporte indicado quando o servidor MCP precisa ficar acessível pela internet e atender vários usuários ao mesmo tempo, sendo comum em aplicações em produção.",
+        "feedbackIncorrect": "Incorreto. O transporte descrito é o Streamable HTTP, pois ele permite expor o servidor em um endereço público na internet e atender múltiplos usuários simultaneamente. Já o stdio é voltado à comunicação local entre host e servidor."
+      },
+      {
+        "answers": [
+          {
+            "id": "bcf75b1b-0e8e-47f5-ab7f-16582d57813d",
+            "title": "Tools"
+          }
+        ],
+        "id": "0e67480f-d257-49cc-87b1-ee638d1808d1",
+        "title": "No MCP Inspector, a aba __________ permite selecionar uma ferramenta, preencher o formulário gerado e executar o teste para validar esse componente do servidor.",
+        "type": "FILL_IN_THE_BLANK",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "506a2e14-8be3-45a4-87ec-ea7e22bc4d0f",
+        "feedbackCorrect": "Correto. A aba Tools é usada para testar ferramentas no MCP Inspector, permitindo selecionar uma ferramenta, preencher o formulário gerado e executar o teste para validar seu funcionamento.",
+        "feedbackIncorrect": "Incorreto. A resposta esperada é Tools, pois essa é a aba do MCP Inspector usada para selecionar uma ferramenta, preencher o formulário e executar o teste de validação."
+      },
+      {
+        "answers": [
+          {
+            "id": "d4beb37d-1432-4e8c-929f-382afb7a4767",
+            "title": "True",
+            "correct": true,
+            "feedback": "Correto. O material identifica exatamente essas quatro peças como fundamentais para o ambiente MCP: SDK Python (mcp), uv, Node.js e Claude Desktop."
+          },
+          {
+            "id": "f4681b89-4e35-466e-8563-4d6fcfce32dd",
+            "title": "False",
+            "correct": false,
+            "feedback": "Incorreto. A afirmação é verdadeira, pois o conteúdo apresenta como quatro peças fundamentais do ambiente MCP o SDK Python (mcp), o uv, o Node.js e o Claude Desktop."
+          }
+        ],
+        "correct": "d4beb37d-1432-4e8c-929f-382afb7a4767",
+        "corrects": [
+          "d4beb37d-1432-4e8c-929f-382afb7a4767"
+        ],
+        "id": "809b9ce5-703a-41c9-a610-5015e3b92d5e",
+        "title": "As quatro peças fundamentais do ambiente MCP são SDK Python (mcp), uv, Node.js e Claude Desktop.",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "94edfca3-e3b7-4876-b71a-e3f6b742cc52"
+      }
+    ],
+    "settings": {
+      "passingScore": 80,
+      "retryCount": -1,
+      "revealAnswers": "all",
+      "shuffleAnswerChoices": false,
+      "randomizeQuestionOrder": false
+    },
+    "title": "Quiz",
+    "type": "quiz",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "_uyBLsLXu8_843ro1quxl8DPmZa2n5V6",
+    "createdAt": "2026-11-28T19:34:53.420Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Quiz",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": null,
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 7,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-11-28T19:34:53.420Z"
+  }
+}

@@ -1,0 +1,41 @@
+<!--titulo: Seu Node abre o MCP Inspector?-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Conferência</span>
+  <h1 id="t">Seu Node abre o MCP Inspector?</h1>
+  <p class="sub">Cole a saída de <strong>node --version</strong> e confira contra os mínimos do Inspector: 22.23.4+, 24.22.1+ ou 26.12.1+.</p>
+  <div class="linha-entrada">
+    <input type="text" id="v" aria-label="Saída de node --version" placeholder="ex.: v24.22.1" autocomplete="off" spellcheck="false">
+    <button type="button" class="btn principal" id="ok">Conferir</button>
+  </div>
+  <p class="exemplos">Ou teste um destes:</p>
+  <div class="opcoes" id="ex"></div>
+  <div class="feedback" id="fb" aria-live="polite"></div>
+</section>
+<script>
+  var MIN = { 22: [22, 23, 4], 24: [24, 22, 1], 26: [26, 12, 1] };
+  function atende(a, b) { for (var i = 0; i < 3; i++) { if (a[i] !== b[i]) return a[i] > b[i]; } return true; }
+  function conferir() {
+    var txt = document.getElementById('v').value.trim(), fb = document.getElementById('fb');
+    var m = /^v?(\d+)\.(\d+)\.(\d+)/.exec(txt);
+    if (!m) { fb.className = 'feedback aviso'; fb.textContent = 'Formato não reconhecido. A saída de node --version se parece com v24.22.1.'; return; }
+    var v = [+m[1], +m[2], +m[3]], linha = v[0], nome = 'v' + v.join('.');
+    if (MIN[linha]) {
+      var min = MIN[linha].join('.');
+      if (atende(v, MIN[linha])) { fb.className = 'feedback ok'; fb.textContent = nome + ' atende ao mínimo da linha ' + linha + ' (' + min + ' ou superior). O Inspector abre.'; }
+      else { fb.className = 'feedback erro'; fb.textContent = nome + ' fica abaixo do mínimo da linha ' + linha + ', que é ' + min + '. Instale a versão LTS atual a partir de nodejs.org e reabra o terminal.'; }
+    } else if (linha < 22) {
+      fb.className = 'feedback erro'; fb.textContent = nome + ' está abaixo de todas as linhas aceitas. Instale a versão LTS atual a partir de nodejs.org e reabra o terminal.';
+    } else if (linha > 26) {
+      fb.className = 'feedback info'; fb.textContent = nome + ' é mais nova que as linhas listadas no curso (22, 24 e 26). Confira na documentação do MCP Inspector se ela já é aceita.';
+    } else {
+      fb.className = 'feedback erro'; fb.textContent = 'A linha ' + linha + ' não está entre as aceitas pelo Inspector (22.23.4+, 24.22.1+ ou 26.12.1+). Instale a versão LTS atual e reabra o terminal.';
+    }
+  }
+  document.getElementById('ok').addEventListener('click', conferir);
+  document.getElementById('v').addEventListener('keydown', function (e) { if (e.key === 'Enter') conferir(); });
+  ['v24.16.0', 'v24.22.1', 'v22.20.0', 'v26.12.1', 'v23.11.0', 'v20.18.0'].forEach(function (x) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = x;
+    b.addEventListener('click', function () { document.getElementById('v').value = x; conferir(); });
+    document.getElementById('ex').appendChild(b);
+  });
+</script>

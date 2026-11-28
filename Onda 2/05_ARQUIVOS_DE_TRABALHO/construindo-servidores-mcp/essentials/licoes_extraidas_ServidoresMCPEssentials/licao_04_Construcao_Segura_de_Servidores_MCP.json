@@ -1,0 +1,628 @@
+{
+  "numero_da_licao": 4,
+  "position_original": 3,
+  "title": "Construção Segura de Servidores MCP",
+  "lesson": {
+    "description": "",
+    "id": "cdae6f50-3660-4c47-8857-fa998c643bf3",
+    "items": [
+      {
+        "id": "o49qv4txy020hi3ttpma6302",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "noid3cjgzf0w85je2s0vv8hx",
+            "heading": "Do desenho ao código, com segurança",
+            "paragraph": "<p>Com as ferramentas desenhadas, chega a hora do código. Um servidor MCP mínimo cabe em poucas linhas, mas dois tropeços derrubam iniciantes com frequência: um <strong>print()</strong> esquecido, que corrompe a conexão, e uma chave de API escrita no próprio arquivo. Esta lição mostra a estrutura mínima nos dois SDKs, como o Claude Code conduz a construção e os cinco cuidados que precisam estar presentes antes do primeiro uso real.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "aca31277-c68f-478f-8343-4615b182f1c8"
+      },
+      {
+        "id": "we1qveuzibfdvoavv6zj0533",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "enq8bbzpkf1vzi2xmh65ft12",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "f28f3e22-a162-4feb-841c-5b194b3c60dc"
+      },
+      {
+        "id": "a4bcv4i3guwkajs96j89w6m3",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "wgyroavmatagf5kmhsngkm99",
+            "number": "1",
+            "paragraph": "<p>Reconhecer a estrutura mínima de um servidor nos SDKs Python e TypeScript.</p>"
+          },
+          {
+            "id": "f9ic5mktq0fxdvz6gn7yl957",
+            "number": "2",
+            "paragraph": "<p>Explicar por que um servidor stdio não pode escrever na saída padrão.</p>"
+          },
+          {
+            "id": "hgxx2r768o2gjypbvdry7r61",
+            "number": "3",
+            "paragraph": "<p>Descrever como o Claude Code, com o plugin oficial, conduz a construção de um servidor.</p>"
+          },
+          {
+            "id": "feybcx81891hho71vaj2gsu2",
+            "number": "4",
+            "paragraph": "<p>Aplicar os cinco cuidados mínimos de segurança.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "580f6dca-c5ad-4d8e-8734-604957a1ea7e"
+      },
+      {
+        "id": "yv5z3f24u3h3y41hjgh8qwfl",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "wzdvya9yftab9dozkcwz5skt",
+            "heading": "A estrutura mínima",
+            "paragraph": "<p>Vire cada cartão para ver o esqueleto de um servidor em cada SDK:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "e309819d-1efc-47a0-b325-32c52ce64677"
+      },
+      {
+        "id": "wze8wypbvk4i11f3h95dt7ky",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "nv9scmv9np2n051etw97mg97",
+            "back": {
+              "type": "description",
+              "description": "<p>O servidor nasce de <strong>mcp = MCPServer(\"nome\")</strong>; cada ferramenta é uma função decorada com <strong>@mcp.tool()</strong>; a execução termina em <strong>mcp.run(transport=\"stdio\")</strong>.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Estrutura mínima em Python</p>"
+            }
+          },
+          {
+            "id": "nv03dxh8fbih6zop6znapwp3",
+            "back": {
+              "type": "description",
+              "description": "<p>Na versão 2 do SDK, cria-se <strong>new McpServer(&#123;...&#125;)</strong> dentro de uma função <strong>createServer()</strong>, registra-se cada ferramenta com <strong>server.registerTool(...)</strong> e serve-se com <strong>serveStdio(createServer)</strong>.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Estrutura mínima em TypeScript</p>"
+            }
+          },
+          {
+            "id": "yp0id43vox1sy0xkvxeqg67j",
+            "back": {
+              "type": "description",
+              "description": "<p>No TypeScript, <strong>createServer()</strong> precisa devolver uma instância nova a cada chamada, porque o SDK atende clientes das duas eras do protocolo.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Por que uma instância nova a cada chamada</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "b848b346-cfcd-40c6-aa43-1cb65a6c4b77"
+      },
+      {
+        "id": "db1m9nm7t4cc3tja1pczbcq6",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "xnz5ewnpswxuhl33xx18cfts",
+            "heading": "O stdout, o plugin oficial e as duas eras",
+            "paragraph": "<p>Abra cada item para ver as três regras práticas desta etapa:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "8b38e85b-4a65-4dd9-a0d9-b304a0bdd1f8"
+      },
+      {
+        "id": "fb153e90-7bc9-4b2c-811d-9be897be5d19",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "8977b93a-8c13-481a-a936-d55fc01e2fbc",
+            "title": "A saída padrão é do protocolo",
+            "description": "<p>Num servidor stdio, a saída padrão (stdout) transporta exclusivamente as mensagens do protocolo. Qualquer texto impresso nela, com <strong>print()</strong> em Python ou <strong>console.log()</strong> em TypeScript, corrompe essas mensagens e interrompe a conexão.</p><p></p><p>Registros de acompanhamento vão para a saída de erros (stderr): módulo <strong>logging</strong> em Python, <strong>console.error()</strong> em TypeScript. É ali que a aba Console do Inspector e os logs do Claude Desktop vão mostrá-los.</p>"
+          },
+          {
+            "id": "f3a8ce10-4025-4645-afb7-f9885eb37c63",
+            "title": "Claude Code e plugin mcp-server-dev",
+            "description": "<p>Instale com <strong>/plugin marketplace add anthropics/claude-plugins-official</strong> e <strong>/plugin install mcp-server-dev</strong>. A skill <strong>build-mcp-server</strong>, incluída no plugin, começa por perguntas: a que o servidor se conecta, quem vai usá-lo, quantas ações terá, se haverá interação com o usuário e qual autenticação o serviço exige. Só então propõe o modelo de implantação e o código.</p><p></p><p>Exija do agente o SDK 2.x (classe MCPServer, não FastMCP): grande parte do código público, de onde o agente aprendeu, ainda segue a geração anterior.</p>"
+          },
+          {
+            "id": "46feb20e-a907-436f-a955-5d2c4c60e3c7",
+            "title": "Uma instância por chamada",
+            "description": "<p>No TypeScript v2, o SDK atende clientes das duas eras do protocolo, antes e depois da revisão 2026-07-28. Por isso <strong>createServer()</strong> precisa devolver uma instância nova a cada chamada, em vez de reaproveitar um servidor global.</p><p></p><p>As duas eras voltam no Módulo 4, quando o servidor for testado em cada uma delas no Inspector.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "2178b4cc-a70e-4b5e-8a1d-c5e25186e273"
+      },
+      {
+        "id": "2dbc25f1-7840-4a7d-892d-f196b6b3cd94",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "80be26e9-32a5-4d56-bb11-88897c657cf3",
+            "paragraph": "<p>⚠️ <strong>Cuidado:</strong> nunca use <code>print()</code> ou <code>console.log()</code> num servidor stdio. Isso corrompe as mensagens do protocolo e derruba a conexão; logs vão para o stderr.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "1a924182-eab3-4971-85b1-953d8fc73804"
+      },
+      {
+        "id": "vyvfvqqqrq6igfbo1op56cmo",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ng7awpptpasox72ugzfowvfp",
+            "heading": "Os cinco cuidados mínimos de segurança",
+            "paragraph": "<p>Antes do primeiro uso real, estes cinco cuidados devem estar presentes. Ameaças mais amplas, como o envenenamento de ferramentas e os riscos da cadeia de suprimentos, ficam para o curso Segurança em MCP. Abra cada aba:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "66b5ba88-103b-4888-a6c1-431ea9ecd509"
+      },
+      {
+        "id": "06bcb13a-f74b-446c-be90-ed4a912ea667",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "8593e284-cb63-4074-aa84-9ac8b6a7be67",
+            "title": "Somente leitura primeiro",
+            "description": "<p>Comece com ferramentas somente leitura, marcadas com <strong>readOnlyHint</strong>. Assim, se o modelo escolher a ferramenta errada, nenhum dado é alterado.</p><p></p><p>Escrita (criar, alterar, apagar) fica para depois, com aprovação explícita e depois do curso Segurança em MCP.</p>"
+          },
+          {
+            "id": "a987cc31-efb0-40a8-824b-e9d186960d4f",
+            "title": "Validar toda entrada",
+            "description": "<p>Valide formato e faixa de cada parâmetro: o modelo pode enviar valores inesperados, como um CEP de 4 dígitos ou o ano 26.</p><p></p><p>No SDK Python, <strong>Annotated</strong> e <strong>Field</strong> (com pattern, ge e le) fazem essa validação antes de a sua função rodar.</p>"
+          },
+          {
+            "id": "66b08fd7-e552-4f0c-9ada-7a764d97b438",
+            "title": "Segredos fora do código",
+            "description": "<p>Mantenha chaves em variável de ambiente, nunca no código: o código costuma ir para repositórios.</p><p></p><p>Uma linha como <strong>API_KEY = \"abc123\"</strong> no início do arquivo é o defeito clássico.</p>"
+          },
+          {
+            "id": "276526d8-932a-474d-b555-b93ed6f432e7",
+            "title": "Nenhuma URL arbitrária",
+            "description": "<p>Não busque endereço arbitrário fornecido pelo modelo. Isso evita SSRF, isto é, o uso do servidor para alcançar a rede interna da empresa.</p><p></p><p>Monte a URL no próprio código, a partir de um endereço fixo (como o da BrasilAPI), e receba do modelo só o dado validado, como o CEP.</p>"
+          },
+          {
+            "id": "c132fd1c-7ddf-4f7d-819f-e0a52ac123e5",
+            "title": "Nenhum repasse de token",
+            "description": "<p>Não repasse a outro serviço o token recebido do cliente. O \"token passthrough\" é vedado pelo guia oficial de segurança do MCP.</p><p></p><p>Se o servidor precisa acessar outro serviço, ele usa a própria credencial, guardada em variável de ambiente.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "5b9606cd-df49-4b30-a5c7-296d8dc8d48d"
+      },
+      {
+        "id": "ynjpyw7cy0z7vbfuqos75q82",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "b2yap3jz7zypraikpq990hzy",
+            "heading": "Quatro defeitos clássicos",
+            "paragraph": "<p>Depois de classificar os trechos acima, vire cada cartão para rever por que cada um é um problema:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "8936f1fa-333a-4f7d-a23a-9f6812a21b3e"
+      },
+      {
+        "id": "fw6na0yav2hzi5ifpnplcn1h",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "hfmncoj0rp5mebu10rrif202",
+            "back": {
+              "type": "description",
+              "description": "<p>Corrompe as mensagens do stdout e derruba a conexão. Use logging.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>print() num servidor stdio</p>"
+            }
+          },
+          {
+            "id": "ybwvp310oxjxcptdcd2ln7yj",
+            "back": {
+              "type": "description",
+              "description": "<p>Segredo no código: vai junto para o repositório. Use variável de ambiente.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>API_KEY = \"abc123\" no início do arquivo</p>"
+            }
+          },
+          {
+            "id": "v08crr00470jhoq4lszfta3z",
+            "back": {
+              "type": "description",
+              "description": "<p>Risco de SSRF: o modelo pode apontar o servidor para a rede interna.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Ferramenta baixar(url) que busca qualquer endereço recebido</p>"
+            }
+          },
+          {
+            "id": "gjsb9hsik8dvm1c42mvwjfls",
+            "back": {
+              "type": "description",
+              "description": "<p>Descrição vaga, que prejudica a escolha pelo modelo.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Descrição de ferramenta: \"faz coisas\"</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "382126c4-54a1-4aa8-ad73-5f37a6a90842"
+      },
+      {
+        "id": "5ba351df-0c3d-49dd-9f02-76bb75d4d1f4",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "7e17e3fd-a0f7-40af-b622-229db512572d",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Ao revisar um servidor, você encontra a ferramenta baixar(url), que busca qualquer endereço recebido do modelo. Qual cuidado mínimo ela viola?",
+            "answers": [
+              {
+                "id": "5d6cd69a-e52a-4617-9d10-ec2c8a8e37c5",
+                "title": "Não escrever na saída padrão",
+                "correct": false,
+                "feedback": "Não. A regra do stdout trata de print() num servidor stdio; baixar(url) não imprime nada."
+              },
+              {
+                "id": "843d68d3-ea39-403a-b460-f4f91c6c83f0",
+                "title": "Não buscar endereço arbitrário fornecido pelo modelo",
+                "correct": true,
+                "feedback": "Correto. Aceitar qualquer URL abre risco de SSRF: o servidor pode ser usado para alcançar a rede interna. Fixe o endereço no código e receba só o dado validado."
+              },
+              {
+                "id": "1a5e3e05-0c49-44a5-ac87-04b5a2acbef8",
+                "title": "Validar formato e faixa dos parâmetros",
+                "correct": false,
+                "feedback": "Não. Validar ajuda, mas o defeito tem nome próprio: buscar endereço arbitrário abre risco de SSRF, e a correção é fixar o endereço no código."
+              },
+              {
+                "id": "f11e8def-7c9e-477f-bd65-04fcb86860a1",
+                "title": "Manter segredos em variável de ambiente",
+                "correct": false,
+                "feedback": "Não. Guardar segredos em variável de ambiente é a prática certa e nada tem a ver com a URL recebida."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "af2f11a2-3ed9-47e3-8f24-0125540a92f0"
+      },
+      {
+        "id": "714a47c4-c007-4d2a-95e7-c4a521b4af7d",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "ffdfa93e-ffa6-4d54-a293-a5f6f2924e7e",
+            "type": "intro",
+            "title": "Revisão antes do primeiro uso",
+            "isHidden": false,
+            "description": "<p>Use estes passos para revisar qualquer servidor, seu ou gerado pelo Claude Code, antes do primeiro uso real.</p>"
+          },
+          {
+            "id": "62978302-2dc5-4b9a-bee9-b69b6fc9a674",
+            "type": "summary",
+            "title": "Resultado esperado",
+            "isHidden": false,
+            "description": "<p>Nenhum print() ou console.log(), nenhum segredo no código, entradas validadas, nenhuma URL arbitrária, nenhum repasse de token e descrições em três partes. Só então o servidor segue para o Inspector.</p>"
+          },
+          {
+            "id": "e371d0b7-fcdc-4cfc-ad9c-41edd46feaef",
+            "type": "step",
+            "title": "Procure saídas no stdout",
+            "isHidden": false,
+            "description": "<p>Procure <strong>print(</strong> e <strong>console.log(</strong>. Num servidor stdio, troque por logging ou console.error().</p>"
+          },
+          {
+            "id": "051e99f2-f657-4355-a1b8-650b4dcf5d0b",
+            "type": "step",
+            "title": "Procure segredos",
+            "isHidden": false,
+            "description": "<p>Procure chaves e tokens escritos no código e leve-os para variáveis de ambiente.</p>"
+          },
+          {
+            "id": "1cdaed0a-2f44-468c-beb4-87eee742ed18",
+            "type": "step",
+            "title": "Confira a validação",
+            "isHidden": false,
+            "description": "<p>Cada parâmetro tem formato e faixa no esquema (Annotated e Field, com pattern, ge ou le)?</p>"
+          },
+          {
+            "id": "dffc89e2-c5a9-49f8-9fe6-6fe96e8e0914",
+            "type": "step",
+            "title": "Confira endereços e tokens",
+            "isHidden": false,
+            "description": "<p>Alguma ferramenta recebe URL do modelo? Fixe o endereço no código e receba só o dado. E nenhum token recebido do cliente pode ser repassado a outro serviço.</p>"
+          },
+          {
+            "id": "9ad9b6b7-2697-40a2-acab-9a0558634bcf",
+            "type": "step",
+            "title": "Releia nomes, descrições e anotações",
+            "isHidden": false,
+            "description": "<p>Nome válido, descrição em três partes, parâmetros com formato e exemplo, readOnlyHint nas ferramentas de consulta.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "d6c7b7ce-15ec-42bf-a578-adec87b63a96"
+      },
+      {
+        "id": "1564ee83-e178-42bd-91b8-536f18c231bf",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "736d331b-1812-4fcb-b7c3-b1674fb0feb4",
+            "paragraph": "<p><strong>Mão na massa (rota A):</strong> no Claude Code, com o plugin mcp-server-dev instalado, envie este pedido, preenchendo os colchetes:</p><p>\"\"\"<br>/mcp-server-dev:build-mcp-server<br>Quero um servidor MCP em Python com o SDK oficial mcp 2.x (classe MCPServer, não FastMCP), transporte stdio, sobre [descrever a fonte de dados pública]. Ferramentas somente leitura, com parâmetros descritos por Annotated e Field, saída tipada com TypedDict, erros com ToolError e nenhum print(). Antes de escrever código, apresente o plano das ferramentas.<br>\"\"\"</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "5955599c-70b7-4ee7-bf08-85bc1ca5dd2e"
+      },
+      {
+        "id": "96e7a0b4-01f0-4f97-b29a-d0b8ccdb9afa",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "52b5786c-094f-4ffa-bdb8-fec56fe2167d",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "57f5104a-5c24-44b4-a36a-3292337b8c64"
+      },
+      {
+        "id": "ocxnivls2l3hizu2flowqzql",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "kzynzu7fxu42cboa5d0qn7ue",
+            "paragraph": "<p>Estrutura mínima e cuidados de segurança no lugar. Na próxima lição, o servidor passa pela prova: teste no MCP Inspector, nas duas eras do protocolo, e conexão ao Claude Desktop e ao Claude Code.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "5ad82fd3-2d66-460c-8111-cee254442724"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Construção Segura de Servidores MCP",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "_uyBLsLXu8_843ro1quxl8DPmZa2n5V6",
+    "createdAt": "2026-11-28T19:32:17.996Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 3,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-11-28T19:33:28.951Z"
+  }
+}

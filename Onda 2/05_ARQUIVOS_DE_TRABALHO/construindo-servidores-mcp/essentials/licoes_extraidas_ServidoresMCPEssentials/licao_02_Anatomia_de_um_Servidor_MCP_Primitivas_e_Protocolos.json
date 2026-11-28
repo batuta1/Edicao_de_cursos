@@ -1,0 +1,608 @@
+{
+  "numero_da_licao": 2,
+  "position_original": 1,
+  "title": "Anatomia de um Servidor MCP: Primitivas e Protocolos",
+  "lesson": {
+    "description": "",
+    "id": "77def79c-9776-43ce-87a0-6f8fd2de09e0",
+    "items": [
+      {
+        "id": "h3il64zo0n8mtgc4t3132d6c",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "mxwnxfpy8hl6jcidnreju3qa",
+            "heading": "Anatomia de um servidor MCP",
+            "paragraph": "<p>No MCP - Essentials, você viu o protocolo do lado de quem usa conectores. Aqui você passa para o lado de quem constrói o servidor. Antes de escrever uma linha, é preciso saber o que um servidor pode oferecer (e quem decide usar cada coisa), por qual canal ele conversa com o host e como reconhecer código escrito para uma geração dos SDKs que já ficou para trás.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "64eb2454-ad5a-46dd-97ec-006806307789"
+      },
+      {
+        "id": "z9we9sytaqhsuati8ldczawi",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "tyhnimcpeppuonff5fimkj96",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "c7ff8324-c54f-418c-aa08-96716574d7c0"
+      },
+      {
+        "id": "o52duvsqxzv5vqmin7xf3kl2",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "k9y7spixz523x1omekohixwd",
+            "number": "1",
+            "paragraph": "<p>Distinguir host, client e server.</p>"
+          },
+          {
+            "id": "nu5gb4dabve4ody44xtkx33s",
+            "number": "2",
+            "paragraph": "<p>Classificar uma necessidade como tool, resource ou prompt, indicando quem controla cada uma.</p>"
+          },
+          {
+            "id": "gfj3u4a9c4glfdemu1drj0qi",
+            "number": "3",
+            "paragraph": "<p>Diferenciar os transportes stdio e Streamable HTTP.</p>"
+          },
+          {
+            "id": "dtkhbrnfueb7f9yylrth54xv",
+            "number": "4",
+            "paragraph": "<p>Reconhecer código escrito para a geração anterior dos SDKs.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "91629d7a-77ea-47ee-b4e1-854630f3a93f"
+      },
+      {
+        "id": "n8rdv98qelpghxgsv8o6yknd",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "tl268k945d1dwbki4raqwfu6",
+            "heading": "Host, client e server",
+            "paragraph": "<p>Vire cada cartão para retomar os três papéis. Este curso trata do terceiro, o lado que se constrói:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "7de3410b-9644-45a7-b59e-0bda3c16b54a"
+      },
+      {
+        "id": "kx23divd9bujpnw04wpp494t",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "zvvjb7glsvmdrxwupry5xrj2",
+            "back": {
+              "type": "description",
+              "description": "<p>O aplicativo de inteligência artificial que a pessoa usa: Claude Desktop, Claude Code, ChatGPT. Ele mantém uma conexão com cada servidor.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Host</strong>"
+            }
+          },
+          {
+            "id": "i949nplnmzeibvh68jyfiq1f",
+            "back": {
+              "type": "description",
+              "description": "<p>A conexão que o host mantém com cada servidor. Um host ligado a três servidores tem três clients.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Client</strong>"
+            }
+          },
+          {
+            "id": "i21mslq6fe2g23fzbyvjag2l",
+            "back": {
+              "type": "description",
+              "description": "<p>O programa que oferece capacidades: ferramentas, recursos e prompts. É o que você vai construir neste curso.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Server</strong>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "2cab6f29-89be-4b6e-9ffa-137257dbcfd7"
+      },
+      {
+        "id": "cjne8jdac048oe4w3riutrcf",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "q7dswiouchrazc5b25x3vwbu",
+            "heading": "As três primitivas e quem controla cada uma",
+            "paragraph": "<p>Um servidor oferece três primitivas, e a pergunta que decide entre elas é: quem escolhe usar? O que o modelo deve decidir sozinho é ferramenta; o que o usuário escolhe é prompt. Abra cada item:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "9f3ae369-f25f-40d1-a5d3-e7f6f3a20a7e"
+      },
+      {
+        "id": "8c990244-657f-4cdd-8283-74bce52dbcaf",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "2ff596db-2410-4bb1-9d82-df1093245231",
+            "title": "Tool (ferramenta)",
+            "description": "<p>Função que o modelo decide chamar no meio da conversa, como consultar um CEP.</p><p></p><p><strong>Quem controla:</strong> o modelo.</p>"
+          },
+          {
+            "id": "939d95e3-e4a6-48a0-8205-10f6db3683e3",
+            "title": "Resource (recurso)",
+            "description": "<p>Dado somente leitura oferecido como contexto, como o manual da equipe. Não executa nada: só é lido.</p><p></p><p><strong>Quem controla:</strong> a aplicação, que decide o que anexar à conversa.</p>"
+          },
+          {
+            "id": "b3cb548d-a16b-41c3-ab36-80622ff81853",
+            "title": "Prompt",
+            "description": "<p>Modelo de instrução pronto, escolhido pelo usuário num menu, como um roteiro para planejar um prazo.</p><p></p><p><strong>Quem controla:</strong> o usuário.</p>"
+          },
+          {
+            "id": "3802fd43-c0cf-4b65-8f78-b7895534f4b5",
+            "title": "Tabela de referência",
+            "description": "<table><thead><tr><th>Primitiva</th><th>O que é</th><th>Quem controla</th><th>Exemplo</th></tr></thead><tbody><tr><td>Tool (ferramenta)</td><td>Função que o modelo decide chamar</td><td>Modelo</td><td>consultar um CEP</td></tr><tr><td>Resource (recurso)</td><td>Dado somente leitura oferecido como contexto</td><td>Aplicação</td><td>manual da equipe</td></tr><tr><td>Prompt</td><td>Modelo de instrução escolhido pelo usuário</td><td>Usuário</td><td>planejar um prazo</td></tr></tbody></table>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "3e264b31-fd74-43b9-a177-13e8bda906e5"
+      },
+      {
+        "id": "iw1zr387gu95s9tfdvopj72z",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "yhldq76q3vskeytkt9i6ylqf",
+            "heading": "Os dois transportes: stdio e Streamable HTTP",
+            "paragraph": "<p>O transporte é o canal entre client e server. Compare os dois nas abas:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "98d506d0-e235-4904-9742-6c99a63ac884"
+      },
+      {
+        "id": "f980f5c5-1f51-4778-afa9-3aed1fd01a82",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "cf763a41-faba-4bec-b92c-c8393662ed68",
+            "title": "stdio",
+            "description": "<p>O host inicia o servidor como processo local e troca mensagens pela entrada e pela saída padrão, como uma linha telefônica direta entre duas salas do mesmo prédio.</p><p></p><p>É o transporte do servidor que roda no seu computador e só atende você. É o que o curso usa para construir e testar.</p>"
+          },
+          {
+            "id": "1f1181f4-3c49-491b-9bf1-a368ffcacd32",
+            "title": "Streamable HTTP",
+            "description": "<p>O servidor ocupa um endereço da internet, normalmente terminado em <strong>/mcp</strong>, e atende a vários usuários.</p><p></p><p>É o transporte do servidor publicado, tema do Módulo 5. O antigo HTTP+SSE está em descontinuação desde 2025: se um tutorial o usar, procure outro.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "535f242e-2380-448f-9d95-2b965bc932d5"
+      },
+      {
+        "id": "xc52ioe0ktv09c2194meahbr",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "kd72hgjiglswlarvrma56he7",
+            "paragraph": "<p>A revisão vigente do protocolo, <strong>2026-07-28</strong>, tornou-o sem estado: deixou de existir o aperto de mão inicial (<strong>initialize</strong>) e a sessão, e cada pedido passou a declarar a sua versão. Os SDKs mudaram de geração na mesma época. Como clientes antigos e novos convivem, o Módulo 4 vai testar o servidor nas duas \"eras\" do protocolo.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "1dd536b9-2ac4-4438-9208-ce6cd297a553"
+      },
+      {
+        "id": "z587w6tw1wdn1hfzhjq773qa",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "d1b1tyg0drxafas22oiin9nw",
+            "heading": "Código da geração anterior × código atual",
+            "paragraph": "<p>Grande parte do código público ainda segue a geração anterior dos SDKs e não roda no SDK 2.x. Vire os cartões para guardar os dois sinais:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "7a4d86e6-a7c2-4278-94b1-7fbc5645f82a"
+      },
+      {
+        "id": "hykgczi9hcc14dgrkcg5plxh",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "vossxii19w6ejp8khkbqjt1b",
+            "back": {
+              "type": "description",
+              "description": "<p><strong>from mcp.server.fastmcp import FastMCP</strong> (Python) ou <strong>@modelcontextprotocol/sdk</strong> (TypeScript v1). Não roda no SDK 2.x: descarte o tutorial.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Código da geração anterior</p>"
+            }
+          },
+          {
+            "id": "o91dh3rs37aoml1jkiamhcyj",
+            "back": {
+              "type": "description",
+              "description": "<p><strong>from mcp.server import MCPServer</strong> (Python) ou <strong>@modelcontextprotocol/server</strong> (TypeScript v2). É o que este curso usa.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Código atual</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "cb92177c-ae50-4947-aa16-2cc1f584c060"
+      },
+      {
+        "id": "y79yqb3ez16c13172fdkjltz",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "xo06lgnf80pdteldzlvo8ika",
+            "heading": "Classificação de necessidades (6 min)",
+            "paragraph": "<p>Arraste cada necessidade para a primitiva certa: <strong>tool</strong>, <strong>resource</strong> ou <strong>prompt</strong>. Em cada caso, pergunte-se quem decide usar: o modelo, a aplicação ou o usuário.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "e6850461-caaa-48b5-b780-3358f72a3b89"
+      },
+      {
+        "id": "dff357e0-8798-4504-a2bf-4143c9eada8f",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "0277d2ee-225e-4f05-886e-069c2b579af9",
+            "title": "Consultar o saldo de estoque de um produto.",
+            "pileId": "0c005078-d3d8-49ae-9675-b25bfda7f7d6"
+          },
+          {
+            "id": "9ec57cda-4fd9-404d-9f86-34c5233eb612",
+            "title": "Política de reembolso da empresa.",
+            "pileId": "8c0ba631-83d1-4188-84c1-b118c8a719c5"
+          },
+          {
+            "id": "3031d76a-4e91-44ed-a8a4-5b8d2ee398eb",
+            "title": "Roteiro \"resumir reunião\".",
+            "pileId": "23ebeda4-20ba-4a2e-894e-dec1843701e8"
+          },
+          {
+            "id": "6cb1da74-2d3e-49cf-b8a8-b035f1f40359",
+            "title": "Abrir um chamado de suporte.",
+            "pileId": "0c005078-d3d8-49ae-9675-b25bfda7f7d6"
+          },
+          {
+            "id": "fa212e9f-0922-44cb-a338-04eae4185966",
+            "title": "Dicionário de dados de um sistema.",
+            "pileId": "8c0ba631-83d1-4188-84c1-b118c8a719c5"
+          },
+          {
+            "id": "407d86b7-9681-4fdf-a6ac-70a2e2da133a",
+            "title": "Modelo de relatório semanal.",
+            "pileId": "23ebeda4-20ba-4a2e-894e-dec1843701e8"
+          }
+        ],
+        "piles": [
+          {
+            "id": "0c005078-d3d8-49ae-9675-b25bfda7f7d6",
+            "title": "tool"
+          },
+          {
+            "id": "8c0ba631-83d1-4188-84c1-b118c8a719c5",
+            "title": "resource"
+          },
+          {
+            "id": "23ebeda4-20ba-4a2e-894e-dec1843701e8",
+            "title": "prompt"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "sorting",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "98d94857-f200-4a0e-a79a-e332457b4590"
+      },
+      {
+        "id": "c2a74ca9-c939-4f9d-acab-bf5f7561cf50",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "7684583d-60bc-4b7e-bd5f-2f92fdc00ca5",
+            "paragraph": "<p><strong>Mão na massa:</strong> aplique as primitivas ao seu trabalho. Cole este prompt no Claude, preenchendo os colchetes:</p><p>\"\"\"<br>Trabalho com [descrever o sistema ou a área]. Liste cinco capacidades que um servidor MCP poderia oferecer ao Claude sobre esse contexto e classifique cada uma como tool, resource ou prompt, explicando quem controla cada uma (modelo, aplicação ou usuário).<br>\"\"\"</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "af97325e-79e7-4be3-a7a9-c2f001d41448"
+      },
+      {
+        "id": "7fff75fc-74cc-4098-a6b9-edec1f532ffa",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "5f53f3a3-f437-4525-8ead-0583509970ce",
+            "type": "MULTIPLE_CHOICE",
+            "title": "O servidor de consulta de CEP, hoje usado só no computador de um analista, vai passar a atender toda a equipe de atendimento pela internet. Qual transporte ele precisa usar?",
+            "answers": [
+              {
+                "id": "326b2ddf-97b7-449d-8d10-822377633900",
+                "title": "stdio",
+                "correct": false,
+                "feedback": ""
+              },
+              {
+                "id": "46fb2db4-762a-4ee4-bfc8-e3cde8f69ddd",
+                "title": "Streamable HTTP",
+                "correct": true,
+                "feedback": ""
+              },
+              {
+                "id": "118c1a8b-cf08-45b4-8cf4-c6c490b87316",
+                "title": "HTTP+SSE",
+                "correct": false,
+                "feedback": ""
+              },
+              {
+                "id": "32c2e3a5-2bd3-4e49-82e0-15e0dcaad2b2",
+                "title": "localhost",
+                "correct": false,
+                "feedback": ""
+              }
+            ],
+            "feedbackType": "CORRECT_INCORRECT",
+            "feedbackCorrect": "Correto. O Streamable HTTP coloca o servidor num endereço da internet, normalmente terminado em /mcp, e atende a vários usuários. O stdio só serve a quem inicia o processo no próprio computador.",
+            "feedbackIncorrect": "Não. O stdio só atende quem inicia o servidor no próprio computador, o HTTP+SSE está em descontinuação desde 2025 e localhost não é transporte, é um endereço local. O caminho é o Streamable HTTP."
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "75ceeda5-f5ff-4cf0-bcce-0b42725fa370"
+      },
+      {
+        "id": "cf47162d-a7ff-4d7f-9304-2d367227a652",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "e2c1ca27-e1c4-4bc2-af7f-2794309c0d2e",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "c03447f5-0328-4107-bbf9-1596ab20c556"
+      },
+      {
+        "id": "yzgqpjnqjya39fla09ekd1d2",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "asjrm99ifnnknkzk6dardj5d",
+            "paragraph": "<p>Papéis, primitivas e transportes definidos. Na próxima lição, o foco passa ao que o modelo efetivamente lê para escolher uma ferramenta: nome, descrição e esquema de entrada.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.182.0"
+          }
+        },
+        "globalBlockId": "c81714ca-7b4a-4012-9779-ad1dbca3773d"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Anatomia de um Servidor MCP: Primitivas e Protocolos",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "_uyBLsLXu8_843ro1quxl8DPmZa2n5V6",
+    "createdAt": "2026-11-28T19:32:17.996Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 1,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-11-28T19:32:58.945Z"
+  }
+}

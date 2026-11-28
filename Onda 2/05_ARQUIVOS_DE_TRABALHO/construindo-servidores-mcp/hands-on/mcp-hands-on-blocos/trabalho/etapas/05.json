@@ -1,0 +1,3271 @@
+{
+  "course": {
+    "description": "Quer criar servidores MCP do zero e integrá-los ao Claude em tempo recorde? Este curso hands-on foi feito para você que quer aprender, na prática, a consultar dados públicos do Brasil por meio de servidores MCP, testando e publicando suas ferramentas sem complicação. Em menos de uma hora, você irá preparar seu ambiente, construir servidores para consultas de CEP, feriados e indicadores econômicos, integrar ao Claude e colocar sua solução no ar, seguindo as melhores práticas. Venha descobrir como transformar tarefas repetitivas em automações inteligentes, mesmo sem experiência prévia com servidores MCP!",
+    "lessons": [
+      {
+        "description": "",
+        "id": "ce027447-d69e-4cba-b1ad-9c754a90d07b",
+        "items": [
+          {
+            "id": "as17womcg51gtu9i7zfkkpij",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "omvly3y25cggo3sztua41qjf",
+                "heading": "Antes de arregaçar as mangas",
+                "paragraph": "<p>Aqui você não lê sobre servidores: você faz dois. Um consulta CEP e feriados na BrasilAPI; o outro calcula a inflação oficial com dados do Banco Central. Em menos de duas horas (116 minutos, sem contar instalações e a espera do deploy), você vai construir os dois, testar cada ferramenta, ligar tudo ao Claude e deixar um deles no ar, na internet, de graça.</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "e4a6955a-7703-416e-be4f-923eacd9d523"
+          },
+          {
+            "id": "xncl393isewzkwk7mc71caec",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "ltdj8d3gohv94y58tev95vbz",
+                "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "b509f225-09c6-4d1d-97fd-62d12ba8cf90"
+          },
+          {
+            "id": "xfg299r2ugvok0yn0om2tsw7",
+            "settings": {
+              "paddingTop": 0
+            },
+            "type": "list",
+            "items": [
+              {
+                "id": "ff6s0e8n87w5dv1rcxt3s82q",
+                "number": "1",
+                "paragraph": "<p>Preparar o projeto servidor-brasil com o SDK oficial mcp 2.x.</p>"
+              },
+              {
+                "id": "tgl5l34nkd39r0d422pe5lby",
+                "number": "2",
+                "paragraph": "<p>Conferir as versões do uv, do Node.js e do SDK antes de começar.</p>"
+              },
+              {
+                "id": "az58pjpl2xmu1y71jbaqyga4",
+                "number": "3",
+                "paragraph": "<p>Construir a ferramenta consultar_cep sobre a BrasilAPI.</p>"
+              },
+              {
+                "id": "wa56a6wevxlikabytfmk8zjo",
+                "number": "4",
+                "paragraph": "<p>Barrar CEP mal digitado com validação e tratar CEP inexistente com ToolError.</p>"
+              },
+              {
+                "id": "vdb8wiwsp5us76zdly7jl3ki",
+                "number": "5",
+                "paragraph": "<p>Testar a ferramenta no MCP Inspector e ler a mensagem tools/call na aba Protocol.</p>"
+              },
+              {
+                "id": "e4uee5e72prihfuoipnrv15j",
+                "number": "6",
+                "paragraph": "<p>Resolver os três problemas mais comuns desta oficina.</p>"
+              }
+            ],
+            "family": "list",
+            "variant": "numbered",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "23e9e52e-f5b5-45da-996f-d4d3fc98382b"
+          },
+          {
+            "type": "text",
+            "family": "text",
+            "variant": "heading paragraph",
+            "settings": {},
+            "metadata": {
+              "createdVia": "ai"
+            },
+            "id": "tylciw9era1n9nvw2db84kv1",
+            "globalBlockId": "207bd790-cd74-4fe6-916e-c8492dfdb7ba",
+            "items": [
+              {
+                "id": "fl8rfo1vnktoye51nrgr9odl",
+                "heading": "O mapa da mão na massa",
+                "paragraph": "<p>As oficinas vão em sequência; cada uma termina com algo que o Inspector ou o Claude comprovam:</p>"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "family": "list",
+            "variant": "numbered",
+            "settings": {
+              "paddingTop": 0
+            },
+            "metadata": {
+              "createdVia": "ai"
+            },
+            "id": "h51rf0ruxtxwl1vgb0z48img",
+            "globalBlockId": "a10d116d-917d-496e-a537-a84127154031",
+            "items": [
+              {
+                "id": "f3ti83i8ec7bl6gdria9mepx",
+                "number": "1",
+                "paragraph": "<p><strong>Oficina 1 (22 min):</strong> dar ao Claude uma consulta de CEP que não aceita lixo.</p>"
+              },
+              {
+                "id": "pdx1edik74ykhr8wz47gcqe3",
+                "number": "2",
+                "paragraph": "<p><strong>Oficina 2 (16 min):</strong> somar feriados, um prompt e um recurso, testando nas duas eras (próxima lição).</p>"
+              },
+              {
+                "id": "mkxac5ilx0ehlnj2s78bfk0w",
+                "number": "3",
+                "paragraph": "<p><strong>Oficina 3 (19 min):</strong> ligar o servidor ao Claude e provar que ele escolhe a ferramenta certa (próxima lição).</p>"
+              },
+              {
+                "id": "uzzr6iyv2yeuoltrhok32g87",
+                "number": "4",
+                "paragraph": "<p><strong>Oficina 4 (24 min):</strong> pôr o servidor na internet e usá-lo como conector (última lição).</p>"
+              },
+              {
+                "id": "izy2gnjubapoop585y9gxigh",
+                "number": "5",
+                "paragraph": "<p><strong>Projeto Final (28 min):</strong> construir do zero um servidor de inflação oficial (última lição).</p>"
+              }
+            ]
+          },
+          {
+            "id": "65da6d49-a292-43b0-8cfe-b907a5ab4103",
+            "settings": {
+              "v": 2
+            },
+            "type": "divider",
+            "items": [
+              {
+                "id": "b8b12748-b9d0-4d26-adfe-a94cffbecb15",
+                "type": "",
+                "title": "Continue",
+                "buttonColor": "brand",
+                "completeHint": "Complete the content above before moving on."
+              }
+            ],
+            "family": "continue",
+            "variant": "continue",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "41c088e2-426d-4546-adb6-625045b46b7c"
+          },
+          {
+            "id": "0044ed73-307c-44f6-955d-dabc03611cef",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "e00d33c9-f6b8-4bd1-9f55-0f9b8bc07b2d",
+                "type": "intro",
+                "title": "Preparação (7 min)",
+                "isHidden": false,
+                "description": "<p>Quatro passos deixam a pasta do projeto pronta para as oficinas. Faça-os no terminal, na ordem.</p>"
+              },
+              {
+                "id": "6ec477b7-7615-4dac-bd2a-463c3cbec540",
+                "type": "summary",
+                "title": "Pronto para a Oficina 1",
+                "isHidden": false,
+                "description": "<p>A pasta <strong>servidor-brasil</strong> existe, o SDK <strong>mcp</strong> está instalado numa versão 2.x e, na rota A, o plugin mcp-server-dev está no Claude Code.</p>"
+              },
+              {
+                "id": "b6a42c87-094f-4247-9e01-3426b7161f7a",
+                "type": "step",
+                "title": "Criar e acessar o projeto",
+                "isHidden": false,
+                "description": "<p>No terminal: <code>uv init servidor-brasil</code> e depois <code>cd servidor-brasil</code>.</p>"
+              },
+              {
+                "id": "e47b2803-56b2-413d-8b12-1980cdc7d2fc",
+                "type": "step",
+                "title": "Instalar o SDK oficial",
+                "isHidden": false,
+                "description": "<p>Instale o SDK oficial: <code>uv add \"mcp[cli]\"</code>.</p>"
+              },
+              {
+                "id": "099cdcda-c551-4cb9-b557-ef7a52817215",
+                "type": "step",
+                "title": "Conferir a versão do SDK",
+                "isHidden": false,
+                "description": "<p>Confira a versão: <code>uv run python -c \"import importlib.metadata as m; print(m.version('mcp'))\"</code> → precisa começar com 2.</p>"
+              },
+              {
+                "id": "2f5431d7-5cb7-40d6-9684-a8afd166c801",
+                "type": "step",
+                "title": "Rota A: instale o plugin",
+                "isHidden": false,
+                "description": "<p>Rota A: abra o Claude Code na pasta e rode <code>/plugin marketplace add anthropics/claude-plugins-official</code> e <code>/plugin install mcp-server-dev</code>.</p>"
+              }
+            ],
+            "family": "interactive-fullscreen",
+            "variant": "process",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "4de3b296-b273-42dd-b448-7c8bad03ae87"
+          },
+          {
+            "id": "091d0b4a-68b9-4a61-878b-d61bbd7c2d16",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "ba0ee5d7-f849-43d2-a354-b3c9b2cd2545",
+                "paragraph": "<p>🔑 <strong>Regra de ouro:</strong> servidor que \"está rodando\" não é servidor que funciona. Só conta o que o Inspector chamou e o Claude usou.</p>"
+              }
+            ],
+            "family": "impact",
+            "variant": "b",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "df1ff1c0-508f-41c3-9942-2fe2d8d09d0d"
+          },
+          {
+            "id": "g0epen5hhm3zb77eww8uynrr",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "ptj4say1t2bsyf1cjcbwskyz",
+                "heading": "O que você precisa ter aberto agora",
+                "paragraph": "<p>Confira antes da Oficina 1:</p><ul><li>Terminal e um editor de código (o VS Code serve).</li><li>uv instalado: <strong>uv --version</strong> responde.</li><li>Node.js LTS: <strong>node --version</strong> mostra v22.23.4+, v24.22.1+ ou v26.12.1+ (o Inspector exige).</li><li>Claude Desktop (o plano Free basta para as Oficinas 1 a 3).</li><li><strong>Rota A:</strong> Claude Code (plano Pro ou superior). <strong>Rota B:</strong> o código pronto deste curso.</li><li>Para a Oficina 4: uma conta gratuita na Cloudflare.</li></ul>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "8ffe7c44-5e19-477b-ab3b-c24fe6c22cfa"
+          },
+          {
+            "id": "f6f46237-ac45-4631-b884-6a93d389b97a",
+            "settings": {
+              "v": 2
+            },
+            "type": "divider",
+            "items": [
+              {
+                "id": "5fff3a99-5236-451a-93c2-29ec04ea5195",
+                "type": "",
+                "title": "Continue",
+                "buttonColor": "brand",
+                "completeHint": "Complete the content above before moving on."
+              }
+            ],
+            "family": "continue",
+            "variant": "continue",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "ef35ae8d-33e4-4c54-a3d2-5ff370969a1b"
+          },
+          {
+            "id": "yekt3oyuddjm9jz88pzt3zo1",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "o2yoycjektcgkvpiddnkjvcp",
+                "heading": "Oficina 1: seu primeiro servidor, consultar CEP",
+                "paragraph": "<p>🎯 <strong>O problema:</strong> a equipe de atendimento perde tempo completando endereço. Você vai dar ao Claude uma ferramenta que consulta o CEP na BrasilAPI (pública, sem chave) e que recusa CEP mal digitado antes de gastar uma chamada.</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "1705ddf9-d907-47e8-8683-c3f13f9a9a5e"
+          },
+          {
+            "id": "dmww8vtcg3pm90alpt3ob4id",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "co6c5eiha3sdirfjbhqv7c14",
+                "paragraph": "<p>🧰 <strong>O que você vai usar:</strong></p>"
+              }
+            ],
+            "family": "text",
+            "variant": "paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "7046a2f5-a23d-484c-8e74-819da526a7bb"
+          },
+          {
+            "id": "czzg28kk72ldcnhsf0b7izem",
+            "settings": {
+              "paddingTop": 0
+            },
+            "type": "list",
+            "items": [
+              {
+                "id": "pq5wcfw4azcma0d23ww0mi3s",
+                "number": "1",
+                "paragraph": "<p>A pasta <strong>servidor-brasil</strong> da preparação.</p>"
+              },
+              {
+                "id": "mzzinq4oyxmk5shrr7frl627",
+                "number": "2",
+                "paragraph": "<p>O <strong>Claude Code</strong> (rota A) ou o código pronto logo abaixo do passo a passo (rota B).</p>"
+              },
+              {
+                "id": "pmww7ue57cx9hc5c1k6shoa4",
+                "number": "3",
+                "paragraph": "<p>O <strong>MCP Inspector</strong>, que abre no navegador.</p>"
+              }
+            ],
+            "family": "list",
+            "variant": "numbered",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "15ddb5bb-b9f5-44b0-a849-aa6b96b25eda"
+          },
+          {
+            "id": "3d42d002-1e77-4505-ba9e-f3053a83ee12",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "ee447113-934c-4c16-9805-4caf68e022f7",
+                "type": "intro",
+                "title": "Mão na massa: o servidor de CEP (22 min)",
+                "isHidden": false,
+                "description": "<p>Seis passos: criar o server.py, conferir o código, abrir no Inspector, testar três CEPs e ler a mensagem trocada. O código da rota B está logo abaixo deste passo a passo.</p>"
+              },
+              {
+                "id": "34c3a736-ebfb-482b-b87f-38c606b13252",
+                "type": "summary",
+                "title": "Ponto de controle",
+                "isHidden": false,
+                "description": "<p>🏁 Em <strong>MCP Inspector &gt; Tools</strong>, 01310100 devolve Avenida Paulista, Bela Vista, São Paulo, SP; 00000000 devolve o erro \"CEP 00000000 não encontrado.\"; 1234 é barrado pela validação.</p>"
+              },
+              {
+                "id": "877255e9-85f5-48d0-b6d9-4e19cbc99d7d",
+                "type": "step",
+                "title": "Crie o server.py",
+                "isHidden": false,
+                "description": "<p><strong>Rota A:</strong> peça ao Claude Code:</p><p><em>Crie em server.py um servidor MCP em Python com o SDK oficial mcp 2.x (classe MCPServer, não FastMCP). Uma ferramenta somente leitura, consultar_cep(cep), que consulta https://brasilapi.com.br/api/cep/v2/{cep} e devolve rua, bairro, cidade e uf como TypedDict. O parâmetro deve ter descrição e exigir 8 dígitos (Annotated + Field). CEP não encontrado vira ToolError. Transporte stdio. Nada de print(): logs com logging.</em></p><p><strong>Rota B:</strong> crie <code>server.py</code> com o código que está logo abaixo deste passo a passo.</p>"
+              },
+              {
+                "id": "5e7e8c32-e557-46ad-8a86-1ddbef0bdc3b",
+                "type": "step",
+                "title": "Confira três coisas no arquivo",
+                "isHidden": false,
+                "description": "<p>Leia o <code>server.py</code> e confira:</p><ul><li>a importação <code>from mcp.server import MCPServer</code>;</li><li>o <code>Field(...)</code> com <code>pattern</code>;</li><li>nenhum <code>print(</code> no código.</li></ul>"
+              },
+              {
+                "id": "071e42cc-5164-41ca-97e4-572358c40707",
+                "type": "step",
+                "title": "Abra no Inspector",
+                "isHidden": false,
+                "description": "<p>Rode <code>uv run mcp dev server.py</code>. O navegador abre sozinho, com uma URL que traz um token.</p>"
+              },
+              {
+                "id": "637bfa0f-12ec-4f12-8987-67f33c6e5fca",
+                "type": "step",
+                "title": "Teste três CEPs",
+                "isHidden": false,
+                "description": "<p>Vá em <strong>MCP Inspector &gt; Tools &gt; consultar_cep</strong>, digite <code>01310100</code> e clique em <strong>Execute Tool</strong>. Repita com <code>00000000</code> e depois com <code>1234</code>.</p>"
+              },
+              {
+                "id": "ba899549-9ccb-4e9a-8813-5efab6d1b2dd",
+                "type": "step",
+                "title": "Leia a mensagem trocada",
+                "isHidden": false,
+                "description": "<p>Abra <strong>MCP Inspector &gt; Protocol</strong> e ache a mensagem <code>tools/call</code> que levou o CEP e a resposta que voltou com <code>structuredContent</code>.</p>"
+              }
+            ],
+            "family": "interactive-fullscreen",
+            "variant": "process",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "8902231d-d734-4251-bd92-5fbcf5eadc30"
+          },
+          {
+            "type": "html",
+            "family": "html",
+            "variant": "inline",
+            "settings": {
+              "autoResize": true,
+              "hasCustomCompletion": false,
+              "height": 40,
+              "width": "1"
+            },
+            "metadata": {},
+            "id": "89a9a88e-8171-40b7-b2b0-372cd84231a6",
+            "globalBlockId": "6bf985ef-95c2-45a3-99d9-51276c6b0544",
+            "items": [
+              {
+                "id": "b5d38c56-7d3e-44d3-bd7a-bce1bf0b6994",
+                "srcdoc": "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>server.py da Oficina 1</title>\n<style>\n  :root {\n    --azul: #152f4d; --azul-2: #2b5582; --azul-claro: #e8eef5;\n    --areia: #f6f3ee; --tinta: #1d2733; --suave: #55626f; --linha: #d5dde6;\n    --ok: #1f7a4d; --ok-claro: #e7f5ee; --erro: #a33a2b; --erro-claro: #fbecea;\n    --aviso: #8a5a00; --aviso-claro: #fdf3e1;\n    --verde: #1f7a4d; --amarelo: #b07800; --vermelho: #a33a2b;\n  }\n  * { box-sizing: border-box; }\n  html, body { margin: 0; padding: 0; background: transparent; }\n  body { font-family: \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; color: var(--tinta); line-height: 1.45; font-size: 15px; }\n  .card { padding: 24px 20px 22px; border-radius: 18px; background: linear-gradient(180deg, #ffffff 0%, var(--areia) 100%); border: 1px solid var(--linha); }\n  .rotulo { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--azul-2); background: var(--azul-claro); padding: 4px 10px; border-radius: 999px; }\n  h1 { margin: 12px 0 4px; font-size: 22px; line-height: 1.25; color: var(--azul); }\n  h2 { margin: 0 0 6px; font-size: 16px; color: var(--azul); }\n  .sub { margin: 0 0 18px; color: var(--suave); }\n  .nota { margin: 14px 0 0; font-size: 13px; color: var(--suave); }\n  button { font: inherit; }\n  .btn { font-size: 14px; font-weight: 600; color: var(--azul); background: #fff; border: 1.5px solid var(--azul-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background .15s ease; }\n  .btn:hover { background: var(--azul-claro); }\n  .btn[aria-pressed=\"true\"], .btn.sel { background: var(--azul); border-color: var(--azul); color: #fff; }\n  .btn:disabled { opacity: .45; cursor: default; }\n  .btn.principal { background: var(--azul); color: #fff; border-color: var(--azul); }\n  .btn.principal:hover { background: var(--azul-2); }\n  button:focus-visible, input:focus-visible, label:focus-within { outline: 3px solid #f0b45a; outline-offset: 2px; }\n  .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }\n  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }\n  .item { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 14px; }\n  .item.certo { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }\n  .item.errado { border-color: var(--erro); box-shadow: inset 4px 0 0 var(--erro); }\n  .feedback { margin-top: 10px; font-size: 14px; border-radius: 10px; }\n  .feedback:empty { display: none; }\n  .feedback.ok { background: var(--ok-claro); color: var(--ok); padding: 10px 12px; }\n  .feedback.erro { background: var(--erro-claro); color: var(--erro); padding: 10px 12px; }\n  .feedback.info { background: var(--azul-claro); color: var(--azul); padding: 10px 12px; }\n  .feedback.aviso { background: var(--aviso-claro); color: var(--aviso); padding: 10px 12px; }\n  .final { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--ok-claro); color: var(--ok); font-weight: 600; }\n  .final:empty { display: none; }\n  .barra { height: 8px; border-radius: 999px; background: var(--azul-claro); overflow: hidden; margin: 4px 0 16px; }\n  .barra > span { display: block; height: 100%; width: 0; background: var(--azul); transition: width .25s ease; }\n  .saida { white-space: pre-wrap; font-family: Consolas, \"Courier New\", monospace; font-size: 13.5px; background: #fff; border: 1px dashed var(--azul-2); border-radius: 12px; padding: 14px; margin: 0; }\n  .item p.f { margin: 0 0 10px; font-weight: 600; color: var(--azul); }\n  .extra { margin: 0 0 10px; font-size: 14px; }\n  .extra .trecho { margin: 6px 0 0; padding: 8px 10px; border-left: 3px solid var(--azul-2); background: var(--azul-claro); border-radius: 0 8px 8px 0; }\n  .placar { font-weight: 700; color: var(--azul); margin: 0; }\n  .chk { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }\n  .chk input { width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--azul); }\n  .chk.feito { border-color: var(--ok); background: var(--ok-claro); }\n  input[type=\"text\"], input[type=\"number\"], textarea, select { font: inherit; width: 100%; border: 1px solid var(--linha); border-radius: 10px; padding: 8px 10px; background: #fff; color: var(--tinta); }\n  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }\n  .mono .item p.f, .mono-t { font-family: Consolas, \"Courier New\", monospace; font-size: 14px; }\n  .barra-codigo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }\n  .arquivo { font-family: Consolas, \"Courier New\", monospace; font-size: 13px; font-weight: 600; color: var(--azul-2); }\n  pre.code { margin: 0; padding: 14px 16px; background: #0f1e30; color: #e8eef5; border-radius: 12px; overflow-x: auto; font-family: Consolas, \"Courier New\", monospace; font-size: 13px; line-height: 1.5; white-space: pre; tab-size: 4; }\n  .bloco-codigo + .bloco-codigo { margin-top: 18px; }\n  details { margin-top: 4px; }\n  summary { cursor: pointer; font-weight: 600; color: var(--azul); padding: 10px 14px; border: 1.5px solid var(--azul-2); border-radius: 999px; display: inline-block; list-style: none; }\n  summary::-webkit-details-marker { display: none; }\n  details[open] summary { background: var(--azul); color: #fff; margin-bottom: 12px; }\n  .linha-entrada { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }\n  .linha-entrada input { flex: 1 1 200px; width: auto; font-family: Consolas, \"Courier New\", monospace; }\n  .exemplos { margin: 6px 0 4px; font-size: 13px; color: var(--suave); }\n\n</style>\n<script>\n// Funções comuns aos blocos HTML do curso Construindo Servidores MCP.\n\n// Avisa o Rise (uma vez) que a atividade foi concluída: libera o Continue \"completeBlock\".\nvar __concluido = false;\nfunction concluir(idFinal, texto) {\n  if (__concluido) return;\n  __concluido = true;\n  if (idFinal) document.getElementById(idFinal).textContent = texto;\n  window.parent.postMessage({ type: 'complete' }, '*');\n}\n\n// Copia o texto de um elemento; se a LMS bloquear a área de transferência, deixa o texto selecionado.\nfunction ligarCopia(idBotao, idSaida, idMsg, rotulo) {\n  document.getElementById(idBotao).addEventListener('click', function () {\n    var el = document.getElementById(idSaida), msg = document.getElementById(idMsg);\n    var texto = el.value !== undefined ? el.value : el.textContent;\n    function ok() { msg.textContent = rotulo + ' copiado.'; msg.className = 'feedback info'; }\n    function falhou() {\n      if (el.select) { el.select(); } else {\n        var r = document.createRange(); r.selectNodeContents(el);\n        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);\n      }\n      var copiou = false; try { copiou = document.execCommand('copy'); } catch (e) {}\n      if (copiou) { ok(); } else { msg.textContent = 'O texto está selecionado: use Ctrl+C (ou Cmd+C) para copiar.'; msg.className = 'feedback info'; }\n    }\n    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(texto).then(ok, falhou); } else { falhou(); }\n  });\n}\n\n// Atividade de classificação: cada caso tem uma resposta certa entre as opções.\n// cfg = { casos: [{t, extra?, r, p}], opcoes: {chave: rotulo}, dicaErro, idLista, idPlacar, idBarra,\n//         rotuloPlacar, aoConcluir: function () {} }\nfunction classificador(cfg) {\n  var certos = {}, lista = document.getElementById(cfg.idLista);\n  cfg.casos.forEach(function (caso, i) {\n    var c = document.createElement('div'); c.className = 'item';\n    var titulo = document.createElement('p'); titulo.className = 'f'; titulo.id = cfg.idLista + '-c' + i;\n    titulo.textContent = caso.t;\n    c.appendChild(titulo);\n    if (caso.extra) {\n      var ex = document.createElement('div'); ex.className = 'extra'; ex.innerHTML = caso.extra; c.appendChild(ex);\n    }\n    var g = document.createElement('div'); g.className = 'opcoes'; g.setAttribute('role', 'group');\n    g.setAttribute('aria-labelledby', titulo.id);\n    var fb = document.createElement('div'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite');\n    Object.keys(cfg.opcoes).forEach(function (k) {\n      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = cfg.opcoes[k];\n      b.setAttribute('data-k', k); b.setAttribute('aria-pressed', 'false');\n      b.addEventListener('click', function () {\n        g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });\n        if (Array.isArray(caso.r) ? caso.r.indexOf(k) >= 0 : k === caso.r) {\n          certos[i] = true; c.className = 'item certo';\n          fb.textContent = 'Correto. ' + caso.p; fb.className = 'feedback ok';\n        } else {\n          delete certos[i]; c.className = 'item errado';\n          fb.textContent = 'Não é “' + cfg.opcoes[k] + '”. ' + (caso.dica || cfg.dicaErro); fb.className = 'feedback erro';\n        }\n        placar();\n      });\n      g.appendChild(b);\n    });\n    c.appendChild(g); c.appendChild(fb); lista.appendChild(c);\n  });\n  function placar() {\n    var n = Object.keys(certos).length, total = cfg.casos.length;\n    document.getElementById(cfg.idPlacar).textContent = n + ' de ' + total + ' ' + cfg.rotuloPlacar;\n    document.getElementById(cfg.idBarra).style.width = (100 * n / total) + '%';\n    if (n === total && cfg.aoConcluir) cfg.aoConcluir();\n  }\n  placar();\n}\n\n// Checklist: libera quando todos os itens estão marcados.\nfunction checklist(itens, idLista, idPlacar, idBarra, rotuloPlacar, aoConcluir) {\n  var marcados = {}, lista = document.getElementById(idLista);\n  itens.forEach(function (txt, i) {\n    var l = document.createElement('label'); l.className = 'chk';\n    var c = document.createElement('input'); c.type = 'checkbox';\n    var s = document.createElement('span'); s.textContent = txt;\n    c.addEventListener('change', function () {\n      if (c.checked) { marcados[i] = true; l.classList.add('feito'); } else { delete marcados[i]; l.classList.remove('feito'); }\n      atualizar();\n    });\n    l.appendChild(c); l.appendChild(s); lista.appendChild(l);\n  });\n  function atualizar() {\n    var n = Object.keys(marcados).length;\n    document.getElementById(idPlacar).textContent = n + ' de ' + itens.length + ' ' + rotuloPlacar;\n    document.getElementById(idBarra).style.width = (100 * n / itens.length) + '%';\n    if (n === itens.length) aoConcluir();\n  }\n  atualizar();\n}\n\n</script>\n</head>\n<body>\n<section class=\"card\" aria-labelledby=\"t\">\n  <span class=\"rotulo\">Rota B · código pronto</span>\n  <h1 id=\"t\">server.py da Oficina 1</h1>\n  <p class=\"sub\">Copie o arquivo inteiro para a pasta <strong>servidor-brasil</strong>. Na rota A, use-o para conferir o que o Claude Code gerou: importação de MCPServer, Field com pattern e nenhum print(.</p>\n  <div class=\"bloco-codigo\">\n    <div class=\"barra-codigo\"><span class=\"arquivo\">server.py</span><button type=\"button\" class=\"btn\" id=\"b1\">Copiar código</button></div>\n    <pre class=\"code\" id=\"c1\" tabindex=\"0\">import logging\nfrom typing import Annotated, TypedDict\n\nimport httpx2\nfrom pydantic import Field\nfrom mcp.server import MCPServer\nfrom mcp.server.mcpserver.exceptions import ToolError\nfrom mcp.types import ToolAnnotations\n\nlogger = logging.getLogger(__name__)\nmcp = MCPServer(\"servidor-brasil\")\nSO_LEITURA = ToolAnnotations(readOnlyHint=True, openWorldHint=True)\n\n\nclass Endereco(TypedDict):\n    rua: str\n    bairro: str\n    cidade: str\n    uf: str\n\n\n@mcp.tool(annotations=SO_LEITURA)\nasync def consultar_cep(\n    cep: Annotated[str, Field(description=\"CEP com 8 dígitos, só números (ex.: 01310100)\", pattern=r\"^\\d{8}$\")],\n) -&gt; Endereco:\n    \"\"\"Consulta um CEP brasileiro e devolve rua, bairro, cidade e UF. Use quando precisar completar um endereço.\"\"\"\n    logger.info(\"consultando CEP %s\", cep)\n    async with httpx2.AsyncClient() as cliente:\n        resposta = await cliente.get(f\"https://brasilapi.com.br/api/cep/v2/{cep}\", timeout=20)\n    if resposta.status_code != 200:\n        raise ToolError(f\"CEP {cep} não encontrado.\")\n    d = resposta.json()\n    return {\"rua\": d[\"street\"], \"bairro\": d[\"neighborhood\"], \"cidade\": d[\"city\"], \"uf\": d[\"state\"]}\n\n\nif __name__ == \"__main__\":\n    mcp.run(transport=\"stdio\")</pre>\n    <div class=\"feedback\" id=\"m1\" aria-live=\"polite\"></div>\n  </div>\n</section>\n<script>ligarCopia('b1', 'c1', 'm1', 'Código');</script>\n\n</body>\n</html>\n"
+              }
+            ]
+          },
+          {
+            "id": "25349ac9-7086-463e-9b7e-949379a777b6",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "81e68a4e-9dde-4195-ba57-b969f745d497",
+                "paragraph": "<p>🤓 <strong>Curiosidade técnica:</strong> httpx2 já vem com o SDK, então não precisa instalar nada além do <code>mcp[cli]</code>.</p>"
+              }
+            ],
+            "family": "impact",
+            "variant": "b",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "4b5633c3-2f45-4a5e-83ca-faf118259a43"
+          },
+          {
+            "id": "667be7b6-72bf-4017-bbb8-c1d7db06534f",
+            "settings": {},
+            "type": "knowledgeCheck",
+            "items": [
+              {
+                "id": "563473f3-1139-4965-bf30-61747097614f",
+                "type": "MULTIPLE_CHOICE",
+                "title": "No teste da Oficina 1, você digita 1234 no campo cep e clica em Execute Tool. O que acontece?",
+                "answers": [
+                  {
+                    "id": "f5712f41-f0e8-4cbd-a950-55795b11ac56",
+                    "title": "O servidor devolve um endereço aproximado",
+                    "correct": false,
+                    "feedback": "Não. O 1234 nem chega à BrasilAPI: o pattern de 8 dígitos barra o valor antes."
+                  },
+                  {
+                    "id": "3c18bb62-25b6-4431-a336-aed34e2322c0",
+                    "title": "A validação do parâmetro (pattern de 8 dígitos) barra o pedido",
+                    "correct": true,
+                    "feedback": "Correto. O Field com pattern recusa o CEP mal digitado antes de gastar uma chamada à BrasilAPI. É o ponto de controle da oficina."
+                  },
+                  {
+                    "id": "bcf8cdb7-ac4c-46f9-8288-af98967e4760",
+                    "title": "O Claude ignora a requisição",
+                    "correct": false,
+                    "feedback": "Não. Neste teste o Claude nem participa: quem chama a ferramenta é o Inspector."
+                  },
+                  {
+                    "id": "b433dd12-095a-46b8-bf05-98f3b569f901",
+                    "title": "A ferramenta devolve \"CEP 1234 não encontrado.\"",
+                    "correct": false,
+                    "feedback": "Não. Essa mensagem vem do ToolError, quando a BrasilAPI não acha um CEP de 8 dígitos, como 00000000. O 1234 é barrado antes, pela validação."
+                  }
+                ],
+                "feedbackType": "CHOICE"
+              }
+            ],
+            "family": "knowledgeCheck",
+            "variant": "multiple choice",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "1f205a14-dad9-4cae-8884-fe053cd49bae"
+          },
+          {
+            "id": "vhdz0gbrhpwvf089vl6f3hdz",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "c8haxiev5nlmjptfn2dzwrjm",
+                "heading": "Se travar",
+                "paragraph": "<p>🚑 Abra o item que corresponde ao seu problema:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "cbbd50c4-26f9-4936-b576-db8638a47ed8"
+          },
+          {
+            "id": "b481ad9c-9cca-4acc-80c2-bd76fd3af1ce",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "f7cff2c9-e1d5-4ab0-9236-1d22e985012a",
+                "title": "ImportError citando fastmcp",
+                "description": "<p>É código da geração anterior: troque por <code>from mcp.server import MCPServer</code>.</p>"
+              },
+              {
+                "id": "78a20ba7-4ff2-4bee-a41c-b69f27058d8b",
+                "title": "O Inspector não abre",
+                "description": "<p>Confira <code>node --version</code> contra os mínimos e reabra o terminal.</p>"
+              },
+              {
+                "id": "d2d4be25-cfba-4922-b919-aa6a61e0310c",
+                "title": "Erro só com \"Error executing tool\", sem mensagem",
+                "description": "<p>Alguma exceção escapou: trate o caso com <code>ToolError(\"mensagem\")</code>.</p>"
+              }
+            ],
+            "family": "interactive",
+            "variant": "accordion",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "b64b2e55-47cf-43ac-a1bf-35ac38bef0e4"
+          },
+          {
+            "id": "8829f7ce-40c2-4c0f-a9ef-3e0c4bbe3828",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "6a87a790-7c33-4480-b216-e550d3b8e2bb",
+                "paragraph": "<p>💡 <strong>Dica:</strong> se aparecer versão 1.x, rode <code>uv add \"mcp[cli]&gt;=2\"</code>. Tutorial com FastMCP do SDK oficial é da geração anterior: não copie.</p>"
+              }
+            ],
+            "family": "impact",
+            "variant": "b",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "28e422c6-9819-4281-aba1-c39563d44d5f"
+          },
+          {
+            "type": "text",
+            "family": "text",
+            "variant": "heading paragraph",
+            "settings": {},
+            "metadata": {
+              "createdVia": "ai"
+            },
+            "id": "r5bcqjiiotduwq468a7ozcyu",
+            "globalBlockId": "85eecf19-03b3-4c84-9dd1-e2a71117ea0e",
+            "items": [
+              {
+                "id": "gkwl66pqoadmmwustlta22zj",
+                "heading": "Quer ir além? (opcional)",
+                "paragraph": "<p>🚀 Três desafios para quem terminou antes. Nenhum é necessário para seguir; cada um tem a sua validação:</p>"
+              }
+            ]
+          },
+          {
+            "type": "interactive",
+            "family": "interactive",
+            "variant": "accordion",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "metadata": {
+              "createdVia": "ai"
+            },
+            "id": "aa0e0d35-ef22-4e10-a024-d879a139b59e",
+            "globalBlockId": "c123ed5f-1e91-4ad3-8366-3c828a324ecc",
+            "items": [
+              {
+                "id": "9394c0f6-cf6a-43d2-af88-39f983d9f330",
+                "title": "Ferramenta de bancos",
+                "description": "<p>Crie <strong>consultar_banco(codigo)</strong> sobre https://brasilapi.com.br/api/banks/v1/{codigo}.</p><p></p><p><strong>Validação:</strong> o código 1 devolve \"Banco do Brasil S.A.\"</p>"
+              },
+              {
+                "id": "76f00715-e199-4d82-8d8b-12585bd82b8d",
+                "title": "Ache o seu log no Console",
+                "description": "<p>Depois de consultar um CEP, abra <strong>MCP Inspector &gt; Console</strong> e ache a linha do logger.info.</p><p></p><p><strong>Validação:</strong> \"consultando CEP 01310100\" aparece no Console, e a ferramenta continua respondendo.</p>"
+              },
+              {
+                "id": "a30ccab4-5124-4a8a-8558-e8edda29e367",
+                "title": "CEP com hífen",
+                "description": "<p>Faça a ferramenta aceitar CEP com hífen: troque o pattern por ^\\d{5}-?\\d{3}$ e remova o hífen antes de chamar a API.</p><p></p><p><strong>Validação:</strong> 01310-100 devolve Avenida Paulista.</p>"
+              }
+            ]
+          },
+          {
+            "id": "1ef87212-986d-489f-81fb-ec39c452cc87",
+            "settings": {
+              "v": 2
+            },
+            "type": "divider",
+            "items": [
+              {
+                "id": "72b6f0a3-7b13-411c-af08-31bd87987299",
+                "type": "",
+                "title": "Continue",
+                "buttonColor": "brand",
+                "completeHint": "Complete the content above before moving on."
+              }
+            ],
+            "family": "continue",
+            "variant": "continue",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "1c979535-3097-4a28-b896-b33b9c21c05a"
+          },
+          {
+            "id": "bodlcodt59w4o3he45t3n8o4",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "t4xdqa36x6sv0duin9g2ia55",
+                "paragraph": "<p>Primeiro servidor de pé: uma ferramenta que valida a entrada, trata o erro e foi chamada pelo Inspector. Na próxima lição, ele ganha uma segunda ferramenta, um prompt e um recurso, passa pelo teste nas duas eras do protocolo e é ligado ao Claude.</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "25ccefcf-1884-4b3f-9cd2-4e29a0b4115a"
+          }
+        ],
+        "settings": {
+          "isGeneratingAIContent": false,
+          "isRequiredForCompletion": true
+        },
+        "title": "Preparação do Ambiente e Primeiros Servidores MCP",
+        "type": "blocks",
+        "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+        "courseId": "OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX",
+        "createdAt": "2026-11-28T19:40:48.944Z",
+        "deleted": false,
+        "duplicatedFromId": "",
+        "experiments": null,
+        "headerImage": {},
+        "icon": "Article",
+        "isPartnerContentAuthor": null,
+        "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+        "media": {},
+        "metadata": {
+          "createdVia": "ai"
+        },
+        "originalId": null,
+        "piles": [],
+        "position": 0,
+        "ready": true,
+        "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+        "transferredAt": null,
+        "updatedAt": "2026-11-28T19:41:14.903Z"
+      },
+      {
+        "description": "",
+        "id": "ad3f1133-fe13-4d11-b971-6ec6b8f6b8c3",
+        "items": [
+          {
+            "id": "ixhzvjlz3oarrms40d1yew5j",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "eye0jw25xha6l7khxw8id21x",
+                "heading": "Oficina 2: mais ferramentas, um prompt e um recurso",
+                "paragraph": "<p>🎯 <strong>O problema:</strong> o time de projetos quer prazos que considerem os feriados nacionais. Você vai acrescentar uma segunda ferramenta, um prompt pronto e um recurso de ajuda, e provar que o servidor funciona com clientes novos e antigos. Depois, na Oficina 3, vai ligá-lo ao Claude.</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "339f47fe-0268-4d6e-b2c7-0f7cd634cc8a"
+          },
+          {
+            "id": "xaz8hl6l0mhuqeajhloxl37h",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "wvjh9syybrsgcz50v926jdo7",
+                "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "ce4d2d4a-3dac-447c-9e08-8f4c616049c0"
+          },
+          {
+            "id": "qc5kic4bvlal65fyivmg5o7n",
+            "settings": {
+              "paddingTop": 0
+            },
+            "type": "list",
+            "items": [
+              {
+                "id": "aguiis09tp7m8luirol89v7f",
+                "number": "1",
+                "paragraph": "<p>Acrescentar ao servidor a ferramenta listar_feriados, o prompt planejar_prazo e o recurso ajuda://como-usar.</p>"
+              },
+              {
+                "id": "kzdbr1hltclhwdgbz5eplb09",
+                "number": "2",
+                "paragraph": "<p>Testar as três primitivas no Inspector web e o servidor nas eras modern e legacy com o Inspector CLI.</p>"
+              },
+              {
+                "id": "omsb0btmdsfv6ty9x5ogpdbs",
+                "number": "3",
+                "paragraph": "<p>Ligar o servidor ao Claude Desktop (e ao Claude Code, na rota A).</p>"
+              },
+              {
+                "id": "gz67wh3wi2j29i3l0zy8pzzn",
+                "number": "4",
+                "paragraph": "<p>Provar, com cinco pedidos, que o Claude escolhe a ferramenta certa e não chama nenhuma quando não deve.</p>"
+              }
+            ],
+            "family": "list",
+            "variant": "numbered",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "4a03ac52-8062-4733-a13a-787e4fef71c6"
+          },
+          {
+            "id": "e79a739a-1e7a-44fc-b9ea-40d168ef4ba4",
+            "settings": {
+              "v": 2
+            },
+            "type": "divider",
+            "items": [
+              {
+                "id": "8200136f-5e9d-4e91-bc96-5fea767b469b",
+                "type": "",
+                "title": "Continue",
+                "buttonColor": "brand",
+                "completeHint": "Complete the content above before moving on."
+              }
+            ],
+            "family": "continue",
+            "variant": "continue",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "f2f026ef-35bc-4203-80a0-86c0ce3a47cb"
+          },
+          {
+            "id": "zyw36y4asuy7v2hka16hcvpu",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "zjhr4p8p4u7xk2yka4k5yxmf",
+                "heading": "Mão na massa: feriados, prompt e recurso",
+                "paragraph": "<p>🧰 Você vai usar o <strong>server.py</strong> da Oficina 1, o Inspector web e o Inspector CLI. Siga os passos; o bloco de código vem logo abaixo deles:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "0a047b40-0ce7-48be-a6e8-75bbd885ff6b"
+          },
+          {
+            "id": "33fb9b35-f96b-4262-93bb-b3e514ed3b17",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "8521976b-dad8-4c8a-9ecb-aaf255b14654",
+                "type": "intro",
+                "title": "Oficina 2 (16 min)",
+                "isHidden": false,
+                "description": "<p>Três passos: acrescentar o bloco, testar no Inspector web e testar nas duas eras.</p>"
+              },
+              {
+                "id": "4fbed461-c127-471c-84c8-5cc770eb1cf2",
+                "type": "summary",
+                "title": "Ponto de controle",
+                "isHidden": false,
+                "description": "<p>🏁 <strong>listar_feriados(2026)</strong> devolve 14 feriados, o primeiro \"2026-01-01 — Confraternização mundial\"; as eras modern e legacy listam consultar_cep e listar_feriados.</p>"
+              },
+              {
+                "id": "45f71308-4111-4f1b-a925-ea182af261d9",
+                "type": "step",
+                "title": "Acrescente o bloco ao server.py",
+                "isHidden": false,
+                "description": "<p>Acrescente ao <code>server.py</code>, antes da linha <code>if __name__ == \"__main__\":</code>, o bloco de código abaixo deste passo a passo. Rota A: peça ao Claude Code exatamente isso, descrevendo os três itens (ferramenta listar_feriados, prompt planejar_prazo e recurso ajuda://como-usar).</p>"
+              },
+              {
+                "id": "e619ff3e-ae12-42c8-b239-a9a191150145",
+                "type": "step",
+                "title": "Teste no Inspector web",
+                "isHidden": false,
+                "description": "<p>No Inspector web: <strong>Tools &gt; listar_feriados</strong> com ano 2026; <strong>Prompts &gt; planejar_prazo</strong> com ano 2026 e uma tarefa; <strong>Resources &gt; ajuda://como-usar</strong>.</p>"
+              },
+              {
+                "id": "3b8eece4-f12d-466c-99f8-1a18e015e913",
+                "type": "step",
+                "title": "Teste nas duas eras do protocolo",
+                "isHidden": false,
+                "description": "<p>Execute: <code>npx @modelcontextprotocol/inspector --cli uv --directory . run server.py --protocol-era modern --method tools/list</code> e repita com <code>--protocol-era legacy</code>.</p>"
+              }
+            ],
+            "family": "interactive-fullscreen",
+            "variant": "process",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "7dd0cc59-b074-445b-8077-136485c912df"
+          },
+          {
+            "id": "qqbee9283g3xvh83rt2otlwg",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "lqzwb3bcoz3thxnwo1voifz0",
+                "heading": "O que cada novo elemento faz",
+                "paragraph": "<p>Abra cada item. Repare que são as três primitivas do protocolo, cada uma controlada por alguém diferente:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "9324ab14-3e76-405c-830a-a81978a23b31"
+          },
+          {
+            "id": "4d39fbbd-c5f6-49b0-bd8f-c13531b261e7",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "faf71da7-e729-426c-80cc-c304504cfdea",
+                "title": "listar_feriados",
+                "description": "<p><strong>Ferramenta (o modelo decide chamar).</strong> Consulta https://brasilapi.com.br/api/feriados/v1/{ano} e devolve, para cada feriado nacional, a data (AAAA-MM-DD) e o nome, como list[Feriado].</p><p></p><p>O ano é validado no Field (ge=1900, le=2199): o ano 26 é barrado antes da chamada.</p>"
+              },
+              {
+                "id": "0e0ceca1-4c5b-4cef-9351-7ef6c42c69b5",
+                "title": "planejar_prazo",
+                "description": "<p><strong>Prompt (o usuário escolhe no menu).</strong> Recebe o ano e a tarefa e monta a instrução: usar listar_feriados e propor um cronograma, apontando os feriados que caem em dia útil.</p><p></p><p>No Claude Desktop, aparece em + &gt; Connectors &gt; servidor-brasil.</p>"
+              },
+              {
+                "id": "86b2f96c-427a-4382-907a-e66f8bb72848",
+                "title": "como_usar (ajuda://como-usar)",
+                "description": "<p><strong>Recurso (a aplicação oferece como contexto).</strong> Devolve um texto curto: \"Servidor somente leitura com CEP e feriados nacionais (fonte: BrasilAPI).\"</p><p></p><p>Não executa nada: só é lido.</p>"
+              }
+            ],
+            "family": "interactive",
+            "variant": "accordion",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "18db684d-38b3-40a5-a5ac-e7e744aea174"
+          },
+          {
+            "id": "01e122bf-d507-40c9-bddc-b0e227c6b376",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "918fea59-29e6-462d-97aa-449c6fe801be",
+                "paragraph": "<p>💡 <strong>Dica:</strong> a seção Args: da docstring não vira descrição do parâmetro. Quem descreve parâmetro é o <code>Field(description=...)</code>: confira no formulário do Inspector.</p>"
+              }
+            ],
+            "family": "impact",
+            "variant": "b",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "f57347a2-c56e-4989-86bc-a9e0cce27729"
+          },
+          {
+            "id": "524478ed-5de3-4506-ae17-0512621e61f8",
+            "settings": {},
+            "type": "knowledgeCheck",
+            "items": [
+              {
+                "id": "e4915c6d-8f45-4276-8c54-21756fb4ae82",
+                "type": "MULTIPLE_CHOICE",
+                "title": "Alguém pede ao servidor os feriados do ano 26. O que acontece com o listar_feriados da Oficina 2?",
+                "answers": [
+                  {
+                    "id": "0650e4d4-ab63-420c-929a-d2cf441d54b9",
+                    "title": "O servidor aceita e consulta a BrasilAPI normalmente",
+                    "correct": false,
+                    "feedback": ""
+                  },
+                  {
+                    "id": "3345fde0-2dea-43ad-9abb-1d3f41bb0415",
+                    "title": "A validação do Field (ge=1900, le=2199) barra o pedido",
+                    "correct": true,
+                    "feedback": ""
+                  },
+                  {
+                    "id": "c81b8aec-e9e7-4b85-a102-e4729ed5723f",
+                    "title": "A BrasilAPI devolve erro de ano inexistente",
+                    "correct": false,
+                    "feedback": ""
+                  },
+                  {
+                    "id": "767dec78-97a0-49ab-b921-e9dffced928b",
+                    "title": "O servidor devolve uma lista vazia",
+                    "correct": false,
+                    "feedback": ""
+                  }
+                ],
+                "feedbackType": "CORRECT_INCORRECT",
+                "feedbackCorrect": "Correto. O ano 26 está fora da faixa ge=1900, le=2199 e é barrado antes de qualquer chamada. Se o ano 26 for aceito, faltou essa faixa no Field.",
+                "feedbackIncorrect": "Não. Com ge=1900, le=2199 no Field, o ano 26 nem chega à BrasilAPI: a validação barra o pedido. Se ele for aceito, é sinal de que a faixa ficou de fora."
+              }
+            ],
+            "family": "knowledgeCheck",
+            "variant": "multiple choice",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "b667ec0d-710f-4511-9ae1-a4246a81202b"
+          },
+          {
+            "id": "11357b1a-35ed-4af4-8cea-c8f8ce6c60d6",
+            "settings": {
+              "v": 2
+            },
+            "type": "divider",
+            "items": [
+              {
+                "id": "0d5846bb-184b-48be-bf00-efec026e24d2",
+                "type": "",
+                "title": "Continue",
+                "buttonColor": "brand",
+                "completeHint": "Complete the content above before moving on."
+              }
+            ],
+            "family": "continue",
+            "variant": "continue",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "6415831a-e129-40eb-81c0-6c9f235ed2f7"
+          },
+          {
+            "id": "x5gwun333jl0dg876ttwmp13",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "raubwnrs5un0qu1vu1eycxtx",
+                "heading": "Oficina 3: ligue ao Claude",
+                "paragraph": "<p>🎯 <strong>O problema:</strong> servidor só serve se um assistente usar. Você vai ligar o seu ao Claude Desktop (e ao Claude Code, na rota A) e provar, com um conjunto de pedidos, que o Claude escolhe a ferramenta certa e não chama nenhuma quando não deve.</p><p>🧰 Você vai usar o Claude Desktop (o plano Free serve), o Claude Code (rota A) e o caminho absoluto da pasta servidor-brasil.</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "74d9198e-f19c-425c-ad67-c9d6344b20fe"
+          },
+          {
+            "id": "6863d024-4004-448b-bc37-e43b4f9d3594",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "a3729648-6526-45ca-b730-ddee50b5c6df",
+                "type": "intro",
+                "title": "Oficina 3 (19 min)",
+                "isHidden": false,
+                "description": "<p>Oito passos, do caminho da pasta ao log. O bloco de configuração vem logo abaixo deste passo a passo.</p>"
+              },
+              {
+                "id": "7da0376f-0de3-42ab-955e-58afe79a2a6b",
+                "type": "summary",
+                "title": "Ponto de controle",
+                "isHidden": false,
+                "description": "<p>🏁 Os quatro primeiros pedidos chamaram a ferramenta certa e bateram com o gabarito; o quinto não chamou nenhuma. Na rota A, <code>claude mcp list</code> mostra ✔ Connected.</p>"
+              },
+              {
+                "id": "d7519c7c-08a3-4136-bdf6-27f8a09b5933",
+                "type": "step",
+                "title": "Descubra o caminho da pasta",
+                "isHidden": false,
+                "description": "<p>Descubra o caminho absoluto da pasta: <code>pwd</code> (macOS/Linux) ou <code>cd</code> (Prompt de Comando do Windows).</p>"
+              },
+              {
+                "id": "f1fdf447-5789-48dc-935b-26cd04f45bc9",
+                "type": "step",
+                "title": "Edite a configuração do Claude Desktop",
+                "isHidden": false,
+                "description": "<p>Abra <strong>Claude &gt; Settings &gt; Developer &gt; Edit Config</strong>. O arquivo fica em <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> (Windows) ou <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (macOS). Escreva o bloco de configuração abaixo, trocando o caminho pelo seu (no Windows, use / ou \\\\).</p>"
+              },
+              {
+                "id": "118e18b4-3ec9-4f67-98d7-24f1ee7a6858",
+                "type": "step",
+                "title": "Feche o Claude de verdade",
+                "isHidden": false,
+                "description": "<p>No Windows, ícone na bandeja do sistema &gt; <strong>Quit</strong>; no macOS, Cmd+Q. Abra de novo.</p>"
+              },
+              {
+                "id": "fae6f033-daa5-404d-ab4a-80532b893b93",
+                "type": "step",
+                "title": "Verificar no menu Connectors",
+                "isHidden": false,
+                "description": "<p>Confira em <strong>Claude Desktop &gt; + &gt; Connectors</strong> que servidor-brasil aparece.</p>"
+              },
+              {
+                "id": "d4d46d2c-1ea3-4772-8e55-6c7fb97bcd94",
+                "type": "step",
+                "title": "Faça os cinco pedidos",
+                "isHidden": false,
+                "description": "<p>Faça os cinco pedidos das abas mais abaixo, aprovando cada chamada de ferramenta.</p>"
+              },
+              {
+                "id": "623dd24f-4903-4a08-84a2-1caaafad53a4",
+                "type": "step",
+                "title": "Ache o seu log",
+                "isHidden": false,
+                "description": "<p>Abra <code>mcp-server-servidor-brasil.log</code> na pasta de logs e ache a linha \"consultando CEP\".</p>"
+              },
+              {
+                "id": "9c701cf9-6707-4467-96c1-c42cc925f4f6",
+                "type": "step",
+                "title": "Rota A: ligue também ao Claude Code",
+                "isHidden": false,
+                "description": "<p>Rode <code>claude mcp add --transport stdio servidor-brasil -- uv --directory C:/Users/SEU_USUARIO/servidor-brasil run server.py</code> e confira com <code>claude mcp list</code>.</p>"
+              }
+            ],
+            "family": "interactive-fullscreen",
+            "variant": "process",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "108cdffe-4e8d-4cfd-897e-14dcb3b9a073"
+          },
+          {
+            "type": "html",
+            "family": "html",
+            "variant": "inline",
+            "settings": {
+              "autoResize": true,
+              "hasCustomCompletion": false,
+              "height": 40,
+              "width": "1"
+            },
+            "metadata": {},
+            "id": "ca55308b-2a48-4964-86e4-d37cd41df7ea",
+            "globalBlockId": "b66b976c-70b7-4d5d-b094-bdf63afc6035",
+            "items": [
+              {
+                "id": "a1213ac4-306a-46c1-835f-befbce856902",
+                "srcdoc": "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Configuração do Claude Desktop e do Claude Code</title>\n<style>\n  :root {\n    --azul: #152f4d; --azul-2: #2b5582; --azul-claro: #e8eef5;\n    --areia: #f6f3ee; --tinta: #1d2733; --suave: #55626f; --linha: #d5dde6;\n    --ok: #1f7a4d; --ok-claro: #e7f5ee; --erro: #a33a2b; --erro-claro: #fbecea;\n    --aviso: #8a5a00; --aviso-claro: #fdf3e1;\n    --verde: #1f7a4d; --amarelo: #b07800; --vermelho: #a33a2b;\n  }\n  * { box-sizing: border-box; }\n  html, body { margin: 0; padding: 0; background: transparent; }\n  body { font-family: \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; color: var(--tinta); line-height: 1.45; font-size: 15px; }\n  .card { padding: 24px 20px 22px; border-radius: 18px; background: linear-gradient(180deg, #ffffff 0%, var(--areia) 100%); border: 1px solid var(--linha); }\n  .rotulo { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--azul-2); background: var(--azul-claro); padding: 4px 10px; border-radius: 999px; }\n  h1 { margin: 12px 0 4px; font-size: 22px; line-height: 1.25; color: var(--azul); }\n  h2 { margin: 0 0 6px; font-size: 16px; color: var(--azul); }\n  .sub { margin: 0 0 18px; color: var(--suave); }\n  .nota { margin: 14px 0 0; font-size: 13px; color: var(--suave); }\n  button { font: inherit; }\n  .btn { font-size: 14px; font-weight: 600; color: var(--azul); background: #fff; border: 1.5px solid var(--azul-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background .15s ease; }\n  .btn:hover { background: var(--azul-claro); }\n  .btn[aria-pressed=\"true\"], .btn.sel { background: var(--azul); border-color: var(--azul); color: #fff; }\n  .btn:disabled { opacity: .45; cursor: default; }\n  .btn.principal { background: var(--azul); color: #fff; border-color: var(--azul); }\n  .btn.principal:hover { background: var(--azul-2); }\n  button:focus-visible, input:focus-visible, label:focus-within { outline: 3px solid #f0b45a; outline-offset: 2px; }\n  .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }\n  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }\n  .item { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 14px; }\n  .item.certo { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }\n  .item.errado { border-color: var(--erro); box-shadow: inset 4px 0 0 var(--erro); }\n  .feedback { margin-top: 10px; font-size: 14px; border-radius: 10px; }\n  .feedback:empty { display: none; }\n  .feedback.ok { background: var(--ok-claro); color: var(--ok); padding: 10px 12px; }\n  .feedback.erro { background: var(--erro-claro); color: var(--erro); padding: 10px 12px; }\n  .feedback.info { background: var(--azul-claro); color: var(--azul); padding: 10px 12px; }\n  .feedback.aviso { background: var(--aviso-claro); color: var(--aviso); padding: 10px 12px; }\n  .final { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--ok-claro); color: var(--ok); font-weight: 600; }\n  .final:empty { display: none; }\n  .barra { height: 8px; border-radius: 999px; background: var(--azul-claro); overflow: hidden; margin: 4px 0 16px; }\n  .barra > span { display: block; height: 100%; width: 0; background: var(--azul); transition: width .25s ease; }\n  .saida { white-space: pre-wrap; font-family: Consolas, \"Courier New\", monospace; font-size: 13.5px; background: #fff; border: 1px dashed var(--azul-2); border-radius: 12px; padding: 14px; margin: 0; }\n  .item p.f { margin: 0 0 10px; font-weight: 600; color: var(--azul); }\n  .extra { margin: 0 0 10px; font-size: 14px; }\n  .extra .trecho { margin: 6px 0 0; padding: 8px 10px; border-left: 3px solid var(--azul-2); background: var(--azul-claro); border-radius: 0 8px 8px 0; }\n  .placar { font-weight: 700; color: var(--azul); margin: 0; }\n  .chk { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }\n  .chk input { width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--azul); }\n  .chk.feito { border-color: var(--ok); background: var(--ok-claro); }\n  input[type=\"text\"], input[type=\"number\"], textarea, select { font: inherit; width: 100%; border: 1px solid var(--linha); border-radius: 10px; padding: 8px 10px; background: #fff; color: var(--tinta); }\n  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }\n  .mono .item p.f, .mono-t { font-family: Consolas, \"Courier New\", monospace; font-size: 14px; }\n  .barra-codigo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }\n  .arquivo { font-family: Consolas, \"Courier New\", monospace; font-size: 13px; font-weight: 600; color: var(--azul-2); }\n  pre.code { margin: 0; padding: 14px 16px; background: #0f1e30; color: #e8eef5; border-radius: 12px; overflow-x: auto; font-family: Consolas, \"Courier New\", monospace; font-size: 13px; line-height: 1.5; white-space: pre; tab-size: 4; }\n  .bloco-codigo + .bloco-codigo { margin-top: 18px; }\n  details { margin-top: 4px; }\n  summary { cursor: pointer; font-weight: 600; color: var(--azul); padding: 10px 14px; border: 1.5px solid var(--azul-2); border-radius: 999px; display: inline-block; list-style: none; }\n  summary::-webkit-details-marker { display: none; }\n  details[open] summary { background: var(--azul); color: #fff; margin-bottom: 12px; }\n  .linha-entrada { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }\n  .linha-entrada input { flex: 1 1 200px; width: auto; font-family: Consolas, \"Courier New\", monospace; }\n  .exemplos { margin: 6px 0 4px; font-size: 13px; color: var(--suave); }\n\n</style>\n<script>\n// Funções comuns aos blocos HTML do curso Construindo Servidores MCP.\n\n// Avisa o Rise (uma vez) que a atividade foi concluída: libera o Continue \"completeBlock\".\nvar __concluido = false;\nfunction concluir(idFinal, texto) {\n  if (__concluido) return;\n  __concluido = true;\n  if (idFinal) document.getElementById(idFinal).textContent = texto;\n  window.parent.postMessage({ type: 'complete' }, '*');\n}\n\n// Copia o texto de um elemento; se a LMS bloquear a área de transferência, deixa o texto selecionado.\nfunction ligarCopia(idBotao, idSaida, idMsg, rotulo) {\n  document.getElementById(idBotao).addEventListener('click', function () {\n    var el = document.getElementById(idSaida), msg = document.getElementById(idMsg);\n    var texto = el.value !== undefined ? el.value : el.textContent;\n    function ok() { msg.textContent = rotulo + ' copiado.'; msg.className = 'feedback info'; }\n    function falhou() {\n      if (el.select) { el.select(); } else {\n        var r = document.createRange(); r.selectNodeContents(el);\n        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);\n      }\n      var copiou = false; try { copiou = document.execCommand('copy'); } catch (e) {}\n      if (copiou) { ok(); } else { msg.textContent = 'O texto está selecionado: use Ctrl+C (ou Cmd+C) para copiar.'; msg.className = 'feedback info'; }\n    }\n    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(texto).then(ok, falhou); } else { falhou(); }\n  });\n}\n\n// Atividade de classificação: cada caso tem uma resposta certa entre as opções.\n// cfg = { casos: [{t, extra?, r, p}], opcoes: {chave: rotulo}, dicaErro, idLista, idPlacar, idBarra,\n//         rotuloPlacar, aoConcluir: function () {} }\nfunction classificador(cfg) {\n  var certos = {}, lista = document.getElementById(cfg.idLista);\n  cfg.casos.forEach(function (caso, i) {\n    var c = document.createElement('div'); c.className = 'item';\n    var titulo = document.createElement('p'); titulo.className = 'f'; titulo.id = cfg.idLista + '-c' + i;\n    titulo.textContent = caso.t;\n    c.appendChild(titulo);\n    if (caso.extra) {\n      var ex = document.createElement('div'); ex.className = 'extra'; ex.innerHTML = caso.extra; c.appendChild(ex);\n    }\n    var g = document.createElement('div'); g.className = 'opcoes'; g.setAttribute('role', 'group');\n    g.setAttribute('aria-labelledby', titulo.id);\n    var fb = document.createElement('div'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite');\n    Object.keys(cfg.opcoes).forEach(function (k) {\n      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = cfg.opcoes[k];\n      b.setAttribute('data-k', k); b.setAttribute('aria-pressed', 'false');\n      b.addEventListener('click', function () {\n        g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });\n        if (Array.isArray(caso.r) ? caso.r.indexOf(k) >= 0 : k === caso.r) {\n          certos[i] = true; c.className = 'item certo';\n          fb.textContent = 'Correto. ' + caso.p; fb.className = 'feedback ok';\n        } else {\n          delete certos[i]; c.className = 'item errado';\n          fb.textContent = 'Não é “' + cfg.opcoes[k] + '”. ' + (caso.dica || cfg.dicaErro); fb.className = 'feedback erro';\n        }\n        placar();\n      });\n      g.appendChild(b);\n    });\n    c.appendChild(g); c.appendChild(fb); lista.appendChild(c);\n  });\n  function placar() {\n    var n = Object.keys(certos).length, total = cfg.casos.length;\n    document.getElementById(cfg.idPlacar).textContent = n + ' de ' + total + ' ' + cfg.rotuloPlacar;\n    document.getElementById(cfg.idBarra).style.width = (100 * n / total) + '%';\n    if (n === total && cfg.aoConcluir) cfg.aoConcluir();\n  }\n  placar();\n}\n\n// Checklist: libera quando todos os itens estão marcados.\nfunction checklist(itens, idLista, idPlacar, idBarra, rotuloPlacar, aoConcluir) {\n  var marcados = {}, lista = document.getElementById(idLista);\n  itens.forEach(function (txt, i) {\n    var l = document.createElement('label'); l.className = 'chk';\n    var c = document.createElement('input'); c.type = 'checkbox';\n    var s = document.createElement('span'); s.textContent = txt;\n    c.addEventListener('change', function () {\n      if (c.checked) { marcados[i] = true; l.classList.add('feito'); } else { delete marcados[i]; l.classList.remove('feito'); }\n      atualizar();\n    });\n    l.appendChild(c); l.appendChild(s); lista.appendChild(l);\n  });\n  function atualizar() {\n    var n = Object.keys(marcados).length;\n    document.getElementById(idPlacar).textContent = n + ' de ' + itens.length + ' ' + rotuloPlacar;\n    document.getElementById(idBarra).style.width = (100 * n / itens.length) + '%';\n    if (n === itens.length) aoConcluir();\n  }\n  atualizar();\n}\n\n</script>\n</head>\n<body>\n<section class=\"card\" aria-labelledby=\"t\">\n  <span class=\"rotulo\">Oficina 3 · configuração</span>\n  <h1 id=\"t\">Ligue o servidor-brasil ao Claude</h1>\n  <p class=\"sub\">Troque <strong>C:/Users/SEU_USUARIO/servidor-brasil</strong> pelo caminho absoluto da sua pasta. No Windows, use barras normais (/) ou barras duplas (\\\\).</p>\n  <div class=\"bloco-codigo\">\n    <div class=\"barra-codigo\"><span class=\"arquivo\">claude_desktop_config.json</span><button type=\"button\" class=\"btn\" id=\"b1\">Copiar configuração</button></div>\n    <pre class=\"code\" id=\"c1\" tabindex=\"0\">{\n  \"mcpServers\": {\n    \"servidor-brasil\": {\n      \"command\": \"uv\",\n      \"args\": [\"--directory\", \"C:/Users/SEU_USUARIO/servidor-brasil\", \"run\", \"server.py\"]\n    }\n  }\n}</pre>\n    <div class=\"feedback\" id=\"m1\" aria-live=\"polite\"></div>\n  </div>\n  <div class=\"bloco-codigo\">\n    <div class=\"barra-codigo\"><span class=\"arquivo\">Rota A · terminal</span><button type=\"button\" class=\"btn\" id=\"b2\">Copiar comando</button></div>\n    <pre class=\"code\" id=\"c2\" tabindex=\"0\">claude mcp add --transport stdio servidor-brasil -- uv --directory C:/Users/SEU_USUARIO/servidor-brasil run server.py</pre>\n    <div class=\"feedback\" id=\"m2\" aria-live=\"polite\"></div>\n  </div>\n  <p class=\"nota\">Se o arquivo de configuração já tiver outros servidores, acrescente \"servidor-brasil\" dentro do \"mcpServers\" existente, em vez de colar um segundo bloco.</p>\n</section>\n<script>ligarCopia('b1', 'c1', 'm1', 'Configuração'); ligarCopia('b2', 'c2', 'm2', 'Comando');</script>\n\n</body>\n</html>\n"
+              }
+            ]
+          },
+          {
+            "id": "omlwfweeez10aquj8y1dzdae",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "lassb0iw91zk2lgx2iwiku2k",
+                "heading": "Os cinco pedidos de teste",
+                "paragraph": "<p>Este é o seu conjunto de avaliação: quatro pedidos que devem chamar uma ferramenta e um que não deve. Abra cada aba e confira o gabarito:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "7fc40415-bbf1-45c1-9ebb-e805e34d861c"
+          },
+          {
+            "id": "da0cbd95-3c1b-482f-b2a2-7d6bb610e128",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "14f638d7-7a32-4515-a9c7-3f4975a4f649",
+                "title": "Consulta de CEP",
+                "description": "<p><strong>Pedido:</strong> Qual é o endereço do CEP 01310100?</p><p></p><p><strong>Deve chamar:</strong> consultar_cep. <strong>Gabarito:</strong> Avenida Paulista, Bela Vista, São Paulo-SP.</p>"
+              },
+              {
+                "id": "adad33ae-3c36-45de-b73c-609f005ad039",
+                "title": "Feriados em Segunda-feira",
+                "description": "<p><strong>Pedido:</strong> Quantos feriados nacionais de 2026 caem numa segunda-feira?</p><p></p><p><strong>Deve chamar:</strong> listar_feriados. <strong>Gabarito:</strong> 4: 16/02, 07/09, 12/10 e 02/11.</p>"
+              },
+              {
+                "id": "edc75c25-56db-49eb-aa13-aef503e16e4d",
+                "title": "Feriados no Domingo",
+                "description": "<p><strong>Pedido:</strong> Algum feriado nacional de 2026 cai no domingo?</p><p></p><p><strong>Deve chamar:</strong> listar_feriados. <strong>Gabarito:</strong> sim, 05/04 (Páscoa) e 15/11 (Proclamação da República). A ferramenta só devolve as datas; quem descobre o dia da semana é o Claude.</p>"
+              },
+              {
+                "id": "7c244a95-2aa1-41ce-ab84-821f3eac8551",
+                "title": "CEP Inválido",
+                "description": "<p><strong>Pedido:</strong> Complete o endereço do CEP 00000000.</p><p></p><p><strong>Deve chamar:</strong> consultar_cep. <strong>Gabarito:</strong> o Claude informa que o CEP não foi encontrado, a partir da mensagem do ToolError.</p>"
+              },
+              {
+                "id": "758135c9-447a-4dcd-93b8-584c51ce46e0",
+                "title": "Pergunta Direta (Sem Ferramenta)",
+                "description": "<p><strong>Pedido:</strong> Qual é a capital da França?</p><p></p><p><strong>Deve chamar:</strong> nenhuma ferramenta. <strong>Gabarito:</strong> o Claude responde sem acionar o servidor. Um conjunto de avaliação precisa de pedidos assim, para provar que a ferramenta não é chamada à toa.</p>"
+              }
+            ],
+            "family": "interactive",
+            "variant": "tabs",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "4d88aafd-00d5-4127-97bd-37b359d71ffb"
+          },
+          {
+            "id": "parnshv4q2766ve59qe5htmv",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "ya83kpya4izhybgelrxmowzx",
+                "heading": "Se travar",
+                "paragraph": "<p>🚑 Abra o item que corresponde ao seu problema:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "9b2dc759-21c9-4705-81aa-a996c7d46efe"
+          },
+          {
+            "id": "d38353e2-c7ac-4761-bac6-e7d4f54afeb6",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "bb20f886-8a2a-4582-9eeb-fd4e2214047b",
+                "title": "Servidor não aparece em Connectors",
+                "description": "<p>JSON inválido, caminho relativo ou app só minimizado. Leia o <strong>mcp.log</strong> em %APPDATA%\\Claude\\logs (Windows) ou ~/Library/Logs/Claude (macOS).</p>"
+              },
+              {
+                "id": "bd65110a-c7f0-476f-800b-7978af622461",
+                "title": "\"uv\" não encontrado no log",
+                "description": "<p>Ponha o caminho completo do uv no campo <strong>command</strong>. Para descobri-lo: <strong>where uv</strong> no Windows; <strong>which uv</strong> no macOS.</p>"
+              },
+              {
+                "id": "9fd30736-083f-4643-a2f9-25dbd5f7c888",
+                "title": "✘ Failed to connect no Claude Code",
+                "description": "<p>Leia o detalhe com <strong>claude mcp get servidor-brasil</strong> e corrija o que ele apontar, em geral o caminho da pasta ou o comando.</p>"
+              }
+            ],
+            "family": "interactive",
+            "variant": "accordion",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "bf961bde-a058-4a20-8160-4d99f4e180fa"
+          },
+          {
+            "id": "269ea289-03d8-4812-bc9d-32f120480590",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "7f801b34-e76e-47d9-acc1-d3838d7a0ad3",
+                "paragraph": "<p>📌 <strong>Não esqueça:</strong> fechar a janela não fecha o Claude Desktop. Sem sair pela bandeja (ou Cmd+Q), a configuração nova não é lida.</p>"
+              }
+            ],
+            "family": "impact",
+            "variant": "b",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "c0bc8c31-b623-4001-9ad5-7f5532be1912"
+          },
+          {
+            "id": "91e3431e-ad98-4eb1-9256-4813bcbd3520",
+            "settings": {},
+            "type": "knowledgeCheck",
+            "items": [
+              {
+                "id": "43577dd8-ff23-44ca-9c49-17785d1403f9",
+                "type": "MULTIPLE_CHOICE",
+                "title": "Depois de ligar o servidor ao Claude Desktop, qual resultado prova que a integração funciona?",
+                "answers": [
+                  {
+                    "id": "5bdb2ea4-f843-4fdf-ac02-6252088c8f18",
+                    "title": "O Claude responde a qualquer pedido sem consultar ferramentas",
+                    "correct": false,
+                    "feedback": "Não. Responder tudo sem ferramenta é sinal de que o servidor não está sendo usado; só o pedido de fora (a capital da França) deve ficar sem chamada."
+                  },
+                  {
+                    "id": "17e808af-03f5-42b6-a2cb-78d82fe9441c",
+                    "title": "Os pedidos específicos chamam a ferramenta certa e retornam resultados esperados",
+                    "correct": true,
+                    "feedback": "Correto. É o ponto de controle da Oficina 3: os quatro pedidos chamam a ferramenta certa e batem com o gabarito, e o pedido de fora não chama nenhuma."
+                  },
+                  {
+                    "id": "f4fa2654-4d07-4272-8ccf-3060a0efb095",
+                    "title": "O servidor aparece nos Connectors, mas nenhuma ferramenta é chamada",
+                    "correct": false,
+                    "feedback": "Não. Aparecer em Connectors só prova que a configuração foi lida; falta o Claude usar as ferramentas."
+                  },
+                  {
+                    "id": "6fe42c89-da6c-4f8c-bb48-3d52ff580dbc",
+                    "title": "O log mostra apenas erros",
+                    "correct": false,
+                    "feedback": "Não. Log só com erros indica falha. No log certo aparece a linha \"consultando CEP\"."
+                  }
+                ],
+                "feedbackType": "CHOICE"
+              }
+            ],
+            "family": "knowledgeCheck",
+            "variant": "multiple choice",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "d933802b-d83c-4b0f-94b7-75cefc34e730"
+          },
+          {
+            "type": "text",
+            "family": "text",
+            "variant": "heading paragraph",
+            "settings": {},
+            "metadata": {
+              "createdVia": "ai"
+            },
+            "id": "l6ie0fdesq8oeld5ijjs5blt",
+            "globalBlockId": "69285ba3-5f66-4ce2-bf42-501760fa1f05",
+            "items": [
+              {
+                "id": "z1vwmvruv0zcm5ll5bflcfd5",
+                "heading": "Quer ir além? (opcional)",
+                "paragraph": "<p>🚀 Três desafios para quem terminou antes. Nenhum é necessário para seguir; cada um tem a sua validação:</p>"
+              }
+            ]
+          },
+          {
+            "type": "interactive",
+            "family": "interactive",
+            "variant": "accordion",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "metadata": {
+              "createdVia": "ai"
+            },
+            "id": "9dc0b5d3-83ea-47c7-a604-0cbdf4330cee",
+            "globalBlockId": "cdc33338-4f7c-4bdc-8d8e-24dd4f6175cc",
+            "items": [
+              {
+                "id": "2509ad25-3e14-4483-9956-f0a65528bcd8",
+                "title": "Piore a descrição de propósito",
+                "description": "<p>Troque a descrição de listar_feriados por \"lista coisas\", reinicie o Claude e refaça os pedidos 2 e 3.</p><p></p><p><strong>Validação:</strong> você registra se o Claude ainda escolhe a ferramenta e restaura a descrição boa.</p>"
+              },
+              {
+                "id": "c20da234-c436-4b31-9cc6-145d104a0b6b",
+                "title": "Use o prompt pelo menu",
+                "description": "<p>Abra <strong>Claude Desktop &gt; + &gt; Connectors &gt; servidor-brasil &gt; planejar_prazo</strong>.</p><p></p><p><strong>Validação:</strong> o Claude chama listar_feriados antes de propor o cronograma.</p>"
+              },
+              {
+                "id": "e875995a-b8e2-424d-8632-41980815bcef",
+                "title": "Rota A: escopo project",
+                "description": "<p>Repita o claude mcp add com <strong>--scope project</strong>.</p><p></p><p><strong>Validação:</strong> aparece na pasta um arquivo .mcp.json com o servidor, pronto para ir ao repositório da equipe.</p>"
+              }
+            ]
+          },
+          {
+            "id": "26824d2f-af1f-4cb1-a806-6fb983836c91",
+            "settings": {
+              "v": 2
+            },
+            "type": "divider",
+            "items": [
+              {
+                "id": "42584c9b-d908-4845-a74e-902d272813dd",
+                "type": "",
+                "title": "Continue",
+                "buttonColor": "brand",
+                "completeHint": "Complete the content above before moving on."
+              }
+            ],
+            "family": "continue",
+            "variant": "continue",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "68d4f64f-ca32-4efd-bc60-750cc146181d"
+          },
+          {
+            "id": "k1vol0ez1607775hmmdszzsn",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "eky8rxiyymkt7d4sjg6k262m",
+                "paragraph": "<p>Servidor com duas ferramentas, um prompt e um recurso, testado nas duas eras e usado pelo Claude com o gabarito batendo. Na próxima lição, você o põe na internet como conector e constrói do zero o servidor de inflação do Banco Central.</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "ffd217ec-c93a-4dc9-8e22-c5713ecf8e01"
+          }
+        ],
+        "settings": {
+          "isGeneratingAIContent": false,
+          "isRequiredForCompletion": true
+        },
+        "title": "Expansão de Ferramentas e Integração ao Claude",
+        "type": "blocks",
+        "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+        "courseId": "OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX",
+        "createdAt": "2026-11-28T19:40:48.944Z",
+        "deleted": false,
+        "duplicatedFromId": "",
+        "experiments": null,
+        "headerImage": {},
+        "icon": "Article",
+        "isPartnerContentAuthor": null,
+        "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+        "media": {},
+        "metadata": {
+          "createdVia": "ai"
+        },
+        "originalId": null,
+        "piles": [],
+        "position": 1,
+        "ready": true,
+        "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+        "transferredAt": null,
+        "updatedAt": "2026-11-28T19:41:29.790Z"
+      },
+      {
+        "description": "",
+        "id": "50597e8f-045b-40a0-a397-40679a838953",
+        "items": [
+          {
+            "id": "frvz3gg1mqcq0clmi1eqtxrk",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "awv7dfhk7r6w3r5osciwqpyn",
+                "heading": "Oficina 4: publique na internet",
+                "paragraph": "<p>🎯 <strong>O problema:</strong> um colega quer a consulta de CEP no Claude dele, sem instalar nada. Você vai publicar a ferramenta na Cloudflare (plano gratuito) e cadastrá-la como conector personalizado.</p><p>🧰 Você vai usar o Node.js, uma conta gratuita na Cloudflare, o modelo oficial de servidor remoto sem login da Cloudflare (TypeScript) e o Claude (web ou Desktop).</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "2ad9135d-aeed-4780-9e98-b3b43ef7761f"
+          },
+          {
+            "id": "rkn12n2bkofymnxwi5n417ag",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "ln8uejyocti9ap30ooh4tvxg",
+                "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "e4da2a6d-f069-4124-9ba8-c1f159f28c16"
+          },
+          {
+            "id": "z0gghuhkmmg2mu1cooj2niu8",
+            "settings": {
+              "paddingTop": 0
+            },
+            "type": "list",
+            "items": [
+              {
+                "id": "bn9t9rcmg3h3p9itm2dh0xlc",
+                "number": "1",
+                "paragraph": "<p>Publicar um servidor MCP remoto no Cloudflare Workers, a partir do modelo remote-mcp-authless.</p>"
+              },
+              {
+                "id": "kjua5p7t16xcnt183ir4p8iq",
+                "number": "2",
+                "paragraph": "<p>Portar consultar_cep para TypeScript, com z.string().regex e isError.</p>"
+              },
+              {
+                "id": "sdxzv62ynsjnw4h1jnz749qt",
+                "number": "3",
+                "paragraph": "<p>Cadastrar o servidor como conector personalizado do Claude, sem login e só com dados públicos.</p>"
+              },
+              {
+                "id": "h8x4tzfjiu4q05okz8fu78e1",
+                "number": "4",
+                "paragraph": "<p>Construir do zero o servidor indicadores-bcb sobre a série 433 do Banco Central (IPCA mensal).</p>"
+              },
+              {
+                "id": "dgz98zy2a1fq6lcxm44k21kw",
+                "number": "5",
+                "paragraph": "<p>Testar um ano válido, um ano sem dados e um ano fora da faixa, nas duas eras.</p>"
+              },
+              {
+                "id": "j2gh6i12cezw3msas61hano2",
+                "number": "6",
+                "paragraph": "<p>Aplicar os dez hábitos de quem constrói servidor.</p>"
+              }
+            ],
+            "family": "list",
+            "variant": "numbered",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "a69b670e-ffc5-4b4f-8819-cc7ae74fc614"
+          },
+          {
+            "id": "0c723f8c-800b-4f09-85b8-cca5368aa514",
+            "settings": {
+              "v": 2
+            },
+            "type": "divider",
+            "items": [
+              {
+                "id": "f78c8247-f2dd-47f5-be75-1d17e973e8dd",
+                "type": "",
+                "title": "Continue",
+                "buttonColor": "brand",
+                "completeHint": "Complete the content above before moving on."
+              }
+            ],
+            "family": "continue",
+            "variant": "continue",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "6c03127d-d4a1-4ce3-a75c-4400826a195a"
+          },
+          {
+            "id": "a72d7e43-0f78-41d4-b664-bab6c4864593",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "f4b84e28-83f6-4b14-bdf4-38664c92efe3",
+                "type": "intro",
+                "title": "Oficina 4 (24 min)",
+                "isHidden": false,
+                "description": "<p>Sete passos, do projeto remoto à conversa no Claude. O código TypeScript vem logo abaixo deste passo a passo.</p>"
+              },
+              {
+                "id": "e4ac5f6b-e268-4945-beab-6690fbe7dee6",
+                "type": "summary",
+                "title": "Ponto de controle",
+                "isHidden": false,
+                "description": "<p>🏁 Na conversa, o Claude chamou <code>consultar_cep</code> pelo conector \"Servidor Brasil\" e respondeu \"Avenida Paulista, Bela Vista, São Paulo-SP\".</p>"
+              },
+              {
+                "id": "eb44389a-72b0-442e-8e7d-9c274e5df5fa",
+                "type": "step",
+                "title": "Crie o projeto remoto",
+                "isHidden": false,
+                "description": "<p>Rode <code>npm create cloudflare@latest -- servidor-brasil-remoto --template=cloudflare/ai/demos/remote-mcp-authless</code> e responda <strong>No</strong> para AGENTS.md, para git e para o deploy. Depois, <code>cd servidor-brasil-remoto</code>.</p>"
+              },
+              {
+                "id": "85cce2ba-ee7b-4bf6-adfc-867a72b3486b",
+                "type": "step",
+                "title": "Porte a ferramenta consultar_cep",
+                "isHidden": false,
+                "description": "<p>Abra <code>src/index.ts</code> e, dentro de <code>createServer()</code>, troque as ferramentas de exemplo (<code>add</code> e <code>calculate</code>) pelo bloco abaixo. Rota A: peça ao Claude Code \"porte consultar_cep para este modelo, com z.string().regex e isError quando o CEP não existir\".</p>"
+              },
+              {
+                "id": "08f1bbc6-0ba0-4130-9482-95d711399340",
+                "type": "step",
+                "title": "Confira os tipos",
+                "isHidden": false,
+                "description": "<p>Rode <code>npm run type-check</code>.</p>"
+              },
+              {
+                "id": "cb4d6e8b-ad81-4313-bdda-d6d678846fd5",
+                "type": "step",
+                "title": "Teste localmente",
+                "isHidden": false,
+                "description": "<p>Rode <code>npm start</code> e, em outro terminal, teste: <code>npx @modelcontextprotocol/inspector --cli http://localhost:8788/mcp --transport http --method tools/list</code>.</p>"
+              },
+              {
+                "id": "8c14d0e8-dee2-430f-8475-10b62e0c80ce",
+                "type": "step",
+                "title": "Publique na Cloudflare",
+                "isHidden": false,
+                "description": "<p>Rode <code>npx wrangler@latest deploy</code>. Na primeira vez, o navegador pede para entrar na Cloudflare. Anote a URL <code>https://servidor-brasil-remoto.&lt;sua-conta&gt;.workers.dev/mcp</code>.</p>"
+              },
+              {
+                "id": "63736a96-a828-41b9-b56b-471dd90591de",
+                "type": "step",
+                "title": "Cadastre o conector no Claude",
+                "isHidden": false,
+                "description": "<p><strong>Customize &gt; Connectors &gt; + Add &gt; Add custom connector</strong> → nome \"Servidor Brasil\" → URL → <strong>Continue</strong> → <strong>Continue</strong> → em Authentication, <strong>No sign in</strong> → <strong>Add</strong>.</p>"
+              },
+              {
+                "id": "2246a03c-a95f-48cd-9264-7e94e1ec2d58",
+                "type": "step",
+                "title": "Teste numa conversa",
+                "isHidden": false,
+                "description": "<p>Numa conversa: <strong>+ &gt; Connectors</strong> → ligue \"Servidor Brasil\" → pergunte o endereço do CEP 01310100.</p>"
+              }
+            ],
+            "family": "interactive-fullscreen",
+            "variant": "process",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "8d5d9739-f025-4e9b-be3c-f54a1a74c753"
+          },
+          {
+            "id": "n63eclu49rpldywnbue75l63",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "f26i746y8ns7lh9npgimloci",
+                "heading": "Se travar",
+                "paragraph": "<p>🚑 Abra o item que corresponde ao seu problema:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "7dc0728a-ffc5-4796-a02c-f7b1209321f5"
+          },
+          {
+            "id": "ac3f0cf6-d744-4faf-9ca3-cd0f417f8959",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "38916c07-8e95-416c-a4ab-f0e0030778f5",
+                "title": "O conector não conecta",
+                "description": "<p>A URL precisa ser HTTPS pública e terminar em /mcp. Localhost nunca funciona, porque a conexão parte da nuvem da Anthropic.</p>"
+              },
+              {
+                "id": "475d3c8b-dfed-4e12-bae3-25caedbeccfd",
+                "title": "O plano Free já tem um conector personalizado",
+                "description": "<p>Remova o antigo em Customize &gt; Connectors: o plano Free admite um conector personalizado.</p>"
+              },
+              {
+                "id": "9faf9811-625e-4779-8dcd-6294e9ca19b3",
+                "title": "Abrir a URL no navegador dá erro",
+                "description": "<p>É normal: /mcp espera um cliente MCP, e não um navegador.</p>"
+              }
+            ],
+            "family": "interactive",
+            "variant": "accordion",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "b0e43d0e-0072-46b2-bd6e-4a516009cc02"
+          },
+          {
+            "id": "35aca914-8860-40dd-a661-82574fbde4e0",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "443713d2-178e-45b5-8f07-be511b046e34",
+                "paragraph": "<p>⚠️ <strong>Cuidado:</strong> este servidor fica público e sem login. Publique assim só ferramentas somente leitura sobre dados públicos.</p>"
+              }
+            ],
+            "family": "impact",
+            "variant": "b",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "28dd8b2b-4c20-446a-8114-b6303d7ba66c"
+          },
+          {
+            "id": "7b65c272-7625-4275-8b06-7eee5a99b3de",
+            "settings": {},
+            "type": "knowledgeCheck",
+            "items": [
+              {
+                "id": "45c0c636-8b8c-4f50-a674-53ae14819de0",
+                "type": "MULTIPLE_CHOICE",
+                "title": "O conector personalizado que você cadastrou não conecta. Qual requisito o endereço precisa cumprir?",
+                "answers": [
+                  {
+                    "id": "6c991eb2-4308-4994-b246-693f97e8975f",
+                    "title": "A URL deve ser pública, HTTPS e terminar em /mcp",
+                    "correct": true,
+                    "feedback": "Correto. HTTPS público, terminando em /mcp, como o endereço workers.dev que o deploy gera."
+                  },
+                  {
+                    "id": "9a414e89-9a35-4515-a09d-5db93465fcf6",
+                    "title": "O servidor pode rodar em localhost",
+                    "correct": false,
+                    "feedback": "Não. Localhost nunca funciona: a conexão parte da nuvem da Anthropic, que não enxerga o seu computador."
+                  },
+                  {
+                    "id": "5d6cbe35-8dee-4cca-af18-2f572b89828a",
+                    "title": "Qualquer porta serve",
+                    "correct": false,
+                    "feedback": "Não. O conector exige a porta 443, a do HTTPS público."
+                  },
+                  {
+                    "id": "ee0b6298-3637-4136-8ab7-4f144cff230c",
+                    "title": "O servidor precisa de login OAuth",
+                    "correct": false,
+                    "feedback": "Não. O conector aceita servidor sem login (No sign in), como o desta oficina; OAuth só entra quando o servidor precisa identificar o usuário."
+                  }
+                ],
+                "feedbackType": "CHOICE"
+              }
+            ],
+            "family": "knowledgeCheck",
+            "variant": "multiple choice",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "399147ce-c6ed-4a2a-8103-539ce2774259"
+          },
+          {
+            "id": "5ab03431-0f23-4282-9a74-62f5eea11826",
+            "settings": {
+              "v": 2
+            },
+            "type": "divider",
+            "items": [
+              {
+                "id": "897fbb70-c95b-48fc-86a5-78ddce738675",
+                "type": "",
+                "title": "Continue",
+                "buttonColor": "brand",
+                "completeHint": "Complete the content above before moving on."
+              }
+            ],
+            "family": "continue",
+            "variant": "continue",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "d458f7a2-acce-47f0-afbd-77e74fa519f2"
+          },
+          {
+            "id": "u8ctcyp948dq9pdcs6eraivp",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "qrdzvrdnuhgmgm73dano64z8",
+                "heading": "Projeto Final: servidor de indicadores do Banco Central",
+                "paragraph": "<p>🎯 <strong>A missão:</strong> a área financeira quer perguntar ao Claude sobre a inflação oficial. Construa do zero o servidor <strong>indicadores-bcb</strong>, com duas ferramentas sobre a série 433 do Banco Central (IPCA mensal): <strong>ipca_mensal(ano)</strong> e <strong>ipca_acumulado(ano)</strong>.</p><p>Endereço da série: https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&amp;dataInicial=01/01/{ano}&amp;dataFinal=31/12/{ano}</p><p>Saída estruturada, anos de 1995 a 2100 e erro legível quando o Banco Central não tiver dados: para um ano sem dados, ele responde HTTP 404.</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "11e89665-cb2a-459d-b766-589293991823"
+          },
+          {
+            "id": "c06fb19b-3432-462c-9984-7ce842b959bd",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "d9ac4333-0a30-4c03-8ae9-735c7d454b58",
+                "type": "intro",
+                "title": "Projeto Final (28 min)",
+                "isHidden": false,
+                "description": "<p>Cinco passos, do plano aos pedidos no Claude. Desta vez não há código pronto: você planeja e constrói.</p>"
+              },
+              {
+                "id": "d06de7a6-e973-4125-bc36-5d09e1cc2304",
+                "type": "summary",
+                "title": "Confira com o gabarito",
+                "isHidden": false,
+                "description": "<p>Compare os resultados com o gabarito das abas abaixo e confira os seis critérios de \"Como saber que terminou\". O código de referência fica no fim do projeto: abra só depois de tentar.</p>"
+              },
+              {
+                "id": "787fca39-a3cd-41f2-a5b5-6a8876f09342",
+                "type": "step",
+                "title": "Planeje antes de programar",
+                "isHidden": false,
+                "description": "<p>Nomes, descrições em três partes, parâmetro com faixa (1995 a 2100), anotações e formato de saída.</p>"
+              },
+              {
+                "id": "97a4aa84-8752-4254-892d-0260e5f347c9",
+                "type": "step",
+                "title": "Construa",
+                "isHidden": false,
+                "description": "<p><strong>Rota A:</strong> Claude Code com <code>/mcp-server-dev:build-mcp-server</code>, entregando o seu plano. <strong>Rota B:</strong> parta do <code>server.py</code> das Oficinas 1 e 2.</p>"
+              },
+              {
+                "id": "aab5c6d3-67cc-4740-92c5-a7bafaad4696",
+                "type": "step",
+                "title": "Teste no Inspector",
+                "isHidden": false,
+                "description": "<p>Nas eras modern e legacy, com um ano válido (2025), um ano sem dados (2027) e um ano fora da faixa (1990).</p>"
+              },
+              {
+                "id": "d78081e9-55a7-447e-96bb-46467b3af279",
+                "type": "step",
+                "title": "Ligue ao Claude e faça os pedidos",
+                "isHidden": false,
+                "description": "<p>Ligue ao Claude Desktop ou ao Claude Code, como na Oficina 3. Faça três pedidos (\"Qual foi o IPCA acumulado de 2025?\", \"Em que mês de 2025 a inflação foi maior?\", \"Houve deflação em 2025?\") e um pedido que não deve chamar ferramenta.</p>"
+              },
+              {
+                "id": "b77173eb-ff31-492c-b4a7-03e2299945bb",
+                "type": "step",
+                "title": "Compare com o gabarito",
+                "isHidden": false,
+                "description": "<p>Os valores certos estão nas abas logo abaixo. Se algum não bater, volte ao Inspector antes de culpar o Claude.</p>"
+              }
+            ],
+            "family": "interactive-fullscreen",
+            "variant": "process",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "0295820d-8132-4829-93d0-d76b0d8c4c45"
+          },
+          {
+            "id": "y4eas0vzwq53tu4mnacd58e0",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "wyqserf1pjfnp41gsajgc84t",
+                "heading": "Gabarito (conferido em 28/11/2026)",
+                "paragraph": "<p>Abra cada aba e compare com o que o seu servidor e o Claude devolveram:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "6c739682-dd35-4c6d-8221-98ccaa484ed1"
+          },
+          {
+            "id": "402fd1e8-2409-4d4b-b7cc-e60499f07b5e",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "b324e8e0-8ed8-48e9-9aba-327d1b46512c",
+                "title": "IPCA acumulado de 2025",
+                "description": "<p><strong>Pedido:</strong> Qual foi o IPCA acumulado de 2025?</p><p></p><p><strong>Gabarito:</strong> 4,26%, o mesmo valor da série 13522 do Banco Central em dezembro de 2025. O acumulado se calcula compondo os meses (produto de 1 + taxa/100, menos 1), e não somando as taxas.</p>"
+              },
+              {
+                "id": "52f3d438-021b-4d26-8d1f-7b5d15d28671",
+                "title": "Mês de maior inflação",
+                "description": "<p><strong>Pedido:</strong> Em que mês de 2025 a inflação foi maior?</p><p></p><p><strong>Gabarito:</strong> fevereiro, 1,31%. O Claude chama ipca_mensal e compara os doze meses.</p>"
+              },
+              {
+                "id": "9704646f-cf4f-4a41-922c-28273220c079",
+                "title": "Deflação em 2025",
+                "description": "<p><strong>Pedido:</strong> Houve deflação em 2025?</p><p></p><p><strong>Gabarito:</strong> sim, num único mês: agosto, −0,11%.</p>"
+              },
+              {
+                "id": "f4da7c52-88a0-4791-b860-b28e04fe9cb5",
+                "title": "Ano 2027 (sem dados)",
+                "description": "<p><strong>Teste:</strong> ano 2027 no Inspector.</p><p></p><p><strong>Gabarito:</strong> erro legível \"O Banco Central não tem dados do IPCA para 2027.\", vindo do ToolError (o Banco Central responde HTTP 404).</p>"
+              },
+              {
+                "id": "42926e70-3b4e-4dfd-b4d2-11bb2a98ac94",
+                "title": "Ano 1990 (fora da faixa)",
+                "description": "<p><strong>Teste:</strong> ano 1990 no Inspector.</p><p></p><p><strong>Gabarito:</strong> barrado pela validação do parâmetro (faixa de 1995 a 2100), sem nenhuma chamada ao Banco Central.</p>"
+              }
+            ],
+            "family": "interactive",
+            "variant": "tabs",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "43cd9326-1ce2-4e65-97bc-b3a2b015c95f"
+          },
+          {
+            "id": "y79lrn5esrwiwvwhl3nyt8jv",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "m128zqpd0hmc3k1zu2wsb0dy",
+                "heading": "Como saber que terminou",
+                "paragraph": "<p>🏁 O projeto está pronto quando os seis critérios abaixo forem verdadeiros. Abra cada um para ver como conferir:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "heading paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "1e8aae65-527b-4d06-bbea-795cbaa6be40"
+          },
+          {
+            "id": "667b328c-215b-4e67-a004-82521f3d8b94",
+            "settings": {
+              "v": 2,
+              "paddingTop": 0,
+              "zoomOnClick": true,
+              "audioPosition": "bottom",
+              "paddingBottom": 3,
+              "paddingLinked": true,
+              "markerColorContrast": "AUTO",
+              "snippetColorContrast": "AUTO"
+            },
+            "type": "interactive",
+            "items": [
+              {
+                "id": "517aac40-c5bd-42f8-beb7-829a75c1f11e",
+                "title": "tools/list mostra as duas ferramentas com descrição e parâmetro descrito",
+                "description": "<p>No Inspector (aba Tools, ou --method tools/list no CLI), ipca_mensal e ipca_acumulado aparecem com descrição e com o parâmetro ano descrito.</p>"
+              },
+              {
+                "id": "37672128-24aa-4243-ab60-e88846f20507",
+                "title": "ipca_acumulado(2025) devolve 4,26 em structuredContent",
+                "description": "<p>Na aba Protocol, a resposta de ipca_acumulado(2025) traz 4,26 no campo structuredContent, porque a saída é tipada.</p>"
+              },
+              {
+                "id": "f856d7ad-074a-453a-8a9b-12045e31d5fe",
+                "title": "O ano 2027 devolve erro legível, e o ano 1990 é barrado pela validação",
+                "description": "<p>O 2027 volta com a mensagem do ToolError; o 1990 nem chega ao Banco Central, porque a faixa do Field o barra.</p>"
+              },
+              {
+                "id": "b8e7d2ca-a112-4910-96ad-efdf6ea5301f",
+                "title": "As eras legacy e modern listam as ferramentas",
+                "description": "<p>Rode o Inspector CLI com --protocol-era modern e com --protocol-era legacy: as duas listam as ferramentas.</p>"
+              },
+              {
+                "id": "6d845a60-6b49-4654-b8bd-ee17fe00da84",
+                "title": "O Claude respondeu os três pedidos com a ferramenta certa e não chamou nenhuma no pedido de fora",
+                "description": "<p>Os três pedidos sobre 2025 chamaram a ferramenta certa e bateram com o gabarito; o pedido de fora foi respondido sem ferramenta.</p>"
+              },
+              {
+                "id": "c4acae78-6508-4565-863b-64bea062d133",
+                "title": "Não há print( nem chave no código",
+                "description": "<p>Procure print( no código (num servidor stdio, ele corrompe as mensagens) e confira que nenhuma chave ficou escrita nele. A API do Banco Central é pública e não exige chave.</p>"
+              }
+            ],
+            "family": "interactive",
+            "variant": "accordion",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "3a494637-9477-4721-8ff8-2dad9e3ecad7"
+          },
+          {
+            "id": "5fe7bcc7-d618-4ae9-afc5-423876e9bb2f",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "2e22d998-7542-4864-988f-75fcfff73b01",
+                "paragraph": "<p>📄 <strong>Código de referência:</strong> está no bloco logo abaixo, fechado. Abra só depois de tentar.</p>"
+              }
+            ],
+            "family": "impact",
+            "variant": "b",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "33f2d7c5-b112-4d81-b57c-c642a0fb1a3b"
+          },
+          {
+            "id": "fac795d3-22e8-4da8-b6a2-e1c42e7fc5e9",
+            "settings": {
+              "v": 2
+            },
+            "type": "divider",
+            "items": [
+              {
+                "id": "aaa10d33-0644-4612-813a-cd975b68127d",
+                "type": "",
+                "title": "Continue",
+                "buttonColor": "brand",
+                "completeHint": "Complete the content above before moving on."
+              }
+            ],
+            "family": "continue",
+            "variant": "continue",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "9c7ff890-6efa-4a8e-b8c6-9849b3ef90d8"
+          },
+          {
+            "id": "r9cuaoxzpaftodxd4e793km5",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "gzgn087fx4odph50olo0pwt9",
+                "paragraph": "<p>A parte dos dez: os hábitos de quem constrói servidor, agrupados em quatro frentes:</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "32ad1486-94f8-4c17-98fc-a79314d523c9"
+          },
+          {
+            "id": "gbswxzftfajpujdail604cer",
+            "settings": {
+              "paddingTop": 0
+            },
+            "type": "list",
+            "items": [
+              {
+                "id": "qgqhsliqv93pmpzxin70pm7o",
+                "number": "1",
+                "paragraph": "<p><strong>Planeje:</strong> comece pela ficha (o que expõe, para quem), não pelo código. Nome sem espaço; descrição em três partes: o que faz, quando usar, o que devolve.</p>"
+              },
+              {
+                "id": "urer1r9im88rkawzx3a8jkxt",
+                "number": "2",
+                "paragraph": "<p><strong>Descreva e tipe:</strong> descreva parâmetro com Field(description=...), não com a docstring. Retorno tipado (TypedDict, list[...]) gera saída estruturada. Erro tem mensagem: ToolError, nunca exceção solta.</p>"
+              },
+              {
+                "id": "xaqmhmpesdr90m3a61v12sbr",
+                "number": "3",
+                "paragraph": "<p><strong>Teste:</strong> em servidor stdio, nada de print(). Teste no Inspector antes do Claude, e nas duas eras. Monte um conjunto de avaliação com pedidos que não devem chamar ferramenta.</p>"
+              },
+              {
+                "id": "e52eu9rk3wey8fswfknrey87",
+                "number": "4",
+                "paragraph": "<p><strong>Proteja:</strong> somente leitura primeiro; escrita só com aprovação e depois do curso Segurança em MCP. Desconfie de tutorial com FastMCP do SDK oficial ou @modelcontextprotocol/sdk: é a geração anterior.</p>"
+              }
+            ],
+            "family": "list",
+            "variant": "numbered",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "f256ee58-4919-439c-a3b6-bcfdd70cf9fc"
+          },
+          {
+            "id": "b931fvvxos4o1gnstnax9cz5",
+            "settings": {},
+            "type": "text",
+            "items": [
+              {
+                "id": "xjy22jx8tzldoud096nwyph9",
+                "paragraph": "<p><strong>Conseguiu!</strong> Dois servidores prontos, um deles na internet, e um conjunto de testes que prova que o Claude sabe usá-los. Isso é mais do que muito servidor publicado por aí tem.</p><p>O próximo passo da trilha é MCP com Claude - Hands On, para montar fluxos de trabalho com conectores, e depois Segurança em MCP, antes de dar a qualquer servidor o poder de escrever ou apagar algo.</p>"
+              }
+            ],
+            "family": "text",
+            "variant": "paragraph",
+            "metadata": {
+              "createdVia": "ai",
+              "contentValidation": {
+                "pass": true,
+                "version": "1.182.0"
+              }
+            },
+            "globalBlockId": "88f2a7a4-3fcc-45e6-8e6c-afe5ba4b3ad4"
+          }
+        ],
+        "settings": {
+          "isGeneratingAIContent": false,
+          "isRequiredForCompletion": true
+        },
+        "title": "Publicação na Internet, Indicadores Econômicos e Boas Práticas",
+        "type": "blocks",
+        "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+        "courseId": "OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX",
+        "createdAt": "2026-11-28T19:40:48.944Z",
+        "deleted": false,
+        "duplicatedFromId": "",
+        "experiments": null,
+        "headerImage": {},
+        "icon": "Article",
+        "isPartnerContentAuthor": null,
+        "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+        "media": {},
+        "metadata": {
+          "createdVia": "ai"
+        },
+        "originalId": null,
+        "piles": [],
+        "position": 2,
+        "ready": true,
+        "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+        "transferredAt": null,
+        "updatedAt": "2026-11-28T19:41:49.781Z"
+      }
+    ],
+    "title": "Servidores MCP - Hands-On",
+    "exportSettings": {
+      "completeWith": "reporting",
+      "identifier": "OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX_rise",
+      "resetLearnerData": false,
+      "quizId": null,
+      "storylineId": null,
+      "completionPercentage": 100,
+      "reporting": "passed-incomplete",
+      "updateResumeData": true,
+      "hideLmsUi": false,
+      "title": "Servidores MCP - Hands-On",
+      "format": "zip",
+      "target": "scorm12",
+      "locales": [],
+      "activeLMS": 0,
+      "exportType": "lms",
+      "targetName": "SCORM 1.2",
+      "isTranslated": false,
+      "quizComplete": false,
+      "activeEdition": 0,
+      "loadOnlyInLMS": true,
+      "isRemotePackage": false,
+      "disableCoverPage": false,
+      "enableExitCourse": false,
+      "storylineComplete": false,
+      "localesPackageType": "single",
+      "notifyLearnersOfUpdates": false,
+      "enableTelemetryCollection": true
+    },
+    "lmsOptions": {
+      "enableTelemetryCollection": true,
+      "disableCoverPage": false,
+      "enableExitCourse": false
+    },
+    "id": "OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX",
+    "originalId": null,
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "selectedAuthorId": "",
+    "color": "#152f4d",
+    "navigationMode": "",
+    "copyOf": "",
+    "order": "1795895048510",
+    "fonts": null,
+    "media": {
+      "image": {
+        "key": "rise/courses/OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX/gnkU0NrV4Hhf2F23.jpeg",
+        "width": 70,
+        "height": 89,
+        "crushedKey": "wiqwqizP8wsM0u6v51Mz8dnUSS.jpg",
+        "sourcedFrom": "USER",
+        "useCrushedKey": true
+      }
+    },
+    "coverImage": {
+      "media": {
+        "image": {
+          "key": "rise/courses/OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX/w3nEr9Bf-zcaIwyX.jpg",
+          "crushedKey": "stock-image.jpg",
+          "dimensions": {
+            "originalWidth": 1360,
+            "originalHeight": 765
+          },
+          "originalUrl": "stock-image.jpg",
+          "sourcedFrom": "AI",
+          "useCrushedKey": true,
+          "src": ""
+        }
+      }
+    },
+    "jobs": [],
+    "labelSetId": "",
+    "deleted": false,
+    "createdAt": "2026-11-28T19:38:31.502Z",
+    "updatedAt": "2026-11-28T19:44:08.510Z",
+    "markComplete": false,
+    "isDefault": false,
+    "ready": true,
+    "reviewId": "",
+    "headingTypefaceId": "l3OkM5EhWOfcM9t9NRpKxV9u",
+    "bodyTypefaceId": "Lxkz2_hh5Lj36BahL12QIpT8qKsjknf6",
+    "uiTypefaceId": "_vy9IVqRPwz6wQlKi0wsA9dsYpZ7gsQ3",
+    "sidebarMode": "open",
+    "tenantId": "59833a41-7aa6-40d9-b4a8-439946c15810",
+    "showLessonCount": true,
+    "showNavigationButtons": true,
+    "allowSearch": true,
+    "animateBlockEntrance": true,
+    "transferredAt": null,
+    "allowCopy": false,
+    "enableVideoPlaybackSpeed": null,
+    "jobType": null,
+    "partnerContentId": null,
+    "cardImage": {},
+    "theme": {
+      "colors": [
+        "#152f4d"
+      ],
+      "brandId": "59f64ff4-b18c-4a67-94b3-d3378c1fc409",
+      "themeId": "classic",
+      "coverImage": "",
+      "navigation": true,
+      "showAuthor": true,
+      "allowSearch": true,
+      "colorAccent": "#152f4d",
+      "appliedBrand": {
+        "logoKey": "rise/brands/59833a41-7aa6-40d9-b4a8-439946c15810/59f64ff4-b18c-4a67-94b3-d3378c1fc409/gnkU0NrV4Hhf2F23.jpeg",
+        "colorAccent": "#152f4d",
+        "bodyTypefaceId": "Lxkz2_hh5Lj36BahL12QIpT8qKsjknf6",
+        "additionalColors": [
+          "#152f4d"
+        ],
+        "headingTypefaceId": "l3OkM5EhWOfcM9t9NRpKxV9u"
+      },
+      "blockCorners": "ROUNDED",
+      "buttonScheme": "LIGHT",
+      "uiTypefaceId": "_vy9IVqRPwz6wQlKi0wsA9dsYpZ7gsQ3",
+      "coverPageType": "SPLIT_LEFT_IMAGE",
+      "accentContrast": "AUTO",
+      "bodyTypefaceId": "Wstu1lVkR_rUsAuU6x1N_UImwchzygj2",
+      "navigationType": "COMPACT",
+      "blockPaddingTop": 30,
+      "coverImageAlpha": 50,
+      "navigationStyle": "LIGHT_ACCENT",
+      "showLessonCount": true,
+      "lessonHeaderSize": "MEDIUM",
+      "buttonInlineStyle": "ROUNDED",
+      "coverImageDefault": "https://cdn.articulate.com/assets/rise/assets/themes/classic/cover-image/7_financial.jpg",
+      "headingTypefaceId": "_vy9IVqRPwz6wQlKi0wsA9dsYpZ7gsQ3",
+      "lessonHeaderColor": null,
+      "lessonHeaderImage": "",
+      "lessonHeaderStyle": "ACCENT",
+      "sidebarStartsOpen": true,
+      "blockPaddingBottom": 30,
+      "markLessonsComplete": false,
+      "animateBlockEntrance": true,
+      "navigationRestricted": false,
+      "buttonNavigationStyle": "FULL",
+      "showNavigationButtons": true,
+      "compactShowLessonCount": true,
+      "lessonHeaderImageAlpha": 0.6,
+      "lessonHeaderImageColor": "DARK",
+      "enableVideoPlaybackSpeed": true,
+      "customColorLessonHeaderContrast": "AUTO"
+    },
+    "lessonHeaderImage": {},
+    "overlayNavigationImage": {},
+    "type": null,
+    "experiments": null,
+    "settings": {
+      "isAIConceptToCourse": true
+    },
+    "defaultLocaleId": null,
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "blockBackgroundImage": {},
+    "otherTypefaceIds": null,
+    "contentUpdatedAt": "2026-11-28T19:44:04.831Z",
+    "authorType": "standard",
+    "lastPublishedAt": null,
+    "localizationMetadata": {},
+    "awaitingContent": false,
+    "features": {
+      "rise-rte-fonts": true,
+      "ai-learner-chatbot": true,
+      "rise-audio-release": true,
+      "rise-process-accessibility": true,
+      "rise-matching-accessibility": true,
+      "rise-ai-tutor-required-disclosures": true
+    },
+    "aiTutorConfig": null,
+    "authors": [
+      {
+        "id": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+        "avatar": "small_1782404657678.jpg",
+        "authorName": "Iaclube Help"
+      }
+    ],
+    "aiLearnerCourseApiKey": null,
+    "aiLearnerSubscriptionId": null,
+    "mondrian": {},
+    "bodyTypeface": "Montserrat",
+    "headingTypeface": "Ubuntu Sans Mono",
+    "uiTypeface": "Lato"
+  },
+  "labelSet": {
+    "iso639Code": "en",
+    "labels": {
+      "exitMessage": "You may now leave this page.",
+      "salutation": "👋 Bye!",
+      "a11yAiScenarioChooseResponse": "Choose a response",
+      "a11yAiScenarioConversation": "Conversation",
+      "a11yAiScenarioConversationComplete": "Conversation complete",
+      "a11yAiScenarioFailedThreshold": "You did not reach the passing threshold.",
+      "a11yAiScenarioGoalAchieved": "achieved",
+      "a11yAiScenarioGoalNotAchieved": "not achieved",
+      "a11yAiScenarioGoalPartial": "partially correct",
+      "a11yAiScenarioMute": "Mute",
+      "a11yAiScenarioPassedThreshold": "You met or exceeded the passing threshold.",
+      "a11yAiScenarioPause": "Pause",
+      "a11yAiScenarioPlay": "Play",
+      "a11yAiScenarioReplayAudio": "Replay audio",
+      "a11yAiScenarioResponseOptions": "Response options",
+      "a11yAiScenarioRestart": "Restart",
+      "a11yAiScenarioRetryScenario": "Retry scenario",
+      "a11yAiScenarioSentBy": "Sent by",
+      "a11yAiScenarioStartScenario": "Start scenario",
+      "a11yAiScenarioSubmitResponse": "Submit response",
+      "a11yAiScenarioUnmute": "Unmute",
+      "a11yAiTutorArticulateLogo": "Articulate - open in new tab",
+      "a11yAiTutorAskButton": "Ask AI Tutor",
+      "a11yAiTutorAssistantMessage": "AI Tutor response",
+      "a11yAiTutorChatWindow": "AI Tutor chat window",
+      "a11yAiTutorCloseTipsModal": "Close tips modal",
+      "a11yAiTutorFeedbackDismiss": "Dismiss feedback",
+      "a11yAiTutorFeedbackInput": "Type your feedback",
+      "a11yAiTutorFeedbackSubmit": "Submit feedback",
+      "a11yAiTutorFeedbackWhyUnhelpful": "Why is it unhelpful?",
+      "a11yAiTutorHide": "Hide AI Tutor chat",
+      "a11yAiTutorInput": "Type your message for AI Tutor",
+      "a11yAiTutorSection": "AI Tutor",
+      "a11yAiTutorSeeTips": "See tips for using AI Tutor",
+      "a11yAiTutorSendButton": "Send message to AI Tutor",
+      "a11yAiTutorStartOver": "Return to AI Tutor home screen",
+      "a11yAiTutorThumbsDown": "Rate response as not helpful",
+      "a11yAiTutorThumbsDownSubmitted": "Not helpful, feedback submitted",
+      "a11yAiTutorThumbsUp": "Rate response as helpful",
+      "a11yAiTutorThumbsUpSubmitted": "Helpful, feedback submitted",
+      "a11yAiTutorUserMessage": "User message",
+      "a11yAnswerLive": "Your answer",
+      "a11yAuthorPrefix": "By",
+      "a11yBlockArrowSequence": "Arrow sequence",
+      "a11yBlockChartAxisX": "x-axis",
+      "a11yBlockChartAxisY": "y-axis",
+      "a11yBlockChartBar": "Bar chart",
+      "a11yBlockChartInstructions": "Use arrow keys to navigate data points. Screen reader users may need to switch modes to interact.",
+      "a11yBlockChartLine": "Line chart",
+      "a11yBlockChartPie": "Pie chart",
+      "a11yBlockChartPreposition": "of",
+      "a11yBlockCode": "Custom Interaction",
+      "a11yBlockCodeSnippet": "Code",
+      "a11yBlockEmbed": "Embedded Content",
+      "a11yBlockFlashcardBack": "Back of card",
+      "a11yBlockFlashcardFront": "Front of card",
+      "a11yBlockFlashcardGrid": "Flashcard grid",
+      "a11yBlockFlashcardStack": "Flashcard carousel",
+      "a11yBlockFlashcardStackRoleDescription": "Carousel",
+      "a11yBlockFlashcardStackSlideControls": "Slide controls",
+      "a11yBlockFlashcardStackSlideControlsGoToNext": "Go to next slide",
+      "a11yBlockFlashcardStackSlideControlsGoToPrevious": "Go to previous slide",
+      "a11yBlockFlashcardStackSlideControlsGoToSlide": "Go to slide",
+      "a11yBlockFlashcardStackSlidePreposition": "of",
+      "a11yBlockFlashcardStackSlideRoleDescription": "Slide",
+      "a11yBlockImageCarousel": "Image Carousel",
+      "a11yBlockImageCarouselRoleDescription": "Carousel",
+      "a11yBlockImageCarouselSlideControls": "Slide controls",
+      "a11yBlockImageCarouselSlideControlsGoToNext": "Go to next slide",
+      "a11yBlockImageCarouselSlideControlsGoToPrevious": "Go to previous slide",
+      "a11yBlockImageCarouselSlideControlsGoToSlide": "Go to slide",
+      "a11yBlockImageCarouselSlidePreposition": "of",
+      "a11yBlockImageCarouselSlideRoleDescription": "Slide",
+      "a11yBlockKnowledgeCheck": "Knowledge check",
+      "a11yBlockKnowledgeCheckFIB": "Knowledge check: Fill in the blank",
+      "a11yBlockKnowledgeCheckM": "Knowledge check: Matching",
+      "a11yBlockKnowledgeCheckMC": "Knowledge check: Multiple choice",
+      "a11yBlockKnowledgeCheckMR": "Knowledge check: Multiple response",
+      "a11yBlockProcessCarousel": "Carousel",
+      "a11yBlockProcessRoleDescription": "Carousel",
+      "a11yBlockProcessSlideControls": "Slide controls",
+      "a11yBlockProcessSlideControlsGoToNext": "Go to next slide",
+      "a11yBlockProcessSlideControlsGoToPrevious": "Go to previous slide",
+      "a11yBlockProcessSlideControlsGoToSlide": "Go to slide",
+      "a11yBlockProcessSlideControlsIntroduction": "Introduction",
+      "a11yBlockProcessSlideControlsSummary": "Summary",
+      "a11yBlockProcessSlidePreposition": "of",
+      "a11yBlockProcessSlideRoleDescription": "Slide",
+      "a11yBlockQuoteCarousel": "Quote Carousel",
+      "a11yBlockQuoteCarouselRoleDescription": "Carousel",
+      "a11yBlockQuoteCarouselSlideControls": "Slide controls",
+      "a11yBlockQuoteCarouselSlideControlsGoToNext": "Go to next slide",
+      "a11yBlockQuoteCarouselSlideControlsGoToPrevious": "Go to previous slide",
+      "a11yBlockQuoteCarouselSlideControlsGoToSlide": "Go to slide",
+      "a11yBlockQuoteCarouselSlidePreposition": "of",
+      "a11yBlockQuoteCarouselSlideRoleDescription": "Slide",
+      "a11yBlockStoryline": "Storyline",
+      "a11yBlockSurveyCharCount": "Character count:",
+      "a11yBlockSurveyConfirmation": "Thanks! Your responses were sent.",
+      "a11yBlockSurveySubmitting": "Submitting survey responses.",
+      "a11yBlockSurveyValidationError": "Please answer all required questions to continue",
+      "a11yBlockTimeline": "Timeline",
+      "a11yBlockVideoSidePanelTablist": "Video details",
+      "a11yCarouselNext": "Next",
+      "a11yCarouselPrevious": "Previous",
+      "a11yCertificateDownloadFailed": "Failed to download certificate",
+      "a11yContentRevealed": "New content shown",
+      "a11yCorrectLive": "Correct answer",
+      "a11yCoverCourseCompleted": "Course Completed",
+      "a11yCoverCourseLength": "Course Length",
+      "a11yCoverRequirementComplete": "Requirement complete",
+      "a11yCoverRequirementFailed": "Requirement failed",
+      "a11yCoverRequirementIncomplete": "Requirement incomplete",
+      "a11yExcelIcon": "Microsoft Excel spreadsheet",
+      "a11yFileIcon": "File",
+      "a11yGroupAudioPlayer": "Audio player",
+      "a11yGroupScenario": "Interactive scenario",
+      "a11yGroupVideoPlayer": "Video player",
+      "a11yLabeledGraphicBlock": "Labeled graphic",
+      "a11yLabeledGraphicButtonMarker": "Marker",
+      "a11yLabeledGraphicIconArrowDown": "Down arrow",
+      "a11yLabeledGraphicIconArrowDownLeft": "Down left arrow",
+      "a11yLabeledGraphicIconArrowDownRight": "Down right arrow",
+      "a11yLabeledGraphicIconArrowLeft": "Left arrow",
+      "a11yLabeledGraphicIconArrowRight": "Right arrow",
+      "a11yLabeledGraphicIconArrowUp": "Up arrow",
+      "a11yLabeledGraphicIconArrowUpLeft": "Up left arrow",
+      "a11yLabeledGraphicIconArrowUpRight": "Up right arrow",
+      "a11yLabeledGraphicIconCheck": "Check mark",
+      "a11yLabeledGraphicIconDot": "Dot",
+      "a11yLabeledGraphicIconHeart": "Heart",
+      "a11yLabeledGraphicIconInformation": "Information",
+      "a11yLabeledGraphicIconPin": "Map pin",
+      "a11yLabeledGraphicIconPlus": "Plus",
+      "a11yLabeledGraphicIconQuestion": "Question mark",
+      "a11yLabeledGraphicIconX": "X",
+      "a11yLabeledGraphicUnviewed": "Not viewed",
+      "a11yLabeledGraphicViewed": "Viewed",
+      "a11yMatchingColumn1": "Matching column 1",
+      "a11yMatchingColumn2": "Matching column 2",
+      "a11yMatchingItemMatchedWith": "Matched with",
+      "a11yMatchingItemMatchWith": "Match with",
+      "a11yMatchingItemSelectableItem": "Selectable item",
+      "a11yMatchingItemShowLess": "Show less",
+      "a11yMatchingItemShowMore": "Show more",
+      "a11yMediaCaptions": "Captions",
+      "a11yMediaCaptionsOff": "Captions off",
+      "a11yMediaCurrentTime": "Current time",
+      "a11yMediaDownload": "Download",
+      "a11yMediaDuration": "Duration",
+      "a11yMediaErrorVideo": "This video could not be loaded.",
+      "a11yMediaExitFullscreen": "Exit fullscreen",
+      "a11yMediaExitPictureInPicture": "Exit picture-in-picture",
+      "a11yMediaFullscreen": "Fullscreen",
+      "a11yMediaMoreOptions": "More options",
+      "a11yMediaMoreOptionsBack": "Back to more options",
+      "a11yMediaMute": "Mute",
+      "a11yMediaPause": "Pause",
+      "a11yMediaPictureInPicture": "Picture-in-picture",
+      "a11yMediaPlay": "Play",
+      "a11yMediaPlaybackRate": "Playback Rate",
+      "a11yMediaPlaybackRateNormal": "Normal",
+      "a11yMediaPlayVideo": "Play video",
+      "a11yMediaRemainingTime": "Remaining time",
+      "a11yMediaReplay": "Replay",
+      "a11yMediaSeek": "Seek",
+      "a11yMediaSeekDisabled": "Forward seeking is disabled",
+      "a11yMediaUnmute": "Unmute",
+      "a11yMediaVolume": "Volume",
+      "a11yNavigationMenuClose": "Close navigation menu",
+      "a11yNavigationMenuOpen": "Open navigation menu",
+      "a11yNoticeLinkNewTab": "(opens in a new tab)",
+      "a11yPageMarker": "Top of page",
+      "a11yPDFIcon": "PDF file",
+      "a11yPPTIcon": "PowerPoint presentation",
+      "a11yPreposition": "of",
+      "a11yProgressSummaryRequirementCompleted": "Requirement completed, check mark",
+      "a11yProgressSummaryRequirementNotCompleted": "Requirement not completed, empty square",
+      "a11yQuizFailed": "Failed",
+      "a11yQuizFeedback": "Feedback",
+      "a11yQuizPassed": "Passed",
+      "a11yQuizReviewCorrectlyChecked": "Correctly checked",
+      "a11yQuizReviewCorrectlySelected": "Correctly selected",
+      "a11yQuizReviewCorrectlyUnchecked": "Correctly unchecked",
+      "a11yQuizReviewCorrectlyUnselected": "Correctly unselected",
+      "a11yQuizReviewIncorrectlyChecked": "Incorrectly checked",
+      "a11yQuizReviewIncorrectlySelected": "Incorrectly selected",
+      "a11yQuizReviewIncorrectlyUnchecked": "Incorrectly unchecked",
+      "a11yQuizReviewIncorrectlyUnselected": "Incorrectly unselected",
+      "a11yRegionMainLesson": "Lesson content",
+      "a11yRegionMainOverview": "Course overview",
+      "a11yRegionNavLesson": "Navigation menu",
+      "a11yRegionNavOverview": "Table of contents",
+      "a11yRestrictedNav": "This lesson is currently unavailable",
+      "a11yRTFIcon": "Rich Text File",
+      "a11ySearchClose": "Close search menu",
+      "a11ySearchInput": "Search",
+      "a11ySearchInputClear": "clear search term",
+      "a11ySearchOpen": "Open search menu",
+      "a11ySortingCategories": "Categories",
+      "a11ySortingCategoriesComplete": "Categories. Interaction completed.",
+      "a11ySortingCategory": "category",
+      "a11ySortingComplete": "cards correct",
+      "a11ySortingCompleteOf": "of",
+      "a11ySortingCorrect": "Correct",
+      "a11ySortingCurrentItem": "Current item",
+      "a11ySortingIncorrect": "Incorrect. Choose another category.",
+      "a11ySortingNextItem": "Next item",
+      "a11yStatusAdditionalContent": "Additional content has been loaded",
+      "a11yStatusContinued": "Continued",
+      "a11yUnzoomImage": "Unzoom image",
+      "a11yWordIcon": "Microsoft Word document",
+      "a11yZipIcon": "Zip file",
+      "a11yZoomImage": "Zoom image",
+      "aiScenarioChooseResponsePrompt": "Choose the best response…",
+      "aiScenarioContinue": "Continue",
+      "aiScenarioErrorBody": "Please try again in a little while.",
+      "aiScenarioErrorTitle": "Something went wrong",
+      "aiScenarioGoal": "Goal #",
+      "aiScenarioGoals": "Goals",
+      "aiScenarioInvalidBody": "The scenario has validation errors and cannot be played.",
+      "aiScenarioInvalidTitle": "Invalid scenario",
+      "aiScenarioPassing": "Passing",
+      "aiScenarioRetry": "Retry",
+      "aiScenarioSenderCharacter": "Character",
+      "aiScenarioSenderYou": "You",
+      "aiScenarioStart": "Start",
+      "aiScenarioUnavailableBody": "Check back soon — it may still be getting set up.",
+      "aiScenarioUnavailableTitle": "This scenario isn't available yet",
+      "aiScenarioWrapUp": "That's a wrap—see how you did.",
+      "aiScenarioYourScore": "Your score",
+      "aiTutorAcceptableUsePolicyLink": "Acceptable Use Policy",
+      "aiTutorAskButton": "Ask AI Tutor",
+      "aiTutorBlankHeading": "Hey there, need a hand?",
+      "aiTutorBlankPillExplain": "Explain this in simpler terms",
+      "aiTutorBlankPillSearch": "Search course content",
+      "aiTutorBlankPillSummarize": "Summarize this training",
+      "aiTutorDataUseDisclosure": "Prompts are stored and analyzed. The organization that shared this training may receive aggregated or AI-generated insights.",
+      "aiTutorDisabledWhileQuiz": "AI Tutor is disabled while a quiz is in progress.",
+      "aiTutorDisclaimer": "AI isn't perfect—double check important information.",
+      "aiTutorErrorGeneral": "Something went wrong. Try refreshing the page or submitting a new request.",
+      "aiTutorErrorUnavailable": "AI Tutor is currently unavailable.",
+      "aiTutorFeedbackDetailsPlaceholder": "Share additional details (optional)",
+      "aiTutorFeedbackImprovementNote": "Your feedback helps improve this feature.",
+      "aiTutorFeedbackLearnMore": "Learn more",
+      "aiTutorFeedbackPopoverTitle": "Tell us more",
+      "aiTutorFeedbackReasonIncorrect": "Incorrect information",
+      "aiTutorFeedbackReasonNoAnswer": "Didn't answer my question",
+      "aiTutorFeedbackReasonNotHelpful": "Explanation wasn't helpful for me",
+      "aiTutorFeedbackReasonNotRelevant": "Response wasn't relevant",
+      "aiTutorFeedbackReasonOther": "Other",
+      "aiTutorFeedbackSubmit": "Submit",
+      "aiTutorFeedbackThankYou": "Thank you for your feedback",
+      "aiTutorFeedbackToast": "Thanks for your feedback",
+      "aiTutorGeneratingResponse": "Generating response",
+      "aiTutorHideTooltip": "Hide",
+      "aiTutorInputPlaceholder": "Type your message",
+      "aiTutorPrivacyLink": "privacy policy",
+      "aiTutorSeeTips": "See tips",
+      "aiTutorStartOverTooltip": "Start over",
+      "aiTutorTermsLink": "terms of use",
+      "aiTutorTermsPrefix": "By using this service, you agree to the Articulate",
+      "aiTutorTipsGotIt": "Got it",
+      "aiTutorTipsTip1": "AI can make mistakes. Use it as a guide, but verify what matters.",
+      "aiTutorTipsTip2": "Focus on topics covered in the course. Ask specific questions for best results.",
+      "aiTutorTipsTip3": "Don't share personal or sensitive information.",
+      "aiTutorTipsTitle": "What to know",
+      "audioCollapsePlayer": "Collapse audio player",
+      "audioExpandPlayer": "Expand audio player",
+      "audioHideTranscript": "Hide transcript",
+      "audioNoTranscriptAvailable": "No transcript available",
+      "audioPlaySpeed": "Play speed",
+      "audioShowTranscript": "Show transcript",
+      "audioTranscript": "Audio transcript",
+      "bannerButtonDismiss": "Dismiss",
+      "bannerCourseUpdated": "You're viewing the latest version.",
+      "bannerCourseUpdatedEmphasis": "Course updated.",
+      "bannerCourseUpdatedProgressReset": "You're viewing the latest version.",
+      "bannerCourseUpdatedProgressResetEmphasis": "Course updated and learner progress reset.",
+      "blocksClickToFlip": "Click to flip",
+      "blocksPreposition": "of",
+      "certificateDownload": "Download certificate",
+      "certificateDownloadInProgress": "Downloading...",
+      "certificateRetryDownload": "Retry download",
+      "courseCompletionOverdue": "Overdue",
+      "courseExit": "EXIT COURSE",
+      "courseFinish": "Finish",
+      "courseHome": "Home",
+      "courseResume": "RESUME COURSE",
+      "courseSkipToLesson": "SKIP TO LESSON",
+      "courseStart": "START COURSE",
+      "coverCompleteAllLessons": "Complete all lessons in this course",
+      "coverCompleted": "Completed",
+      "coverCompleteLessonsInCourse": "lessons in this course",
+      "coverCompleteLessonsName": "Complete",
+      "coverCompleteLessonsPreposition": "of",
+      "coverCourseRequirements": "Course Requirements",
+      "coverHour": "Hour",
+      "coverHours": "Hours",
+      "coverLesson": "Lesson",
+      "coverLessons": "Lessons",
+      "coverMinute": "Minute",
+      "coverMinutes": "Minutes",
+      "coverNoAttemptsRemaining": "No attempts remaining",
+      "coverPublished": "Published",
+      "coverQuizPercentOrHigher": "% or higher",
+      "coverQuizScoreOf": "Score of",
+      "coverUpdated": "Updated",
+      "curtainLoading": "Your content is loading.",
+      "curtainOffline": "Your computer is offline.",
+      "curtainOfflineReconnecting": "Attempting to reconnect…",
+      "curtainSessionTimedOut": "Your session has timed out.",
+      "curtainSessionTimedOutRefresh": "Refresh",
+      "curtainSessionTimedOutRestart": "Click refresh to restart your session.",
+      "curtainSomethingWrong": "Something went wrong.",
+      "curtainSomethingWrongRefresh": "Refresh",
+      "curtainSomethingWrongTryAgain": "Click to refresh and try again.",
+      "customBlockVideoError": "Video didn't load",
+      "embedLinkGroup": "Embedded web content",
+      "embedPlayerGroup": "Embedded media player",
+      "embedReadMore": "Read more",
+      "embedViewOn": "VIEW ON",
+      "knowledgeCheckCorrectAnswerRequiredBlock": "Requires a correct answer to continue",
+      "knowledgeCheckCorrectAnswerRequiredNav": "Complete previous knowledge checks to unlock this lesson",
+      "knowledgeCheckMaxRetriesReached": "You have reached the maximum amount of retries.",
+      "knowledgeCheckRetriesAttemptsRemaining": "Attempts remaining:",
+      "l10nChooseLanguage": "Choose your course language",
+      "l10nChooseLanguageContinue": "Continue",
+      "labeledGraphicMarkerLabel": "Labeled graphic marker",
+      "lessonComplete": "COMPLETE",
+      "lessonName": "Lesson",
+      "lessonPreposition": "of",
+      "lessonRestricted": "Lessons must be completed in order",
+      "lessonUntitled": "Untitled Lesson",
+      "noResults": "No results for",
+      "numberedDividerGroup": "Numbered divider",
+      "overviewPageTitleSuffix": "Overview",
+      "pauseButtonLabel": "Pause",
+      "playButtonLabel": "Play",
+      "presentationCheckpointAnswerSent": "Answer sent",
+      "presentationCheckpointAnswerThanks": "Thanks for your answer",
+      "presentationCheckpointAverage": "Average",
+      "presentationCheckpointChangeAnswer": "Change my answer",
+      "presentationCheckpointContinueHint": "Use the slide controls to continue.",
+      "presentationCheckpointLinearScale": "Linear scale",
+      "presentationCheckpointMultipleChoice": "Multiple choice",
+      "presentationCheckpointMultipleResponse": "Multiple response",
+      "presentationCheckpointOpenResponse": "Open response",
+      "presentationCheckpointOpenResponseEmpty": "Written answers stack up here as they come in",
+      "presentationCheckpointResponse": "response",
+      "presentationCheckpointResponsePlural": "responses",
+      "presentationCheckpointResultsPlaceholder": "Responses fill in here while you present.",
+      "presentationCheckpointSubmitError": "Your answer wasn't sent. Check your connection and try again.",
+      "presentationCheckpointWaitingForNext": "Waiting for the next question.",
+      "presentationCheckpointWordCloud": "Word cloud",
+      "presentationCheckpointWordCloudEmpty": "Audience responses, sized by how often they come up",
+      "presentationLiveSessionGuest": "Guest",
+      "presentationLiveSessionLiveBadge": "Live",
+      "presentationLiveSessionScanToJoin": "Scan to join",
+      "presentationLiveSessionWaitingMessage": "Follow along on the main screen. Questions appear here as the presenter runs them.",
+      "presentationLiveSessionWaitingTitle": "You are in",
+      "presentationPdfUnsupportedBlock": "This block type is not supported in presentation PDFs.",
+      "presentationSlideControls": "Slide controls",
+      "processComplete": "Complete",
+      "processLandmark": "Process",
+      "processLessonName": "Lesson",
+      "processNextStep": "NEXT STEP",
+      "processStart": "START",
+      "processStartAgain": "START AGAIN",
+      "processStepName": "Step",
+      "processStepPreposition": "of",
+      "processSwipe": "Swipe to continue",
+      "progressPieClickToComplete": "Click to complete",
+      "progressPieClickToReset": "Click to reset",
+      "progressPieCompleted": "Completed",
+      "progressPieQuizFailed": "Failed",
+      "progressPieUnstarted": "Unstarted",
+      "progressSummary": "Progress Summary",
+      "progressSummaryBackToLearning": "Back to my learning",
+      "progressSummaryCompleted": "Completed:",
+      "progressSummaryCompletionRequirement": "Completion Requirement",
+      "progressSummaryCongratulations": "Congratulations!",
+      "progressSummaryNextUp": "Next up",
+      "progressSummaryNoAttemptsRemaining": "No attempts remaining.",
+      "progressSummaryNoTitle": "(No Title)",
+      "progressSummaryPercentComplete": "% Complete",
+      "progressSummaryPercentCompletion": "% Completion",
+      "progressSummaryQuizRequirement": "Quiz Requirement",
+      "progressSummaryRequirementsMet": "You've met all the requirements.",
+      "progressSummaryScoreOf": "Score of",
+      "progressSummaryScoreOfPreposition": "% on",
+      "progressSummaryStartOver": "Start Over",
+      "progressSummaryViewQuiz": "View quiz",
+      "progressSummaryYouCompleted": "You completed:",
+      "progressSummaryYouScored": "You scored",
+      "quizAcceptableResponses": "Acceptable responses",
+      "quizAnswerPlaceholder": "Type your answer here",
+      "quizContinue": "Continue",
+      "quizCorrect": "Correct",
+      "quizIncorrect": "Incorrect",
+      "quizNext": "NEXT",
+      "quizPassing": "PASSING",
+      "quizQuestion": "Question",
+      "quizRequireAnswer": "Please answer the question to continue",
+      "quizRequirePassingScore": "Must pass quiz before continuing",
+      "quizRestart": "Restart",
+      "quizResults": "Quiz Results",
+      "quizScore": "Your score",
+      "quizSkipAhead": "Skip Ahead to Lesson",
+      "quizStart": "START QUIZ",
+      "quizSubmit": "SUBMIT",
+      "quizTakeAgain": "TAKE AGAIN",
+      "quizTimerElapsed": "Time elapsed",
+      "quizTimerExpired": "Time expired",
+      "quizTimerExpiredAction": "OK",
+      "quizTimerExpiredMessage": "You have reached the time limit for this quiz. Your results will be automatically submitted",
+      "quizTimerHide": "Hide",
+      "quizTimerLimit": "Time limit",
+      "quizTimerMinute": "Minute",
+      "quizTimerMinutePlural": "Minutes",
+      "quizTimerRemaining": "Time left",
+      "quizTimerShow": "Show timer",
+      "quizUntitled": "Untitled Quiz",
+      "result": "result",
+      "results": "results",
+      "scenarioComplete": "Scenario Complete!",
+      "scenarioContinue": "CONTINUE",
+      "scenarioStartOver": "START OVER",
+      "scenarioTryAgain": "TRY AGAIN",
+      "search": "search",
+      "seekSliderLabel": "Seek",
+      "sortingCardsCorrect": "Cards Correct",
+      "sortingLandmark": "Sorting Activity",
+      "sortingReplay": "REPLAY",
+      "surveyConfirmation": "Thanks! Your responses were sent.",
+      "surveyFreeResponseRequired": "Please enter a response",
+      "surveyMultipleChoiceRequired": "Please select an answer",
+      "surveyMultipleResponseRequired": "Please select at least one answer",
+      "surveyPlaceholder": "Share your thoughts",
+      "surveyRatingRequired": "Please select a rating",
+      "surveyRequired": "Required",
+      "surveySubmit": "Submit",
+      "surveySubmitting": "Submitting...",
+      "surveyValidationError": "Please answer all required questions to continue.",
+      "trialBadgePoweredBy": "Powered by",
+      "trialBadgeTooltip": "Purchase to remove badging and watermarks from published content",
+      "videoBlock": "block",
+      "videoBlocks": "blocks",
+      "videoChapterName": "Chapter",
+      "videoChapters": "Chapters",
+      "videoChapterUntitled": "Untitled chapter",
+      "videoChapterWholeVideo": "Whole video",
+      "videoCheckpointAddBlock": "Add a block",
+      "videoCheckpointBookendEnd": "End",
+      "videoCheckpointBookendStart": "Start",
+      "videoCheckpointContinue": "Continue",
+      "videoCheckpointDefaultTitle": "Checkpoint",
+      "videoCheckpointDone": "Done",
+      "videoCheckpointLocked": "Complete the activities above to continue.",
+      "videoCheckpointNew": "New checkpoint",
+      "videoCheckpointNoContent": "No content added to this checkpoint.",
+      "videoCheckpointPausedAt": "Paused at",
+      "videoCheckpointPlaysAfter": "Plays after video",
+      "videoCheckpointPlaysBefore": "Plays before video",
+      "videoCheckpointRequireCorrectAnswer": "A knowledge check here requires a correct answer to continue.",
+      "videoCheckpointRequired": "Require interactions",
+      "videoCheckpointRequiredEmpty": "There are currently no interactive blocks to require.",
+      "videoCheckpointResume": "Resume video",
+      "videoCheckpoints": "Checkpoints",
+      "videoCheckpointStart": "Start video",
+      "videoCheckpointStartDismiss": "Start video",
+      "videoCheckpointUntitled": "Untitled checkpoint",
+      "videoHideTranscript": "Hide transcript",
+      "videoNoChapters": "No chapters yet",
+      "videoNoChaptersMessage": "Add timestamps in the block settings to organize your video.",
+      "videoOutline": "Video outline",
+      "videoOutlineAddChapterAt": "Add chapter at",
+      "videoOutlineChapter": "chapter",
+      "videoOutlineChapters": "chapters",
+      "videoOutlineCheckpoint": "checkpoint",
+      "videoOutlineCheckpoints": "checkpoints",
+      "videoShowLessChapters": "Show less chapters",
+      "videoShowMoreChapters": "Show more chapters",
+      "videoTranscript": "Transcript",
+      "videoTranscriptAutoScroll": "Auto-scroll transcript",
+      "videoViewTranscript": "View transcript"
+    },
+    "id": "VhNWbYblvhwawL6qDtUlbJ0n",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "name": "English",
+    "defaultId": 1,
+    "defaultSet": true,
+    "deleted": false,
+    "createdAt": "2026-06-07T16:36:41.888Z",
+    "updatedAt": "2026-06-07T16:36:41.888Z",
+    "transferredAt": null
+  },
+  "settings": {
+    "completionPercentage": 100,
+    "reporting": "passed-incomplete",
+    "resetLearnerData": false,
+    "loadOnlyInLMS": true,
+    "filename": "servidores-mcp-hands-on-scorm12-8cMFljVf.zip",
+    "coursePackageVersion": "8cMFljVf",
+    "exporterAuthId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "cdnUri": "https://cdn.articulate.com",
+    "courseUpdateCallbackUrl": "https://rise-runtime.360.prod.art-internal.com/publish/course/OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX",
+    "format": "zip",
+    "identifier": "OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX_rise",
+    "isRemotePackage": false,
+    "reviewContentUrl": "https://360.articulate.com/review/content",
+    "s3Metadata": {
+      "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+      "tenant-id": "59833a41-7aa6-40d9-b4a8-439946c15810"
+    },
+    "telemetryUri": "https://metrics.articulate.com",
+    "title": "Servidores MCP - Hands-On"
+  },
+  "deliveryPolicy": {
+    "status": "resolved",
+    "schemaVersion": 1,
+    "evaluatedAt": "2026-11-28T19:44:13.002Z",
+    "access": "allowed",
+    "protection": "none"
+  },
+  "exportAggregate": {
+    "subscriptionId": "59833a41-7aa6-40d9-b4a8-439946c15810",
+    "exportId": "ditREmari4ATsyNOwlijMGLS3RUVEDbi",
+    "courseId": "OLJpdzJ5XDv1HKc_dKHfVonkLMMBWtlX",
+    "courseType": "course",
+    "courseTheme": "classic",
+    "courseCreatedVia": "ai",
+    "courseLessons": {
+      "total": 3,
+      "ai": 3,
+      "blocks": {
+        "total": 3,
+        "ai": 3
+      }
+    },
+    "courseBlocks": {
+      "total": 61,
+      "ai": 61,
+      "text": {
+        "total": 30,
+        "ai": 30
+      },
+      "list": {
+        "total": 5,
+        "ai": 5
+      },
+      "divider": {
+        "total": 9,
+        "ai": 9
+      },
+      "interactive": {
+        "total": 13,
+        "ai": 13
+      },
+      "knowledgeCheck": {
+        "total": 4,
+        "ai": 4
+      }
+    }
+  },
+  "fonts": [
+    {
+      "id": "l3OkM5EhWOfcM9t9NRpKxV9u",
+      "name": "Ubuntu Sans Mono",
+      "default": false,
+      "key": "odEbaqB-9smJ3djS.woff",
+      "style": "italic",
+      "family": "rise-tf-00006c00003300004f00006b00004d00003500004500006800005700004f00006600006300004d00003900007400003900004e00005200007000004b000078000056000039000075",
+      "weight": "400"
+    },
+    {
+      "id": "l3OkM5EhWOfcM9t9NRpKxV9u",
+      "name": "Ubuntu Sans Mono",
+      "default": false,
+      "key": "LM161uPxEAP6TYht.woff",
+      "style": "normal",
+      "family": "rise-tf-00006c00003300004f00006b00004d00003500004500006800005700004f00006600006300004d00003900007400003900004e00005200007000004b000078000056000039000075",
+      "weight": "700"
+    },
+    {
+      "id": "l3OkM5EhWOfcM9t9NRpKxV9u",
+      "name": "Ubuntu Sans Mono",
+      "default": false,
+      "key": "d3AXvJ6ebo6lNjzY.woff",
+      "style": "normal",
+      "family": "rise-tf-00006c00003300004f00006b00004d00003500004500006800005700004f00006600006300004d00003900007400003900004e00005200007000004b000078000056000039000075",
+      "weight": "400"
+    },
+    {
+      "id": "Lxkz2_hh5Lj36BahL12QIpT8qKsjknf6",
+      "name": "Montserrat",
+      "default": true,
+      "key": "Montserrat-SemiBold.woff",
+      "style": "normal",
+      "family": "rise-tf-00004c00007800006b00007a00003200005f00006800006800003500004c00006a00003300003600004200006100006800004c00003100003200005100004900007000005400003800007100004b00007300006a00006b00006e000066000036",
+      "weight": "600"
+    },
+    {
+      "id": "Lxkz2_hh5Lj36BahL12QIpT8qKsjknf6",
+      "name": "Montserrat",
+      "default": true,
+      "key": "Montserrat-Medium.woff",
+      "style": "normal",
+      "family": "rise-tf-00004c00007800006b00007a00003200005f00006800006800003500004c00006a00003300003600004200006100006800004c00003100003200005100004900007000005400003800007100004b00007300006a00006b00006e000066000036",
+      "weight": "500"
+    },
+    {
+      "id": "Lxkz2_hh5Lj36BahL12QIpT8qKsjknf6",
+      "name": "Montserrat",
+      "default": true,
+      "key": "Montserrat-Black.woff",
+      "style": "normal",
+      "family": "rise-tf-00004c00007800006b00007a00003200005f00006800006800003500004c00006a00003300003600004200006100006800004c00003100003200005100004900007000005400003800007100004b00007300006a00006b00006e000066000036",
+      "weight": "900"
+    },
+    {
+      "id": "Lxkz2_hh5Lj36BahL12QIpT8qKsjknf6",
+      "name": "Montserrat",
+      "default": true,
+      "key": "Montserrat-Bold.woff",
+      "style": "normal",
+      "family": "rise-tf-00004c00007800006b00007a00003200005f00006800006800003500004c00006a00003300003600004200006100006800004c00003100003200005100004900007000005400003800007100004b00007300006a00006b00006e000066000036",
+      "weight": "700"
+    },
+    {
+      "id": "Lxkz2_hh5Lj36BahL12QIpT8qKsjknf6",
+      "name": "Montserrat",
+      "default": true,
+      "key": "Montserrat-Italic.woff",
+      "style": "italic",
+      "family": "rise-tf-00004c00007800006b00007a00003200005f00006800006800003500004c00006a00003300003600004200006100006800004c00003100003200005100004900007000005400003800007100004b00007300006a00006b00006e000066000036",
+      "weight": "400"
+    },
+    {
+      "id": "Lxkz2_hh5Lj36BahL12QIpT8qKsjknf6",
+      "name": "Montserrat",
+      "default": true,
+      "key": "Montserrat-Regular.woff",
+      "style": "normal",
+      "family": "rise-tf-00004c00007800006b00007a00003200005f00006800006800003500004c00006a00003300003600004200006100006800004c00003100003200005100004900007000005400003800007100004b00007300006a00006b00006e000066000036",
+      "weight": "400"
+    },
+    {
+      "id": "Lxkz2_hh5Lj36BahL12QIpT8qKsjknf6",
+      "name": "Montserrat",
+      "default": true,
+      "key": "Montserrat-Light.woff",
+      "style": "normal",
+      "family": "rise-tf-00004c00007800006b00007a00003200005f00006800006800003500004c00006a00003300003600004200006100006800004c00003100003200005100004900007000005400003800007100004b00007300006a00006b00006e000066000036",
+      "weight": "300"
+    },
+    {
+      "id": "_vy9IVqRPwz6wQlKi0wsA9dsYpZ7gsQ3",
+      "name": "Lato",
+      "default": true,
+      "key": "Lato2-Regular.woff",
+      "style": "normal",
+      "family": "rise-tf-00005f00007600007900003900004900005600007100005200005000007700007a00003600007700005100006c00004b00006900003000007700007300004100003900006400007300005900007000005a000037000067000073000051000033",
+      "weight": "400"
+    },
+    {
+      "id": "_vy9IVqRPwz6wQlKi0wsA9dsYpZ7gsQ3",
+      "name": "Lato",
+      "default": true,
+      "key": "Lato2-Light.woff",
+      "style": "normal",
+      "family": "rise-tf-00005f00007600007900003900004900005600007100005200005000007700007a00003600007700005100006c00004b00006900003000007700007300004100003900006400007300005900007000005a000037000067000073000051000033",
+      "weight": "300"
+    },
+    {
+      "id": "_vy9IVqRPwz6wQlKi0wsA9dsYpZ7gsQ3",
+      "name": "Lato",
+      "default": true,
+      "key": "Lato2-Italic.woff",
+      "style": "italic",
+      "family": "rise-tf-00005f00007600007900003900004900005600007100005200005000007700007a00003600007700005100006c00004b00006900003000007700007300004100003900006400007300005900007000005a000037000067000073000051000033",
+      "weight": "400"
+    },
+    {
+      "id": "_vy9IVqRPwz6wQlKi0wsA9dsYpZ7gsQ3",
+      "name": "Lato",
+      "default": true,
+      "key": "Lato2-Bold.woff",
+      "style": "normal",
+      "family": "rise-tf-00005f00007600007900003900004900005600007100005200005000007700007a00003600007700005100006c00004b00006900003000007700007300004100003900006400007300005900007000005a000037000067000073000051000033",
+      "weight": "700"
+    },
+    {
+      "id": "_vy9IVqRPwz6wQlKi0wsA9dsYpZ7gsQ3",
+      "name": "Lato",
+      "default": true,
+      "key": "Lato2-Black.woff",
+      "style": "normal",
+      "family": "rise-tf-00005f00007600007900003900004900005600007100005200005000007700007a00003600007700005100006c00004b00006900003000007700007300004100003900006400007300005900007000005a000037000067000073000051000033",
+      "weight": "900"
+    }
+  ],
+  "partnerContent": []
+}

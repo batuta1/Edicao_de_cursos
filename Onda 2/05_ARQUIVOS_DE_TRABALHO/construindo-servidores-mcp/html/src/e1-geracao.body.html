@@ -1,0 +1,26 @@
+<!--titulo: Geração anterior ou código atual?-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Prática</span>
+  <h1 id="t">Geração anterior ou código atual?</h1>
+  <p class="sub">Você achou estes trechos em tutoriais. Classifique cada um: ele roda no SDK 2.x ou é da geração anterior?</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid mono" id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  classificador({
+    casos: [
+      { t: 'from mcp.server.fastmcp import FastMCP', r: 'ant', p: 'É a importação da geração anterior do SDK Python: não roda no SDK 2.x.' },
+      { t: 'from mcp.server import MCPServer', r: 'atu', p: 'É a importação do SDK Python 2.x, a que o curso usa.' },
+      { t: 'npm install @modelcontextprotocol/sdk', r: 'ant', p: 'É o pacote do SDK TypeScript v1, da geração anterior.' },
+      { t: 'npm install @modelcontextprotocol/server', r: 'atu', p: 'É o pacote do SDK TypeScript v2.' },
+      { t: 'mcp = FastMCP("clima")', r: 'ant', p: 'FastMCP no SDK oficial é sinal de tutorial antigo; no 2.x, o servidor nasce de MCPServer.' },
+      { t: 'mcp = MCPServer("clima")', r: 'atu', p: 'É o jeito atual de criar o servidor no SDK Python 2.x.' }
+    ],
+    opcoes: { ant: 'Geração anterior', atu: 'Código atual' },
+    dicaErro: 'Olhe o nome: FastMCP e @modelcontextprotocol/sdk são da geração anterior; MCPServer e @modelcontextprotocol/server são atuais.',
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'trechos classificados',
+    aoConcluir: function () { concluir('final', 'Seis de seis. Quando um tutorial trouxer um desses sinais, você já sabe se ele serve.'); }
+  });
+</script>
