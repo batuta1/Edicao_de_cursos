@@ -11,10 +11,15 @@ A Onda 2 é feita **trilha por trilha**. Primeiro entram os cursos que faltam pa
 | 3 | [03-deep-research-hands-on.md](03-deep-research-hands-on.md) | Deep Research | T2 — Pesquisa com IA | ✅ publicado |
 | 4 | [04-chatgpt-chat-essentials.md](04-chatgpt-chat-essentials.md) | ChatGPT Chat | T1 — Começando com assistentes de IA | ✅ publicado |
 | 5 | [05-gemini-chat-essentials.md](05-gemini-chat-essentials.md) | Gemini Chat | T1 — Começando com assistentes de IA | ✅ publicado |
-| 6 | [06-ia-para-analise-de-dados-essentials.md](06-ia-para-analise-de-dados-essentials.md) | IA para Análise de Dados | T8 — Planilhas e dados | ⏳ rodar a pesquisa |
-| 7 | [07-dados-com-python-e-ia-hands-on.md](07-dados-com-python-e-ia-hands-on.md) | Dados com Python e IA (Onda 3, trazido para fechar a T8) | T8 — Planilhas e dados | ⏳ rodar a pesquisa |
+| 6 | [06-ia-para-analise-de-dados-essentials.md](06-ia-para-analise-de-dados-essentials.md) | IA para Análise de Dados | T8 — Planilhas e dados | ✅ publicado |
+| 7 | [07-dados-com-python-e-ia-hands-on.md](07-dados-com-python-e-ia-hands-on.md) | Dados com Python e IA (Onda 3, trazido para fechar a T8) | T8 — Planilhas e dados | ✅ publicado |
+| 8 | [08-construindo-servidores-mcp-hands-on.md](08-construindo-servidores-mcp-hands-on.md) | Construindo Servidores MCP | T6 — Construindo com MCP | ⏳ ementa pronta (28/11); falta Rise |
 
-## Por que a T8 é a próxima
+## Próximos: os cursos de MCP do João (R5)
+
+Em 28/11 a checklist passou para o João os três pares de MCP da R5: Construindo Servidores MCP, MCP com ChatGPT e Segurança em MCP. O prompt 08 abre a série; a regra de profundidade foi adaptada ao público técnico (o código do servidor faz parte do curso). A pesquisa do 08 foi feita direto nas fontes (sem o ChatGPT Work), com os servidores do curso executados no SDK Python 2.3.0.
+
+## Por que a T8 foi a anterior
 
 - **T1 e T2 já estão completas** (a T1 fechou em 17/11 com ChatGPT Chat e Gemini Chat).
 - **A T8 é a trilha da área Geral mais perto do fim:** os quatro cursos de Excel (Claude e ChatGPT, Essentials e Hands On) já existem. Faltam só IA para Análise de Dados e Dados com Python e IA, cada um com seu par da D12.
