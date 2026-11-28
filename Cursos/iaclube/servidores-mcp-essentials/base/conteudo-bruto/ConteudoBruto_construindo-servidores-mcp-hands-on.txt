@@ -1,0 +1,582 @@
+================================================================
+CONTEÚDO BRUTO — Construindo Servidores MCP
+Pesquisa realizada em: 28 de novembro de 2026
+Ferramenta(s): Model Context Protocol, revisão vigente 2026-07-28 (próxima prevista para 30/03/2027); SDK Python oficial "mcp" 2.3.0 (02/10/2026); SDK TypeScript oficial v2 "@modelcontextprotocol/server" 2.4.0 (23/10/2026), com a linha v1 "@modelcontextprotocol/sdk" 1.32.2 ainda mantida; MCP Inspector 2.17.0 (27/11/2026); MCP Registry (preview); MCPB CLI "@anthropic-ai/mcpb" 2.1.2; Claude Code (versão vigente na data, documentação code.claude.com); Claude Desktop e claude.ai (conectores personalizados); ChatGPT (Plugins > Add custom MCP server)
+================================================================
+
+NOTA DE MÉTODO (leia antes): esta pesquisa foi feita direto nas fontes, sem o ChatGPT Work. A documentação oficial do MCP foi baixada do repositório modelcontextprotocol/modelcontextprotocol (arquivos .mdx, versão 2026-07-28) para a pasta docs-oficiais-mcp/; documentação de fabricantes (Anthropic, OpenAI, Cloudflare) e READMEs dos SDKs foram baixados para docs-oficiais-fabricantes/; quatro artigos independentes (arXiv, PDF) estão em artigos/. Versões e números de download foram lidos nas APIs públicas do PyPI, do npm e do pypistats em 28/11/2026. As APIs brasileiras da seção 14.11 foram chamadas de verdade em 28/11/2026, e os gabaritos foram calculados a partir das respostas. Um servidor mínimo (ferramenta consultar_cep sobre a BrasilAPI) foi construído e testado com o SDK Python 2.3.0 em Python 3.14 no Windows; o teste está descrito em 13b. Não foi possível rodar o MCP Inspector nesta máquina: a execução do npx foi bloqueada pela política de permissões da sessão (ver 18). O material da pesquisa de MCP - Essentials (17/10/2026, Pesquisa Conteudo Onda 1/conteudo-bruto/mcp-essentials/) foi reaproveitado para governança, planos do Claude e do ChatGPT e histórico; esses itens citam [54].
+
+0. RESUMO EXECUTIVO
+
+[CONFIRMADO] Um servidor MCP é um programa que expõe ferramentas (tools), recursos (resources) e modelos de prompt (prompts) a qualquer aplicativo de IA compatível com o Model Context Protocol, como Claude, ChatGPT, VS Code e Cursor. [1] [2]
+[CONFIRMADO] A revisão vigente da especificação é 2026-07-28. Ela tornou o protocolo sem estado: acabou o handshake initialize, acabou a sessão (Mcp-Session-Id) e entrou o RPC obrigatório server/discover. A próxima revisão está prevista para 30/03/2027. [4] [5] [32]
+[CONFIRMADO] Os SDKs oficiais mudaram de geração junto com a especificação. No Python, o SDK 2.x renomeou FastMCP para MCPServer, e o caminho de importação antigo deixou de existir. No TypeScript, a v2 virou os pacotes @modelcontextprotocol/server e @modelcontextprotocol/client (v2 lançada em 27/07/2026). [1] [34] [36]
+[CONFIRMADO] O tutorial oficial "Build an MCP server" usa o SDK Python 2.0.0 ou posterior e Node.js 20 ou posterior no TypeScript; o servidor de exemplo consulta a API de clima dos EUA (api.weather.gov). [1]
+[CONFIRMADO] A Anthropic publica o plugin oficial mcp-server-dev para o Claude Code, com as skills build-mcp-server, build-mcp-app e build-mcpb, que entrevistam o desenvolvedor e geram o esqueleto do servidor. [14] [41] [42]
+[CONFIRMADO] "Publicar" tem quatro sentidos: pacote no npm/PyPI rodado com npx/uvx, extensão .mcpb, servidor remoto hospedado com URL pública e cadastro de metadados no MCP Registry (em preview). [14] [26] [39]
+[CONFIRMADO] Conectores personalizados do Claude existem em Free, Pro, Max, Ultra, Team e Enterprise (Free limitado a um). Eles conectam a partir da nuvem da Anthropic: o servidor precisa de HTTPS público na porta 443, e um localhost não funciona. [43]
+[SUGESTÃO] Alerta 1: quase todo tutorial na internet (inclusive os da própria comunidade até meados de 2026) usa "from mcp.server.fastmcp import FastMCP" e "@modelcontextprotocol/sdk". Isso não roda mais no SDK Python 2.x e é a linha antiga no TypeScript. O curso precisa ensinar a forma nova e avisar sobre o código antigo que o aluno (e o agente) vão encontrar.
+[SUGESTÃO] Alerta 2: o maior defeito dos servidores reais não é o código, é a descrição das ferramentas: 73% de nomes repetidos e milhares de parâmetros mal descritos em 10.831 servidores, segundo estudo independente [50]. Escrever nome, descrição e esquema é parte central do curso.
+[SUGESTÃO] Alerta 3: o caminho gratuito e sem cartão para o aluno publicar existe (Cloudflare Workers no plano Free [47] [48]), mas conectar ao Claude.ai exige URL pública, e o Claude Code exige plano pago. Planejar os exercícios para que o plano gratuito do Claude, o Claude Desktop com servidor local e o MCP Inspector bastem ao Essentials.
+
+1. IDENTIDADE E HISTÓRICO
+
+[CONFIRMADO] Nome: Model Context Protocol (MCP). Protocolo aberto que padroniza como aplicativos de IA descobrem e usam dados, ferramentas e modelos de prompt externos. Anunciado pela Anthropic em 25/11/2024. [54]
+[CONFIRMADO] Papéis: o host é o aplicativo de IA (Claude Desktop, Claude Code, ChatGPT, VS Code); o client é a peça dentro do host que mantém a conexão com um servidor; o server é o programa que oferece as capacidades. Cada servidor conectado tem seu próprio client dentro do host. [3]
+[CONFIRMADO] Governança: desde 09/12/2025, o MCP é projeto fundador da Agentic AI Foundation (AAIF), fundo da Linux Foundation cofundado por Anthropic, Block e OpenAI. [54]
+[CONFIRMADO] Linha do tempo das revisões da especificação: 2024-11-05 (primeira); 2025-03-26 (Streamable HTTP substitui HTTP+SSE); 2025-06-18; 2025-11-25 (tarefas experimentais, mudanças em sampling e nomes de ferramentas); 2026-07-28 (protocolo sem estado, server/discover, padrão MRTR, extensões oficiais, endurecimento de autorização). As pastas de documentação do repositório oficial seguem exatamente essas datas, mais "draft". [5] [54]
+[CONFIRMADO] O identificador de versão segue o formato AAAA-MM-DD e marca a última data de mudança incompatível; mudanças compatíveis não alteram a versão. Estados: Draft, Current, Final. A versão Current é 2026-07-28. [4]
+[CONFIRMADO] Linha do tempo dos SDKs: SDK TypeScript v1 publicado no npm como @modelcontextprotocol/sdk em 11/11/2024; pacote @modelcontextprotocol/server criado no npm em 01/04/2026; v2 do SDK TypeScript lançada em 27/07/2026, com a v1 recebendo correções por pelo menos seis meses depois disso. SDK Python: 2.0.0rc1 em 27/07/2026; 2.1.0 em 24/08/2026; 2.2.0 em 07/09/2026; 2.3.0 em 02/10/2026. [35] [36] [37]
+[CONFIRMADO] Nomes que mudaram e onde o nome antigo ainda aparece:
+- FastMCP (SDK Python v1, módulo mcp.server.fastmcp) passou a se chamar MCPServer (módulo mcp.server.mcpserver) no SDK Python 2.x. O caminho antigo "foi removido, e não descontinuado". Também mudaram: ctx.fastmcp virou ctx.mcp_server; FastMCPError virou MCPServerError; get_context() saiu. [34]
+- Atenção: "FastMCP" continua existindo como projeto independente de terceiros (PyPI fastmcp 4.2.6; npm fastmcp 4.30.2 em 28/11/2026), diferente do FastMCP que vinha dentro do SDK oficial. A documentação da OpenAI ainda diz que seu exemplo Python "uses FastMCP". [37] [44]
+- DXT (Desktop Extensions, arquivos .dxt) passou a se chamar MCPB (MCP Bundles, arquivos .mcpb); a CLI dxt virou mcpb; o pacote @anthropic-ai/dxt foi para @anthropic-ai/mcpb. [39]
+- No Claude Desktop, o menu de anexos se chama "Add files, connectors, and more /" e os servidores aparecem em "Connectors" (ajuda en). [1] [21]
+- No ChatGPT, o fluxo atual é Plugins > + > Add custom MCP server; tutoriais antigos falam em Settings > Apps > Advanced settings > Developer mode e em Apps SDK. [45] [54]
+[CONFIRMADO] Licença: SDK Python sob MIT; SDK TypeScript v2 sob Apache-2.0. [33] [36]
+
+2. ACESSO, PLANOS E REQUISITOS
+
+2.1 O que é gratuito
+[CONFIRMADO] A especificação, os SDKs, o MCP Inspector e os servidores de referência são públicos e gratuitos; não é preciso conta para ler, instalar ou rodar. [12] [15] [40]
+[CONFIRMADO] O MCP Registry é gratuito e só guarda metadados, não o código: o pacote precisa estar publicado antes no npm, PyPI, NuGet, registro OCI ou como MCPB; ou o servidor precisa ter URL remota pública. Login por GitHub (entre outros métodos). Está em preview: "Breaking changes or data resets may occur before general availability". [25] [26]
+
+2.2 Requisitos de sistema para construir
+[CONFIRMADO] Python: o tutorial oficial pede "Python 3.10 or higher" e "Python MCP SDK 2.0.0 or higher" [1]. O README do SDK Python diz "Python 3.11+" [33]. O PyPI do pacote mcp 2.3.0 declara requires_python ">=3.10" [35]. (Divergência registrada em 18.)
+[CONFIRMADO] Gerenciador recomendado no tutorial: uv (instalação no macOS/Linux com curl -LsSf https://astral.sh/uv/install.sh | sh; no Windows com powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"). Também funciona pip install "mcp[cli]". [1] [33]
+[CONFIRMADO] TypeScript: "you'll need Node.js version 20 or higher" (tutorial). O SDK TypeScript v2 roda em Node.js, Bun e Deno. [1] [36]
+[CONFIRMADO] MCP Inspector: "requires Node.js 22.23.4+, 24.22.1+, or 26.12.1+" e roda por npx, sem instalação. [15]
+[SUGESTÃO] Atenção prática: um Node 24 antigo (por exemplo 24.16, o da máquina usada nesta pesquisa) atende ao tutorial do SDK, mas não ao Inspector. O curso deve mandar instalar a versão LTS atual do Node antes de tudo.
+
+2.3 Hosts para testar o servidor
+[CONFIRMADO] Claude, planos individuais (fonte de 19/05/2026): Free US$0; Pro US$20/mês ou US$200/ano; Max 5x US$100/mês; Max 20x US$200/mês. Preço em reais não publicado na página. [54]
+[CONFIRMADO] Conectores personalizados (servidor remoto): "available on Claude, Cowork, and Claude Desktop for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. Free users are limited to one custom connector." [43]
+[CONFIRMADO] Em Team, só Owners e Primary Owners adicionam conectores personalizados; em Enterprise, também quem tem papel personalizado com "Manage access to Libraries". [43]
+[CONFIRMADO] Servidor local (stdio) no Claude Desktop: configurado em claude_desktop_config.json; funciona no app de desktop, não no claude.ai nem no Cowork em nuvem. [43] [20]
+[CONFIRMADO] Claude Desktop: macOS 11+, Windows 10+, Linux beta (Ubuntu 22.04+ e Debian 12+). O chat no Desktop está no Free; Claude Code e Cowork no Desktop exigem plano pago. [54]
+[CONFIRMADO] ChatGPT: Free US$0, Go US$8/mês, Plus US$20/mês (página de preços consultada em 17/10/2026). A documentação de construção mostra o fluxo Add custom MCP server, mas não publica uma tabela única dos planos que podem criar servidor personalizado; "Account and workspace policies apply to adding and using custom MCP servers". [45] [54]
+[CONFIRMADO] O ChatGPT exige endpoint HTTPS público com Streamable HTTP, normalmente em /mcp, ou o recurso Secure MCP Tunnel para servidor privado. [45]
+
+2.4 Hospedagem gratuita para publicar
+[CONFIRMADO] Cloudflare Workers, plano Free: 100.000 requisições por dia, sem cobrança por duração, 10 ms de CPU por invocação. O plano pago inclui 10 milhões de requisições e cobra US$0,30 por milhão adicional. "By default, users have access to the Workers Free plan." [48]
+[CONFIRMADO] O guia oficial da Cloudflare publica o servidor em https://<nome>.<sua-conta>.workers.dev/mcp, com Streamable HTTP, a partir de um modelo sem autenticação. [47]
+[VERIFICAR] Criar conta no Cloudflare sem cartão de crédito: não está escrito nas páginas consultadas; a página de preços só diz que o Free é o padrão. Conferir no cadastro.
+[CONFIRMADO] Cloudflare Quick Tunnels: URL temporária trycloudflare.com para um serviço local, "You do not need a Cloudflare account or domain"; comando cloudflared tunnel --url http://localhost:8080. Limitações: sem garantia de disponibilidade, 200 requisições simultâneas, "Quick Tunnels do not support Server-Sent Events (SSE)", e o endereço muda a cada execução. [49]
+NÃO ENCONTRADO: tabela oficial de plano gratuito do Vercel, Google Cloud Run, AWS e Azure para servidor MCP. Procurado apenas em busca geral; não houve tempo de ler as páginas oficiais de preço de cada um. Ver 18.
+
+3. PRIMEIROS PASSOS (passo a passo oficial)
+
+3.1 Servidor em Python (tutorial oficial "Build an MCP server", aba Python) [1]
+[CONFIRMADO] Passos:
+1. Instalar o uv e reiniciar o terminal.
+2. Criar o projeto: uv init weather; cd weather; uv venv; ativar o ambiente (macOS/Linux: source .venv/bin/activate; Windows: .venv\Scripts\activate); uv add "mcp[cli]"; criar weather.py.
+3. No início do arquivo: from mcp.server import MCPServer; from mcp.server.mcpserver.exceptions import ToolError; mcp = MCPServer("weather").
+4. Escrever cada ferramenta como função async decorada com @mcp.tool(). O nome da função vira o nome da ferramenta, a docstring vira a descrição e as anotações de tipo (state: str; latitude: float) viram o esquema de entrada. "The MCPServer class uses Python type hints and docstrings to automatically generate tool definitions."
+5. Erros: levantar ToolError("mensagem") quando a ferramenta não conseguir responder.
+6. Rodar: if __name__ == "__main__": mcp.run(transport="stdio"); no terminal, uv run weather.py.
+7. Conectar ao Claude Desktop (ver 3.3).
+[CONFIRMADO] Regra de ouro dos logs num servidor stdio: "Never write to stdout. Writing to stdout will corrupt the JSON-RPC messages and break your server. The print() function writes to stdout by default". Use o módulo logging, que escreve em stderr. [1]
+
+3.2 Servidor em TypeScript (aba TypeScript) [1]
+[CONFIRMADO] Passos: mkdir weather; cd weather; npm init -y; npm install @modelcontextprotocol/server zod; npm install -D @types/node typescript; criar src/index.ts e tsconfig.json; em package.json, "type": "module" e o script "build": "tsc && ...". Importações: import { McpServer } from "@modelcontextprotocol/server"; import { serveStdio } from "@modelcontextprotocol/server/stdio"; import { z } from "zod". Ferramentas registradas com server.registerTool("get_alerts", { description, inputSchema: z.object({...}) }, async (args) => ({ content: [{ type: "text", text: "..." }] })). Erro: devolver isError: true. Rodar com serveStdio(createServer, ...). "Make sure to run npm run build to build your server!"
+[CONFIRMADO] Ponto novo da v2: a função createServer() precisa devolver uma instância nova a cada chamada, porque serveStdio negocia a versão com cada cliente e atende tanto clientes 2026-07-28 quanto clientes antigos que ainda abrem com initialize. Um servidor iniciado do jeito antigo, server.connect(new StdioServerTransport()), "only serves 2025-era clients". [1]
+[CONFIRMADO] O console.log() também escreve em stdout e quebra o servidor stdio; use console.error(). [1]
+
+3.3 Conectar ao Claude Desktop (servidor local) [1] [20]
+[CONFIRMADO] Arquivo de configuração: macOS ~/Library/Application Support/Claude/claude_desktop_config.json; Windows %APPDATA%\Claude\claude_desktop_config.json; Linux ~/.config/Claude/claude_desktop_config.json. Também se chega a ele por Settings > Developer > Edit Config (ajuda en). [1] [20]
+[CONFIRMADO] Conteúdo mínimo (Python):
+{ "mcpServers": { "weather": { "command": "uv", "args": ["--directory", "C:\\CAMINHO\\ABSOLUTO\\weather", "run", "weather.py"] } } }
+Caminho absoluto obrigatório; no Windows, barras duplas (\\) ou barras normais (/) no JSON; pode ser preciso pôr o caminho completo do uv (where uv no Windows, which uv no macOS/Linux). [1]
+[CONFIRMADO] Depois de salvar, é preciso sair do Claude Desktop de verdade: no Windows, clicar com o botão direito no ícone da bandeja do sistema e escolher "Quit" ou "Exit"; no macOS, Cmd+Q. "Simply closing the window does not fully quit the application". [1]
+[CONFIRMADO] Como saber que deu certo: no Claude Desktop, clicar em "Add files, connectors, and more /", passar o mouse em "Connectors" e ver o servidor na lista; perguntar algo que exija a ferramenta. [1]
+
+3.4 Conectar ao Claude Code [42]
+[CONFIRMADO] Servidor local: claude mcp add [opções] <nome> -- <comando> [argumentos]. Exemplo: claude mcp add --transport stdio meu-servidor -- uv --directory C:/projetos/meu-servidor run server.py. O "--" separa as opções do Claude Code do comando que roda o servidor.
+[CONFIRMADO] Servidor remoto: claude mcp add --transport http <nome> <url>.
+[CONFIRMADO] Conferir: claude mcp list (status "✔ Connected", "! Needs authentication" ou "✘ Failed to connect"); claude mcp get <nome>; claude mcp remove <nome>; dentro do Claude Code, /mcp.
+[CONFIRMADO] Escopos: local (padrão, só você neste projeto), project (arquivo .mcp.json na raiz, para versionar e compartilhar com a equipe; cada pessoa precisa aprovar) e user (todos os seus projetos), escolhidos com --scope.
+
+3.5 Conectar ao Claude.ai / Claude Desktop como conector personalizado (servidor remoto) [43] [21]
+[CONFIRMADO] Planos Pro e Max (ajuda en): Customize > Connectors > "+ Add" > "Add custom connector" > nome > URL do servidor com o caminho (por exemplo https://exemplo.com/mcp) > "Continue" > revisar autenticação detectada > Authentication: "Sign in now", "Sign in when needed" ou "No sign in" > "Add". Para usar numa conversa: botão "+" no canto inferior esquerdo > "Connectors" > ligar o conector. [43]
+[CONFIRMADO] O guia do modelcontextprotocol.io descreve o caminho de versão anterior: Settings > Connectors > "Add" > "Add custom connector", com o servidor de exemplo https://example-server.modelcontextprotocol.io/mcp. [21] (Divergência de menu registrada em 18.)
+[CONFIRMADO] Para editar um conector personalizado é preciso removê-lo e adicioná-lo de novo. [43]
+
+3.6 Conectar ao ChatGPT (servidor remoto) [45]
+[CONFIRMADO] Passos: abrir ChatGPT Plugins (chatgpt.com/plugins) > botão + > "Add custom MCP server" > nome e descrição > em "Connection", URL pública com /mcp, ou "Tunnel" > configurar autenticação > ler o aviso de risco e escolher "I understand and want to continue" > "Create as a plugin" > revisar ferramentas descobertas > instalar > conversa nova > digitar @ e escolher o plugin. Depois de mudar o servidor: abrir a conexão em Plugins > "Refresh".
+
+3.7 Testar com o MCP Inspector [15] [16]
+[CONFIRMADO] Interface web: npx @modelcontextprotocol/inspector node build/index.js (TypeScript) ou npx @modelcontextprotocol/inspector uv --directory <pasta> run server.py (Python). O comando imprime uma URL com um token e abre o navegador; a documentação manda abrir essa URL e não digitar localhost:6274 de memória.
+[CONFIRMADO] Atalho do SDK Python: uv run mcp dev server.py abre o servidor no Inspector. [33]
+[CONFIRMADO] Linha de comando, para conferir e para o agente usar: npx @modelcontextprotocol/inspector --cli node build/index.js --protocol-era modern --method tools/list. Rodar também com --protocol-era legacy; o Inspector usa legacy por padrão. [1] [17]
+
+4. CONCEITOS E GLOSSÁRIO
+
+[CONFIRMADO] Os termos abaixo têm definição nas fontes citadas; as analogias marcadas [SUGESTÃO] são da pesquisa.
+- Servidor MCP: programa que oferece capacidades a aplicativos de IA por meio do protocolo. [3] [SUGESTÃO] Analogia: um "balcão de atendimento" padronizado que qualquer assistente sabe usar.
+- Host / client / server: aplicativo de IA / conector dentro dele / programa que oferece as capacidades. [3]
+- Tool (ferramenta): "Functions that your LLM can actively call, and decides when to use them based on user requests". Quem controla: o modelo. Exemplos: buscar voos, enviar mensagens, criar eventos. [2]
+- Resource (recurso): "Passive data sources that provide read-only access to information for context". Quem controla: o aplicativo. Exemplos: documentos, bases de conhecimento, agendas. [2]
+- Prompt: "Pre-built instruction templates that tell the model to work with specific tools and resources". Quem controla: o usuário. Exemplos: planejar uma viagem, resumir reuniões. [2]
+- inputSchema: JSON Schema que descreve os argumentos da ferramenta. No Python, gerado das anotações de tipo; no TypeScript, de um esquema Zod (ou outra biblioteca Standard Schema). [1] [36]
+- outputSchema e structuredContent: esquema opcional da saída e o resultado estruturado em JSON que obedece a esse esquema. [7]
+- Anotações de ferramenta (ToolAnnotations): title, readOnlyHint, destructiveHint, idempotentHint, openWorldHint. São "dicas": "Clients should never make tool use decisions based on ToolAnnotations received from untrusted servers". destructiveHint tem padrão true e só vale quando readOnlyHint é false. [7] [schema da especificação]
+- Nome de ferramenta: 1 a 128 caracteres; só letras ASCII, dígitos, _, - e .; sem espaços; diferencia maiúsculas. [7]
+- Erro de protocolo × erro de execução: erro de protocolo é pedido mal formado; erro de execução volta no resultado com isError: true e traz texto que o modelo pode usar para corrigir e tentar de novo. "Clients SHOULD provide tool execution errors to language models to enable self-correction." [7]
+- Transporte: o "cabo" entre client e server. stdio (o host inicia o servidor como processo local e conversa pela entrada e saída padrão) e Streamable HTTP (servidor remoto num endereço HTTP, normalmente /mcp). [10]
+- stdout / stderr: saída padrão (reservada às mensagens do protocolo num servidor stdio) / saída de erros (onde vão os logs). [1]
+- JSON-RPC: formato das mensagens do MCP. [3]
+- server/discover: chamada obrigatória na revisão 2026-07-28 que informa versões, capacidades e identidade do servidor. [4] [5]
+- Era do protocolo (protocol era): termo do Inspector para "legacy" (revisões até 2025-11-25, com initialize) e "modern" (2026-07-28). [15] [18]
+- MRTR (Multi Round-Trip Requests): na revisão 2026-07-28, quando o servidor precisa de algo do cliente (por exemplo uma confirmação do usuário), ele devolve um resultado "input_required" e o cliente repete o pedido com a resposta. [5]
+- Elicitation: pedido de informação ao usuário no meio de uma chamada; no SDK Python 2.x, preferencialmente por Resolve(...) e Elicit(...). [34] [41]
+- Extensões: recursos opcionais fora do núcleo, como MCP Apps (interfaces interativas), Tasks (tarefas longas) e Skills. [31]
+- MCP Apps: ferramentas que trazem interface (formulários, gráficos) renderizada na conversa. [31]
+- MCPB (MCP Bundle): arquivo .mcpb, um zip com o servidor local e um manifest.json, que se instala com um clique no Claude Desktop. "spiritually similar to Chrome extensions (.crx) or VS Code extensions (.vsix)". [39]
+- MCP Registry: catálogo oficial de metadados de servidores; cada servidor é descrito por um server.json e tem nome com espaço de nomes verificado (ex.: io.github.usuario/clima). [25] [26]
+- mcp-publisher: CLI oficial para publicar no Registry (init, login, publish, validate, status). [26]
+- OAuth 2.1: padrão de autorização usado por servidores remotos que precisam saber quem é o usuário; o cliente descobre o servidor de autorização a partir de uma resposta 401. [11] [47]
+- CIMD (Client ID Metadata Document) e DCR (Dynamic Client Registration): duas formas de o assistente se registrar no servidor de autorização. A OpenAI recomenda CIMD quando disponível. [44] [41]
+- Confused deputy, token passthrough, SSRF: ataques descritos no guia oficial de segurança (ver 8). [22]
+- Inspector: ferramenta oficial de teste, com três clientes no mesmo pacote: Web, CLI e TUI. [15]
+- Tier de SDK: classificação oficial de maturidade dos SDKs (Tier 1, 2 e 3). [12] [13]
+
+5. FUNCIONALIDADES
+
+5.1 O que um servidor pode oferecer [2] [7] [8] [9]
+[CONFIRMADO] Ferramentas (tools/list, tools/call), com inputSchema obrigatório, outputSchema opcional, anotações opcionais e resultado em content (texto, imagem, áudio, link de recurso, recurso embutido) e/ou structuredContent.
+[CONFIRMADO] Recursos (resources/list, resources/read) e modelos de recurso com parâmetros (resources/templates/list). No SDK Python, @mcp.resource("greeting://{name}"). [33]
+[CONFIRMADO] Prompts (prompts/list, prompts/get) com argumentos; no SDK Python, @mcp.prompt(). [34]
+[CONFIRMADO] Na revisão 2026-07-28, as listas de ferramentas, recursos e prompts devem trazer ttlMs e cacheScope (dicas de cache) e as ferramentas devem sair em ordem determinística. [5]
+[CONFIRMADO] Recursos descontinuados em 2026-07-28 (continuam funcionando, mas novas implementações não devem adotar): Roots, Sampling e Logging. Migrações sugeridas: passar pastas e arquivos como parâmetros; integrar direto com a API do provedor de IA em vez de Sampling; logar em stderr ou usar OpenTelemetry. [5]
+
+5.2 SDKs oficiais (página SDKs, 28/11/2026) [12]
+[CONFIRMADO] Tier 1: TypeScript, Python, C#, Go, Rust, Ruby. Tier 2: Java. Tier 3: Swift, PHP, Kotlin. "SDKs adopt new protocol revisions on their own schedules".
+[CONFIRMADO] Todos oferecem: criar servidores com tools, resources e prompts; criar clientes; transportes local e remoto; conformidade com tipos.
+
+5.3 SDK Python 2.x [33] [34] [35]
+[CONFIRMADO] Instalação: uv add "mcp[cli]" ou pip install "mcp[cli]". O extra cli traz o comando mcp (mcp dev, mcp run, mcp install).
+[CONFIRMADO] "A server in 15 lines": MCPServer("Demo"), uma ferramenta add(a: int, b: int) -> int e um recurso greeting://{name}. "Notice what you did not write: no JSON Schema (a: int, b: int is the schema), no request parsing, no validation code, no protocol handling."
+[CONFIRMADO] Servir por HTTP: uv run mcp run server.py --transport streamable-http (endereço padrão http://localhost:8000/mcp, segundo o exemplo de cliente).
+[CONFIRMADO] Cliente de primeira classe: async with Client("http://localhost:8000/mcp") as client: await client.call_tool(...). O Client também aceita o próprio objeto do servidor, para testes em memória.
+[CONFIRMADO] Novidade da v2: parâmetro anotado com Resolve(fn) é preenchido por uma função sua, invisível ao modelo, que pode devolver Elicit(...) para perguntar ao usuário; o SDK escolhe o mecanismo conforme a era do cliente.
+
+5.4 SDK TypeScript v2 [36]
+[CONFIRMADO] Pacotes: @modelcontextprotocol/server, @modelcontextprotocol/client e adaptadores opcionais @modelcontextprotocol/node, /express, /fastify, /hono (os de framework fazem validação do cabeçalho Host). Esquemas em Zod v4, Valibot, ArkType ou qualquer biblioteca Standard Schema.
+
+5.5 MCP Inspector [15] [16] [17]
+[CONFIRMADO] Três clientes num pacote: Web (npx @modelcontextprotocol/inspector), CLI (--cli) e TUI (--tui), mais o cliente experimental mcpdo.
+[CONFIRMADO] Abas da interface web (interface descrita na documentação, en): Servers (sempre), Apps, Tools, Prompts, Resources, Skills, Tasks, Logs, Protocol (sempre; transcrição JSON-RPC), Network (servidores HTTP; status, cabeçalhos e corpos) e Console (servidores stdio; o stderr do processo). Network e Console nunca aparecem juntas.
+[CONFIRMADO] Aba Tools: escolher a ferramenta, ver descrição, esquema (como formulário) e anotações, preencher, clicar em "Execute Tool" e ver o resultado. Há botão "Load test" para teste de carga.
+[CONFIRMADO] Server Settings > Protocol Era: legacy / auto / modern.
+[CONFIRMADO] Aviso: o Inspector guarda segredos (tokens OAuth, segredos de cliente, valores env de servidores stdio) no chaveiro do sistema; sem chaveiro, em ~/.mcp-inspector/secrets.json, "unencrypted unless you supply a key".
+
+5.6 Claude Code [42]
+[CONFIRMADO] Transportes aceitos: http (aceita streamable-http como sinônimo no JSON), sse (legado; o Claude Code tenta HTTP primeiro e cai para SSE a partir da versão 2.1.265), stdio e ws (WebSocket, só por JSON).
+[CONFIRMADO] claude mcp add-json <nome> '<json>' aceita um bloco copiado da configuração de outro cliente (sem o invólucro mcpServers).
+[CONFIRMADO] O Claude Code avisa sobre espaços invisíveis colados em valores, nome repetido em mais de um escopo, nomes reservados (workspace, claude-in-chrome, computer-use, Claude Preview, Claude Browser) e variável de ambiente ausente em ${VAR}.
+[CONFIRMADO] Plugin oficial para construir servidores: /plugin marketplace add anthropics/claude-plugins-official; /plugin install mcp-server-dev; depois /mcp-server-dev:build-mcp-server. [14] [42]
+
+5.7 Publicação [26] [27] [28] [39] [47]
+[CONFIRMADO] Pacote npm: campo mcpName no package.json (ex.: "io.github.usuario/clima"), npm publish --access public.
+[CONFIRMADO] Pacote PyPI, NuGet, OCI e MCPB: mesmo fluxo, com verificação de propriedade própria de cada tipo (página Package Types).
+[CONFIRMADO] Servidor só remoto: server.json com "remotes": [{ "type": "streamable-http", "url": "https://..." }], sem "packages". "the Registry verifies that you control the namespace in name; it does not verify that you control the remote URL."
+[CONFIRMADO] mcp-publisher: instalação por binário (macOS/Linux/Windows) ou brew install mcp-publisher; comandos init, login, logout, publish, status, validate. A descrição no server.json tem limite de 100 caracteres.
+[CONFIRMADO] MCPB: npm install -g @anthropic-ai/mcpb; na pasta do servidor, mcpb init (cria manifest.json) e mcpb pack (cria o .mcpb); abrir o arquivo no Claude para macOS ou Windows mostra um diálogo de instalação.
+[CONFIRMADO] Cloudflare: npm create cloudflare@latest -- remote-mcp-server-authless --template=cloudflare/ai/demos/remote-mcp-authless; npm start (servidor local em http://localhost:8788/mcp); testar no Inspector; npx wrangler@latest deploy; endereço final https://remote-mcp-server-authless.<sua-conta>.workers.dev/mcp. O modelo usa createMcpHandler do Agents SDK, sem estado. O antigo McpAgent está descontinuado.
+
+6. CASOS DE USO PARA O PÚBLICO DO CURSO
+
+[CONFIRMADO] Clicksign (assinatura eletrônica, Brasil): lançou o Clicksign MCP Server, apresentado como a primeira plataforma brasileira de assinatura eletrônica com MCP nativo, para enviar documentos, cobrar assinaturas e acompanhar contratos em linguagem natural. Fonte de imprensa; fala da própria empresa. Data do lançamento divergente entre as matérias (ver 18). [60]
+[CONFIRMADO] Contraktor (gestão de contratos, Brasil): em 16/06/2026 lançou um MCP para contratos, com integração inicial ao Claude. Fonte de imprensa jurídica; fala da própria empresa. [61]
+[CONFIRMADO] Cumbuca (Open Finance, Brasil): lançou em 14/05/2026 o que chamou de primeiro servidor MCP de Open Finance do Brasil, conectando contas bancárias a assistentes de IA. Fonte: FinancialIT, com base no anúncio da empresa. [62]
+[VERIFICAR] Belvo e Nekt (dados) também anunciaram servidores MCP; as datas e os detalhes vieram só de resultados de busca, sem leitura da matéria. [63]
+[CONFIRMADO] Estudo independente sobre como os servidores são construídos: de 116 servidores oficiais de fabricantes, 88,6% se apoiam total ou parcialmente numa API REST e 92% implementam as ferramentas como "bare API wrappers"; os servidores expõem em mediana 19% das operações disponíveis na API. [52]
+NÃO ENCONTRADO: caso publicado de equipe de TI de órgão público brasileiro que construiu servidor MCP próprio. Procurado em busca geral em português; só apareceram projetos de comunidade (ex.: servidores sobre dados de CNPJ e dados abertos no GitHub e no TabNews), que não são casos institucionais.
+[CONFIRMADO] Adoção, com a fonte de cada número (28/11/2026): SDK TypeScript v1 (@modelcontextprotocol/sdk) teve 384.161.967 downloads no npm entre 29/10 e 27/11/2026; o pacote v2 (@modelcontextprotocol/server), 129.184.551 no mesmo período [37]; o pacote Python mcp, 339.478.190 downloads no último mês, segundo o pypistats [38].
+[VERIFICAR] Número de servidores no MCP Registry: o projeto não publica um total oficial. Contagens de terceiros pela API pública: 9.652 servidores (24/05/2026), cerca de 30 a 35 mil (setembro de 2026) e 52.042 (28/10/2026). Fontes de comunidade, com métodos diferentes. [63]
+
+7. BOAS PRÁTICAS E EXEMPLOS DE PROMPTS
+
+7.1 Publicados pelas fabricantes e pelo projeto
+[CONFIRMADO] Skill build-mcp-server (Anthropic): "Your first job is discovery, not code." Antes de gerar código, perguntar: a que o servidor se conecta; quem vai usar; quantas ações; se precisa de entrada do usuário no meio da chamada ou de interface rica; que autenticação o serviço usa. [41]
+[CONFIRMADO] Mesma skill, escolha do modelo de implantação: servidor remoto Streamable HTTP é a recomendação padrão para quem envolve uma API na nuvem ("Zero install friction"); MCPB quando o servidor precisa tocar a máquina do usuário; stdio local "not recommended for distribution", bom para protótipo e uso pessoal. [41] [14]
+[CONFIRMADO] Mesma skill, desenho das ferramentas: menos de cerca de 15 ações, uma ferramenta por ação, com descrição e esquema enxutos; dezenas ou centenas de ações, o padrão "search + execute" (duas ferramentas: procurar a ação e executá-la), porque "tool schemas land directly in Claude's context window". [41]
+[CONFIRMADO] A skill manda carregar antes o arquivo https://claude.com/docs/llms-full.txt (documentação de conectores do Claude). [41]
+[CONFIRMADO] Prompt modelo publicado no README do MCPB para pedir a um agente de código um bundle: explicar o objetivo e mandar ler README.md, MANIFEST.md e os exemplos do repositório, gerar manifest.json válido, implementar com ferramentas bem definidas, tratamento de erro, segurança e timeouts. [39]
+[CONFIRMADO] Teste de seleção de ferramenta (OpenAI): montar um conjunto de avaliação com pedidos diretos, indiretos, de continuação, ações de escrita que exigem confirmação e pedidos que não devem chamar ferramenta; para cada um, registrar ferramenta escolhida, argumentos, resultado, erros e confirmação; repetir sempre que mudar nome, descrição, esquema ou anotações. [45]
+[CONFIRMADO] Teste no Inspector antes do assistente (OpenAI): exercitar cada ferramenta com entradas típicas, casos-limite, identificadores ausentes e resultados vazios. [45]
+[CONFIRMADO] Logs: em stdio, nunca print()/console.log(); usar logging (Python) ou console.error() (TypeScript). [1]
+[CONFIRMADO] Nomes de ferramentas sem espaço e só com caracteres permitidos; erro de execução com isError e mensagem útil para o modelo se corrigir. [7]
+
+7.2 Prompts escritos por esta pesquisa
+[SUGESTÃO] Prompt de partida para o Claude Code (aluno do Hands On):
+"Quero construir um servidor MCP em Python com o SDK oficial mcp versão 2 (classe MCPServer, não FastMCP). Ele deve expor duas ferramentas somente leitura sobre a BrasilAPI: consultar_cep(cep) e listar_feriados(ano). Use transporte stdio. Antes de escrever código, me diga o plano: nomes, descrições e parâmetros de cada ferramenta. Não use print(): logs só em stderr. Depois de escrever, teste com o MCP Inspector em modo CLI e me mostre o resultado de tools/list e de uma chamada de cada ferramenta."
+[SUGESTÃO] Prompt de revisão das descrições: "Revise as descrições e esquemas das ferramentas deste servidor como se você fosse o modelo que vai escolher entre elas: cada descrição diz o que a ferramenta faz, quando usar, o que cada parâmetro significa (com formato e exemplo) e o que ela devolve? Aponte nomes ambíguos ou repetidos."
+[SUGESTÃO] Prompt de erro: "A ferramenta consultar_cep deve devolver erro de execução (isError) com uma mensagem clara quando o CEP não existir ou não tiver 8 dígitos. Escreva o teste que prova isso."
+[SUGESTÃO] Prompt de publicação: "Transforme este servidor em servidor remoto Streamable HTTP no Cloudflare Workers seguindo o guia oficial (createMcpHandler, sem McpAgent), sem autenticação, e me dê os comandos para testar localmente no Inspector antes do deploy."
+
+8. SEGURANÇA, PRIVACIDADE E DADOS
+
+[CONFIRMADO] O guia oficial "Security Best Practices" trata destes ataques e mitigações: Confused Deputy (servidor que age como proxy OAuth e pula o consentimento do usuário), Token Passthrough (repassar ao serviço o token recebido do cliente sem validar que foi emitido para o próprio servidor; prática proibida), SSRF (servidor que busca URLs fornecidas e pode ser levado a acessar a rede interna), State Handle Hijacking, Local MCP Server Compromise, OAuth Authorization URL Validation, stdio em cenários de proxy, Mix-Up Attacks, Localhost Redirect URI Impersonation, políticas de confiança de CIMD e Scope Minimization (pedir só os escopos necessários). [22]
+[CONFIRMADO] O guia "Local Server Security" (para quem instala servidores locais) traz este checklist: conhecer cada servidor da configuração e remover os não usados; rodar remotamente o que não precisa da máquina; servidor de publicador identificável e versão fixada; servidores de terceiros isolados (contêiner, sandbox ou VM); credenciais exclusivas e restritas por servidor, nada herdado do shell; acesso a arquivos restrito a pastas específicas, só leitura quando possível; rede de saída desligada ou com destinos conhecidos; ler as descrições das ferramentas e exigir nova confirmação quando mudarem. [23]
+[CONFIRMADO] Anotações de ferramenta são dicas e não garantia: o cliente deve tratá-las como não confiáveis se o servidor não for confiável. [7]
+[CONFIRMADO] Claude (conectores personalizados): o servidor fica entre o Claude e o serviço; o Claude pode ler, criar, alterar e apagar dados conforme as ferramentas; credenciais fixas (chave de API em cabeçalho) são guardadas criptografadas, e em Team/Enterprise todos os membros usam a mesma credencial, então ela deve ter o acesso mínimo; revisar pedidos de aprovação de ferramenta e só usar "Allow always" em servidor confiável; no Research, o Claude pode chamar ferramentas sem nova aprovação, então desligar ferramentas de escrita. [43]
+[CONFIRMADO] Claude Code: um repositório clonado não consegue aprovar sozinho os servidores do seu .mcp.json; o servidor fica "Pending approval" até a pessoa confiar na pasta e aprovar. Ao remover um servidor remoto, o Claude Code apaga os tokens guardados, mas não os revoga no servidor de autorização; para revogar, claude mcp logout <nome> antes de claude mcp remove <nome>. [42]
+[CONFIRMADO] Segredos: o Claude Code aceita --env CHAVE=valor por servidor e expansão ${VAR} no .mcp.json, o que permite não gravar a chave no arquivo versionado. [42]
+[CONFIRMADO] Para o servidor remoto que precisa de login, o caminho do guia da Cloudflare é um Worker de autorização (OAuthAuthorizationServer) mais o servidor MCP embrulhado em OAuthResourceServer; o cliente descobre o servidor de autorização pela resposta 401, faz o login e repete com o token. [47]
+[CONFIRMADO] A OpenAI recomenda OAuth com CIMD quando o servidor de autorização suportar; o ChatGPT aceita CIMD com troca pública (none) ou assinada (private_key_jwt), e DCR continua aceito. [44]
+[CONFIRMADO] O ChatGPT mostra um aviso de risco ao adicionar servidor personalizado, e o usuário precisa marcar "I understand and want to continue". [45]
+[CONFIRMADO] Estudo independente com 1.899 servidores de código aberto: 7,2% têm vulnerabilidades gerais e 5,5% apresentam envenenamento de ferramenta (tool poisoning) específico do MCP; 66% têm code smells. [51]
+[CONFIRMADO] Estudo independente com 10.240 servidores: cerca de 13% têm descrição muito diferente do que o código faz, o que pode permitir operações privilegiadas não documentadas, mudanças de estado ocultas ou ações financeiras não autorizadas. [53]
+[SUGESTÃO] Mínimo de segurança para o servidor do aluno (o resto é do curso Segurança em MCP): começar com ferramentas somente leitura e readOnlyHint verdadeiro; validar a entrada (formato do CEP, faixa do ano); nunca pôr chave de API no código nem no repositório; nunca buscar URL arbitrária que venha do modelo (SSRF); servidor remoto público sem login só para dados públicos; publicar só depois de testar no Inspector.
+[SUGESTÃO] LGPD: os dados públicos sugeridos nos exercícios (CEP, feriados, IBGE, BCB) não são dados pessoais; a consulta de CNPJ da BrasilAPI devolve nomes de sócios (dado pessoal público). Evitar CNPJ nos exercícios ou usar só campos da empresa.
+
+9. LIMITAÇÕES, ERROS COMUNS E SOLUÇÃO DE PROBLEMAS
+
+[CONFIRMADO] Servidor não aparece no Claude Desktop: conferir a sintaxe do claude_desktop_config.json; usar caminho absoluto; sair do app de verdade e abrir de novo. [1]
+[CONFIRMADO] Logs do Claude Desktop: macOS ~/Library/Logs/Claude; Windows %APPDATA%\Claude\logs; Linux ~/.config/Claude/logs. mcp.log tem as conexões; mcp-server-NOME.log tem o stderr de cada servidor. No Windows: type "$env:AppData\Claude\logs\mcp*.log". [1] [20]
+[CONFIRMADO] Ferramenta falha sem aviso: ler os logs, conferir se o servidor compila e roda sozinho, reiniciar o Claude Desktop. [1]
+[CONFIRMADO] Servidor TypeScript não conecta: esquecer npm run build é causa comum ("This is a very important step"). [1]
+[CONFIRMADO] Servidor que escreve em stdout corrompe as mensagens e quebra. [1]
+[CONFIRMADO] Pode ser preciso usar o caminho completo do uv no campo command. [1]
+[CONFIRMADO] Conector personalizado do Claude não conecta: o servidor precisa ser alcançável pela internet a partir dos IPs da Anthropic, em HTTPS na porta 443; rede privada, VPN, firewall ou porta diferente (ex.: :8443) não funcionam. [43]
+[CONFIRMADO] ChatGPT não conecta: conferir o endpoint público no Inspector, ou o túnel; resolver erros de transporte, inicialização, esquema ou autenticação. [45]
+[CONFIRMADO] Abrir a URL /mcp no navegador não funciona: "The /mcp endpoint expects an MCP client to send MCP protocol messages, which a browser does not do by default." [47]
+[CONFIRMADO] Claude Code: status "✘ Failed to connect" traz o detalhe (código HTTP ou erro) em claude mcp list e em claude mcp get <nome>; "⏸ Pending approval" para servidores de .mcp.json ainda não aprovados; "--env" seguido direto do nome do servidor é lido como outro par e dá erro. [42]
+[CONFIRMADO] Compatibilidade entre eras: o Inspector usa a era legacy por padrão; o tutorial manda testar nas duas eras. Na pesquisa de MCP - Essentials, o servidor público OpenAI Docs MCP aceitou initialize da revisão 2025-11-25, mas recusou 2026-07-28. [1] [54]
+[CONFIRMADO] Código antigo: no SDK Python 2.x, "from mcp.server.fastmcp import FastMCP" falha, porque o caminho foi removido. [34]
+[CONFIRMADO] Problemas de descrição: estudo com 10.831 servidores achou "smells" generalizados (73% com nomes de ferramenta repetidos; milhares com significado errado de parâmetro ou sem descrição do retorno) e mostrou que corrigi-los aumenta a escolha correta da ferramenta pelo modelo; descrições dentro do padrão chegaram a 72% de probabilidade de seleção contra 20% de linha de base. [50]
+[CONFIRMADO] API de clima do tutorial oficial só funciona para locais nos EUA. [1]
+[VERIFICAR] Quick Tunnels não suportam SSE [49]; servidores Streamable HTTP podem responder em SSE. Não testado se um servidor do SDK Python 2.x passa por Quick Tunnel; prever modo de resposta JSON ou usar o deploy no Workers.
+
+10. COMPARAÇÃO COM ALTERNATIVAS
+
+[CONFIRMADO] Servidor MCP × API REST: estudo independente mostra que a maioria dos servidores MCP de fabricantes envolve uma API REST já existente (88,6% total ou parcialmente REST) e expõe só uma fração das operações (mediana de 19%); geração automática a partir de especificação OpenAPI acertou 76% das ferramentas, e 94,2% depois de reparo automático. [52]
+[CONFIRMADO] O README do SDK Python descreve o MCP como "like a web API, but designed for LLM interactions". [33]
+[CONFIRMADO] Skills × MCP: a OpenAI define plugin como o pacote que pode conter skills e servidores MCP; a Anthropic distribui skills e servidores MCP em plugins do Claude Code. [44] [45] [42] [54]
+[CONFIRMADO] Frameworks e caminhos de terceiros: FastMCP independente (Python e npm), Cloudflare Agents SDK (createMcpHandler, OAuthResourceServer), adaptadores oficiais do SDK TypeScript para Express, Fastify e Hono. [37] [47] [36]
+[CONFIRMADO] Hosts que aceitam servidor personalizado: Claude (Desktop, claude.ai, Cowork, Claude Code), ChatGPT (Plugins), API Playground da OpenAI (Tools > Add > MCP Server), Cloudflare AI Playground. [42] [43] [45] [47]
+[VERIFICAR] Clientes VS Code/GitHub Copilot, Cursor e Gemini CLI aceitam servidores MCP; a página extensions/client-matrix do projeto lista o suporte por cliente às extensões, mas a configuração de cada um não foi lida nesta pesquisa. [31]
+[SUGESTÃO] Quando escolher cada um: API REST para sistemas que outros programas consomem; servidor MCP quando o consumidor é um assistente de IA e vale escrever ferramentas pensadas para o modelo (poucas, bem descritas); skill quando o problema é ensinar um procedimento ao assistente, sem expor dados novos; os dois juntos (plugin) quando o procedimento usa as ferramentas.
+
+11. NOVIDADES RECENTES E RECURSOS INSTÁVEIS
+
+[CONFIRMADO] 27/07/2026: SDK TypeScript v2 e SDK Python 2.0.0rc1. 28/07/2026: revisão 2026-07-28 da especificação. [35] [36] [5]
+[CONFIRMADO] Revisão 2026-07-28 (mudanças maiores): fim das sessões e do Mcp-Session-Id; fim do initialize; server/discover obrigatório; subscriptions/listen no lugar do GET e de resources/subscribe; fim de ping e logging/setLevel; Tasks vira extensão oficial; padrão MRTR no lugar dos pedidos iniciados pelo servidor; campo resultType obrigatório; fim da retomada de stream SSE. Menores: campo extensions nas capacidades; cabeçalhos Mcp-Method e Mcp-Name obrigatórios no POST; ttlMs e cacheScope; esquemas JSON Schema 2020-12 completos; código de "recurso não encontrado" muda de -32002 para -32602. Descontinuados: Roots, Sampling, Logging. [5]
+[CONFIRMADO] Rascunho (draft) atual: só ajustes menores (versão do rascunho de CIMD; restauração do campo _meta em alguns tipos). [6]
+[CONFIRMADO] Próxima revisão: 30/03/2027 (substitui a meta anterior de dezembro de 2026), primeira do ciclo semestral; prioridades do roadmap: primitivas de mensagens agênticas, unificação e endurecimento do transporte HTTP, identidade de agente e segurança corporativa, primitivas melhores e melhor experiência nos SDKs. [32]
+[CONFIRMADO] Instáveis: MCP Registry em preview ("data resets may occur"); suporte a elicitation nos hosts ("Host support is new", segundo a skill); Inspector em ritmo alto de versões (2.17.0 em 27/11/2026); Linux do Claude Desktop em beta. [26] [41] [37] [54]
+[CONFIRMADO] Ecossistema da OpenAI reorganizado em Plugins (ChatGPT e Codex); orientações antigas de Developer Mode e Apps SDK estão desatualizadas como fluxo principal. [54]
+
+12. MATERIAL DIDÁTICO EXISTENTE
+
+[CONFIRMADO] Tutoriais oficiais (modelcontextprotocol.io): Build an MCP server (Python, TypeScript, Java, Kotlin, C#, Rust e outros), Build with Agent Skills, Connect to local MCP servers, Connect to remote MCP servers, Debugging, MCP Inspector, Security Best Practices, Local Server Security, Authorization, Registry Quickstart. [1] [14] [19] [20] [21] [22] [23] [24] [26]
+[CONFIRMADO] Código completo do tutorial: github.com/modelcontextprotocol/quickstart-resources (weather-server-python, weather-server-typescript). [1]
+[CONFIRMADO] Servidores de referência: github.com/modelcontextprotocol/servers, "a collection of reference implementations" (Everything, Fetch, Filesystem, Git, Memory, Sequential Thinking, Time). [40]
+[CONFIRMADO] Documentação de cada SDK: py.sdk.modelcontextprotocol.io (Get started, What's new in v2, Migration Guide) e ts.sdk.modelcontextprotocol.io/v2. [33] [36]
+[CONFIRMADO] Skills oficiais da Anthropic: plugin mcp-server-dev (build-mcp-server, build-mcp-app, build-mcpb), com pastas references/ sobre autenticação, desenho de ferramentas e deploy. [14] [41]
+[CONFIRMADO] Curso da DeepLearning.AI "MCP: Build Rich-Context AI Apps with Anthropic" (nível intermediário, 1h38, 11 vídeos). Feito antes do SDK v2: o código usa a API antiga. [54]
+[SUGESTÃO] Todo material anterior a 27/07/2026 usa FastMCP e @modelcontextprotocol/sdk; serve como referência de estrutura, não de código.
+
+13. IDEIAS DE EXERCÍCIO
+
+Decomposição da tarefa observável "Construir e publicar um servidor MCP simples e conectá-lo a um assistente":
+- A1 Planejar: decidir o que o servidor expõe (ferramenta, recurso ou prompt), com nome, descrição e parâmetros. Passo a passo: [41] Phase 1 a 3 e [2].
+- A2 Construir: escrever o servidor com o SDK (ou pedir ao Claude Code). Passo a passo: [1] seções 3.1 e 3.2; [14].
+- A3 Testar: conferir no MCP Inspector (Web ou CLI). Passo a passo: [15] [16] [17].
+- A4 Conectar: ligar o servidor a um assistente (Claude Desktop, Claude Code, Claude.ai ou ChatGPT). Passo a passo: [1] [20] [21] [42] [43] [45].
+- A5 Publicar: tornar o servidor utilizável por outras pessoas (remoto, pacote, MCPB ou Registry). Passo a passo: [26] [39] [47].
+Todas as atividades abaixo são [SUGESTÃO].
+
+13a. Exercícios curtos de compreensão (Essentials)
+1. [SUGESTÃO] (A1) Classificar: para 8 necessidades (ex.: "consultar o CEP", "manual de estilo da empresa", "modelo de resumo de reunião", "abrir chamado"), dizer se é tool, resource ou prompt e quem controla. Gabarito pela tabela de [2].
+2. [SUGESTÃO] (A1) Melhorar descrições: dadas três ferramentas mal descritas (nome "get", descrição "pega dados", parâmetro "x"), reescrever nome, descrição e parâmetros. Critério: nome no padrão [7]; descrição diz o que faz, quando usar e o que devolve [50].
+3. [SUGESTÃO] (A2) Ler código: no servidor de 15 linhas do SDK Python [33], apontar onde está o nome, a descrição e o esquema da ferramenta add. Resposta: nome da função, docstring e anotações de tipo.
+4. [SUGESTÃO] (A2) Achar o defeito: servidor stdio com print("iniciando"). Resposta: print escreve em stdout e corrompe as mensagens; usar logging [1].
+5. [SUGESTÃO] (A2) Código velho × novo: identificar qual trecho roda no SDK Python 2.x (MCPServer) e qual não roda (FastMCP de mcp.server.fastmcp) [34].
+6. [SUGESTÃO] (A3) Ler a aba Tools do Inspector a partir de uma descrição: o que aparece, onde clicar ("Execute Tool"), onde ver a mensagem JSON-RPC (aba Protocol) e o stderr (aba Console) [16].
+7. [SUGESTÃO] (A4) Escolher o caminho de conexão para quatro situações (servidor local para mim; servidor para a equipe no Claude Code; servidor remoto no Claude.ai Free; servidor na intranet). Gabarito: claude_desktop_config.json ou claude mcp add; .mcp.json com --scope project; conector personalizado (um no Free); intranet não conecta sem liberar os IPs da Anthropic [43].
+8. [SUGESTÃO] (A5) Os quatro sentidos de "publicar": ligar cada um (npm/PyPI, MCPB, remoto, Registry) ao público e ao esforço. Gabarito: [14] [41].
+9. [SUGESTÃO] (segurança) Verdadeiro ou falso: "readOnlyHint garante que a ferramenta não altera nada". Falso: é dica, não garantia [7].
+
+13b. Práticas longas com problema real (Hands On)
+1. [SUGESTÃO] (A1, A2, A3) Oficina "Servidor de CEP". Problema: a equipe de atendimento quer que o assistente complete endereços. Construir com o SDK Python 2.x (ou pedir ao Claude Code) a ferramenta consultar_cep(cep) sobre https://brasilapi.com.br/api/cep/v2/{cep} (testado em 28/11/2026: devolve JSON). Resultado esperado: para 01310100, rua "Avenida Paulista", bairro "Bela Vista", cidade "São Paulo", UF "SP"; para 00000000, erro de execução (isError) com mensagem clara (a BrasilAPI devolve HTTP 404). Esta pesquisa construiu exatamente essa ferramenta com mcp 2.3.0 e conferiu os dois resultados por um Client em memória.
+2. [SUGESTÃO] (A2, A3) Oficina "Indicadores do Banco Central". Ferramenta ipca_mensal(meses) sobre a API do SGS (série 433) e ipca_acumulado(ano). Links: https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/3?formato=json e https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2025&dataFinal=31/12/2025 (testados em 28/11/2026). Gabarito: últimos três meses = 08/2026 -0,32; 09/2026 0,82; 10/2026 0,14; acumulado de 2025 calculado pela pesquisa = 4,26% (12 meses, produto de 1 + taxa), igual ao valor de dezembro de 2025 da série 13522 do BCB (IPCA acumulado em 12 meses), consultada em 28/11/2026 [56]. Inclui decisão de esquema: saída estruturada (outputSchema) com data e valor.
+3. [SUGESTÃO] (A1, A2, A3, A4) Oficina "Feriados e prazos". Ferramenta listar_feriados(ano) sobre https://brasilapi.com.br/api/feriados/v1/{ano} e um prompt "planejar_prazo" que usa a ferramenta. Gabarito: 2026 tem 14 feriados nacionais na BrasilAPI (de 01/01 a 25/12, com Carnaval 16 e 17/02, Corpus Christi 04/06 e Consciência Negra 20/11). Conectar ao Claude Desktop pelo claude_desktop_config.json e conferir no menu "Connectors".
+4. [SUGESTÃO] (A2, A3, A4) Oficina "Municípios do IBGE" com recurso e ferramenta: recurso ibge://estados/{uf}/municipios e ferramenta contar_municipios(uf) sobre https://servicodados.ibge.gov.br/api/v1/localidades/estados/{UF}/municipios. Gabarito: SP = 645 municípios; Brasil (endpoint /localidades/municipios) = 5.571 registros (5.570 municípios mais o Distrito Federal; conferir a explicação na documentação do IBGE) [VERIFICAR a explicação]. Conectar ao Claude Code com claude mcp add e conferir com claude mcp list.
+5. [SUGESTÃO] (A5) Oficina "Publicar". Variante A, sem custo: criar o servidor no Cloudflare Workers pelo modelo remote-mcp-authless, testar em localhost:8788/mcp no Inspector, fazer o deploy com npx wrangler@latest deploy e adicionar a URL .workers.dev/mcp como conector personalizado no Claude (Free: um conector). Critério: o Claude chama a ferramenta e mostra a resposta. Variante B: empacotar o servidor local como .mcpb (mcpb init; mcpb pack) e instalar com um clique no Claude Desktop. Variante C (opcional, exige GitHub e npm): publicar no npm com mcpName e registrar no MCP Registry com mcp-publisher.
+
+13c. Ideias de projeto final
+1. [SUGESTÃO] "Servidor do meu time": escolher uma API pública brasileira (BrasilAPI, BCB, IBGE ou Câmara dos Deputados, https://dadosabertos.camara.leg.br/api/v2/deputados?siglaUf=DF&itens=3, testada em 28/11/2026), planejar 2 a 4 ferramentas somente leitura e um prompt, construir com o Claude Code, testar no Inspector nas eras legacy e modern, conectar ao Claude Desktop e publicar no Cloudflare Workers como conector personalizado. Critérios de "terminou": (a) tools/list mostra as ferramentas com descrição e esquema; (b) cada ferramenta tem ao menos um teste de sucesso e um de erro; (c) o Claude escolhe a ferramenta certa para 5 pedidos de um conjunto de avaliação e não chama nenhuma para 2 pedidos fora do escopo; (d) URL pública funcionando; (e) nenhuma chave no código.
+2. [SUGESTÃO] "Do protótipo ao pacote": transformar o servidor da oficina 1 ou 3 em pacote MCPB instalável e escrever o README de instalação; opcionalmente, publicar no npm e no MCP Registry. Critérios: o .mcpb instala no Claude Desktop sem Python/Node instalados pelo usuário; o server.json valida com mcp-publisher validate; a descrição tem até 100 caracteres.
+
+14. RESPOSTAS AO FOCO ESPECÍFICO DESTE CURSO
+
+14.1 Estado atual do protocolo
+[CONFIRMADO] Versão vigente 2026-07-28 [4]; mudanças que afetam quem constrói servidor resumidas em 11 [5]; Streamable HTTP é o transporte remoto desde 2025-03-26, e o HTTP+SSE antigo está em descontinuação [54]; saída estruturada (outputSchema/structuredContent) e anotações fazem parte da revisão vigente [7]; elicitation passou ao padrão MRTR e Tasks virou extensão [5]. Governança: AAIF/Linux Foundation desde 09/12/2025 [54]. Próxima revisão: 30/03/2027 [32].
+
+14.2 Anatomia de um servidor
+[CONFIRMADO] Três primitivas, quem controla cada uma e exemplos: seção 4 e [2]. O modelo decide chamar a ferramenta a partir do nome, da descrição e do esquema de entrada [3] [7]; o fluxo é: o cliente manda a pergunta ao Claude, o Claude analisa as ferramentas e escolhe, o cliente executa pelo servidor, o resultado volta ao Claude, e o Claude responde em linguagem natural [1]. Anotações: seção 4 [7]. Erros: isError [7]. Exemplos mínimos: servidor de 15 linhas em Python [33]; greet em TypeScript [36].
+
+14.3 SDKs oficiais
+[CONFIRMADO] Lista e tiers em 5.2 [12]. Versões em 28/11/2026: mcp (PyPI) 2.3.0; @modelcontextprotocol/server 2.4.0; @modelcontextprotocol/sdk (v1) 1.32.2 [35] [37]. Instalação e requisitos em 2.2 e 3.1–3.2. O FastMCP que vinha no SDK oficial virou MCPServer [34]; o FastMCP independente é outro projeto [37]. Tutorial completo: [1] e quickstart-resources.
+
+14.4 Construir com Claude Code
+[CONFIRMADO] Plugin oficial mcp-server-dev com três skills [14] [41]; a skill começa pela entrevista, recomenda remoto como padrão e carrega https://claude.com/docs/llms-full.txt [41]; o Claude Code também conecta e testa o servidor pelos comandos claude mcp [42]; o Inspector em modo CLI é pensado também "for coding agents" [15].
+[SUGESTÃO] Erros comuns do agente nesse trabalho, a observar nos exercícios: gerar código do SDK antigo (FastMCP, @modelcontextprotocol/sdk), usar print() num servidor stdio, escrever descrições vagas, criar ferramentas demais. Não há fonte independente que meça esses erros especificamente com o Claude Code (NÃO ENCONTRADO; procurado em busca geral).
+
+14.5 Testar e depurar
+[CONFIRMADO] Inspector: seções 3.7 e 5.5. Logs: seção 9. Erros comuns: seção 9. Guia "Debugging": [19].
+
+14.6 Conectar a um assistente
+[CONFIRMADO] Claude Code: 3.4 [42]. Claude Desktop local: 3.3 [1] [20]. MCPB: 5.7 [39]. Conector personalizado no Claude: 3.5 [43]. ChatGPT: 3.6 [45]. Outros clientes: VERIFICAR (seção 10).
+
+14.7 Publicar
+[CONFIRMADO] Quatro sentidos e comandos: 5.7 [14] [26] [27] [28] [39] [47]. Planos gratuitos: Cloudflare Workers Free (100.000 requisições/dia) [48]; Quick Tunnels para teste, sem conta [49]. Vercel, Google Cloud Run, AWS e Azure: NÃO ENCONTRADO nesta pesquisa (ver 18). Diretórios: Anthropic Directory (claude.ai/directory) [42]; plugins publicados da OpenAI passam por revisão contínua [45].
+[SUGESTÃO] Caminho mais simples, gratuito e sem cartão para o aluno: Cloudflare Workers Free com o modelo sem autenticação, conectado como o único conector personalizado do Claude Free.
+
+14.8 Autenticação e segredos
+[CONFIRMADO] Seção 8. Autorização OAuth na especificação: [11] [24]; provedor que facilita no Workers: Workers OAuth Provider [47]. Auth0 e WorkOS: NÃO ENCONTRADO como guia oficial lido nesta pesquisa.
+
+14.9 Comparação com alternativas
+[CONFIRMADO] Seção 10.
+
+14.10 Casos reais e adoção
+[CONFIRMADO] Seção 6.
+
+14.11 Materiais de prática
+[CONFIRMADO] APIs testadas em 28/11/2026 (todas sem chave e sem login, exceto a última):
+- BrasilAPI CEP v2: https://brasilapi.com.br/api/cep/v2/01310100 → JSON (Avenida Paulista, Bela Vista, São Paulo, SP). [55]
+- BrasilAPI feriados: https://brasilapi.com.br/api/feriados/v1/2026 → JSON com 14 feriados nacionais. [55]
+- BrasilAPI bancos: https://brasilapi.com.br/api/banks/v1/1 → Banco do Brasil S.A. [55]
+- BrasilAPI CNPJ: https://brasilapi.com.br/api/cnpj/v1/00000000000191 → JSON com dados do Banco do Brasil, inclusive nomes de sócios e administradores (dado pessoal; evitar). [55]
+- Banco Central, SGS série 433 (IPCA mensal): JSON; últimos valores em 8.2. [56]
+- Banco Central, SGS série 432 (meta Selic): https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json → {"data":"09/12/2026","valor":"13.75"} [VERIFICAR: a data é posterior à da consulta; provavelmente a série registra a meta vigente até a próxima reunião do Copom]. [56]
+- IBGE localidades: municípios de SP = 645; todos = 5.571 registros. [57]
+- IBGE nomes: https://servicodados.ibge.gov.br/api/v2/censos/nomes/maria → frequência por década. [57]
+- Câmara dos Deputados: https://dadosabertos.camara.leg.br/api/v2/deputados?siglaUf=DF&itens=3 → JSON com deputados. [58]
+- Portal da Transparência: exige chave ("Chave de API não informada!", HTTP 401). Não serve para exercício sem cadastro. [59]
+[CONFIRMADO] Repositórios oficiais: quickstart-resources (servidor de clima em várias linguagens) [1] [26]; servers (referência: Everything, Fetch, Filesystem, Git, Memory, Sequential Thinking, Time) [40]; servidor de exemplo remoto do projeto https://example-server.modelcontextprotocol.io/mcp [21].
+
+15. TRECHOS TRANSCRITOS DA DOCUMENTAÇÃO OFICIAL
+
+15.a Build an MCP server — modelcontextprotocol.io/docs/2026-07-28/develop/build-server — revisão 2026-07-28 — acesso 28/11/2026 [1]
+"For STDIO-based servers: Never write to stdout. Writing to stdout will corrupt the JSON-RPC messages and break your server. The print() function writes to stdout by default, so keep it out of a STDIO server entirely."
+"Python 3.10 or higher installed. You must use the Python MCP SDK 2.0.0 or higher."
+"The MCPServer class uses Python type hints and docstrings to automatically generate tool definitions, making it easy to create and maintain MCP tools."
+"Make sure you pass in the absolute path to your server. [...] On Windows, remember to use double backslashes (\\) or forward slashes (/) in the JSON path."
+"Simply closing the window does not fully quit the application, and your MCP server configuration changes will not take effect."
+"Wiring the server by hand with server.connect(new StdioServerTransport()) still compiles, but a server started that way only serves 2025-era clients."
+"The Inspector defaults to the legacy era, which only exercises the 2025-era handshake, so run the same command once more with --protocol-era legacy."
+
+15.b Understanding MCP servers — learn/server-concepts — acesso 28/11/2026 [2]
+Tools: "Functions that your LLM can actively call, and decides when to use them based on user requests." Resources: "Passive data sources that provide read-only access to information for context". Prompts: "Pre-built instruction templates that tell the model to work with specific tools and resources." Quem controla: Model / Application / User.
+
+15.c Tools — specification/2026-07-28/server/tools — acesso 28/11/2026 [7]
+"For trust & safety and security, clients MUST consider tool annotations to be untrusted unless they come from trusted servers."
+"Tool names SHOULD be between 1 and 128 characters in length (inclusive)."
+"Clients SHOULD provide tool execution errors to language models to enable self-correction."
+
+15.d Versioning — learn/versioning — acesso 28/11/2026 [4]
+"The current protocol version is 2026-07-28."
+
+15.e Roadmap — development/roadmap — acesso 28/11/2026 [32]
+"The next specification release is targeted for March 30, 2027. This replaces the earlier December 2026 target."
+
+15.f Build with Agent Skills — develop/build-with-agent-skills — acesso 28/11/2026 [14]
+"/plugin marketplace add anthropics/claude-plugins-official" e "/plugin install mcp-server-dev". "Remote Streamable HTTP is the default for anything wrapping a cloud API. Zero install friction, one deployment serves all users". "Local stdio remains available for prototyping, with a noted upgrade path to MCPB when you're ready to distribute."
+
+15.g MCP Inspector — tools/inspector — acesso 28/11/2026 [15]
+"The Inspector requires Node.js 22.23.4+, 24.22.1+, or 26.12.1+ and runs directly through npx. No installation is required".
+
+15.h Registry Quickstart — registry/quickstart — acesso 28/11/2026 [26]
+"The MCP Registry is currently in preview. Breaking changes or data resets may occur before general availability."
+"The Registry limits the description field to 100 characters."
+
+15.i Getting started with custom connectors using remote MCP — support.claude.com/en/articles/11175166 — acesso 28/11/2026 [43]
+"Custom connectors using remote MCP are available on Claude, Cowork, and Claude Desktop for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. Free users are limited to one custom connector."
+"your MCP server must be reachable over the public internet from Anthropic's IP ranges. [...] Your server must also be reachable on the standard HTTPS port (443)."
+"If you're hoping to edit a custom connector, you'll need to remove it first, then re-add it using the updated details."
+
+15.j Connect Claude Code to tools via MCP — code.claude.com/docs/en/mcp — acesso 28/11/2026 [42]
+"For stdio servers, the -- (double dash) separates Claude's own options, such as --transport, --env, and --scope, from the command and arguments that run the server."
+"A cloned repository can't approve its own servers".
+
+15.k Connect and test your plugin — developers.openai.com/plugins/deploy/connect-chatgpt — acesso 28/11/2026 [45]
+"Go to ChatGPT Plugins. Select the plus button, then Add custom MCP server." "Review the risk warning and select I understand and want to continue". "Account and workspace policies apply to adding and using custom MCP servers."
+
+15.l Build a Remote MCP server — developers.cloudflare.com/agents/guides/remote-mcp-server — acesso 28/11/2026 [47]
+"The handler is stateless: each request gets a fresh McpServer from a factory function, so the server needs no Durable Object or session."
+"You cannot interact with the MCP server by opening the /mcp URL directly in a web browser."
+
+15.m Workers Pricing — developers.cloudflare.com/workers/platform/pricing — acesso 28/11/2026 [48]
+Linha da tabela: "Free | 100,000 per day | No charge for duration | 10 milliseconds of CPU time per invocation".
+
+15.n Quick Tunnels — developers.cloudflare.com/tunnel/get-started/quick-tunnels — acesso 28/11/2026 [49]
+"Quick Tunnels create a temporary trycloudflare.com URL for a local service. You do not need a Cloudflare account or domain." "Quick Tunnels do not support Server-Sent Events (SSE)."
+
+16. MATERIAIS PARA BAIXAR
+
+Todos os itens BAIXADO abaixo estão na pasta conteudo-bruto/construindo-servidores-mcp-hands-on/ e foram conferidos (arquivos .mdx/.md abrem como texto Markdown; PDFs começam com %PDF).
+[BAIXAR] BAIXADO — Documentação oficial do MCP, revisão 2026-07-28, 47 arquivos .mdx/.md (build-server, build-with-agent-skills, connect-local/remote-servers, server-concepts, architecture, versioning, sdk, debugging, inspector e 5 subpáginas, 3 tutoriais de segurança, 7 páginas do Registry, 6 páginas de extensões, roadmap, examples, sdk-tiers, release-cycle, especificação: index, changelog, tools, resources, prompts, transports, authorization, changelog do draft). Fonte: https://github.com/modelcontextprotocol/modelcontextprotocol/tree/main/docs. Inglês. Licença: documentação não normativa CC-BY-4.0, especificação Apache-2.0 [54]. Pasta: docs-oficiais-mcp/. Por que: é o texto oficial completo de tudo o que o curso ensina.
+[BAIXAR] BAIXADO — README do SDK Python (python-sdk-README.md) e página "What's new in v2" (python-sdk-whats-new-v2.txt, texto extraído do HTML). https://github.com/modelcontextprotocol/python-sdk e https://py.sdk.modelcontextprotocol.io/whats-new/. Inglês. MIT. Pasta: docs-oficiais-fabricantes/. Por que: código atual (MCPServer) e o que mudou desde o FastMCP.
+[BAIXAR] BAIXADO — README do SDK TypeScript v2 (typescript-sdk-README.md). https://github.com/modelcontextprotocol/typescript-sdk. Inglês. Apache-2.0. Pasta: docs-oficiais-fabricantes/.
+[BAIXAR] BAIXADO — README do MCPB (mcpb-README.md). https://github.com/modelcontextprotocol/mcpb. Inglês. Pasta: docs-oficiais-fabricantes/. Por que: empacotar servidor local.
+[BAIXAR] BAIXADO — README dos servidores de referência (servers-README.md). https://github.com/modelcontextprotocol/servers. Inglês. Pasta: docs-oficiais-fabricantes/.
+[BAIXAR] BAIXADO — Skill build-mcp-server (skill-build-mcp-server-SKILL.md). https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev. Inglês. Pasta: docs-oficiais-fabricantes/. Por que: roteiro oficial de entrevista e desenho de servidor. NÃO BAIXADO: as pastas references/ e as skills build-mcp-app e build-mcpb (só o SKILL.md principal).
+[BAIXAR] BAIXADO — Documentação MCP do Claude Code em Markdown (claude-code-mcp.md, 178 KB). https://code.claude.com/docs/en/mcp.md. Inglês. Pasta: docs-oficiais-fabricantes/.
+[BAIXAR] BAIXADO — Ajuda do Claude sobre conectores personalizados (claude-help-custom-connectors.txt, texto extraído). https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp. Inglês. Pasta: docs-oficiais-fabricantes/.
+[BAIXAR] BAIXADO — OpenAI: "Building MCP servers for plugins and API integrations" (openai-docs-mcp.md), "Build an MCP server" do Apps SDK (openai-apps-sdk-mcp-server.md) e "Connect and test your plugin" (openai-connect-chatgpt.md). https://platform.openai.com/docs/mcp e https://developers.openai.com/. Inglês. Pasta: docs-oficiais-fabricantes/.
+[BAIXAR] BAIXADO — Cloudflare: guia "Build a Remote MCP server" (cloudflare-remote-mcp-server.txt), preços do Workers (cloudflare-workers-pricing.md) e Quick Tunnels (cloudflare-quick-tunnels.txt). https://developers.cloudflare.com/. Inglês. Pasta: docs-oficiais-fabricantes/.
+[BAIXAR] BAIXADO — Wang et al., "From Docs to Descriptions: Smell-Aware Evaluation of MCP Server Descriptions", arXiv:2602.18914, 20 p., PDF, inglês. https://arxiv.org/pdf/2602.18914. Arquivo: artigos/smells-descricoes-servidores-mcp-2026.pdf. Por que: prova independente de que a descrição das ferramentas muda a escolha do modelo.
+[BAIXAR] BAIXADO — Hasan et al., "Model Context Protocol (MCP) at First Glance: Studying the Security and Maintainability of MCP Servers", arXiv:2506.13538v5 (13/04/2026), 53 p., PDF, inglês. Arquivo: artigos/seguranca-manutenibilidade-servidores-mcp-2026.pdf.
+[BAIXAR] BAIXADO — Mastouri et al., "From REST to MCP: An Empirical Study of API Wrapping and Automated Server Generation for LLM Agents", arXiv:2507.16044v4 (06/04/2026), 44 p., PDF, inglês. Arquivo: artigos/rest-para-mcp-geracao-automatica-servidores.pdf.
+[BAIXAR] BAIXADO — Li et al., "Don't believe everything you read: Understanding and Measuring MCP Behavior under Misleading Tool Descriptions", arXiv:2602.03580, 8 p., PDF, inglês. Arquivo: artigos/inconsistencia-descricao-codigo-mcp-2026.pdf.
+[BAIXAR] NÃO BAIXADO — Especificação, changelog e esquema JSON da revisão 2026-07-28 já estão na pasta da pesquisa de MCP - Essentials (Pesquisa Conteudo Onda 1/conteudo-bruto/mcp-essentials/mcp-especificacao-2026-07-28.mdx, mcp-changelog-2026-07-28.mdx, mcp-schema-2026-07-28.json); não duplicados.
+[BAIXAR] NÃO BAIXADO — Código completo do tutorial (quickstart-resources). Link: https://github.com/modelcontextprotocol/quickstart-resources (repositório público; clonar com git clone --depth 1). Não baixado por ser código, não documento.
+[BAIXAR] NÃO BAIXADO — MANIFEST.md do MCPB (especificação do manifest.json). https://github.com/modelcontextprotocol/mcpb/blob/main/MANIFEST.md. Baixar junto com a pasta examples/.
+[BAIXAR] NÃO ENCONTRADO — Vídeos oficiais de construção de servidor (Anthropic, MCP Dev Summit) com transcrição. Não procurado a fundo nesta rodada.
+[BAIXAR] NÃO ENCONTRADO — Material oficial em português do Brasil sobre construir servidores MCP. As documentações consultadas existem só em inglês.
+
+17. PÁGINAS PARA SALVAR
+
+(Quase todas já estão salvas como texto nas pastas docs-oficiais-mcp/ e docs-oficiais-fabricantes/. Salvar como PDF só se a equipe quiser a página com imagens.)
+1. Build an MCP server — https://modelcontextprotocol.io/docs/develop/build-server — passo a passo Python e TypeScript, configuração do Claude Desktop, solução de problemas — prioridade alta — mcp-build-server.pdf (texto já em docs-oficiais-mcp/develop_build-server.mdx)
+2. Connect to local MCP servers — https://modelcontextprotocol.io/docs/develop/connect-local-servers — Settings > Developer > Edit Config; caminhos e logs por sistema — alta — mcp-connect-local-servers.pdf
+3. Connect to remote MCP Servers — https://modelcontextprotocol.io/docs/develop/connect-remote-servers — conector personalizado com servidor de exemplo — alta — mcp-connect-remote-servers.pdf
+4. MCP Inspector (web) — https://modelcontextprotocol.io/docs/tools/inspector/web — abas e botões — alta — mcp-inspector-web.pdf (com as capturas oficiais, úteis para o roteiro)
+5. Registry Quickstart — https://modelcontextprotocol.io/registry/quickstart — publicar com mcp-publisher — alta — mcp-registry-quickstart.pdf
+6. Security Best Practices — https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices — ataques e mitigações — alta — mcp-security-best-practices.pdf
+7. Getting started with custom connectors using remote MCP — https://support.claude.com/en/articles/11175166 — planos, requisitos de rede, caminho de menu — alta — claude-ajuda-conectores-personalizados.pdf
+8. Connect Claude Code to tools via MCP — https://code.claude.com/docs/en/mcp — comandos e escopos — alta — claude-code-mcp.pdf
+9. Connect and test your plugin — https://developers.openai.com/plugins/deploy/connect-chatgpt — Add custom MCP server — alta — chatgpt-conectar-servidor-mcp.pdf
+10. Build a Remote MCP server (Cloudflare) — https://developers.cloudflare.com/agents/guides/remote-mcp-server/ — deploy gratuito — alta — cloudflare-servidor-mcp-remoto.pdf
+11. Workers Pricing — https://developers.cloudflare.com/workers/platform/pricing/ — limites do plano Free — média — cloudflare-workers-precos.pdf
+12. Quick Tunnels — https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/ — URL temporária sem conta — média — cloudflare-quick-tunnels.pdf
+13. Python SDK What's new in v2 — https://py.sdk.modelcontextprotocol.io/whats-new/ — FastMCP → MCPServer — alta — python-sdk-novidades-v2.pdf
+14. Choose a Claude plan — https://support.claude.com/en/articles/11049762-choose-a-claude-plan — planos e preços — média — claude-planos.pdf (não relida nesta pesquisa; dados de 19/05/2026 vêm de [54])
+15. Local Server Security — https://modelcontextprotocol.io/docs/tutorials/security/local-server-security — checklist — média — mcp-seguranca-servidor-local.pdf
+
+18. LACUNAS E PONTOS A VERIFICAR
+
+1. [VERIFICAR] Versão mínima de Python: tutorial 3.10+ e PyPI >=3.10 [1] [35] × README do SDK 3.11+ [33]. Recomendar 3.11 ou mais recente no curso evita o conflito.
+2. [VERIFICAR] Caminho de menu do conector personalizado: ajuda do Claude "Customize > Connectors > + Add > Add custom connector" [43] × guia do modelcontextprotocol.io "Settings > Connectors > Add > Add custom connector" [21]. Usar o da ajuda do Claude (mais recente) e conferir na tela.
+3. [VERIFICAR] Planos do ChatGPT que podem criar servidor MCP personalizado: sem tabela pública [45] [54]. Conferir na conta da gravação.
+4. [VERIFICAR] Cloudflare sem cartão de crédito: não escrito nas páginas lidas.
+5. [VERIFICAR] Quick Tunnel com servidor Streamable HTTP: a página diz que Quick Tunnels não suportam SSE [49]; não testado.
+6. [VERIFICAR] O MCP Inspector não foi executado nesta pesquisa (npx bloqueado pela política de permissões desta sessão). Os nomes de abas e botões vêm da documentação [16], não da interface. Rodar uma vez antes de escrever o Hands On.
+7. [VERIFICAR] Número de servidores no MCP Registry: só contagens de terceiros [63].
+8. [VERIFICAR] Data do lançamento do Clicksign MCP Server: as matérias divergem (21/10/2026 × "terça-feira (28)") [60]. Belvo e Nekt: não lidos.
+9. RESOLVIDO (28/11/2026): IPCA acumulado de 2025 = 4,26%, calculado a partir da série 433, confere com a série 13522 do BCB (dez/2025 = 4.26).
+10. [VERIFICAR] Série SGS 432 com data futura (09/12/2026).
+11. [VERIFICAR] 5.571 registros no endpoint de municípios do IBGE: explicação (5.570 municípios + DF) não conferida na documentação do IBGE.
+12. NÃO ENCONTRADO: guias oficiais e planos gratuitos de Vercel, Google Cloud Run, AWS e Azure para servidor MCP; guias oficiais de Auth0 e WorkOS. Procurado só em busca geral.
+13. NÃO ENCONTRADO: caso institucional de órgão público brasileiro com servidor MCP próprio.
+14. NÃO ENCONTRADO: vídeos oficiais com transcrição; material oficial em português.
+15. [VERIFICAR] Configuração de servidor MCP no VS Code/GitHub Copilot, Cursor e Gemini CLI não foi lida.
+16. [VERIFICAR] A documentação da OpenAI ainda diz que o exemplo Python "uses FastMCP" [44]; conferir qual pacote o exemplo importa antes de citá-lo no curso.
+17. Divergência de requisitos do Node: tutorial do SDK pede Node 20+ [1], o Inspector pede 22.23.4+, 24.22.1+ ou 26.12.1+ [15].
+
+19. APÊNDICE TÉCNICO
+
+- Negociação de versão: cada pedido declara a versão em _meta (io.modelcontextprotocol/protocolVersion) e, no HTTP, no cabeçalho MCP-Protocol-Version; versão não suportada devolve UnsupportedProtocolVersionError com a lista aceita; server/discover permite escolher antes. Compatibilidade com o handshake antigo descrita em basic/versioning. [4]
+- Códigos de erro: -32000 a -32019 livres para implementações; -32020 a -32099 reservados ao MCP; HeaderMismatch -32020, MissingRequiredClientCapability -32021, UnsupportedProtocolVersion -32022. [5]
+- Cabeçalhos HTTP obrigatórios no POST: Mcp-Method e Mcp-Name; x-mcp-header permite espelhar parâmetros de ferramenta em cabeçalhos (aparece no Inspector como Mcp-Param-*). [5] [7] [16]
+- subscriptions/listen substitui o GET e resources/subscribe; notificações de progresso e mensagens seguem no stream do próprio pedido. [5]
+- Tasks como extensão io.modelcontextprotocol/tasks (tasks/get, tasks/update). [5]
+- OpenTelemetry: traceparent, tracestate e baggage em _meta. [5]
+- Autorização: emissor (iss) conforme RFC 9207; application_type obrigatório no registro dinâmico; credenciais presas ao servidor de autorização que as emitiu. [5]
+- Inspector: TUI, mcpdo, teste de carga, Docker e hospedagem em rede (páginas tools/inspector/*). [15]
+- SDK Python v2: Server de baixo nível reconstruído (não só renomeado); Client aceita StdioServerParameters, URL, sse_client ou o objeto do servidor. [34]
+- SDKs de outras linguagens: C#, Go, Rust, Ruby (Tier 1), Java (Tier 2), Swift, PHP, Kotlin (Tier 3). [12]
+- Estudo REST → MCP: ferramenta AutoMCP (reparo de especificação OpenAPI e transformação do conjunto de ferramentas). [52]
+
+20. FONTES CONSULTADAS
+
+(Acesso em 28/11/2026, salvo indicação. "Repositório MCP" = https://github.com/modelcontextprotocol/modelcontextprotocol, branch main, pasta docs; cada página é publicada em https://modelcontextprotocol.io com o mesmo caminho.)
+1. Build an MCP server — docs/2026-07-28/develop/build-server — documentação oficial — revisão 2026-07-28.
+2. Understanding MCP servers — docs/2026-07-28/learn/server-concepts — documentação oficial.
+3. Architecture overview — docs/2026-07-28/learn/architecture — documentação oficial.
+4. Versioning — docs/2026-07-28/learn/versioning — documentação oficial.
+5. Key Changes (changelog 2026-07-28) — specification/2026-07-28/changelog — especificação oficial.
+6. Changelog (draft) — specification/draft/changelog — especificação oficial.
+7. Tools — specification/2026-07-28/server/tools — especificação oficial; e schema.json da revisão (ToolAnnotations).
+8. Resources — specification/2026-07-28/server/resources — especificação oficial.
+9. Prompts — specification/2026-07-28/server/prompts — especificação oficial.
+10. Transports — specification/2026-07-28/basic/transports — especificação oficial.
+11. Authorization — specification/2026-07-28/basic/authorization — especificação oficial.
+12. SDKs — docs/2026-07-28/sdk — documentação oficial.
+13. SDK Tiering System — community/sdk-tiers — documentação oficial.
+14. Build with Agent Skills — docs/2026-07-28/develop/build-with-agent-skills — documentação oficial.
+15. MCP Inspector — docs/2026-07-28/tools/inspector — documentação oficial.
+16. Inspector Web client — docs/2026-07-28/tools/inspector/web — documentação oficial.
+17. Inspector CLI client — docs/2026-07-28/tools/inspector/cli — documentação oficial.
+18. Inspector Protocol eras — docs/2026-07-28/tools/inspector/protocol-eras — documentação oficial.
+19. Debugging — docs/2026-07-28/tools/debugging — documentação oficial.
+20. Connect to local MCP servers — docs/2026-07-28/develop/connect-local-servers — documentação oficial.
+21. Connect to remote MCP Servers — docs/2026-07-28/develop/connect-remote-servers — documentação oficial.
+22. Security Best Practices — docs/2026-07-28/tutorials/security/security_best_practices — documentação oficial.
+23. Local Server Security — docs/2026-07-28/tutorials/security/local-server-security — documentação oficial.
+24. Understanding Authorization in MCP — docs/2026-07-28/tutorials/security/authorization — documentação oficial.
+25. About the MCP Registry — registry/about — documentação oficial.
+26. Quickstart: Publish an MCP Server to the MCP Registry — registry/quickstart — documentação oficial.
+27. Package Types — registry/package-types — documentação oficial.
+28. Publishing Remote Servers — registry/remote-servers — documentação oficial.
+29. Registry Authentication — registry/authentication — documentação oficial.
+30. Registry FAQ e Moderation Policy — registry/faq, registry/moderation-policy — documentação oficial.
+31. Extensions overview, MCP Apps overview e build, client matrix — extensions/* — documentação oficial.
+32. Roadmap — development/roadmap — documentação oficial.
+33. MCP Python SDK — README — https://github.com/modelcontextprotocol/python-sdk — repositório oficial.
+34. What's new in v2 — https://py.sdk.modelcontextprotocol.io/whats-new/ — documentação oficial do SDK Python.
+35. mcp no PyPI — https://pypi.org/pypi/mcp/json — metadados oficiais (versão 2.3.0, requires_python >=3.10, datas de release).
+36. MCP TypeScript SDK — README — https://github.com/modelcontextprotocol/typescript-sdk — repositório oficial.
+37. npm registry — https://registry.npmjs.org/ (@modelcontextprotocol/server, /sdk, /inspector, @anthropic-ai/mcpb, fastmcp) e https://api.npmjs.org/downloads/point/last-month/ — dados oficiais do npm; PyPI fastmcp.
+38. pypistats — https://pypistats.org/api/packages/mcp/recent — estatística de terceiros sobre dados do PyPI.
+39. MCP Bundles (MCPB) — README — https://github.com/modelcontextprotocol/mcpb — repositório oficial.
+40. Model Context Protocol servers — README — https://github.com/modelcontextprotocol/servers — repositório oficial.
+41. build-mcp-server SKILL.md — https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev — Anthropic, versão 0.1.0.
+42. Connect Claude Code to tools via MCP — https://code.claude.com/docs/en/mcp — documentação oficial da Anthropic.
+43. Getting started with custom connectors using remote MCP — https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp — central de ajuda da Anthropic.
+44. Building MCP servers for plugins and API integrations — https://platform.openai.com/docs/mcp — documentação oficial da OpenAI.
+45. Connect and test your plugin — https://developers.openai.com/plugins/deploy/connect-chatgpt — documentação oficial da OpenAI.
+46. Build an MCP server (Apps SDK) — https://developers.openai.com/apps-sdk/build/mcp-server — documentação oficial da OpenAI.
+47. Build a Remote MCP server — https://developers.cloudflare.com/agents/guides/remote-mcp-server/ — documentação oficial da Cloudflare.
+48. Workers Pricing — https://developers.cloudflare.com/workers/platform/pricing/ — documentação oficial da Cloudflare.
+49. Quick Tunnels — https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/ — documentação oficial da Cloudflare.
+50. Wang et al., From Docs to Descriptions — arXiv:2602.18914 — artigo acadêmico (fev/2026).
+51. Hasan et al., MCP at First Glance — arXiv:2506.13538v5 — artigo acadêmico (13/04/2026).
+52. Mastouri et al., From REST to MCP — arXiv:2507.16044v4 — artigo acadêmico (06/04/2026).
+53. Li et al., Don't believe everything you read — arXiv:2602.03580 — artigo acadêmico (2026).
+54. ConteudoBruto_mcp-essentials.txt e complemento — pesquisa interna de 17/10/2026, com fontes próprias (anúncio da AAIF pela Linux Foundation, planos do Claude de 19/05/2026, preços do ChatGPT de 17/10/2026, requisitos do Claude Desktop de 06/08/2026, curso da DeepLearning.AI).
+55. BrasilAPI — https://brasilapi.com.br/api/ (cep/v2, feriados/v1, banks/v1, cnpj/v1) — API pública comunitária; chamada em 28/11/2026.
+56. Banco Central do Brasil, SGS — https://api.bcb.gov.br/dados/serie/bcdata.sgs.{série}/dados — API oficial; chamada em 28/11/2026.
+57. IBGE, serviço de dados — https://servicodados.ibge.gov.br/api/ (v1/localidades, v2/censos/nomes) — API oficial; chamada em 28/11/2026.
+58. Câmara dos Deputados, Dados Abertos — https://dadosabertos.camara.leg.br/api/v2/deputados — API oficial; chamada em 28/11/2026.
+59. Portal da Transparência, API de dados — https://api.portaldatransparencia.gov.br/api-de-dados/ — API oficial (exige chave); chamada em 28/11/2026.
+60. Band / DPL News — "Clicksign lança MCP Server" — https://www.band.com.br/ciencia-e-tecnologia/clicksign-lanca-mcp-server-e-se-torna-pronta-para-a-era-dos-agentes-de-ia e https://dplnews.com/clicksign-lanca-tecnologia-que-permite-gerenciar-contratos-por-conversa-com-a-inteligencia-artificial/ — imprensa (out/2026).
+61. Migalhas — "Contraktor lança MCP para contratos do Brasil" — https://www.migalhas.com.br/quentes/458229/contraktor-lanca-mcp-para-contratos-do-brasil — imprensa (16/06/2026).
+62. FinancialIT — "Cumbuca Launches Brazil's First Open Finance MCP Server" — https://financialit.net/news/artificial-intelligence/cumbuca-launches-brazils-first-open-finance-mcp-server-connecting-bank — imprensa (14/05/2026).
+63. Comunidade: "The MCP Registry by the numbers" (dev.to, https://dev.to/amareswer/the-mcp-registry-by-the-numbers-38nc) e outras contagens de terceiros (mai–out/2026); resultados de busca sobre Belvo e Nekt — comunidade/imprensa, não lidos na íntegra.
+
+================================================================
+CHECKLIST
+[SIM] O arquivo usa exatamente o cabeçalho, os títulos e a numeração pedidos.
+[SIM] O conteúdo cobre o assunto inteiro e serve aos três produtos: ementa completa, curso Essentials e curso Hands On.
+[SIM] A seção 13 tem exercícios curtos (13a), práticas longas (13b) e ideias de projeto final (13c).
+[SIM] Todos os pontos do FOCO ESPECÍFICO e todos os materiais de "procure especialmente" foram respondidos ou estão como NÃO ENCONTRADO.
+[SIM] Todo [CONFIRMADO] está dito literalmente na fonte citada.
+[SIM] Nenhum exercício depende de instrutor, e o curso não foi dividido em blocos de tempo.
+[SIM] A seção 17 tem um item por página, com URL, prioridade e nome de arquivo.
+[SIM] Cada ação da tarefa observável tem passo a passo e pelo menos um exercício.
+[SIM] Os casos de uso são reais, e cada público sem caso real está como NÃO ENCONTRADO.
+[SIM] As fontes estão em pt-BR ou inglês (outro idioma só quando era a única fonte), e as lojas e ofertas são as do Brasil.
+[SIM] Nenhum endereço é de ambiente de teste (dev., hml., staging., qa.).
+[SIM] Pelo menos dois terços do arquivo tratam do que o aluno vê e faz; o que é técnico demais está no APÊNDICE TÉCNICO.
+[SIM] Nenhuma elaboração sua (prompt, exercício, recomendação, comparação) está marcada [CONFIRMADO].
+[SIM] Todo material não-web citado nas seções 1 a 20 está na seção 16.
+[SIM] Cada arquivo declarado BAIXADO abre e é do tipo anunciado (nenhuma página HTML salva como .pdf).
+[SIM] Os links dos exercícios foram testados e levam direto ao conteúdo.
+[SIM] A seção 17 lista páginas dos quatro tipos pedidos na regra 6.
+[SIM] Cada número está atribuído à fonte que de fato o contém.
+[NÃO] Nomes de menus e botões indicam a origem: (interface), (ajuda pt-BR) ou (ajuda en). Quase todos vêm da ajuda em inglês e estão marcados assim nas seções 3 e 5; nenhum foi visto na interface nesta pesquisa.
+================================================================
