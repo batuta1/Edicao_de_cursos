@@ -1,0 +1,39 @@
+<!--titulo: O que vem dentro de um plugin-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Esquema</span>
+  <h1 id="t">O que vem dentro de um plugin</h1>
+  <p class="sub">O plugin é a embalagem; quem trabalha são as peças de dentro. Toque em cada peça para ver o que ela é e se fala com um serviço externo.</p>
+  <div class="caixa">
+    <p class="caixa-t">📦 Plugin <span>o pacote que se instala</span></p>
+    <div class="grid" id="pecas"></div>
+  </div>
+  <div class="feedback info" id="det" aria-live="polite">Escolha uma peça.</div>
+</section>
+<style>
+  .caixa { border: 2px dashed var(--azul-2); border-radius: 16px; padding: 14px; background: #fff; }
+  .caixa-t { margin: 0 0 12px; font-weight: 700; color: var(--azul); font-size: 17px; }
+  .caixa-t span { font-weight: 400; color: var(--suave); font-size: 14px; margin-left: 6px; }
+  .peca { text-align: left; width: 100%; background: var(--areia); border: 1.5px solid var(--linha); border-radius: 12px; padding: 12px; cursor: pointer; color: var(--tinta); }
+  .peca:hover, .peca[aria-pressed="true"] { border-color: var(--azul-2); background: var(--azul-claro); }
+  .peca b { display: block; color: var(--azul); font-size: 15px; }
+  .peca small { color: var(--suave); font-size: 13px; }
+  .seta { display: block; margin-top: 6px; font-size: 13px; color: var(--azul-2); font-weight: 600; }
+</style>
+<script>
+  var PECAS = [
+    { n: '🔌 App Google Drive', s: 'um servidor MCP', e: '→ fala com o Google Drive', d: 'O app conecta o ChatGPT a um serviço externo para acessar informações ou realizar ações. Tecnicamente, é um servidor MCP: o mesmo conceito que você estudou no MCP - Essentials, com outro nome na interface.' },
+    { n: '🔌 App Agenda Google', s: 'outro servidor MCP', e: '→ fala com a Agenda Google', d: 'Um plugin pode trazer mais de um app, e cada app é um servidor MCP com as suas ferramentas. Ao instalar, pergunte: quais apps vêm dentro e a que serviços se conectam?' },
+    { n: '📝 Habilidade', s: 'instruções reutilizáveis', e: 'não exige serviço externo', d: 'A habilidade diz ao ChatGPT como fazer uma tarefa, por exemplo montar o resumo da semana sempre com reuniões, pendências e riscos. Não se conecta a nenhum serviço: quem busca os dados são os apps.' },
+    { n: '🖼️ Extensão', s: 'camada visual', e: 'opcional, ligada a um app', d: 'Interfaces interativas, menções de itens e edição de arquivos. É a camada visual opcional de um app: em vez de só texto, você vê e ajusta o resultado na conversa.' }
+  ];
+  var c = document.getElementById('pecas');
+  PECAS.forEach(function (p) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'peca'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<b>' + p.n + '</b><small>' + p.s + '</small><span class="seta">' + p.e + '</span>';
+    b.addEventListener('click', function () {
+      c.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.getElementById('det').textContent = p.d;
+    });
+    c.appendChild(b);
+  });
+</script>

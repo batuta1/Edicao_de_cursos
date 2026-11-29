@@ -1,0 +1,25 @@
+<!--titulo: Leu ou só encontrou?-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Exercício</span>
+  <h1 id="t">Leu ou só encontrou?</h1>
+  <p class="sub">Você pediu: “@Google Drive encontre o documento ‘Pauta – Semana de Planejamento’ e liste as reuniões”. Abaixo, cinco respostas possíveis. Em cada uma, o ChatGPT leu o conteúdo ou só encontrou o arquivo?</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  classificador({
+    casos: [
+      { t: '“Encontrei o documento ‘Pauta – Semana de Planejamento’ no seu Drive. Pelo título, ele trata do planejamento da semana.”', r: 'achou', p: 'Nenhum dado do conteúdo: a resposta foi deduzida do título.' },
+      { t: '“Segundo a pauta, são quatro reuniões: segunda 09h00–10h00, terça 14h00–15h30, quarta 10h00–11h00 e quinta 16h00–17h00. Fonte: Pauta – Semana de Planejamento.”', r: 'leu', p: 'Dias e horários que só estão dentro do documento, com a fonte citada. Ainda assim, confira na fonte.' },
+      { t: '“Encontrei três arquivos com ‘Pauta’ no nome. Quer que eu use algum deles?”', r: 'achou', p: 'Ele listou nomes de arquivo. Indique o arquivo exato (ou cole o link) e peça a leitura.' },
+      { t: '“Há três pendências: Bruno envia a planilha de custos até terça às 12h; Carla confirma três fornecedores até quarta; Ana prepara os slides até quinta às 14h.”', r: 'leu', p: 'Responsáveis e prazos só existem no conteúdo: houve leitura.' },
+      { t: '“O documento parece conter reuniões e tarefas da equipe para a próxima semana.”', r: 'achou', p: 'Vago: “parece conter”, sem nenhum dia, horário ou nome. Cole o link numa conversa nova e peça a leitura.' }
+    ],
+    opcoes: { leu: 'Leu o conteúdo', achou: 'Só encontrou' },
+    dicaErro: 'Procure dados que só existem dentro do documento: dias, horários, nomes, prazos.',
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'respostas classificadas',
+    aoConcluir: function () { document.getElementById('final').textContent = 'Regra prática: resposta sem nenhum dado de dentro do arquivo é sinal de que ele só foi encontrado. Peça a leitura do arquivo específico.'; }
+  });
+</script>

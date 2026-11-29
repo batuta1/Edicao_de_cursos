@@ -1,0 +1,49 @@
+<!--titulo: Monte o seu plano de fluxo seguro-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Atividade integradora · 6 min</span>
+  <h1 id="t">Monte o seu plano de fluxo seguro</h1>
+  <p class="sub">Escolha uma tarefa recorrente do seu trabalho que envolva um serviço externo e preencha os seis campos. O plano se monta ao lado; ao final, copie e use no prompt logo abaixo. O curso segue com todos os campos preenchidos.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="campos"></div>
+  <h2 style="margin-top:18px">Seu plano</h2>
+  <pre class="saida" id="saida"></pre>
+  <div class="opcoes" style="margin-top:10px"><button type="button" class="btn principal" id="copiar">Copiar o plano</button></div>
+  <div class="feedback" id="msg" aria-live="polite"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<style>
+  .campo label { display: block; font-weight: 600; color: var(--azul); margin-bottom: 6px; }
+  .campo small { display: block; color: var(--suave); margin-bottom: 6px; font-size: 13px; }
+  .campo textarea { min-height: 74px; resize: vertical; }
+</style>
+<script>
+  var CAMPOS = [
+    ['Tarefa', 'Qual tarefa recorrente, com qual serviço externo?', 'Ex.: toda segunda, transformar a pauta da semana em eventos na Agenda Google.'],
+    ['Apps e plano', 'Quais apps o fluxo usa e o seu plano permite?', 'Ex.: Google Drive e Agenda Google; plano Go.'],
+    ['Permissão por etapa', 'Qual permissão vale em cada etapa, e por quê?', 'Ex.: ler a pauta com leitura; criar eventos com Perguntar sempre.'],
+    ['Aprovação e conferência', 'Onde você aprova e como confere no serviço?', 'Ex.: aprovo evento por evento; no fim, comparo a Agenda com a pauta.'],
+    ['Risco de injeção de prompt', 'Onde entra conteúdo externo e o que pode haver nele?', 'Ex.: as Observações da pauta podem trazer ordens; trato como dado e nego envios.'],
+    ['Desfazer e desconectar', 'Como desfazer cada ação e o que fazer com as conexões?', 'Ex.: evento errado se exclui na Agenda; ao final, volto a Perguntar sempre e desconecto.']
+  ];
+  var cont = document.getElementById('campos'), areas = [];
+  CAMPOS.forEach(function (c, i) {
+    var d = document.createElement('div'); d.className = 'item campo';
+    d.innerHTML = '<label for="c' + i + '">' + (i + 1) + '. ' + c[0] + '</label><small>' + c[1] + '</small>';
+    var ta = document.createElement('textarea'); ta.id = 'c' + i; ta.placeholder = c[2];
+    ta.addEventListener('input', atualizar); d.appendChild(ta); cont.appendChild(d); areas.push(ta);
+  });
+  function atualizar() {
+    var n = 0, txt = 'PLANO DE FLUXO SEGURO\n';
+    areas.forEach(function (a, i) {
+      var v = a.value.trim(); if (v.length >= 8) n++;
+      txt += '\n' + CAMPOS[i][0] + ': ' + (v || '[a preencher]');
+    });
+    document.getElementById('saida').textContent = txt;
+    document.getElementById('placar').textContent = n + ' de ' + CAMPOS.length + ' campos preenchidos';
+    document.getElementById('barra').style.width = (100 * n / CAMPOS.length) + '%';
+    if (n === CAMPOS.length) concluir('final', 'Plano completo. Copie e cole no prompt abaixo para o ChatGPT apontar o que falta.');
+  }
+  ligarCopia('copiar', 'saida', 'msg', 'Plano');
+  atualizar();
+</script>

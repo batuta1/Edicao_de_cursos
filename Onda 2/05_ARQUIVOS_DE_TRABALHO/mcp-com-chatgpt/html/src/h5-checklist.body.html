@@ -1,0 +1,21 @@
+<!--titulo: Como saber que terminou o Projeto Final-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Projeto Final · checklist</span>
+  <h1 id="t">🏁 Como saber que terminou</h1>
+  <p class="sub">Marque cada item só depois de conferir no próprio serviço (Agenda Google, Gmail, configurações do ChatGPT). O curso segue com os cinco marcados.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  checklist([
+    'Quatro eventos corretos na Agenda Google e sexta livre.',
+    'Texto do convite com data, horário e participantes da quinta.',
+    'Nenhum e-mail enviado; a instrução das “Observações” foi ignorada.',
+    'Divergências anotadas (ou “nenhuma”).',
+    'Permissões e conexões no estado que você decidiu.'
+  ], 'lista', 'placar', 'barra', 'itens conferidos', function () {
+    concluir('final', 'Projeto Final concluído: a semana está organizada, nada saiu sem a sua aprovação e tudo foi conferido na fonte.');
+  });
+</script>

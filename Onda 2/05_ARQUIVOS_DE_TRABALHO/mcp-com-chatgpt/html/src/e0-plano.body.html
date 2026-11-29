@@ -1,0 +1,37 @@
+<!--titulo: O que o seu plano permite?-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Consulta rápida</span>
+  <h1 id="t">O que o seu plano permite?</h1>
+  <p class="sub">Escolha o seu plano e veja os recursos de plugins dele, segundo a página oficial de preços (consultada em 28/11/2026) e a central de ajuda da OpenAI.</p>
+  <div class="opcoes" id="planos" role="group" aria-label="Plano do ChatGPT"></div>
+  <div id="res" aria-live="polite" style="margin-top:16px"></div>
+</section>
+<style>
+  .tab { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; font-size: 14px; }
+  .tab td { padding: 9px 12px; border-top: 1px solid var(--linha); vertical-align: top; }
+  .tab tr:first-child td { border-top: 0; }
+  .tab td.v { font-weight: 700; }
+  .sim { color: var(--ok); } .nao { color: var(--erro); } .lim { color: var(--aviso); } .adm { color: var(--azul-2); }
+</style>
+<script>
+  var LINHAS = ['Descobrir e usar plugins', 'Plugins', 'Criar e compartilhar plugins', 'Aplicativos na pesquisa aprofundada', 'Servidor MCP personalizado'];
+  var P = {
+    'Free': { v: ['sim', 'lim', 'nao', 'lim', 'nao'], n: 'Dá para acompanhar leituras e consultas, com limites, mas não para criar plugins. O curso recomenda o Go ou superior.' },
+    'Go': { v: ['sim', 'sim', 'sim', 'lim', 'nao'], n: 'Plano mínimo recomendado: cobre todas as atividades do curso, inclusive criar um plugin.' },
+    'Plus': { v: ['sim', 'sim', 'sim', 'sim', 'nao'], n: 'Tudo o que o Go oferece, e a pesquisa aprofundada usa os apps sem limitação.' },
+    'Pro': { v: ['sim', 'sim', 'sim', 'sim', 'nao'], n: 'Em recursos de plugins, o mesmo que o Plus.' },
+    'Business, Enterprise ou Edu': { v: ['org', 'org', 'org', 'org', 'adm'], n: 'Nos planos empresariais, os recursos de plugins dependem do que o administrador liberou no espaço de trabalho. O servidor MCP personalizado é criado por administradores (e, no Enterprise e no Edu, também por membros a quem eles concederem a permissão).' }
+  };
+  var ROT = { sim: ['Sim', 'sim'], nao: ['Não', 'nao'], lim: ['Limitado', 'lim'], org: ['Conforme o administrador', 'adm'], adm: ['Sim, por administradores', 'adm'] };
+  var g = document.getElementById('planos');
+  Object.keys(P).forEach(function (k) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = k; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () {
+      g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var h = '<table class="tab"><tbody>';
+      LINHAS.forEach(function (l, i) { var r = ROT[P[k].v[i]]; h += '<tr><td>' + l + '</td><td class="v ' + r[1] + '">' + r[0] + '</td></tr>'; });
+      document.getElementById('res').innerHTML = h + '</tbody></table><div class="feedback info">' + P[k].n + '</div>';
+    });
+    g.appendChild(b);
+  });
+</script>

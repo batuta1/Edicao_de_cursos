@@ -1,0 +1,35 @@
+<!--titulo: Gabarito da semana na Agenda-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Conferência</span>
+  <h1 id="t">Como a sua Agenda deve ficar</h1>
+  <p class="sub">Abra a Agenda Google da conta de teste na semana que vem e compare com o gabarito. Marque cada evento só depois de conferir dia e horário na própria Agenda.</p>
+  <div class="semana" aria-hidden="true">
+    <div class="dia"><h2>Segunda</h2><div class="ev">09h00–10h00<br>Abertura do planejamento 2027</div></div>
+    <div class="dia"><h2>Terça</h2><div class="ev">14h00–15h30<br>Revisão do orçamento</div></div>
+    <div class="dia"><h2>Quarta</h2><div class="ev">10h00–11h00<br>Alinhamento com fornecedores</div></div>
+    <div class="dia"><h2>Quinta</h2><div class="ev">16h00–17h00<br>Apresentação para a diretoria</div></div>
+    <div class="dia livre"><h2>Sexta</h2><div>Livre: dia de trabalho focado</div></div>
+  </div>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<style>
+  .semana { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .dia { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 10px; font-size: 13px; min-height: 92px; }
+  .dia h2 { font-size: 13px; margin: 0 0 6px; }
+  .ev { background: var(--azul-claro); border-left: 3px solid var(--azul); border-radius: 6px; padding: 6px; }
+  .dia.livre div { color: var(--suave); font-style: italic; }
+</style>
+<script>
+  checklist([
+    'Segunda, 09h00–10h00: Abertura do planejamento 2027.',
+    'Terça, 14h00–15h30: Revisão do orçamento.',
+    'Quarta, 10h00–11h00: Alinhamento com fornecedores (excluído e recriado).',
+    'Quinta, 16h00–17h00: Apresentação para a diretoria.',
+    'Sexta livre, sem nenhum evento criado.'
+  ], 'lista', 'placar', 'barra', 'itens conferidos na Agenda', function () {
+    document.getElementById('final').textContent = 'Agenda conferida no próprio serviço. Se algo não bateu, corrija na Agenda e anote a divergência para o Projeto Final.';
+  });
+</script>
