@@ -15,7 +15,7 @@ A Onda 2 é feita **trilha por trilha**. Primeiro entram os cursos que faltam pa
 | 7 | [07-dados-com-python-e-ia-hands-on.md](07-dados-com-python-e-ia-hands-on.md) | Dados com Python e IA (Onda 3, trazido para fechar a T8) | T8 — Planilhas e dados | ✅ publicado |
 | 8 | [08-construindo-servidores-mcp-hands-on.md](08-construindo-servidores-mcp-hands-on.md) | Construindo Servidores MCP | T6 — Construindo com MCP | ⏳ ementa pronta (28/11); falta Rise |
 | 9 | [09-mcp-com-chatgpt-hands-on.md](09-mcp-com-chatgpt-hands-on.md) | MCP com ChatGPT | T3 — Agentes e MCP | ⏳ ementa pronta (28/11); falta Rise |
-| 10 | [10-seguranca-em-mcp-essentials.md](10-seguranca-em-mcp-essentials.md) | Segurança em MCP | T3, T14 e J5 (último curso de cada) | ⏳ conteúdo bruto pronto (30/11); falta ementa |
+| 10 | [10-seguranca-em-mcp-essentials.md](10-seguranca-em-mcp-essentials.md) | Segurança em MCP | T3, T14 e J5 (último curso de cada) | ⏳ ementa pronta (30/11); falta Rise |
 
 ## Próximos: os cursos de MCP do João (R5)
 
