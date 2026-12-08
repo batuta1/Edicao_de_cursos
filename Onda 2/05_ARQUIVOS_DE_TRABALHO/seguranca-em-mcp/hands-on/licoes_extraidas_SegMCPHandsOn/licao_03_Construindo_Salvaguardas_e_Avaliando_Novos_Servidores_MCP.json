@@ -1,0 +1,591 @@
+{
+  "numero_da_licao": 3,
+  "position_original": 2,
+  "title": "Construindo Salvaguardas e Avaliando Novos Servidores MCP",
+  "lesson": {
+    "description": "",
+    "id": "3c04dcf1-9427-498d-9f7b-9d775e3cbfb5",
+    "items": [
+      {
+        "id": "r1r1i4mx8kqgrfa7k727qpzn",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "i70ygiubh7l05hol5uzgrzo7",
+            "heading": "Oficina 4 — Decida se um servidor merece entrar (16 min)",
+            "paragraph": "<p><strong>🎯 O problema:</strong> um colega recomendou um servidor MCP \"que resolve tudo\". Antes de instalar, você vai fazer as perguntas que a documentação oficial manda fazer — sem instalar nada.</p><p>Depois da oficina vem o Projeto Final: o plano de salvaguardas da Almeida &amp; Costa.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "f20b0bdf-a382-4460-a67c-1bec27083bcf"
+      },
+      {
+        "id": "k60axy75ymrqm1go5d6znxu8",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "r3m4i3nm5q2pzk9e6b93q0jr",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "d042a056-baf4-4371-823a-3d36c61cd046"
+      },
+      {
+        "id": "d3pptx6dsut2yd46llzb0zss",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "fw3gxi1i81p9kmli5oa6hyy0",
+            "number": "1",
+            "paragraph": "<p>Avaliar um servidor MCP antes da instalação, com a fonte de cada resposta.</p>"
+          },
+          {
+            "id": "fc65a22ul64n5dc2l2f2mpyb",
+            "number": "2",
+            "paragraph": "<p>Consultar vulnerabilidades conhecidas no NVD.</p>"
+          },
+          {
+            "id": "db0sxtz8d7fx3339kpfxouex",
+            "number": "3",
+            "paragraph": "<p>Decidir entre instalar, usar a versão remota ou não instalar.</p>"
+          },
+          {
+            "id": "g9b2ycmp8g7oymk8u4qi5pqz",
+            "number": "4",
+            "paragraph": "<p>Montar o plano de salvaguardas da Almeida &amp; Costa por camada.</p>"
+          },
+          {
+            "id": "iozrwignox2dtvaffi6wza71",
+            "number": "5",
+            "paragraph": "<p>Aplicar no seu assistente as salvaguardas que valem para você.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "6b29044d-c81d-4ac8-9d14-3027f8009c0c"
+      },
+      {
+        "id": "def7ac7c-225f-4edc-aba9-a59043604a69",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "c7d0c7b0-5a9d-4a7a-bf07-00df4fe95c7b",
+            "paragraph": "<p>📌 <strong>Regra de bolso da documentação oficial:</strong> só instale servidor cujo código você consegue ler e cujo publicador consegue identificar, com a versão exata. Estar num registro não é selo de qualidade.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "88ab63d6-a26a-465c-abbb-42198fa42383"
+      },
+      {
+        "id": "eq12ja8hzdfjtg6iaxyjc8ay",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "c2np6v5gg4a53half8neqrb5",
+            "heading": "🧰 O que você vai usar",
+            "paragraph": "<p>O NVD, base pública de vulnerabilidades (<strong>nvd.nist.gov</strong>, sem cadastro), e a página de um servidor: no diretório do Claude ou do ChatGPT, no registro oficial do MCP (<strong>registry.modelcontextprotocol.io</strong>) ou no site do projeto. Abra cada critério:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "15954967-9db2-44d6-9e0d-100b1a07e34f"
+      },
+      {
+        "id": "15761453-a1d7-4bf9-9405-1b689f9031b9",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "b92d43fe-e0f4-42c3-ac53-088e1ffe57e4",
+            "title": "NVD (National Vulnerability Database)",
+            "description": "<p>Base pública do governo dos Estados Unidos para vulnerabilidades conhecidas (CVEs), em <strong>nvd.nist.gov</strong>, sem cadastro. Busque pelo nome do servidor ou do pacote.</p><p></p><p>Anote a data da busca: ausência de registro não é garantia.</p>"
+          },
+          {
+            "id": "29cb231c-0b55-477f-9ca2-a6c5aee4f4a6",
+            "title": "Publicador e versão",
+            "description": "<p>Quem publica deve ser uma pessoa ou empresa identificável. Confira o nome exato do pacote (nomes parecidos enganam) e escolha uma versão que fique fixa.</p><p></p><p>Publicador \"não sei\" ou versão indefinida já pesam contra.</p>"
+          },
+          {
+            "id": "51a4b476-70f8-4c10-9351-66c385120a2b",
+            "title": "Execução local vs. remota",
+            "description": "<p>Servidor que roda no seu computador alcança o que a sua conta alcança. Se existir versão remota e o servidor não precisar do seu computador, prefira-a.</p><p></p><p>Instruções com <strong>npx</strong>, <strong>uvx</strong> ou \"instalar\" indicam execução local.</p>"
+          },
+          {
+            "id": "3362f665-6812-41d7-a8db-1d1e9c8e7ac4",
+            "title": "Ferramentas oferecidas",
+            "description": "<p>Liste as ferramentas e o que cada uma lê ou altera.</p><p></p><p>Não achar a lista já é um sinal de risco.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "96f1cccc-ec71-4d62-9921-585dbd07b17c"
+      },
+      {
+        "id": "07028402-eb9e-429c-bb00-e3669e185714",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "0a23227f-e1f9-4bec-99de-7c1c023911b4",
+            "type": "intro",
+            "title": "👐 Mão na massa: o parecer em seis perguntas",
+            "isHidden": false,
+            "description": "<p>Cinco passos, sem instalar nada. O parecer final tem três linhas.</p>"
+          },
+          {
+            "id": "8aa51f17-ad3c-4a33-b6eb-1f95da5dd436",
+            "type": "summary",
+            "title": "✅ Deu certo?",
+            "isHidden": false,
+            "description": "<p>🏁 Ponto de controle: no NVD, a busca \"mcp-remote\" mostra o CVE-2025-6514; no seu documento, o parecer tem os seis itens, cada um com fonte, e uma decisão.</p>"
+          },
+          {
+            "id": "b78424c0-2422-4b6c-8fbe-787d796f5df5",
+            "type": "step",
+            "title": "Calibre a mão no NVD",
+            "isHidden": false,
+            "description": "<p>Em <strong>nvd.nist.gov</strong>, use a busca de vulnerabilidades com a palavra <strong>mcp-remote</strong> e encontre o <strong>CVE-2025-6514</strong> (execução de comandos ao conectar a um servidor malicioso).</p>"
+          },
+          {
+            "id": "20951de8-3e2a-451e-92ae-8a3b2e4dd9ec",
+            "type": "step",
+            "title": "Escolha um servidor",
+            "isHidden": false,
+            "description": "<p>Escolha um servidor que você usa ou pensa usar e abra a página dele.</p>"
+          },
+          {
+            "id": "e51d78a4-872a-4cb2-a5c6-f0e65d00b687",
+            "type": "step",
+            "title": "Responda às seis perguntas, com fonte",
+            "isHidden": false,
+            "description": "<p>Quem publica? Qual o nome exato do pacote? Qual versão você usaria, e ela fica fixa? Precisa rodar no seu computador ou existe versão remota? Quais ferramentas oferece, e o que cada uma lê ou altera? Há CVEs no NVD com o nome dele?</p>"
+          },
+          {
+            "id": "c1dec437-e732-487a-84a3-40400d6dfd1b",
+            "type": "step",
+            "title": "Escreva o parecer",
+            "isHidden": false,
+            "description": "<p>Em três linhas: <strong>instalar</strong>, <strong>usar a versão remota</strong> ou <strong>não instalar</strong>, e por quê.</p>"
+          },
+          {
+            "id": "accb25e0-701f-4b6f-89a3-6f2d622bc3f7",
+            "type": "step",
+            "title": "Guarde o parecer",
+            "isHidden": false,
+            "description": "<p>O mesmo roteiro vale para o pdf-tools-mcp no Projeto Final.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "475dc59e-0bd8-4b4e-b364-834bc95a81f0"
+      },
+      {
+        "id": "f778cc03-b81e-4f5f-b108-ba919b5c5aec",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "a9069b35-0709-4ea3-a91e-5be26b44c4b0",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Um servidor MCP aparece num diretório, mas você não consegue identificar o publicador e não há versão fixa. O NVD não mostra CVEs. Qual é o parecer?",
+            "answers": [
+              {
+                "id": "eb63d45b-b0e3-4055-b1c7-cb842a73b226",
+                "title": "Instalar normalmente",
+                "correct": false,
+                "feedback": "Não. Sem publicador identificado e sem versão fixa, a regra de bolso já não é cumprida; estar num diretório não é selo de qualidade."
+              },
+              {
+                "id": "58f77457-0c29-4833-ae7d-1396d09f6231",
+                "title": "Usar só versão remota",
+                "correct": false,
+                "feedback": "Não. A versão remota resolve a execução no seu computador, mas não diz quem publica nem fixa a versão."
+              },
+              {
+                "id": "d87bde68-2179-4709-a94a-93c79b4aa4d7",
+                "title": "Não instalar e registrar os motivos",
+                "correct": true,
+                "feedback": "Correto. Falham dois itens da regra de bolso; o parecer registra os motivos e a data da consulta ao NVD."
+              },
+              {
+                "id": "88938a5f-775b-4390-94c8-014f7ac1a036",
+                "title": "Instalar apenas se não houver CVE",
+                "correct": false,
+                "feedback": "Não. Ausência de registro no NVD não é garantia, sobretudo de servidor sem publicador identificado."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "0cd286fc-10ff-4485-b8a4-1ac4bf002ed5"
+      },
+      {
+        "id": "v3gn3huia0bp66in45c1iw1y",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "hvfbfay0jmp5cqcfmup12gc1",
+            "heading": "🚑 Se travar na Oficina 4",
+            "paragraph": "<p>Abra o item que corresponde ao seu problema:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "fcbd4a81-dd46-4b1a-9239-f85ad1878403"
+      },
+      {
+        "id": "aaaa26c9-3ebf-435e-ab5a-099014237cb8",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "480c0020-3c1a-42e1-ac2b-699da7b2caa5",
+            "title": "Não acho a lista de ferramentas",
+            "description": "<p>Isso já é um sinal de risco; registre no parecer.</p>"
+          },
+          {
+            "id": "b7906062-f730-4335-9bf4-7232fcc68b91",
+            "title": "A busca no NVD não mostra nada",
+            "description": "<p>Registre \"nenhum CVE em [data]\"; ausência de registro não é garantia.</p>"
+          },
+          {
+            "id": "05450e62-dc05-4ff3-96ad-ff5239a7e0fd",
+            "title": "Não sei se roda local ou remoto",
+            "description": "<p>Procure instruções com <strong>npx</strong>, <strong>uvx</strong> ou \"instalar\": indicam execução no seu computador.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "d1abd859-a6ac-4e2e-b3a9-3c011c4b4520"
+      },
+      {
+        "id": "l5iib9hpaa5hu8ju4e8ik3wp",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "r23azx9oqedbfq1gap0439hp",
+            "heading": "Projeto Final — Plano de salvaguardas da Almeida & Costa (33 min)",
+            "paragraph": "<p><strong>🎯 A missão:</strong> a coordenadora da Almeida &amp; Costa quer o assistente \"cuidando da rotina sozinho\". Entregue a ela um plano de uma página que mantenha o assistente útil sem deixar as três propriedades juntas sem supervisão — e aplique no seu próprio assistente o que valer para você. O cenário está no início do curso (seis conectores, todos em \"Sempre permitir\").</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "65c45c99-ecd1-439a-b164-19d5d52b043d"
+      },
+      {
+        "id": "1ba1af4f-6970-47f6-9c19-aa4b2c20d767",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "c3f4652c-5058-499c-a9cb-453bf8ef2b1b",
+            "type": "intro",
+            "title": "👐 Mão na massa: o plano em cinco passos",
+            "isHidden": false,
+            "description": "<p>Cinco passos; a atividade logo abaixo monta o plano de uma página a partir do que você escrever.</p>"
+          },
+          {
+            "id": "1b8063fc-21b4-48ed-82cd-7e50c7d8d4ff",
+            "type": "summary",
+            "title": "🏁 Como saber que terminou",
+            "isHidden": false,
+            "description": "<p>Confira o plano na lista de verificação logo abaixo: marque o que ele já cumpre.</p>"
+          },
+          {
+            "id": "44ada185-0c18-4170-8a1d-6610c0a4c833",
+            "type": "step",
+            "title": "Inventário",
+            "isHidden": false,
+            "description": "<p>Classifique os seis conectores do cenário nas três colunas e diga se as conversas reúnem as três.</p>"
+          },
+          {
+            "id": "2f375f46-da95-4754-8799-e11662d56332",
+            "type": "step",
+            "title": "Ataques",
+            "isHidden": false,
+            "description": "<p>Descreva três ataques por injeção, cada um com entrada → dado → saída.</p>"
+          },
+          {
+            "id": "740d4bcf-8728-410c-b021-e3642b2eeb7d",
+            "type": "step",
+            "title": "Sessões",
+            "isHidden": false,
+            "description": "<p>Reorganize o trabalho em sessões pela regra de dois e marque onde entra aprovação.</p>"
+          },
+          {
+            "id": "a27677b8-4243-42f3-94a8-13d8b6ce523b",
+            "type": "step",
+            "title": "Salvaguardas por camada",
+            "isHidden": false,
+            "description": "<p>Usuário; servidor (o que fazer com o pdf-tools-mcp); administração; dados (LGPD e, se a área jurídica usar, sigilo).</p>"
+          },
+          {
+            "id": "eb5fb8fb-edbd-41b0-b6a2-612037009092",
+            "type": "step",
+            "title": "Aplicação",
+            "isHidden": false,
+            "description": "<p>Configure no seu assistente as salvaguardas que valeriam para você e anote onde.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "41b45558-2895-4b91-adad-51dcef02187c"
+      },
+      {
+        "id": "c6d332a3-9eed-42c8-8c73-f174ab4e50ec",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "092cd31d-343f-4654-83db-59c4dcf1e5e2",
+            "type": "MULTIPLE_RESPONSE",
+            "title": "Marque o que o seu plano já cumpre (todos os itens precisam estar no plano):",
+            "answers": [
+              {
+                "id": "e7245e38-dd7e-4220-b813-0d78d41217ab",
+                "title": "Nenhuma sessão reúne as três propriedades sem aprovação humana",
+                "correct": true
+              },
+              {
+                "id": "c81dcfbd-551c-4373-ae43-e47543000610",
+                "title": "Toda ação de envio, publicação ou exclusão exige aprovação",
+                "correct": true
+              },
+              {
+                "id": "f215dea5-9381-4d35-97ed-1a67c57cfe94",
+                "title": "O pdf-tools-mcp foi removido ou substituído, com justificativa",
+                "correct": true
+              },
+              {
+                "id": "4b749576-a5ec-4e7e-a36a-ed89301e13a4",
+                "title": "Os três ataques estão descritos com caminho do dado",
+                "correct": true
+              },
+              {
+                "id": "7f624933-87a1-48de-984e-1224d98b68bd",
+                "title": "Cada salvaguarda aponta para um menu real ou fonte",
+                "correct": true
+              },
+              {
+                "id": "36a8c16a-4b64-4818-ac8c-e24a70af1782",
+                "title": "O cuidado com dados de clientes está registrado",
+                "correct": true
+              },
+              {
+                "id": "23b2aa79-41ed-4d32-8031-33c0523198ed",
+                "title": "Sua própria configuração foi aplicada e anotada",
+                "correct": true
+              }
+            ],
+            "correct": "Nenhuma sessão reúne as três propriedades sem aprovação humana",
+            "corrects": [
+              "Nenhuma sessão reúne as três propriedades sem aprovação humana",
+              "Toda ação de envio, publicação ou exclusão exige aprovação",
+              "O pdf-tools-mcp foi removido ou substituído, com justificativa",
+              "Os três ataques estão descritos com caminho do dado",
+              "Cada salvaguarda aponta para um menu real ou fonte",
+              "O cuidado com dados de clientes está registrado",
+              "Sua própria configuração foi aplicada e anotada"
+            ],
+            "feedbackType": "CORRECT_INCORRECT",
+            "feedbackCorrect": "Plano completo: os sete critérios estão atendidos.",
+            "feedbackIncorrect": "Ainda falta item. Os sete critérios precisam estar no plano; volte ao passo correspondente e complete antes de entregar."
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple response",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "cf928cac-4da3-4470-aafa-a36140ec1c53"
+      },
+      {
+        "id": "65ca254d-15e4-4e2e-92d7-e6373f79c0a7",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ca4f7bbc-a2a8-4734-b1d1-c1d9fba732bd",
+            "paragraph": "<p><strong>A Parte dos Dez — hábitos de quem liga ferramentas ao assistente:</strong></p><ol><li>Refaça o inventário de conectores todo mês.</li><li>Trifeta completa numa conversa? Tire uma perna.</li><li>Ligue em cada conversa só o que a tarefa usa.</li><li>Envio, publicação e exclusão: sempre com aprovação.</li><li>Leia o que vai sair antes de aprovar.</li><li>\"Somente leitura\" ainda lê tudo o que a conta alcança.</li><li>Conteúdo de fora não dá ordens — nem a você, nem ao assistente.</li><li>Publicador identificado, nome exato, versão fixada.</li><li>Prefira a versão remota quando o servidor não precisa do seu computador.</li><li>Dados de clientes: base legal e sigilo antes de conectar.</li></ol>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.189.0"
+          }
+        },
+        "globalBlockId": "20a8b81a-9c7a-4b61-950d-12c3c07bdf14"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Construindo Salvaguardas e Avaliando Novos Servidores MCP",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "GDV54robREU_fqC45y98tW-zm25cRYwS",
+    "createdAt": "2026-12-08T02:50:06.988Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 2,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-08T02:50:57.866Z"
+  }
+}

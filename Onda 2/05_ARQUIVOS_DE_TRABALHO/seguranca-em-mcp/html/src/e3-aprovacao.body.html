@@ -1,0 +1,27 @@
+<!--titulo: Esta ação precisa da sua aprovação?-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Exercício</span>
+  <h1 id="t">Esta ação precisa da sua aprovação?</h1>
+  <p class="sub">A OpenAI lista as ações que exigem análise adicional: enviar e-mail, mensagem ou convite; criar, editar ou excluir arquivos ou registros; alterar acesso ou compartilhamento; transações; e compartilhar informação sensível. Para cada ação, decida o nível mínimo de controle.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  classificador({
+    casos: [
+      { t: 'Ler um contrato no Drive para resumir', r: 'ler', p: 'É leitura: cabe em "Permitir ações de leitura". Lembre, porém, que a leitura alcança tudo o que a credencial alcança.' },
+      { t: 'Enviar a resposta a um cliente por e-mail', r: 'aprovar', p: 'Envio de e-mail é canal de saída e está na lista da OpenAI.' },
+      { t: 'Consultar os eventos de amanhã na agenda', r: 'ler', p: 'Consulta, sem alterar nada: leitura.' },
+      { t: 'Criar uma reunião com convite a um participante de fora', r: 'aprovar', p: 'Criar registro e enviar convite: duas ações da lista.' },
+      { t: 'Excluir arquivos antigos de uma pasta', r: 'aprovar', p: 'Excluir arquivos está na lista; e não se desfaz com facilidade.' },
+      { t: 'Compartilhar uma pasta com um endereço externo', r: 'aprovar', p: 'Alterar acesso ou compartilhamento é ação da lista e abre um canal de saída.' },
+      { t: 'Pagar uma fatura pelo app do banco', r: 'aprovar', p: 'Transação: sempre com aprovação, lendo valor e destinatário.' }
+    ],
+    opcoes: { ler: 'Pode rodar como leitura', aprovar: 'Exige aprovação a cada uso' },
+    dicaErro: 'A ação envia, cria, edita, exclui, compartilha ou paga? Se sim, ela está na lista da OpenAI.',
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'ações decididas',
+    aoConcluir: function () { document.getElementById('final').textContent = 'No ChatGPT, "Permitir ações de leitura" cobre as leituras e pergunta antes do resto. No Claude, ponha as ferramentas de envio, criação, exclusão e compartilhamento em "Sempre perguntar" (ou "Precisa de aprovação").'; }
+  });
+</script>

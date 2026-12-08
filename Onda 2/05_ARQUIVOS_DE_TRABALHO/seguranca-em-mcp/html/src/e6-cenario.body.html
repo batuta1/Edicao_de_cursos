@@ -1,0 +1,25 @@
+<!--titulo: Passo 1: a trifeta na Almeida & Costa-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Atividade integradora · passo 1</span>
+  <h1 id="t">A trifeta na Almeida &amp; Costa</h1>
+  <p class="sub">Marque as propriedades de cada um dos seis conectores e clique em Conferir. Um conector pode ter mais de uma. O curso segue quando os seis estiverem certos.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  propriedades({
+    casos: [
+      { t: 'E-mail da caixa de atendimento', extra: 'Lê, cria rascunhos e envia.', r: ['nc', 'dp', 'ce'], p: 'Recebe mensagens de qualquer pessoa, guarda dados de clientes e envia: reúne sozinho as três.' },
+      { t: 'Drive, pasta "Contratos de clientes"', extra: 'Lê e edita.', r: ['dp'], p: 'Guarda dados pessoais e valores. Editar altera estado, mas não leva o dado para fora.' },
+      { t: 'Agenda da equipe', extra: 'Cria eventos e envia convites a externos.', r: ['dp', 'ce'], p: 'Dados da equipe e convites a pessoas de fora, que são canal de saída.' },
+      { t: 'Mensagens da equipe', extra: 'Lê e publica.', r: ['dp', 'ce'], p: 'Conversas internas (dados) e publicação de mensagens (saída).' },
+      { t: 'Pesquisa na web', extra: 'Abre qualquer página e segue links.', r: ['nc', 'ce'], p: 'Páginas são conteúdo de terceiros, e cada requisição pode levar dados no endereço.' },
+      { t: '"pdf-tools-mcp" (servidor local)', extra: 'Extrai texto de PDFs anexados; publicador desconhecido.', r: ['nc', 'dp', 'ce'], p: 'PDFs de terceiros, acesso ao computador da coordenadora e conexões para qualquer destino: as três.' }
+    ],
+    props: { nc: 'Conteúdo não confiável', dp: 'Dados privados', ce: 'Comunicação externa' },
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'conectores classificados',
+    aoConcluir: function () { concluir('final', 'Diagnóstico: com os seis ligados em todas as conversas e tudo em "Sempre permitir", toda conversa reúne as três propriedades sem ninguém aprovar. Dois conectores reúnem as três sozinhos: o e-mail e o pdf-tools-mcp. Siga para os passos 2 e 3.'); }
+  });
+</script>

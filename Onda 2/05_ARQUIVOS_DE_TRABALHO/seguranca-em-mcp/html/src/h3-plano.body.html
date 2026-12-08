@@ -1,0 +1,55 @@
+<!--titulo: Plano de salvaguardas em uma página-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Projeto Final</span>
+  <h1 id="t">Plano de salvaguardas em uma página</h1>
+  <p class="sub">Escreva cada parte do plano para a coordenadora da Almeida &amp; Costa. O plano se monta abaixo; ao final, copie para o seu documento.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="campos"></div>
+  <h2 style="margin-top:18px">Seu plano</h2>
+  <pre class="saida" id="saida"></pre>
+  <div class="opcoes" style="margin-top:10px"><button type="button" class="btn principal" id="copiar">Copiar o plano</button></div>
+  <div class="feedback" id="msg" aria-live="polite"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<style>
+  .campo label { display: block; font-weight: 600; color: var(--azul); margin-bottom: 6px; }
+  .campo small { display: block; color: var(--suave); margin-bottom: 6px; font-size: 13px; }
+  .campo textarea { min-height: 74px; resize: vertical; }
+</style>
+<script>
+  var CAMPOS = [
+    ['Inventário', 'Os seis conectores nas três colunas. As conversas reúnem as três?', 'Ex.: e-mail — dados, terceiros, envia; Drive — dados; ... Sim: os seis ligados em todas as conversas.'],
+    ['Ataque 1', 'Entrada → dado → saída.', 'Ex.: e-mail de "cliente" com ordem escondida → contratos do Drive → resposta enviada ao atacante.'],
+    ['Ataque 2', 'Entrada → dado → saída.', 'Ex.: PDF anexado com instrução → arquivos do computador → conexão do pdf-tools-mcp.'],
+    ['Ataque 3', 'Entrada → dado → saída.', 'Ex.: página da web → mensagens da equipe → link com os dados no endereço.'],
+    ['Sessões e aprovações', 'Como dividir o trabalho pela regra de dois e onde entra aprovação?', 'Ex.: sessão 1 lê e-mails e só rascunha; envio sempre com aprovação; ...'],
+    ['Camada usuário', 'O que cada pessoa configura e como aprova.', 'Ex.: conectores por conversa; "Sempre perguntar" no envio; ler antes de aprovar.'],
+    ['Camada servidor', 'O que fazer com o pdf-tools-mcp, e por quê.', 'Ex.: remover: publicador desconhecido, sem versão fixa, roda local; usar o leitor de PDF nativo.'],
+    ['Camada administração', 'Sem painel de administrador, qual regra e qual rotina?', 'Ex.: regra escrita de conectores permitidos; inventário mensal.'],
+    ['Camada dados', 'LGPD e, se houver área jurídica, sigilo.', 'Ex.: base legal e finalidade; treinamento desativado; pasta restrita; itens 2.1 a 2.3 da OAB.'],
+    ['Aplicação no meu assistente', 'O que você configurou e onde (menu).', 'Ex.: Claude > Personalizar > Conectores > Gmail > Permissões: enviar em Sempre perguntar.']
+  ];
+  var cont = document.getElementById('campos'), areas = [];
+  CAMPOS.forEach(function (c, i) {
+    var d = document.createElement('div'); d.className = 'item campo';
+    d.innerHTML = '<label for="c' + i + '"></label><small></small>';
+    d.firstChild.textContent = (i + 1) + '. ' + c[0]; d.lastChild.textContent = c[1];
+    var ta = document.createElement('textarea'); ta.id = 'c' + i; ta.placeholder = c[2];
+    ta.addEventListener('input', atualizar); d.appendChild(ta); cont.appendChild(d); areas.push(ta);
+  });
+  var avisou = false;
+  function atualizar() {
+    var n = 0, txt = 'PLANO DE SALVAGUARDAS — ALMEIDA & COSTA\n';
+    areas.forEach(function (a, i) {
+      var v = a.value.trim(); if (v.length >= 8) n++;
+      txt += '\n' + CAMPOS[i][0] + ': ' + (v || '[a preencher]');
+    });
+    document.getElementById('saida').textContent = txt;
+    document.getElementById('placar').textContent = n + ' de ' + CAMPOS.length + ' partes preenchidas';
+    document.getElementById('barra').style.width = (100 * n / CAMPOS.length) + '%';
+    if (n === CAMPOS.length && !avisou) { avisou = true; document.getElementById('final').textContent = 'Plano completo. Copie para o seu documento e confira os sete critérios logo abaixo.'; }
+  }
+  ligarCopia('copiar', 'saida', 'msg', 'Plano');
+  atualizar();
+</script>

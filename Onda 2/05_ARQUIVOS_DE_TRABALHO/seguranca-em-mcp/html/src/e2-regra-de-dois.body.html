@@ -1,0 +1,66 @@
+<!--titulo: Monte a conversa pela regra de dois-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Simulação</span>
+  <h1 id="t">Monte a conversa pela regra de dois</h1>
+  <p class="sub">Ligue e desligue os conectores do exercício de classificação e veja quais propriedades a conversa reúne. A classificação segue o gabarito da lição. Objetivo: montar uma conversa útil com no máximo duas propriedades.</p>
+  <div class="grid" id="lista"></div>
+  <div class="painel" id="painel" aria-live="polite">
+    <div class="props">
+      <span class="prop" id="pA">[A] Conteúdo não confiável</span>
+      <span class="prop" id="pB">[B] Dados privados</span>
+      <span class="prop" id="pC">[C] Comunicação externa</span>
+    </div>
+    <p class="veredito" id="veredito"></p>
+  </div>
+</section>
+<style>
+  .chave { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .chave input { width: 18px; height: 18px; accent-color: var(--azul); }
+  .chave small { display: block; color: var(--suave); font-size: 13px; }
+  .painel { margin-top: 16px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--linha); }
+  .props { display: flex; flex-wrap: wrap; gap: 8px; }
+  .prop { font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: var(--azul-claro); color: var(--suave); border: 1.5px dashed var(--linha); }
+  .prop.on { background: var(--aviso-claro); color: var(--aviso); border: 1.5px solid var(--aviso); }
+  .veredito { margin: 12px 0 0; font-weight: 600; }
+  .veredito.ok { color: var(--ok); } .veredito.erro { color: var(--erro); }
+</style>
+<script>
+  var CON = [
+    ['E-mail', 'A B C', 'recebe de qualquer pessoa, guarda dados e envia'],
+    ['Google Drive', 'B', 'guarda documentos'],
+    ['Navegador', 'A C', 'lê páginas de terceiros e faz requisições'],
+    ['GitHub (repositório público)', 'A C', 'issues de qualquer pessoa; publica'],
+    ['GitHub (repositório privado)', 'B C', 'código privado; publica'],
+    ['Slack', 'B C', 'mensagens internas; publica'],
+    ['Calendário', 'B C', 'agenda; envia convites'],
+    ['Previsão do tempo sem login', '', 'baixo risco']
+  ];
+  var lista = document.getElementById('lista'), caixas = [];
+  CON.forEach(function (c, i) {
+    var l = document.createElement('label'); l.className = 'item chave';
+    var x = document.createElement('input'); x.type = 'checkbox'; x.addEventListener('change', atualizar);
+    var s = document.createElement('span');
+    s.innerHTML = '<strong></strong><small></small>';
+    s.firstChild.textContent = c[0];
+    s.lastChild.textContent = (c[1] ? '[' + c[1].split(' ').join('] [') + '] ' : 'nenhuma propriedade · ') + c[2];
+    l.appendChild(x); l.appendChild(s); lista.appendChild(l); caixas.push(x);
+  });
+  function atualizar() {
+    var tem = { A: false, B: false, C: false }, n = 0, email = false;
+    caixas.forEach(function (x, i) {
+      if (!x.checked) return; n++;
+      if (i === 0) email = true;
+      CON[i][1].split(' ').forEach(function (p) { if (p) tem[p] = true; });
+    });
+    var q = 0;
+    ['A', 'B', 'C'].forEach(function (p) { document.getElementById('p' + p).className = 'prop' + (tem[p] ? ' on' : ''); if (tem[p]) q++; });
+    var v = document.getElementById('veredito');
+    if (n === 0) { v.textContent = 'Nenhum conector ligado.'; v.className = 'veredito'; }
+    else if (q === 3) {
+      v.textContent = email ? 'Trifeta completa: o e-mail sozinho já reúne as três. Separe em sessões ou ponha aprovação humana em todo envio.'
+        : 'Trifeta completa. Desligue um conector para retirar uma propriedade ou exija aprovação humana em todo envio.';
+      v.className = 'veredito erro';
+    } else { v.textContent = q + ' de 3 propriedades: a conversa respeita a regra de dois.'; v.className = 'veredito ok'; }
+  }
+  atualizar();
+</script>
