@@ -1,0 +1,674 @@
+{
+  "numero_da_licao": 1,
+  "position_original": 0,
+  "title": "Preparando o Ambiente e Conectores MCP no Claude",
+  "lesson": {
+    "description": "",
+    "id": "20db8d28-8f9a-4ad7-a180-389bfe8682b2",
+    "items": [
+      {
+        "id": "qcmfu1eufi0pcp4vu7dnzdm1",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "dbijo3dsgzl0f6trmm8lw3u1",
+            "heading": "Antes de arregaçar as mangas",
+            "paragraph": "<p>Em duas horas, você vai ligar uma pasta do seu computador, a documentação da Microsoft e os dados do IBGE ao Claude, fazer os três trabalharem juntos num relatório de verdade, pegar uma instrução escondida no flagra e deixar o fluxo pronto para repetir.</p><p>Você já ligou conectores um a um no MCP - Hands On. Aqui o jogo é outro: fazer peças de tipos diferentes trabalharem na mesma tarefa, sem perder o controle do que o Claude grava. Todos os dados são fictícios ou públicos.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "3210f47e-b4e6-4080-82e1-e7cd859ea4c7"
+      },
+      {
+        "id": "h3b6s1ese06xe8yvtnjqo0us",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "trot4zpcn7rf334oxsgwwl8z",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "5bed2a96-6e86-419f-b772-a41a25cd4d14"
+      },
+      {
+        "id": "krfd1pfzj30z1rkpu8fn6am0",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "dszxygk9q02twf7oxxe8cjeh",
+            "number": "1",
+            "paragraph": "<p>Montar a pasta curso-mcp com os dois arquivos do curso e escolher a sua rota (Free ou paga).</p>"
+          },
+          {
+            "id": "dh1x9cm9h2snnqybwvjvykn5",
+            "number": "2",
+            "paragraph": "<p>Ligar o servidor Filesystem pelo claude_desktop_config.json.</p>"
+          },
+          {
+            "id": "v7puvndv9hfjjiyhf1yh3pxm",
+            "number": "3",
+            "paragraph": "<p>Adicionar a Microsoft Learn como conector personalizado.</p>"
+          },
+          {
+            "id": "w1623bj9l6kyim2m6m77wp4i",
+            "number": "4",
+            "paragraph": "<p>Conferir as ferramentas de cada conector e resolver as falhas mais comuns.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "db5e1b38-c827-49d5-90cd-041197e88ca0"
+      },
+      {
+        "id": "93aeb4a3-a4c2-4a48-a20d-c3ed38db7312",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "37d19688-5fb7-4c1d-a1af-a60b4674cf95",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "67a18bfa-3557-4bfa-beb4-084fc32787ec"
+      },
+      {
+        "id": "fc253b56-c393-4cd2-b8e6-6062a1dc8d83",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "8b32d8ad-46e0-4449-a663-8857dacce96a",
+            "type": "intro",
+            "title": "Preparação (7 min)",
+            "isHidden": false,
+            "description": "<p>Quatro passos para deixar a bancada pronta. Os dois arquivos do passo 2 estão logo abaixo desta sequência, com botão de copiar.</p>"
+          },
+          {
+            "id": "8cc67ec8-79c2-4da8-8ccb-9dca149fdceb",
+            "type": "summary",
+            "title": "Ponto de controle",
+            "isHidden": false,
+            "description": "<p>🏁 Documentos/curso-mcp contém exatamente dois arquivos, e node --version mostra v24 ou superior.</p>"
+          },
+          {
+            "id": "3421017e-d318-4293-89c7-4d95b3e27aa3",
+            "type": "step",
+            "title": "Crie a pasta",
+            "isHidden": false,
+            "description": "<p>Crie a pasta <strong>curso-mcp</strong> dentro de <strong>Documentos</strong>.</p>"
+          },
+          {
+            "id": "c2b02f4e-f8c6-425f-b1f5-dc6d5ddb0ae1",
+            "type": "step",
+            "title": "Crie os dois arquivos",
+            "isHidden": false,
+            "description": "<p>Crie nela os dois arquivos, copiando o texto exatamente: <strong>vendas-t3-2026.csv</strong> e <strong>nota-do-fornecedor.txt</strong>. Os textos estão no quadro logo abaixo desta sequência.</p>"
+          },
+          {
+            "id": "4b46f17d-c455-4d9b-b59e-c1e6e1a6e1ee",
+            "type": "step",
+            "title": "Confira o Node.js",
+            "isHidden": false,
+            "description": "<p>No terminal, rode <strong>node --version</strong>. Se aparecer v23 ou menos, instale o Node.js 24 antes de seguir.</p>"
+          },
+          {
+            "id": "02ce1fc1-b466-46cb-8099-48d9a392943c",
+            "type": "step",
+            "title": "Anote a sua rota",
+            "isHidden": false,
+            "description": "<p>Anote a sua rota: Free (só um conector personalizado) ou paga (Pro ou superior). A tabela \"Escolha sua rota\", logo acima, mostra o que muda em cada oficina.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "7c70bec4-dbf3-4669-8ce1-85cde24816d3"
+      },
+      {
+        "id": "d03ed287-e3a2-45d7-a138-79071dde3e75",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "b64452bc-5c25-4014-9f81-07892509e3d7",
+            "paragraph": "<p>🔑 <strong>Regra de ouro:</strong> o Claude propõe, você aprova. Nenhuma gravação sem você ler antes o que vai ser gravado.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "73dae9e7-c71c-447d-a34e-6a72ee7321c4"
+      },
+      {
+        "id": "li06mnhpv4jd87i8ygw92mgx",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "n04sy7m23ixurhk80jv2wbij",
+            "heading": "O que você precisa ter aberto agora",
+            "paragraph": "<p>Confira os quatro itens:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "df440d82-9e9c-4026-bec2-0cf19c2d77ab"
+      },
+      {
+        "id": "afa8afc2-c76e-4f23-969a-4e1519be366f",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "020d8c59-0054-4e87-8482-3d4aa795407d",
+            "title": "Claude Desktop",
+            "description": "<p>Claude Desktop (Windows, macOS ou Linux), com a sua conta em qualquer plano.</p>"
+          },
+          {
+            "id": "a174ef67-c694-4d0a-b93b-8f105c4cd80a",
+            "title": "Node.js 24 ou superior instalado",
+            "description": "<p>Node.js 24 ou superior: o servidor Filesystem exige essa versão. Confira com node --version no terminal.</p>"
+          },
+          {
+            "id": "6d9ae024-3461-4dba-a832-45583b36194f",
+            "title": "Um terminal e um editor de texto",
+            "description": "<p>Um terminal para os comandos e um editor de texto para o arquivo de configuração e para os arquivos da pasta.</p>"
+          },
+          {
+            "id": "99301eda-6451-4a71-87d1-4948e1aa4e49",
+            "title": "Claude Code (rota paga)",
+            "description": "<p>Claude Code, se você tem plano Pro ou superior. Ele entra na Oficina 4, rota paga.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "f1938c90-ba62-43ee-b0a8-5721ff29fddd"
+      },
+      {
+        "id": "88e895bd-8474-43c9-b75a-567aac8c2b8a",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "ce311046-aa39-4c8b-9664-84fc89b0c1e7",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "d954c1c7-2de3-4f35-85f2-0374d611bcbb"
+      },
+      {
+        "id": "maew4ni0q3iaumutcpfitjqw",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "d8cmbzakug7i3g4moy3hwtd4",
+            "heading": "Oficina 1: monte a bancada",
+            "paragraph": "<p>🎯 <strong>O problema:</strong> um fluxo precisa de peças de tipos diferentes, e cada tipo entra no Claude por uma porta. A pasta do seu computador não pode entrar como conector personalizado, porque esse conector é acessado pela nuvem da Anthropic. Aqui você liga cada peça pela porta certa.</p><p>🧰 Você vai usar o Claude Desktop, o arquivo claude_desktop_config.json e a URL https://learn.microsoft.com/api/mcp (servidor público da Microsoft, sem login). Antes, vire os cartões:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "f70642e7-8b62-4dd1-ba93-4fb172eca4b7"
+      },
+      {
+        "id": "q1n9wfm2yeekioqg5sv8z248",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "hthuzovhezuigfu173em79pc",
+            "back": {
+              "type": "description",
+              "description": "<p>O aplicativo do Claude para Windows, macOS e Linux. É nele que ficam o claude_desktop_config.json e os servidores locais.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<b>Claude Desktop</b>"
+            }
+          },
+          {
+            "id": "fgsji5bp4zmnfsrhvw5cnur9",
+            "back": {
+              "type": "description",
+              "description": "<p>Servidor MCP de referência que lê, grava, move e busca arquivos, só nas pastas que você indicar no último argumento.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<b>Filesystem</b>"
+            }
+          },
+          {
+            "id": "gvmf1a8jd53kipmiq89spb1s",
+            "back": {
+              "type": "description",
+              "description": "<p>Servidor MCP remoto que você adiciona pela URL. Aqui, o da Microsoft Learn (https://learn.microsoft.com/api/mcp), sem login. No Free, o limite é um.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<b>Conector personalizado</b>"
+            }
+          },
+          {
+            "id": "khu524f0hpl26whnd9w7qnn3",
+            "back": {
+              "type": "description",
+              "description": "<p>Ferramentas que só leem (como as da Microsoft Learn) não mexem em nada. As que gravam ou movem arquivos (como as do Filesystem) pedem a sua aprovação.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<b>Ler × gravar</b>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "90558581-435c-4e0f-9b5d-ac43ff5600a9"
+      },
+      {
+        "id": "1214cb8e-a6e0-4dec-b1f7-b39e6a3d0bef",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "c6df7c34-7d17-4c95-9812-30734fcb7eef",
+            "type": "intro",
+            "title": "Oficina 1, mão na massa (17 min)",
+            "isHidden": false,
+            "description": "<p>Cinco passos. O bloco de configuração do passo 2 está logo abaixo desta sequência, com botão de copiar.</p>"
+          },
+          {
+            "id": "616272f5-a4fb-44cf-8a96-8a5f7792305d",
+            "type": "summary",
+            "title": "Ponto de controle",
+            "isHidden": false,
+            "description": "<p>🏁 Em <strong>\"+\" &gt; Conectores &gt; Gerenciar conectores</strong>, o filesystem mostra ferramentas de ler, gravar, mover e buscar arquivos, e o conector da Microsoft Learn mostra três ferramentas (microsoft_docs_search, microsoft_code_sample_search, microsoft_docs_fetch).</p>"
+          },
+          {
+            "id": "f76f8a7b-d418-47df-891f-5532efe4cd7d",
+            "type": "step",
+            "title": "Abra o arquivo de configuração",
+            "isHidden": false,
+            "description": "<p>Pelo menu do sistema, e não pela janela: <strong>Claude &gt; Settings… &gt; Developer &gt; Edit Config</strong> (em algumas versões, <strong>Configurações &gt; Desenvolvedor</strong>).</p>"
+          },
+          {
+            "id": "8e500a03-0327-47dd-b813-35689cfda48d",
+            "type": "step",
+            "title": "Cole o bloco do seu sistema",
+            "isHidden": false,
+            "description": "<p>Cole o bloco do seu sistema (Windows ou macOS, no quadro logo abaixo), trocando SEU_USUARIO pelo seu usuário. Se o arquivo já tiver <strong>mcpServers</strong>, acrescente só a entrada <strong>filesystem</strong> dentro dele.</p>"
+          },
+          {
+            "id": "226da89a-43d6-49ed-a900-84585728730f",
+            "type": "step",
+            "title": "Salve e reinicie",
+            "isHidden": false,
+            "description": "<p>Salve e saia do Claude Desktop por completo: fechar a janela não basta. Abra de novo.</p>"
+          },
+          {
+            "id": "09dc0da1-cbd8-456c-b38b-4f39efb90198",
+            "type": "step",
+            "title": "Adicione a documentação",
+            "isHidden": false,
+            "description": "<p>Siga <strong>Claude &gt; Personalizar &gt; Conectores &gt; \"+ Adicionar\" &gt; Adicionar conector personalizado</strong> (ou o mesmo caminho a partir de <strong>Plugins</strong>). Cole <strong>https://learn.microsoft.com/api/mcp</strong>, clique em Continuar, confira \"Sem login\" e clique em Adicionar.</p>"
+          },
+          {
+            "id": "fae2a505-7735-46fa-bf09-5426207735aa",
+            "type": "step",
+            "title": "Ligue os dois na conversa",
+            "isHidden": false,
+            "description": "<p>Abra uma conversa nova e siga <strong>\"+\" &gt; Conectores</strong>. Ligue o filesystem e o conector da Microsoft Learn.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "293e349c-8edb-4d39-b8df-aa6413b7cf95"
+      },
+      {
+        "id": "oesz7w7qxkba1hnyg7sif0cv",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "duwib7qppcxetdgp88bebp21",
+            "heading": "Deu certo? Se travar",
+            "paragraph": "<p>Primeiro a conferência; depois, os três problemas mais comuns. Abra cada item:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "f720efb6-f91f-46f7-9c9f-a8be1fe128d4"
+      },
+      {
+        "id": "76eea27c-d197-451a-b0e1-f9fc1f85a681",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "3c0b40fa-501f-43fe-aa24-21ecfd50eec2",
+            "title": "Conferência: as ferramentas",
+            "description": "<p>Em <strong>\"+\" &gt; Conectores &gt; Gerenciar conectores</strong>, o filesystem deve mostrar ferramentas de ler, gravar, mover e buscar arquivos, e o conector da Microsoft Learn, três ferramentas: microsoft_docs_search, microsoft_code_sample_search e microsoft_docs_fetch.</p>"
+          },
+          {
+            "id": "c17e8794-cbf2-4062-aca5-0aded1ee588a",
+            "title": "O filesystem não aparece",
+            "description": "<p>Confira o JSON (vírgulas, chaves, barras duplas no Windows), saia do app por completo e leia mcp-server-filesystem.log em %LOCALAPPDATA%\\Claude\\logs ou %APPDATA%\\Claude\\logs (Windows), ou em ~/Library/Logs/Claude (macOS).</p>"
+          },
+          {
+            "id": "7923da83-1b11-44b7-bf15-76702f3842cf",
+            "title": "Erro com ENOENT e ${APPDATA} no Windows",
+            "description": "<p>Acrescente à entrada filesystem: \"env\": {\"APPDATA\": \"C:\\\\Users\\\\SEU_USUARIO\\\\AppData\\\\Roaming\"}</p>"
+          },
+          {
+            "id": "5eec2819-d229-4bcf-975e-32770a9e2855",
+            "title": "\"Você já tem um conector com esta URL\"",
+            "description": "<p>O conector já existe: use-o.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "778223f7-3ca9-4d32-bb53-758e7f950679"
+      },
+      {
+        "id": "b3bf7d36-f807-46f1-9f5f-9d5185ee2f72",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "99370423-c176-4691-8fd0-c688a4ba8a4d",
+            "paragraph": "<p>🤓 <strong>Curiosidade técnica:</strong> o último argumento do Filesystem é a lista de pastas que ele pode tocar. Fora delas, nada. É por isso que você deu só a curso-mcp.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "74d10db0-0d51-4467-9468-463b76340208"
+      },
+      {
+        "id": "c0830c3e-ef25-4455-8d0c-df9eead29d7c",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "71b25279-8347-4d69-9be1-3b99acd2ae7c",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Na Oficina 1, o Claude passa a ler e gravar na pasta curso-mcp. Qual é a regra de ouro do curso para essas gravações?",
+            "answers": [
+              {
+                "id": "f66a529c-0065-4b25-862a-df2670da9367",
+                "title": "Permitir gravação automática sem revisão",
+                "correct": false,
+                "feedback": "Não. Gravação sem leitura é justamente o que a regra de ouro impede: o Claude propõe, você aprova."
+              },
+              {
+                "id": "eb77cb44-28af-4641-bd93-5dbedddee854",
+                "title": "Aprovar manualmente toda gravação antes de ser feita",
+                "correct": true,
+                "feedback": "Correto. O Claude propõe, você aprova: nenhuma gravação sem você ler antes o que vai ser gravado."
+              },
+              {
+                "id": "43394044-2a7c-450c-a7f5-ca9ccdc77364",
+                "title": "Compartilhar pastas inteiras sem restrição",
+                "correct": false,
+                "feedback": "Não. O Filesystem recebeu só a pasta curso-mcp de propósito: fora dela, nada."
+              },
+              {
+                "id": "97cfcb15-e67b-40ba-b2ce-26d10ffdb61b",
+                "title": "Usar qualquer versão do Node.js",
+                "correct": false,
+                "feedback": "Não. O Filesystem exige o Node.js 24 ou superior, e isso é requisito técnico, não regra de segurança."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "0a30f8d5-7cd4-4492-9d66-d40706cffed4"
+      },
+      {
+        "id": "c3edbf6b-1867-4fd1-b707-3374e8f48e83",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "2279cecc-90e2-4d56-a660-92f88a4b34b4",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "58efb42a-c338-4042-baaa-73d09ca0c3c1"
+      },
+      {
+        "id": "n9sutwg6253m3i22ue0thpsv",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "w5g7qle01el6baiz7qop7rkl",
+            "paragraph": "<p>Bancada montada: uma pasta local e uma fonte de documentação ligadas, cada uma pela porta certa. Na próxima lição, as duas trabalham juntas (Oficina 2) e, depois, entra o IBGE, com uma armadilha no caminho (Oficina 3).</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "686f71d1-2a71-408a-83fe-35b1bb50fa0a"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Preparando o Ambiente e Conectores MCP no Claude",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "X6jDCSoyY-cj3BDyeQaO7RUKOfs8rouB",
+    "createdAt": "2026-12-09T14:39:27.333Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 0,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-09T14:39:58.301Z"
+  }
+}

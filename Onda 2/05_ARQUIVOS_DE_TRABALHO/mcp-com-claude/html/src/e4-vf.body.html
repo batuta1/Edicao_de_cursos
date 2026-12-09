@@ -1,0 +1,23 @@
+<!--titulo: Verdadeiro ou falso: ligar as peças-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Exercício</span>
+  <h1 id="t">Verdadeiro ou falso?</h1>
+  <p class="sub">Três frases que se ouvem de quem está ligando conectores pela primeira vez. Decida cada uma.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  classificador({
+    casos: [
+      { t: '"Meu servidor em http://localhost:8000 funciona como conector personalizado porque o Claude Desktop roda no meu computador."', r: 'f', p: 'É falso: o conector personalizado é acessado a partir da nuvem da Anthropic, que não enxerga o seu localhost. O caminho é a extensão de desktop ou o claude_desktop_config.json.' },
+      { t: '"Para trocar a URL de um conector personalizado, removo o conector e o adiciono de novo."', r: 'v', p: 'É verdadeiro: não há edição de conector personalizado.' },
+      { t: '"Depois de editar o claude_desktop_config.json, basta fechar a janela do Claude."', r: 'f', p: 'É falso: é preciso encerrar o aplicativo por completo e abri-lo de novo.' }
+    ],
+    opcoes: { v: 'Verdadeiro', f: 'Falso' },
+    dicaErro: 'Releia a tabela "Os erros que mais aparecem".',
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'frases decididas',
+    aoConcluir: function () { document.getElementById('final').textContent = 'Gabarito: 1 — Falso; 2 — Verdadeiro; 3 — Falso.'; }
+  });
+</script>

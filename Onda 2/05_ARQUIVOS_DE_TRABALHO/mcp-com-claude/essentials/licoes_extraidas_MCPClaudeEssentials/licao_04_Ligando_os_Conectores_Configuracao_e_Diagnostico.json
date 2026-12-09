@@ -1,0 +1,740 @@
+{
+  "numero_da_licao": 4,
+  "position_original": 3,
+  "title": "Ligando os Conectores: Configuração e Diagnóstico",
+  "lesson": {
+    "description": "",
+    "id": "1d281ea5-d4fd-416c-8389-2b591bdf9cf7",
+    "items": [
+      {
+        "id": "w1de6f3weezmh3x7ddxhmzos",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "hbybe1cywldrnnozwi2frxzn",
+            "heading": "Ligar as peças",
+            "paragraph": "<p>Esta lição parte das regras de permissão da Lição 3. Agora você liga as peças ao Claude por três portas diferentes: o diretório, o conector personalizado e o servidor local. Cada porta tem os seus requisitos e as suas falhas típicas.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "669a5567-c372-4b76-a1b8-df4d1ff61f47"
+      },
+      {
+        "id": "nm2n0zxykj3lcceugkj81hb3",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "elojthnyqrxotz28d797mnsc",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "34228cd7-04bd-43f0-b69b-dc4a606d63ea"
+      },
+      {
+        "id": "bjigh0vmmbw4gxazd4ua4zil",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "swecmqelyxbgq5dzuydur3qu",
+            "number": "1",
+            "paragraph": "<p>Descrever o caminho para ligar um conector do diretório.</p>"
+          },
+          {
+            "id": "gno33o5rwxwf0p6ub98nkgmi",
+            "number": "2",
+            "paragraph": "<p>Descrever o caminho e os requisitos de um conector personalizado.</p>"
+          },
+          {
+            "id": "d4fscpk19v2d2hcvgroq5pms",
+            "number": "3",
+            "paragraph": "<p>Interpretar uma entrada do <code>claude_desktop_config.json</code>.</p>"
+          },
+          {
+            "id": "snkzc88u0v0fwr6teo3nn9y3",
+            "number": "4",
+            "paragraph": "<p>Diagnosticar as falhas documentadas de cada forma de ligação.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "fa9fa36a-afa9-4faf-9aa9-7f256fc0c9cd"
+      },
+      {
+        "id": "oq52gllq9io9dr2ug8cqpsl5",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "h1vxc7y51x44azr813rraqk3",
+            "heading": "Seis termos para começar",
+            "paragraph": "<p>Vire cada cartão:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "b16615a1-ebb4-4323-baf2-caec4da7939e"
+      },
+      {
+        "id": "cpp3rmfozzd3sxo0xs57ovj5",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "vqfev0lbgg3zqxzs8lsu3ty2",
+            "back": {
+              "type": "description",
+              "description": "<p>Conector listado no diretório da Anthropic. Liga-se em poucos cliques: Conectar e autenticação no serviço.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Conector do diretório</p>"
+            }
+          },
+          {
+            "id": "cif5px0gojij65rglirplkze",
+            "back": {
+              "type": "description",
+              "description": "<p>Servidor MCP remoto adicionado pela URL, exatamente como o provedor a documenta. É acessado a partir da nuvem da Anthropic.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Conector personalizado</p>"
+            }
+          },
+          {
+            "id": "gg6buhysqiwh7lkmv94437zi",
+            "back": {
+              "type": "description",
+              "description": "<p>Servidor que roda no seu computador, configurado à mão no claude_desktop_config.json. Usa a rede local.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Servidor local</p>"
+            }
+          },
+          {
+            "id": "sba2c107pt0wn7knewi7s4zf",
+            "back": {
+              "type": "description",
+              "description": "<p>Arquivo de configuração do Claude Desktop onde ficam os servidores locais, dentro de mcpServers. Também é a base do Claude Code.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>claude_desktop_config.json</p>"
+            }
+          },
+          {
+            "id": "x1otu81ak94ro41hdxkwih4k",
+            "back": {
+              "type": "description",
+              "description": "<p>Porta padrão do HTTPS. É a única aceita para conectores personalizados.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Porta 443</p>"
+            }
+          },
+          {
+            "id": "ayzskrgrwcbdo2tuwbuox37t",
+            "back": {
+              "type": "description",
+              "description": "<p>Servidor local empacotado (.mcpb), instalado com um clique; já inclui um ambiente Node.js. Segredos marcados como sensíveis ficam no cofre do sistema operacional.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Extensão de desktop</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "2f7e841e-674d-4eab-804f-81f34482948a"
+      },
+      {
+        "id": "vz9o1wm2lqymkpsieeeshkc8",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "w8aqsn5c65mk5ge9h7wnz3tk",
+            "heading": "Três portas de entrada",
+            "paragraph": "<p>Há três formas de ligar uma peça ao Claude. A escolha depende de onde o servidor roda: na internet (listado ou não no diretório) ou no seu computador.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "73f6c8dd-3e3a-4a0f-8538-2937bdbfccba"
+      },
+      {
+        "id": "n6opw3q2qzbnstsv0vxascdf",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "otaed03oednpstsuycsr2mwq",
+            "heading": "Como ligar cada tipo",
+            "paragraph": "<p>Abra cada forma:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "073b2db4-6323-43fe-b6f5-e9256b2b1b1d"
+      },
+      {
+        "id": "3bca549c-004e-4255-858e-3f84b689b2b5",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "4c0a77ea-1389-4c8c-b131-2eef3b036bee",
+            "title": "Conector do Diretório",
+            "description": "<p>Numa conversa, siga <strong>Claude &gt; \"+\" &gt; Conectores &gt; Gerenciar conectores</strong> e o botão \"+\" ao lado de Conectores; pela página de configurações, <strong>Claude &gt; Personalizar &gt; Conectores</strong> (ou <strong>Claude &gt; Plugins</strong>).</p><p></p><p>Escolhido o conector, revise a descrição e os recursos de leitura e escrita, clique em <strong>Conectar</strong> e conclua a autenticação no serviço.</p>"
+          },
+          {
+            "id": "5c3190c7-85ee-402f-823e-7b55a0954747",
+            "title": "Conector Personalizado",
+            "description": "<p>Siga <strong>Claude &gt; Personalizar &gt; Conectores &gt; \"+ Adicionar\" &gt; Adicionar conector personalizado</strong> (ou o mesmo caminho a partir de Plugins). Digite a URL do servidor exatamente como o provedor a documenta, incluindo o caminho (por exemplo, https://example.com/mcp), confira o nome sugerido e o método de login (OAuth, Chave de API ou Sem login) e clique em <strong>Adicionar</strong>. A central de ajuda descreve também uma segunda forma desse diálogo (Adicionar &gt; Personalizado &gt; Web), com rótulos diferentes; ambas levam ao mesmo resultado.</p><p></p><p><strong>O ponto decisivo é a rede:</strong> o conector personalizado é acessado a partir da nuvem da Anthropic, e não do seu computador, e somente pela porta 443. Um servidor em localhost, atrás de VPN ou em outra porta não funciona por esse caminho.</p>"
+          },
+          {
+            "id": "1983a1f9-2ed4-4a3d-96aa-d3dc3e508b5e",
+            "title": "Servidor Local via claude_desktop_config.json",
+            "description": "<p>É o caminho para o que roda no próprio computador, porque usa a rede local. Abra <strong>Claude &gt; Settings… &gt; Developer &gt; Edit Config</strong> pelo menu do sistema (não pelas configurações dentro da janela; em algumas versões, <strong>Configurações &gt; Desenvolvedor</strong>), edite o claude_desktop_config.json, feche o aplicativo por completo e abra de novo.</p><p></p><p>A extensão de desktop faz o mesmo com um clique; o arquivo manual, porém, é o que o profissional técnico precisa saber ler, porque também é a base do Claude Code.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "e2c4a7ec-bcb0-4764-b1e5-f942d940b3ee"
+      },
+      {
+        "id": "6033509e-33d2-4f39-8ee1-fbe30a785a86",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "afdbe821-6177-4bb5-b560-d332ed0fd773",
+            "type": "intro",
+            "title": "Configurar um servidor local",
+            "isHidden": false,
+            "description": "<p>O exemplo é o servidor Filesystem de referência, com acesso a uma única pasta: a curso-mcp.</p>"
+          },
+          {
+            "id": "8a362368-bcfb-4a90-931a-103ed134c352",
+            "type": "summary",
+            "title": "Resumo",
+            "isHidden": false,
+            "description": "<p>JSON válido, caminho absoluto, versão fixada e aplicativo reiniciado por completo: são as quatro condições para o servidor local aparecer.</p>"
+          },
+          {
+            "id": "4acaed71-a011-496e-9c06-7bbab980db11",
+            "type": "step",
+            "title": "Localize o arquivo de configuração",
+            "isHidden": false,
+            "description": "<p>Pelo menu do sistema, <strong>Claude &gt; Settings… &gt; Developer &gt; Edit Config</strong>. O arquivo fica em %APPDATA%\\Claude\\claude_desktop_config.json no Windows e em ~/Library/Application Support/Claude/claude_desktop_config.json no macOS.</p>"
+          },
+          {
+            "id": "81969cec-9f1e-4de2-bffb-013d10dfc133",
+            "type": "step",
+            "title": "Edite o arquivo corretamente",
+            "isHidden": false,
+            "description": "<p>Acrescente a entrada do servidor dentro de mcpServers, como no bloco logo abaixo desta sequência: caminhos absolutos e versão fixada. O último argumento é a lista de pastas permitidas.</p>"
+          },
+          {
+            "id": "1c18edae-8eae-47eb-977f-92266f0ca9c2",
+            "type": "step",
+            "title": "Salve e feche o arquivo",
+            "isHidden": false,
+            "description": "<p>Salve e confira a sintaxe: uma vírgula ou uma chave a mais invalida o arquivo inteiro.</p>"
+          },
+          {
+            "id": "f64cf8be-98f7-4d45-9134-5b1542cc2276",
+            "type": "step",
+            "title": "Reinicie o Claude Desktop",
+            "isHidden": false,
+            "description": "<p>Saia do Claude Desktop por completo (fechar a janela não basta) e abra de novo.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "2475db0a-e3f1-4b09-b070-57cbbe875156"
+      },
+      {
+        "id": "23cf8114-810e-4ecb-977f-03b354596894",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "cfe34d20-e636-444e-935b-ea07e13dd95b",
+            "paragraph": "<p>🔑 <strong>Regra de ouro do arquivo manual:</strong> caminhos absolutos, versão fixada (@2.4.1, e não \"a última\") e o aplicativo encerrado por completo depois de cada edição.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "152dffd8-8403-440c-b5ed-59cc9517dc81"
+      },
+      {
+        "id": "yh8mg9a1orlsnmnjg0cf70zb",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "tj7rxb20dw9sgp3su9gvakpi",
+            "heading": "Comparando as três formas",
+            "paragraph": "<p>Compare requisitos e limites de cada forma:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "c4206ee1-96bd-4024-bab9-bb7076946db5"
+      },
+      {
+        "id": "770cdbfc-e041-47e9-bb1e-cc344e4f7675",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "7d16aea9-eb3f-41d6-a13e-829f94c4c1af",
+            "title": "Diretório",
+            "description": "<p>Não exige configuração de rede nem de arquivo: escolha o conector, revise as ferramentas, clique em Conectar e autentique no serviço.</p><p></p><p>Funciona em todas as superfícies, porque é remoto.</p>"
+          },
+          {
+            "id": "7beb3432-28eb-42e8-a58f-32fb24cddc75",
+            "title": "Personalizado",
+            "description": "<p>Exige servidor acessível a partir da nuvem da Anthropic, pela porta 443, com a URL exatamente como o provedor a documenta. Não há edição: para mudar a URL, remova e adicione de novo.</p><p></p><p>Não serve para localhost, VPN nem outra porta. No Free, o limite é um conector personalizado.</p>"
+          },
+          {
+            "id": "74349a7a-095a-42d1-b8fa-802f80c4c018",
+            "title": "Local",
+            "description": "<p>Depende do claude_desktop_config.json e de reiniciar o Claude Desktop por completo. Usa a rede local, por isso é o caminho para o que roda no seu computador.</p><p></p><p>Falhas típicas: JSON inválido, caminho relativo e aplicativo não encerrado.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "f1adee69-e52b-4ff5-9f44-f5f6ec4c2551"
+      },
+      {
+        "id": "zpzam397r6k31rfnud0b0jag",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "o7kjl03kpbs1qqtoe9l57jco",
+            "heading": "Os erros que mais aparecem",
+            "paragraph": "<p>Sintoma, causa e saída dos erros documentados. Abra cada grupo:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "1010204c-a020-4f7f-85c7-3324c4d29bea"
+      },
+      {
+        "id": "85cba1a0-2787-4b4e-a8de-7493724ca737",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "f48711cf-d536-42fa-b43f-2d76031b5dcf",
+            "title": "Localhost ou outra porta",
+            "description": "<p><strong>Sintoma:</strong> conector personalizado com http://localhost:8000 não conecta, ou a URL com :8443 é recusada.</p><p></p><p><strong>Causa:</strong> o acesso parte da nuvem da Anthropic, e só a porta 443 é aceita.</p><p></p><p><strong>Saída:</strong> para localhost, extensão de desktop ou claude_desktop_config.json; para outra porta, publicar na porta padrão.</p>"
+          },
+          {
+            "id": "192922fc-5f9f-4685-8381-6e96f2fd449d",
+            "title": "URL repetida ou que precisa mudar",
+            "description": "<p><strong>Sintoma:</strong> aparece \"Você já tem um conector com esta URL\", ou é preciso mudar a URL.</p><p></p><p><strong>Causa:</strong> a URL já foi adicionada; e não há edição de conector personalizado.</p><p></p><p><strong>Saída:</strong> usar o conector existente; para mudar a URL, remover e adicionar de novo.</p>"
+          },
+          {
+            "id": "02780fd5-2ed3-4ba4-ae1a-24e7520cb3dd",
+            "title": "Servidor local não aparece",
+            "description": "<p><strong>Sintoma:</strong> o servidor local não aparece no Claude Desktop.</p><p></p><p><strong>Causa:</strong> JSON inválido, caminho relativo ou aplicativo não encerrado.</p><p></p><p><strong>Saída:</strong> validar o JSON, usar caminhos absolutos, sair do aplicativo e ler os logs.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "3b61fd47-de02-4d5a-aa15-d20128294bf1"
+      },
+      {
+        "id": "2e57e89f-0d8f-4fff-81e8-a1ad4d6b4149",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "e3f6a660-1083-42e3-aaf6-a35018ef957d",
+            "paragraph": "<p>💡 <strong>Logs do Claude Desktop:</strong> mcp.log registra as conexões, e mcp-server-NOME.log, os erros de cada servidor. No macOS, ficam em ~/Library/Logs/Claude. No Windows, a ajuda da Anthropic indica %LOCALAPPDATA%\\Claude\\logs, e o guia do MCP, %APPDATA%\\Claude\\logs: verifique as duas pastas.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "2b6f6a77-9496-4baf-9692-979e465c9706"
+      },
+      {
+        "id": "2c3e47f6-6277-49de-abb0-a23111996279",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "c8f4692c-e7db-4175-ab27-6346fd99a420",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Um desenvolvedor quer usar como conector personalizado o servidor que roda em http://localhost:8000, porque o Claude Desktop está no mesmo computador. Funciona?",
+            "answers": [
+              {
+                "id": "780aa6ee-0787-4404-9b92-d849f5b9b4a9",
+                "title": "Sim, se o Claude Desktop estiver aberto",
+                "correct": false,
+                "feedback": "Não. O aplicativo aberto não muda nada: o acesso do conector personalizado parte da nuvem da Anthropic."
+              },
+              {
+                "id": "49f5868f-65eb-4963-bab1-68a578af5b8f",
+                "title": "Sim, se a porta for 443",
+                "correct": false,
+                "feedback": "Não. A porta 443 é necessária, mas a nuvem da Anthropic continua sem enxergar o seu localhost."
+              },
+              {
+                "id": "d839a1f5-a10d-445e-bf9e-828b12bc0ad5",
+                "title": "Não, pois o acesso parte da nuvem da Anthropic",
+                "correct": true,
+                "feedback": "Correto. O conector personalizado é acessado a partir da nuvem da Anthropic. Para localhost, use a extensão de desktop ou o claude_desktop_config.json."
+              },
+              {
+                "id": "5e3655b7-f9b4-4bfc-83f1-047d7d3585dd",
+                "title": "Sim, se o firewall permitir",
+                "correct": false,
+                "feedback": "Não. O firewall do seu computador não é a questão: a conexão parte da nuvem da Anthropic, que não alcança o seu localhost."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "6dab7137-448f-45e4-840b-27a9bc0a20dc"
+      },
+      {
+        "id": "do0ozwdoycogi9qt6pzjxlc5",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "k9e35fy6qe9n4poo2dvrgcou",
+            "heading": "Cinco erros em cartões",
+            "paragraph": "<p>Vire cada cartão:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "0272d212-3a4f-4b41-81bc-2a950b4cc1b3"
+      },
+      {
+        "id": "s00735tzq4vzzi1iaukoupwv",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "m1l78nhuzwoxpppgw4793o9l",
+            "back": {
+              "type": "description",
+              "description": "<p>Não funciona: o acesso parte da nuvem da Anthropic. Use a extensão de desktop ou o claude_desktop_config.json.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Localhost em conector personalizado</p>"
+            }
+          },
+          {
+            "id": "ckktjmln83nrpc3ucz8a0eoi",
+            "back": {
+              "type": "description",
+              "description": "<p>URL com :8443 é recusada: só a porta 443 é aceita. Publique o servidor na porta padrão.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Porta diferente de 443</p>"
+            }
+          },
+          {
+            "id": "zcz9t9y74yv84moq1gzthko2",
+            "back": {
+              "type": "description",
+              "description": "<p>Alterações no claude_desktop_config.json só valem depois de sair do Claude Desktop por completo e abrir de novo.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Esquecer de reiniciar o app</p>"
+            }
+          },
+          {
+            "id": "y0taa7lmtrjk48dffwcfrms8",
+            "back": {
+              "type": "description",
+              "description": "<p>Use caminhos absolutos no arquivo; um caminho relativo impede o servidor de aparecer.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Caminho relativo no JSON</p>"
+            }
+          },
+          {
+            "id": "drlcmzqlopf5w9174c2oigfh",
+            "back": {
+              "type": "description",
+              "description": "<p>Fixe a versão do pacote (@2.4.1), como recomenda a documentação, em vez de usar \"a última\".</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Versão não fixada</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "c3d0e3ff-9f7f-4a7d-9755-15428574cca7"
+      },
+      {
+        "id": "42b19958-9877-4084-97db-48d8123adb6f",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "f28e730b-e13a-485d-bdec-943c984c6dee",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "7c6788f2-4d1e-4d4a-b55e-7631b38640b9"
+      },
+      {
+        "id": "go1jhnqo51mcicy3akdu5sld",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "pn7sfxamhhdy02oze7amhtph",
+            "paragraph": "<p>Com as peças ligadas, a próxima lição faz as três trabalharem juntas numa tarefa de várias etapas: como o Claude escolhe a ferramenta, quanto espaço cada conector ocupa e o método de cinco passos.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "b0f1ba3a-32b8-4b1c-956c-104811b5bf61"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Ligando os Conectores: Configuração e Diagnóstico",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "OUtJvGXXWRvkQthv-FZWYzi23zVieC27",
+    "createdAt": "2026-12-09T14:33:26.521Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 3,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-09T14:34:32.742Z"
+  }
+}

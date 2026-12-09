@@ -1,0 +1,836 @@
+{
+  "numero_da_licao": 6,
+  "position_original": 5,
+  "title": "Automatizando e Repetindo Fluxos: Projetos, Tarefas Agendadas e Plugins",
+  "lesson": {
+    "description": "",
+    "id": "a66abba2-d9a6-4933-b864-23832f17d3ca",
+    "items": [
+      {
+        "id": "tond6wtcvsa1vburpd0s34wl",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "jh8or0t09n5b5iobf0yb6e9y",
+            "heading": "Tornar o fluxo repetível",
+            "paragraph": "<p>Esta lição parte de um fluxo executado com o método da Lição 5. Um fluxo útil costuma ser repetido, e o Claude oferece quatro formas de repetição, cada uma para uma necessidade. O foco é repetir sem refazer a configuração, sozinho ou em equipe.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "29503148-971e-4bc4-b6a1-a20c2aadaee9"
+      },
+      {
+        "id": "czhzvea2hejxi1l3ojt4rh1p",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "rf9p03rm13cfl2hyhonrx4xp",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "2c9a41fc-7c34-40e4-af96-a0bf536882e3"
+      },
+      {
+        "id": "hh1ly70w20gjjsn7s268l2n6",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "jfe7c1dmpwrfwy1llq1j7byr",
+            "number": "1",
+            "paragraph": "<p>Associar Projeto, tarefa agendada, plugin e <code>.mcp.json</code> à necessidade que cada um atende.</p>"
+          },
+          {
+            "id": "zei2t9ahtq2voykbibfe8ler",
+            "number": "2",
+            "paragraph": "<p>Descrever os escopos de servidor do Claude Code e o papel do <code>.mcp.json</code>.</p>"
+          },
+          {
+            "id": "bcy7txvovwktekyxhb7xtt8l",
+            "number": "3",
+            "paragraph": "<p>Interpretar os estados exibidos por <code>claude mcp list</code>.</p>"
+          },
+          {
+            "id": "mab8w2lhxreia4ajlama8qlf",
+            "number": "4",
+            "paragraph": "<p>Decidir entre Claude com conectores e uma plataforma de automação como n8n ou Zapier.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "056e8447-aa1b-4189-a6df-2725371908a9"
+      },
+      {
+        "id": "i4gx48m2g8jrmn59g220zpa1",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "nhf9mu0nr80hlspym42ztuy8",
+            "heading": "Cinco termos para começar",
+            "paragraph": "<p>Vire cada cartão:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "12b93163-acef-43c3-b589-8a5b6bbf638d"
+      },
+      {
+        "id": "pxry90st3k0mlh6pmmuparek",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "e29xfvcfm0l9osqe6qv5i9jr",
+            "back": {
+              "type": "description",
+              "description": "<p>Guarda instruções e conhecimento usados em várias conversas. Existe em todos os planos (até cinco no Free).</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Projeto</strong>"
+            }
+          },
+          {
+            "id": "qm2hejfy62zyor0qi1xohw27",
+            "back": {
+              "type": "description",
+              "description": "<p>Executa um prompt numa frequência: por hora, diariamente, semanalmente, em dias úteis ou manualmente. Planos pagos.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Tarefa agendada</strong>"
+            }
+          },
+          {
+            "id": "fziwfw85ewv5zganb5oi9wtf",
+            "back": {
+              "type": "description",
+              "description": "<p>Instala de uma vez conectores e skills.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Plugin</strong>"
+            }
+          },
+          {
+            "id": "aj7t46dwour13nbx65jtbz8e",
+            "back": {
+              "type": "description",
+              "description": "<p>Arquivo na raiz do projeto que compartilha servidores com a equipe de desenvolvimento pelo Claude Code. Vai junto no Git.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>.mcp.json</strong>"
+            }
+          },
+          {
+            "id": "n0q2nslyqz2ipwxca8xs8915",
+            "back": {
+              "type": "description",
+              "description": "<p>No Claude Code, define quem vê o servidor: local (padrão; só você, naquele projeto), projeto (.mcp.json, para a equipe) ou usuário (todos os seus projetos).</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Escopo de servidor</strong>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "7b391335-820c-4426-bab5-6b801f0a7db1"
+      },
+      {
+        "id": "oqujuxppedpyajpbszw15k9q",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "otc951l3t4dk84trdamsfojs",
+            "heading": "Quatro formas de repetir",
+            "paragraph": "<p>Um fluxo útil costuma ser repetido. O <strong>Projeto</strong> guarda instruções e conhecimento usados em várias conversas e existe em todos os planos (até cinco no Free). A <strong>tarefa agendada</strong>, nos planos pagos, executa um prompt numa frequência (por hora, diariamente, semanalmente, em dias úteis ou manualmente) e é criada em <strong>Claude &gt; Agendado &gt; Nova tarefa</strong> ou descrevendo a tarefa e a frequência na nova experiência. O <strong>plugin</strong> instala de uma vez conectores e skills. O <strong>.mcp.json</strong> compartilha servidores com uma equipe de desenvolvimento pelo Claude Code.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "ac32b33e-23e5-4718-91a2-40096df4ca64"
+      },
+      {
+        "id": "yyu3cxob8kw2hw2f41a4jxvo",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "vrlkfwihb3wbm8cwjj7khpeg",
+            "heading": "Necessidade e recurso",
+            "paragraph": "<p>Abra cada recurso:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "b38ba0b0-c769-4a4e-ac36-319cd595efa1"
+      },
+      {
+        "id": "9d161594-2991-4d87-9c8d-df1a75d712cb",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "c72953f3-06eb-4908-b8af-58f2afbdbd9d",
+            "title": "Projeto",
+            "description": "<p>Guarda instruções e conhecimento usados em várias conversas. Existe em todos os planos (até cinco no Free).</p><p></p><p><strong>Necessidade:</strong> o mesmo contexto em várias conversas.</p>"
+          },
+          {
+            "id": "ebce38ad-3e2b-4f78-a379-480e46f96dd9",
+            "title": "Tarefa agendada",
+            "description": "<p>Executa um prompt numa frequência, nos planos pagos. É criada em <strong>Claude &gt; Agendado &gt; Nova tarefa</strong>.</p><p></p><p><strong>Necessidade:</strong> repetir toda segunda-feira às 9h.</p>"
+          },
+          {
+            "id": "ad6af1e8-0160-4f02-965f-ee1eef9531c0",
+            "title": "Plugin",
+            "description": "<p>Instala de uma vez conectores e skills.</p><p></p><p><strong>Necessidade:</strong> montar o mesmo conjunto de peças sem configurar uma a uma.</p>"
+          },
+          {
+            "id": "449d29d5-973e-4ad9-9ccd-05b9cc5f332d",
+            "title": ".mcp.json",
+            "description": "<p>Compartilha servidores com uma equipe de desenvolvimento pelo Claude Code: fica na raiz do projeto e vai junto no Git.</p><p></p><p><strong>Necessidade:</strong> os mesmos servidores para toda a equipe de desenvolvimento.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "b4804205-4428-485d-9a10-f303e4160166"
+      },
+      {
+        "id": "d3m7zqfybepi49rcstehyv2v",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "k8r8doxwkp6bbk9moc96jpxw",
+            "heading": "Sozinho, em equipe ou no código",
+            "paragraph": "<p>Compare as escolhas por contexto de trabalho:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "1417ca60-91f3-4e2c-a650-8ff8a05abedf"
+      },
+      {
+        "id": "a873db5e-e6cb-48c7-aefd-7fe2f16cae61",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "d3491a4c-335f-4491-879d-a973040f4fc8",
+            "title": "Uso Individual",
+            "description": "<p>Projeto para o mesmo contexto em várias conversas; tarefa agendada (planos pagos) para repetir numa frequência.</p><p></p><p>Tarefa com conversa e julgamento no meio fica no Claude com conectores.</p>"
+          },
+          {
+            "id": "a6cdd25e-bb8c-441b-9871-1a1d5844eb30",
+            "title": "Equipe",
+            "description": "<p>Plugin para instalar o mesmo conjunto de conectores e skills. Em planos Team e Enterprise, o administrador habilita conectores para a organização, pode restringir ferramentas (restrição que o usuário não sobrepõe) e mantém listas de extensões de desktop permitidas.</p><p></p><p>Fluxo fixo, de alto volume e sem julgamento cabe melhor em n8n ou Zapier.</p>"
+          },
+          {
+            "id": "6347e9d8-c6dd-4380-a8a9-e5b533fc8f67",
+            "title": "Desenvolvimento (Claude Code)",
+            "description": "<p>.mcp.json no escopo de projeto do Claude Code: o servidor vai junto com o repositório. Registre com claude mcp add e acompanhe com claude mcp list ou /mcp.</p><p></p><p>Por segurança, o Claude Code pede aprovação antes de usar servidores do .mcp.json de um projeto.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "a62bd522-8149-434e-b9f6-0ea786824588"
+      },
+      {
+        "id": "18674b11-7e6d-4748-a2d0-aa25250f74fd",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "63eb54f1-8fb5-454d-af4b-d7f2d1c908d5",
+            "paragraph": "<p>⚠️ <strong>Atenção:</strong> tarefas agendadas rodam remotamente, mesmo com o computador em repouso. Se a tarefa usar uma pasta local, a opção \"Exigir este computador\" é ativada e a execução depende do Claude Desktop aberto nessa máquina.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "5611bee0-cc0a-4f9e-bd9a-b2b21bb71353"
+      },
+      {
+        "id": "ygf6g4yu2fygfs8qe4uizupw",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "gfmuml6n7nk5en6h3d7t2wze",
+            "heading": "Escopos no Claude Code",
+            "paragraph": "<p>No Claude Code, um servidor remoto é registrado com <strong>claude mcp add --transport http &lt;nome&gt; &lt;url&gt;</strong>. O escopo define quem o vê: <strong>local</strong> (padrão; só você, naquele projeto), <strong>projeto</strong> (arquivo .mcp.json na raiz, versionado no Git e compartilhado com a equipe) e <strong>usuário</strong> (todos os seus projetos). Por segurança, o Claude Code pede aprovação antes de usar servidores do .mcp.json de um projeto.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "80163631-895a-48b6-81b8-847b6c40e641"
+      },
+      {
+        "id": "d264ed6f-4c16-46dc-9874-3f2181e27ca7",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "73b0c977-b069-4b3a-9d45-2390130f6985",
+            "type": "intro",
+            "title": "Registrar e compartilhar um servidor",
+            "isHidden": false,
+            "description": "<p>No terminal, na pasta do projeto, em quatro passos.</p>"
+          },
+          {
+            "id": "2faf8db6-50a2-49bb-b922-e782765f9479",
+            "type": "summary",
+            "title": "Resumo",
+            "isHidden": false,
+            "description": "<p>Com o .mcp.json versionado, quem clonar o projeto recebe o mesmo servidor e o aprova antes do primeiro uso.</p>"
+          },
+          {
+            "id": "e562f29f-d297-4123-989b-b47e22f9ffa6",
+            "type": "step",
+            "title": "Registrar servidor remoto",
+            "isHidden": false,
+            "description": "<p>Rode <strong>claude mcp add --transport http &lt;nome&gt; &lt;url&gt;</strong> para registrar o servidor remoto.</p>"
+          },
+          {
+            "id": "f27ba4a2-1dec-4a20-b67d-b847b2a13166",
+            "type": "step",
+            "title": "Definir escopo do servidor",
+            "isHidden": false,
+            "description": "<p>Acrescente <strong>--scope project</strong> para gravar no .mcp.json da raiz. Sem a opção, o escopo é local (só você, naquele projeto); com --scope user, o servidor vale para todos os seus projetos.</p>"
+          },
+          {
+            "id": "962d3a07-2df5-4bda-95e0-e21f07bb632e",
+            "type": "step",
+            "title": "Compartilhar via .mcp.json",
+            "isHidden": false,
+            "description": "<p>Versione o .mcp.json no Git junto com o projeto.</p>"
+          },
+          {
+            "id": "17ed3b59-0639-4a32-b08e-a7aec757b930",
+            "type": "step",
+            "title": "Monitorar status de conexão",
+            "isHidden": false,
+            "description": "<p>Rode <strong>claude mcp list</strong>, ou /mcp dentro da sessão, para ver o estado de cada servidor.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "dea53341-d54e-49f3-baf2-95ecfe8cdd43"
+      },
+      {
+        "id": "c94kodjjy8o58pwsalgcrdrp",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "plehgdmlld5t9bk6al0b4l3w",
+            "heading": "Os quatro estados",
+            "paragraph": "<p>O que cada estado de claude mcp list (e de /mcp) significa e o que fazer:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "2d128111-ff30-41f2-933b-445b4215da50"
+      },
+      {
+        "id": "d7681993-cdb7-406d-ad58-2f49951b1968",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "aa00333f-0603-43f9-9873-768506605bf3",
+            "title": "✔ Connected",
+            "description": "<p>O servidor está conectado e as ferramentas estão disponíveis.</p><p></p><p>Nada a fazer.</p>"
+          },
+          {
+            "id": "7cb409ca-6432-4fc3-9808-1e0c5e64c287",
+            "title": "! Needs authentication",
+            "description": "<p>O servidor exige login.</p><p></p><p>Abra /mcp na sessão e conclua a autenticação.</p>"
+          },
+          {
+            "id": "bd6a60b0-f0d6-43c7-aa34-c670237e5fe3",
+            "title": "✘ Failed to connect",
+            "description": "<p>O servidor não respondeu.</p><p></p><p>Confira a URL, o tipo de transporte e se o servidor está no ar.</p>"
+          },
+          {
+            "id": "a1238c8e-ce40-4790-a286-7ddb2617c9b4",
+            "title": "⏸ Pending approval",
+            "description": "<p>O servidor veio do .mcp.json de um projeto e ainda não foi aprovado por você.</p><p></p><p>Rode claude na pasta do projeto e aprove o servidor.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "33d31018-ae78-44e3-a257-7501db9fccc5"
+      },
+      {
+        "id": "lby7o9pvrxrl8wv7cf0l0ue1",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "njbcua4i33wdjpgcitke49xz",
+            "heading": "Claude ou plataforma de automação?",
+            "paragraph": "<p>Nem todo fluxo repetível deve ficar no Claude. Como critério: tarefa com conversa e julgamento no meio → Claude com conectores; fluxo fixo, de alto volume e sem julgamento → n8n ou Zapier; tarefa recorrente que ainda exige julgamento → tarefa agendada no Claude.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "77e7e782-e6fb-481a-adff-7c3c7e82083c"
+      },
+      {
+        "id": "vais9t8gkmxs48noo54kcxld",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "emj2ugj6vaj7j7cjn9ai0pt9",
+            "heading": "O critério em quatro casos",
+            "paragraph": "<p>Veja o critério aplicado em cada caso:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "b9d6ad7e-52c7-4bec-81f5-667e537aa094"
+      },
+      {
+        "id": "6e60a141-65f7-4267-90bf-05ae9df6c951",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "d0f63355-ba39-4b80-815c-1434e8178bec",
+            "title": "Conversa com julgamento humano",
+            "description": "<p>Quando o fluxo tem conversa e julgamento no meio, a escolha é o Claude com conectores.</p><p></p><p><strong>Exemplo:</strong> revisar com o Claude cada proposta comercial antes do envio.</p>"
+          },
+          {
+            "id": "75476d4e-c705-410c-ac69-78f60299978c",
+            "title": "Fluxo fixo de alto volume",
+            "description": "<p>Tarefa fixa, de alto volume e sem julgamento cabe melhor em n8n ou Zapier.</p><p></p><p><strong>Exemplo:</strong> copiar os dados de cada formulário recebido para uma planilha.</p>"
+          },
+          {
+            "id": "65a7425a-58cf-4d73-807d-9fab7ace11cf",
+            "title": "Tarefa recorrente com julgamento",
+            "description": "<p>Quando a tarefa se repete, mas ainda exige julgamento, a escolha é a tarefa agendada no Claude (planos pagos).</p><p></p><p><strong>Exemplo:</strong> toda segunda-feira, um resumo das notícias do setor para você revisar.</p>"
+          },
+          {
+            "id": "1610a006-056c-4ddd-998a-7515388cb943",
+            "title": "Restrição administrativa em planos Team/Enterprise",
+            "description": "<p>Em Team e Enterprise, o administrador habilita conectores, pode restringir ferramentas (e o usuário não sobrepõe a restrição) e mantém listas de extensões de desktop permitidas.</p><p></p><p><strong>Na prática:</strong> o fluxo usa só o que a organização liberou.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "8c09bad1-377d-4705-99de-d84da0d7aaae"
+      },
+      {
+        "id": "343a4139-f5f7-4a03-9d6b-43908d85abae",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "d9b6ec2d-505b-4c07-ad37-1099b8d82655",
+            "type": "MULTIPLE_RESPONSE",
+            "title": "Quais destas associações entre necessidade e recurso estão corretas? Marque todas as corretas.",
+            "answers": [
+              {
+                "id": "c3fe62a7-e46c-4b6b-9afc-9ff98c4a88c5",
+                "title": "A equipe de desenvolvimento precisa dos mesmos servidores → .mcp.json",
+                "correct": true
+              },
+              {
+                "id": "76d5d1e7-8be7-45e2-aa56-0acc4947a114",
+                "title": "Repetir toda segunda-feira às 9h → tarefa agendada",
+                "correct": true
+              },
+              {
+                "id": "4e3b9031-c12c-448c-a507-914d2228324f",
+                "title": "O mesmo contexto em várias conversas → Projeto",
+                "correct": true
+              },
+              {
+                "id": "2015e810-353b-4965-929e-397db1a2fd9e",
+                "title": "Instalar conectores e skills de uma vez → plugin",
+                "correct": true
+              }
+            ],
+            "correct": "Quero que a equipe de desenvolvimento tenha os mesmos servidores. (D) .mcp.json",
+            "corrects": [
+              "Quero que a equipe de desenvolvimento tenha os mesmos servidores. (D) .mcp.json",
+              "Quero repetir toda segunda-feira às 9h. (B) Tarefa agendada",
+              "Quero o mesmo contexto em várias conversas. (A) Projeto",
+              "Quero instalar conectores e skills de uma vez. (C) Plugin"
+            ],
+            "feedbackType": "CORRECT_INCORRECT",
+            "feedbackCorrect": "Correto. As quatro associações estão certas: cada recurso atende a uma necessidade diferente.",
+            "feedbackIncorrect": "Ainda não. As quatro associações estão corretas; reveja a tabela de necessidade e recurso."
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple response",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "7ba760a7-8614-4c70-a85d-d8026c533d9e"
+      },
+      {
+        "id": "alw58nuuzrh0wjsdvyq2h0ub",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "oxnbhvo4i332kx9i3ikzkcuz",
+            "heading": "Claude ou plataforma externa?",
+            "paragraph": "<p>Arraste cada cenário para onde ele deve ficar: no Claude (Projeto, tarefa agendada, plugin ou .mcp.json) ou numa plataforma externa (n8n, Zapier).</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "ca5ce87b-dadc-4394-b915-cfb391dc139a"
+      },
+      {
+        "id": "d09deb2f-7155-4e6b-a0f1-87fbdaf49376",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "22257dc8-e9ed-4f63-b24c-0083b69da3f1",
+            "title": "Revisar com o Claude cada proposta antes do envio",
+            "pileId": "e0d20ee2-a7f0-455f-bdfb-18b239c8cc8f"
+          },
+          {
+            "id": "e71883a9-4802-4791-8bc8-6032d0bd5e5e",
+            "title": "Repetir toda segunda uma análise que exige julgamento",
+            "pileId": "e0d20ee2-a7f0-455f-bdfb-18b239c8cc8f"
+          },
+          {
+            "id": "53ba05b0-2922-46ef-9b77-e1e4df3253f4",
+            "title": "Compartilhar servidores com a equipe de dev",
+            "pileId": "e0d20ee2-a7f0-455f-bdfb-18b239c8cc8f"
+          },
+          {
+            "id": "47a03c1e-741e-411f-808a-6cbb8f58d120",
+            "title": "Copiar milhares de formulários para uma planilha, sem análise",
+            "pileId": "3599ab8b-1fd6-4118-a599-f5b5fa69a83d"
+          },
+          {
+            "id": "97d8ab7c-e482-4e10-9d71-62ff820a1e95",
+            "title": "Enviar toda semana um relatório fixo, sem revisão",
+            "pileId": "3599ab8b-1fd6-4118-a599-f5b5fa69a83d"
+          }
+        ],
+        "piles": [
+          {
+            "id": "e0d20ee2-a7f0-455f-bdfb-18b239c8cc8f",
+            "title": "Claude (Projeto, tarefa agendada, plugin, .mcp.json)"
+          },
+          {
+            "id": "3599ab8b-1fd6-4118-a599-f5b5fa69a83d",
+            "title": "Externa (n8n, Zapier)"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "sorting",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "d7a28b93-f327-42e1-a555-a6b8e4240317"
+      },
+      {
+        "id": "f479e827-6851-4f34-8b5e-7e31a50eaf05",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "2671a245-89c6-4d26-8e48-383ee00c2402",
+            "paragraph": "<p><strong>Gabarito:</strong> no Claude — revisar propostas antes do envio (conversa e julgamento), repetir toda segunda uma análise com julgamento (tarefa agendada) e compartilhar servidores com a equipe de dev (.mcp.json); em plataforma externa — copiar formulários sem análise e enviar um relatório fixo sem revisão (fluxo fixo, de alto volume, sem julgamento).</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "f9599819-5c01-413d-be11-6d2e3c40fa1e"
+      },
+      {
+        "id": "1207e80b-8254-45ae-9b39-30cafce6f226",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "46ad9a41-0e1a-4a1a-a005-53321c443df9",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "cba32d54-c59b-441f-a539-ed1cc36279e9"
+      },
+      {
+        "id": "fifk8k3y6v42joa2wx34hetp",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ok197w7vx8535j2dnaqygiw0",
+            "paragraph": "<p>A última lição reúne todas as decisões do curso na ficha de um fluxo com três conectores, pronta para ser executada e repetida.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "320fdcc9-8bfa-437a-91a9-37f2da577569"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Automatizando e Repetindo Fluxos: Projetos, Tarefas Agendadas e Plugins",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "OUtJvGXXWRvkQthv-FZWYzi23zVieC27",
+    "createdAt": "2026-12-09T14:33:26.521Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 5,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-09T14:34:57.617Z"
+  }
+}

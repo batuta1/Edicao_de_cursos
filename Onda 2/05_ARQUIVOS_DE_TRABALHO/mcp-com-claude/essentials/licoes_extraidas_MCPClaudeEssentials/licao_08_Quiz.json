@@ -1,0 +1,677 @@
+{
+  "numero_da_licao": 8,
+  "position_original": 7,
+  "title": "Quiz",
+  "lesson": {
+    "description": "Teste seu entendimento sobre como configurar conectores MCP no Claude, escolher entre conectores remotos e extensões de desktop, e aplicar os modos de acesso às ferramentas em fluxos multifásicos. Veja se você consegue identificar falhas comuns, definir permissões com segurança e reconhecer riscos como injeção de prompt em conteúdos externos.",
+    "id": "ZXkulPMiDaU9iuWQCtrzF_FoZXHplgTF",
+    "items": [
+      {
+        "answers": [
+          {
+            "id": "22d8ba4b-cbac-4c55-a50c-85b473c03089",
+            "title": "Bibliotecas exclusivas para administradores",
+            "correct": false,
+            "feedback": "Não. Bibliotecas e funções de administrador são assunto de Team e Enterprise."
+          },
+          {
+            "id": "288b16e4-72de-49da-901f-e8ddb98b640d",
+            "title": "Conectores remotos apenas na versão web",
+            "correct": false,
+            "feedback": "Não. Conectores remotos funcionam em todas as superfícies e em todos os planos."
+          },
+          {
+            "id": "beae5776-7f20-458f-9e68-ce03a3ca906b",
+            "title": "Um conector personalizado por conta",
+            "correct": false,
+            "feedback": "Não. Um conector personalizado é justamente o limite do Free; o Pro tira esse limite."
+          },
+          {
+            "id": "f04d5719-18ee-4381-814d-e11da1f2c8eb",
+            "title": "Múltiplos conectores personalizados",
+            "correct": true,
+            "feedback": "Correto. O Free permite um conector personalizado; o Pro permite vários."
+          }
+        ],
+        "correct": "f04d5719-18ee-4381-814d-e11da1f2c8eb",
+        "corrects": [
+          "f04d5719-18ee-4381-814d-e11da1f2c8eb"
+        ],
+        "id": "b8b93d1e-b9ec-4724-99e5-209a1cea8c85",
+        "title": "Qual recurso de conexão passa a ficar disponível no plano Pro em comparação com o plano Free?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "75248fff-f690-4483-b391-ff58b9c517fd"
+      },
+      {
+        "answers": [
+          {
+            "id": "ac77771d-6ba9-4648-bf9b-fc6163fbad50",
+            "title": "Versionar o arquivo .mcp.json na raiz do projeto e acompanhar os servidores com claude mcp list ou /mcp.",
+            "correct": true,
+            "feedback": "Correto. O .mcp.json no escopo de projeto vai junto com o repositório, e claude mcp list ou /mcp mostram o estado de cada servidor."
+          },
+          {
+            "id": "7e6c82ee-0cf6-456c-b7f1-b9601a1ae540",
+            "title": "Configurar uma tarefa agendada em plano pago e usar a frequência semanal para manter os servidores disponíveis.",
+            "correct": false,
+            "feedback": "Não. Tarefas agendadas executam prompts numa frequência; não compartilham servidores nem mostram o estado das conexões no Claude Code."
+          },
+          {
+            "id": "9f6166b3-9981-4a49-842a-b35c84e30672",
+            "title": "Criar um Projeto com instruções reutilizáveis e revisar os resultados nas conversas da equipe.",
+            "correct": false,
+            "feedback": "Não. Projetos reutilizam contexto e instruções em várias conversas, mas não compartilham servidores no Claude Code."
+          },
+          {
+            "id": "e8be0c8b-dff0-4fbf-8c8e-412751eceb81",
+            "title": "Instalar um plugin com conectores e skills para que todos os membros herdem os mesmos servidores automaticamente.",
+            "correct": false,
+            "feedback": "Não. Plugins instalam conectores e skills de uma vez, mas o compartilhamento de servidores com a equipe no Claude Code é feito pelo .mcp.json."
+          }
+        ],
+        "correct": "ac77771d-6ba9-4648-bf9b-fc6163fbad50",
+        "corrects": [
+          "ac77771d-6ba9-4648-bf9b-fc6163fbad50"
+        ],
+        "id": "b6749333-4436-4444-971e-f6509ff086ce",
+        "title": "Em uma equipe de desenvolvimento que usa Claude Code, qual configuração melhor garante que todos os membros do projeto tenham acesso consistente aos mesmos servidores e possam monitorar o status dessas conexões ao longo do trabalho?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "48c07340-c5ea-4289-ab41-8846926c5036"
+      },
+      {
+        "answers": [
+          {
+            "id": "b370254b-2f5d-4d5e-903b-ad86f3a2b7ff",
+            "title": "Skill",
+            "correct": false,
+            "feedback": "Não. A skill dá o método de trabalho; não é o que conecta um banco de dados local."
+          },
+          {
+            "id": "5bb695cc-9409-4ec2-acc1-1bb123028a38",
+            "title": "Extensão de desktop",
+            "correct": true,
+            "feedback": "Correto. Um banco de dados em localhost roda no seu computador: o caminho é a extensão de desktop (ou um servidor local no claude_desktop_config.json)."
+          },
+          {
+            "id": "9e846160-aa94-4773-a034-619375160633",
+            "title": "Plugin",
+            "correct": false,
+            "feedback": "Não. O plugin empacota peças; o tipo de conexão para um recurso local continua sendo a extensão de desktop."
+          },
+          {
+            "id": "cc7fc8af-b83e-4f4d-af38-6708348f06c5",
+            "title": "Conector remoto",
+            "correct": false,
+            "feedback": "Não. O conector remoto serve para serviços em nuvem; ele é acessado a partir da nuvem da Anthropic e não alcança o seu localhost."
+          }
+        ],
+        "correct": "5bb695cc-9409-4ec2-acc1-1bb123028a38",
+        "corrects": [
+          "5bb695cc-9409-4ec2-acc1-1bb123028a38"
+        ],
+        "id": "0e052e0e-4316-4b97-9173-454545a9baee",
+        "title": "Você precisa integrar ao Claude um banco de dados que roda em localhost no seu computador. Qual opção é a mais adequada para essa situação?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "acf6045a-c0c3-4dda-ad6d-7fd4879a7a9e"
+      },
+      {
+        "answers": [
+          {
+            "id": "c8bf48df-77d5-4006-8955-aa63da76cd3b",
+            "title": "Claude > Personalizar > Conectores > \"+ Adicionar\" > Adicionar conector personalizado, depois inserir a URL do servidor",
+            "correct": false,
+            "feedback": "Não. Esse é o caminho do conector personalizado, que exige a URL do servidor."
+          },
+          {
+            "id": "223278e5-0b93-40b7-bf92-2776d14e027e",
+            "title": "Claude > Settings… > Developer > Edit Config, depois editar o claude_desktop_config.json e reiniciar o aplicativo",
+            "correct": false,
+            "feedback": "Não. Esse é o caminho do servidor local no Claude Desktop."
+          },
+          {
+            "id": "cee65735-cd7c-4a8c-b8ce-8cbefa2c7280",
+            "title": "Claude > \"+\" > Conectores > Gerenciar conectores > \"+\" ao lado de Conectores, depois selecionar o conector e clicar em Conectar",
+            "correct": true,
+            "feedback": "Correto. É o caminho do conector do diretório: escolher, clicar em Conectar e concluir a autenticação no serviço."
+          },
+          {
+            "id": "9509666c-2a7e-41a0-bc07-a066a1a43290",
+            "title": "Claude > Plugins, depois informar uma porta 443 e autenticar o serviço diretamente no editor de configuração",
+            "correct": false,
+            "feedback": "Não. A porta 443 é requisito do conector personalizado, e o conector do diretório não passa por editor de configuração."
+          }
+        ],
+        "correct": "cee65735-cd7c-4a8c-b8ce-8cbefa2c7280",
+        "corrects": [
+          "cee65735-cd7c-4a8c-b8ce-8cbefa2c7280"
+        ],
+        "id": "b9b14ac8-806a-4cd0-813d-07d90252f3b6",
+        "title": "No Claude, qual é o caminho mais adequado para ligar um conector do diretório e iniciar sua autenticação?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "07da04ee-7511-4f29-8f1b-5afa742bec58"
+      },
+      {
+        "answers": [
+          {
+            "id": "e27323d3-055d-4884-aea2-36b37c95efa2",
+            "title": "É a ligação entre o Claude e um servidor MCP, permitindo acesso a ferramentas externas.",
+            "correct": true,
+            "feedback": "Correto. O conector é o cabo entre o Claude e o servidor MCP, que oferece as ferramentas."
+          },
+          {
+            "id": "9b4d3809-4a12-4b3a-9ede-850c1b92e721",
+            "title": "É uma instrução carregada pelo Claude para executar tarefas específicas quando solicitado.",
+            "correct": false,
+            "feedback": "Não. Essa é a definição de skill: o método, e não o acesso."
+          },
+          {
+            "id": "4369d49b-b92b-4a54-bbbf-2f48a0973134",
+            "title": "É o servidor MCP instalado no computador, responsável por executar recursos locais.",
+            "correct": false,
+            "feedback": "Não. Isso descreve o servidor MCP local; o conector é a ligação com o servidor, e não o próprio servidor."
+          },
+          {
+            "id": "1338ea86-882f-461f-bc35-b0b9b913059d",
+            "title": "É um pacote instalável que reúne conectores, skills, comandos e agentes.",
+            "correct": false,
+            "feedback": "Não. Essa é a definição de plugin, que pode trazer conectores dentro dele."
+          }
+        ],
+        "correct": "e27323d3-055d-4884-aea2-36b37c95efa2",
+        "corrects": [
+          "e27323d3-055d-4884-aea2-36b37c95efa2"
+        ],
+        "id": "f68e7444-fb54-4f5c-b58a-367ce3431d23",
+        "title": "Qual definição descreve corretamente um conector no Claude?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "3c7d9471-2eb4-4b0e-ac56-1a1820e73bd5"
+      },
+      {
+        "answers": [
+          {
+            "id": "d3d04ffa-56f9-4c07-8e8d-4552261a9bac",
+            "title": "Liberar permissões amplas no início para evitar ajustes durante a execução do fluxo.",
+            "correct": false,
+            "feedback": "Não. Permissões amplas aumentam o que um erro ou uma instrução escondida podem atingir."
+          },
+          {
+            "id": "b7ba66de-bf0a-4235-b141-8b436ab87694",
+            "title": "Concentrar a segurança na velocidade de resposta dos serviços conectados em cada etapa do fluxo.",
+            "correct": false,
+            "feedback": "Não. Velocidade de resposta não controla o que cada ferramenta pode fazer."
+          },
+          {
+            "id": "a9660ab4-9d8f-4b82-9559-4728a26f88a8",
+            "title": "Centralizar a documentação do fluxo após a implantação como principal forma de controlar permissões.",
+            "correct": false,
+            "feedback": "Não. Documentar é útil, mas não controla os acessos durante a execução."
+          },
+          {
+            "id": "39deeb57-4ae7-4101-93ba-7419de14e466",
+            "title": "Definir permissões mínimas por conector e revisar os acessos antes de executar o fluxo.",
+            "correct": true,
+            "feedback": "Correto. Permissões mínimas por ferramenta, revistas antes da execução, limitam o que cada etapa pode ler, gravar ou enviar."
+          }
+        ],
+        "correct": "39deeb57-4ae7-4101-93ba-7419de14e466",
+        "corrects": [
+          "39deeb57-4ae7-4101-93ba-7419de14e466"
+        ],
+        "id": "fab375fa-faaf-49b9-8c0d-f3a330546ff4",
+        "title": "Ao configurar um fluxo multifásico no Claude com conectores de arquivos locais, web e serviços, qual prática oferece mais segurança e controle sobre permissões durante a execução?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "e5360143-de33-4cd9-84bb-93e4b263d4bf"
+      },
+      {
+        "answers": [
+          {
+            "id": "88f90db7-899b-42c0-8dd0-2ce8bcba992e",
+            "matchTitle": "Projeto",
+            "title": "Manter o mesmo conjunto de instruções e conhecimento disponível em várias conversas"
+          },
+          {
+            "id": "d7159893-dda2-4d23-91e1-86af14eaf085",
+            "matchTitle": "Tarefa agendada",
+            "title": "Executar automaticamente um prompt toda segunda-feira às 9h"
+          },
+          {
+            "id": "53ab8f5d-8172-40db-9b40-03a9c8800bb7",
+            "matchTitle": "Plugin",
+            "title": "Adicionar conectores e skills de uma só vez para montar um fluxo complexo"
+          },
+          {
+            "id": "a1f6060c-7848-4d01-b158-b8ed6f93c935",
+            "matchTitle": ".mcp.json",
+            "title": "Garantir que toda a equipe de desenvolvimento use os mesmos servidores no Claude Code"
+          }
+        ],
+        "id": "bf3057eb-b360-4692-bd45-6b597ea8ba93",
+        "title": "Associe cada cenário ao mecanismo de automação mais adequado no Claude. Considere qual necessidade é central em cada caso, como reutilizar contexto, executar algo em horários definidos, instalar integrações rapidamente ou compartilhar servidores com uma equipe.",
+        "type": "MATCHING",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "fdab22db-7bb6-4208-baaf-07864c80b11d",
+        "feedbackCorrect": "Correto. Projeto é a melhor opção para reutilizar contexto em várias conversas, tarefa agendada serve para execuções programadas, plugin simplifica a instalação de conectores e skills, e .mcp.json permite compartilhar servidores entre membros da equipe no Claude Code.",
+        "feedbackIncorrect": "Incorreto. A associação correta depende da necessidade principal de cada cenário: Projeto reutiliza instruções e conhecimento, tarefa agendada executa prompts em intervalos definidos, plugin instala conectores e skills rapidamente, e .mcp.json compartilha servidores entre equipes de desenvolvimento."
+      },
+      {
+        "answers": [
+          {
+            "id": "49902b17-3a4c-4ece-be18-e612040223d5",
+            "title": "No conector do diretório, a falha decorre de versão não fixada; no conector personalizado, a falha decorre de autenticação incompleta.",
+            "correct": false,
+            "feedback": "Não. Versão não fixada é problema de servidor local, e a falha do personalizado no cenário é a porta 8443."
+          },
+          {
+            "id": "3f400831-acb4-475b-87d3-2ffc74cf3f8e",
+            "title": "No conector do diretório, a falha decorre de permissões locais do JSON; no conector personalizado, a falha decorre de serviço indisponível no desktop.",
+            "correct": false,
+            "feedback": "Não. Permissões do JSON são assunto de servidor local, e a falha do personalizado é a porta, não o desktop."
+          },
+          {
+            "id": "2e0db444-6419-429e-9018-f9c1a2fca7d2",
+            "title": "No conector do diretório, a falha decorre de caminho relativo; no conector personalizado, a falha decorre do uso de porta diferente de 443.",
+            "correct": false,
+            "feedback": "Não. A segunda parte está certa, mas caminho relativo é problema de servidor local, não de conector do diretório."
+          },
+          {
+            "id": "89e3da99-c586-4e76-b0fb-782f6d20ae26",
+            "title": "No conector do diretório, a falha decorre de autenticação incompleta; no conector personalizado, a falha decorre do uso de porta diferente de 443.",
+            "correct": true,
+            "feedback": "Correto. No diretório, faltou concluir a autenticação; no personalizado, só a porta 443 é aceita."
+          }
+        ],
+        "correct": "89e3da99-c586-4e76-b0fb-782f6d20ae26",
+        "corrects": [
+          "89e3da99-c586-4e76-b0fb-782f6d20ae26"
+        ],
+        "id": "8552a1a2-65f4-440b-a646-e01b65a0945c",
+        "title": "Um usuário tentou ligar um conector do diretório e um conector personalizado. No primeiro caso, a autenticação foi iniciada, mas não concluída. No segundo, foi usada uma URL pública com a porta 8443. Qual combinação de diagnóstico identifica corretamente a causa principal de falha em cada método?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "b9611895-d5fc-4c2b-9bb0-138dfd7a484e"
+      },
+      {
+        "answers": [
+          {
+            "id": "f73db4c4-c987-4f88-a80d-ac33e6e4d3f9",
+            "title": "Projeto, tarefa agendada, conector e .mcp.json.",
+            "correct": false,
+            "feedback": "Não. Conector não é forma de repetição; o quarto recurso é o plugin."
+          },
+          {
+            "id": "db904109-fe61-49bc-8bd1-a03b3d21edab",
+            "title": "Projeto, plugin, .mcp.json e claude mcp list.",
+            "correct": false,
+            "feedback": "Não. claude mcp list é um comando para ver o estado dos servidores, não uma forma de repetir o fluxo."
+          },
+          {
+            "id": "120b5d16-9bc6-48da-a22a-cb03ab7c04a9",
+            "title": "Projeto, tarefa agendada, plugin e .mcp.json.",
+            "correct": true,
+            "feedback": "Correto. Projeto, tarefa agendada, plugin e .mcp.json são as quatro formas de repetição apresentadas."
+          },
+          {
+            "id": "dddfdea6-2e9f-464a-85e2-5beb73ee6871",
+            "title": "Projeto, tarefa agendada, plugin e escopo de servidor.",
+            "correct": false,
+            "feedback": "Não. Escopo de servidor é um conceito do Claude Code, não uma forma de repetição."
+          }
+        ],
+        "correct": "120b5d16-9bc6-48da-a22a-cb03ab7c04a9",
+        "corrects": [
+          "120b5d16-9bc6-48da-a22a-cb03ab7c04a9"
+        ],
+        "id": "7052f6be-7a20-4248-89d1-26d95e8ddf37",
+        "title": "Quais são as quatro formas de repetir um fluxo apresentadas no curso?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "e4f622a2-e49b-4815-9c41-73995583e800"
+      },
+      {
+        "answers": [
+          {
+            "id": "3e490008-b7d8-4655-a741-3ee3b2cc5738",
+            "matchTitle": "Fluxo com 10 a 30 ferramentas, em que nem todas serão usadas em cada tarefa e o sistema deve ativar apenas as mais relevantes.",
+            "title": "Automático"
+          },
+          {
+            "id": "013ccd11-bd77-4027-a8a5-d4d706b47844",
+            "matchTitle": "Rotina com poucos conectores fixos e um recurso crítico que não pode deixar de estar ativo desde o início da conversa.",
+            "title": "Sempre disponível"
+          },
+          {
+            "id": "f67253e0-42c8-4249-bf05-c29d761bf936",
+            "matchTitle": "Conversa com mais de 30 ferramentas ou próxima do limite de contexto, em que os conectores devem ser carregados apenas quando forem explicitamente necessários.",
+            "title": "Sob demanda"
+          }
+        ],
+        "id": "4e2cd8d5-53e0-4dc7-bcd1-a89e2aafe2c7",
+        "title": "Associe cada cenário ao modo de acesso às ferramentas mais adequado. Considere o número de conectores, o risco de sobrecarga da janela de contexto e a necessidade de disponibilidade imediata para decidir corretamente.",
+        "type": "MATCHING",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "564672d7-ac32-4398-b390-e2a519d0ee66",
+        "feedbackCorrect": "Correto. O modo Automático é o mais adequado para fluxos com 10 a 30 ferramentas, pois ativa dinamicamente apenas o que for relevante. Sempre disponível funciona melhor quando há poucos conectores essenciais ou um conector crítico que precisa estar ativo desde o início. Sob demanda é a melhor escolha quando há muitas ferramentas ou risco de sobrecarga da janela de contexto.",
+        "feedbackIncorrect": "Incorreto. A associação correta depende do cenário de uso: Automático atende melhor fluxos intermediários e variados, Sempre disponível é indicado para poucos conectores essenciais com necessidade de acesso imediato, e Sob demanda reduz o impacto na memória quando há muitas ferramentas ou pouco espaço de contexto."
+      },
+      {
+        "answers": [
+          {
+            "id": "70266a97-4eec-42f6-8cbd-d935b03f3653",
+            "title": "Sempre permitir com modo Skip",
+            "correct": false,
+            "feedback": "Não. A permissão serve, mas o Skip aprova também o que precisa de aprovação; não é o modo indicado para manter controle sobre o resto do fluxo."
+          },
+          {
+            "id": "3367102a-f00b-4bfc-9f63-4230d89b15cb",
+            "title": "Sempre permitir com modo Auto",
+            "correct": true,
+            "feedback": "Correto. Leitura de documentação pública é de baixo risco: Sempre permitir; e o Auto mantém o fluxo ágil, com a checagem automática para as demais ferramentas."
+          },
+          {
+            "id": "af8374f5-f03e-41f7-b909-610ef2129d9f",
+            "title": "Sempre perguntar com modo Manual",
+            "correct": false,
+            "feedback": "Não. Dá controle, mas pedir aprovação para cada leitura pública trava o fluxo sem ganho de segurança."
+          },
+          {
+            "id": "daf2c691-3072-48e6-927e-639e88058ee1",
+            "title": "Bloqueado com modo Auto",
+            "correct": false,
+            "feedback": "Não. Bloquear impede o uso de uma ferramenta de baixo risco de que o fluxo precisa."
+          }
+        ],
+        "correct": "3367102a-f00b-4bfc-9f63-4230d89b15cb",
+        "corrects": [
+          "3367102a-f00b-4bfc-9f63-4230d89b15cb"
+        ],
+        "id": "3ac429dd-07fe-427d-83f1-2bbf8c87404c",
+        "title": "Em um fluxo com vários conectores, uma ferramenta apenas consulta documentação pública e não modifica nem envia dados. Qual configuração combina melhor agilidade com controle adequado para essa ferramenta?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "45d04eb3-2d19-4860-acaa-57dbe3614a33"
+      },
+      {
+        "answers": [
+          {
+            "id": "fbb450c1-6d44-4cf4-acdc-9138c1d9944d",
+            "title": "Para acelerar a configuração inicial dos conectores no ambiente",
+            "correct": false,
+            "feedback": "Não. A pasta de teste não acelera a configuração; ela limita o alcance de um erro."
+          },
+          {
+            "id": "26b79c9f-7c4d-47e9-af15-7529014c2a6f",
+            "title": "Para limitar riscos e proteger informações sensíveis durante os testes",
+            "correct": true,
+            "feedback": "Correto. Conectores agem com as permissões da sua conta; o ambiente de teste, sem dados pessoais, limita o alcance de qualquer erro."
+          },
+          {
+            "id": "2ef8c192-69f0-4c33-8f81-7ad8d620c4bc",
+            "title": "Para permitir que qualquer conector acesse mais recursos do computador",
+            "correct": false,
+            "feedback": "Não. A pasta de teste faz o contrário: restringe o que o conector alcança."
+          },
+          {
+            "id": "3ba04f00-7373-481a-9464-de868b627990",
+            "title": "Para melhorar a organização visual dos arquivos usados na integração",
+            "correct": false,
+            "feedback": "Não. Organização é efeito secundário; o motivo é segurança."
+          }
+        ],
+        "correct": "26b79c9f-7c4d-47e9-af15-7529014c2a6f",
+        "corrects": [
+          "26b79c9f-7c4d-47e9-af15-7529014c2a6f"
+        ],
+        "id": "34f4dfd3-9b39-4a6f-b63a-5ef2ac4449e1",
+        "title": "Ao testar conectores no Claude, qual é a melhor justificativa para criar uma pasta de teste dedicada, como Documentos/curso-mcp?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "5dad5e48-b4ab-4010-9edf-e431c8f893c9"
+      },
+      {
+        "answers": [
+          {
+            "id": "56bdd8b9-8adf-489f-a24d-4d3be294fb4e",
+            "title": "aprovação"
+          }
+        ],
+        "id": "73c02017-3e0e-4ab8-9138-fb82195c9788",
+        "title": "Toda ferramenta de escrita, envio ou exclusão deve rodar só com a __________ do usuário.",
+        "type": "FILL_IN_THE_BLANK",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "d03116cf-870f-44b3-a921-861f896d8027",
+        "feedbackCorrect": "Correto! O material destaca que permissões críticas devem ter aprovação explícita para promover segurança, controle, auditoria e conformidade no fluxo.",
+        "feedbackIncorrect": "Incorreto. O material informa que permissões críticas de escrita, envio ou exclusão não devem ficar automáticas sem justificativa; elas devem ter aprovação explícita para garantir segurança e conformidade."
+      },
+      {
+        "answers": [
+          {
+            "id": "1add4785-d4c7-4ed7-815c-6bc6723d9f9e",
+            "title": "plano"
+          }
+        ],
+        "id": "e93f1f7e-dede-487f-839a-5a35cd664813",
+        "title": "Pelo método de cinco passos, antes de qualquer ação, peça ao Claude o __________ e a lista de ferramentas.",
+        "type": "FILL_IN_THE_BLANK",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "16e7a635-aaca-4134-bf86-8374af366a52",
+        "feedbackCorrect": "Correto. A etapa \"Aprovação de Ações\" garante controle sobre cada escrita, envio ou exclusão, aumentando a segurança e a rastreabilidade do fluxo.",
+        "feedbackIncorrect": "Incorreto. A resposta correta é \"Aprovação de Ações\", pois essa é a etapa do método de cinco passos em que cada ação sensível deve ser aprovada individualmente."
+      },
+      {
+        "answers": [
+          {
+            "id": "da68c3e4-9323-49d4-9e28-6b514da89f97",
+            "title": "conectores"
+          }
+        ],
+        "id": "bfeed885-0e5d-4c12-99db-6a19e3626007",
+        "title": "A ficha de fluxo registra três __________ de tipos diferentes: arquivo local, web e serviço.",
+        "type": "FILL_IN_THE_BLANK",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "125badce-9ef1-47a9-8c8d-7b7d5a1faff6",
+        "feedbackCorrect": "Correto! O termo \"conectores\" é o mais adequado porque o material destaca que a ficha de fluxo deve incluir três conectores distintos — de arquivo local, web e serviço — com justificativa de ligação e permissões.",
+        "feedbackIncorrect": "Incorreto. O termo esperado é \"conectores\", pois o conteúdo enfatiza a seleção de três conectores de tipos diferentes e a justificativa de suas ligações e permissões na ficha de fluxo."
+      },
+      {
+        "answers": [
+          {
+            "id": "85138090-011d-4890-9e8a-9f03cc7d818d",
+            "title": "Verdadeiro",
+            "correct": true,
+            "feedback": "Correto. A injeção de prompt usa instruções maliciosas embutidas em conteúdo externo (um arquivo, um e-mail, uma página) que o Claude lê durante uma tarefa legítima."
+          },
+          {
+            "id": "d911b7d8-6ced-46d4-993f-de31a73d0b5d",
+            "title": "Falso",
+            "correct": false,
+            "feedback": "Incorreto. A afirmação é verdadeira: a injeção de prompt chega em conteúdo externo que o Claude lê durante uma tarefa legítima."
+          }
+        ],
+        "correct": "85138090-011d-4890-9e8a-9f03cc7d818d",
+        "corrects": [
+          "85138090-011d-4890-9e8a-9f03cc7d818d"
+        ],
+        "id": "b12c37d0-4c8e-48b5-aea4-1b5027380d4f",
+        "title": "A injeção de prompt acontece quando conteúdos externos incluem instruções maliciosas que podem manipular o comportamento do sistema.",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "2691a93a-bea9-4ae0-a6c6-84ee4c890799"
+      },
+      {
+        "answers": [
+          {
+            "id": "7aff3cdf-ee0e-400a-9cb6-8d6e0aa54dce",
+            "title": "Falso",
+            "correct": false,
+            "feedback": "Incorreto. A afirmação é verdadeira: o conector personalizado é acessado a partir da nuvem da Anthropic, que não alcança o seu localhost; o servidor local entra pelo claude_desktop_config.json ou por uma extensão de desktop."
+          },
+          {
+            "id": "7ac31acf-66ee-4c0b-9ef3-14b78c21c518",
+            "title": "Verdadeiro",
+            "correct": true,
+            "feedback": "Correto. O conector personalizado é acessado a partir da nuvem da Anthropic; para o que roda no computador, o caminho é o claude_desktop_config.json ou a extensão de desktop."
+          }
+        ],
+        "correct": "7ac31acf-66ee-4c0b-9ef3-14b78c21c518",
+        "corrects": [
+          "7ac31acf-66ee-4c0b-9ef3-14b78c21c518"
+        ],
+        "id": "3c730c1c-d5fd-4d63-98f4-8a2457a2f141",
+        "title": "Um servidor em http://localhost:8000 pode ser ligado ao Claude Desktop pelo claude_desktop_config.json, mas não como conector personalizado.",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "9c09f0de-f9ab-46a3-bced-0b378d14599f"
+      }
+    ],
+    "settings": {
+      "passingScore": 80,
+      "retryCount": -1,
+      "revealAnswers": "all",
+      "shuffleAnswerChoices": false,
+      "randomizeQuestionOrder": false
+    },
+    "title": "Quiz",
+    "type": "quiz",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "OUtJvGXXWRvkQthv-FZWYzi23zVieC27",
+    "createdAt": "2026-12-09T14:36:33.529Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Quiz",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": null,
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 7,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-09T14:36:33.529Z"
+  }
+}

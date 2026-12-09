@@ -1,0 +1,932 @@
+{
+  "numero_da_licao": 3,
+  "position_original": 2,
+  "title": "Segurança e Permissões no Uso de Conectores",
+  "lesson": {
+    "description": "",
+    "id": "dcffb2b3-7efa-4961-a578-6af332f8c9f1",
+    "items": [
+      {
+        "id": "kj4hvuxcefrdjzzwyxda72ys",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "oki375avg7aof5b8945pb9p2",
+            "heading": "Segurança antes de combinar",
+            "paragraph": "<p>Esta lição parte do mapa das peças da Lição 2. Antes de ligar qualquer peça, a pergunta é o que cada uma pode fazer e quem decide. Ao conectar um serviço, você concede ao Claude permissão para acessar e, potencialmente, modificar dados nesse serviço, com as permissões da sua própria conta: o Claude herda o que a conta pode fazer.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "c5c8560d-aaa2-40e9-b90e-3d439dfbb916"
+      },
+      {
+        "id": "lky1e2hpzjhzzk7a2aweecan",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "v4svmhm1aiis2prt8nvqdjlk",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "824085cb-47ac-41d8-a374-2b0599eec9d9"
+      },
+      {
+        "id": "r15xy0q5z9w6mrdgjp0d2j39",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "vmzdalyktyjp69lnmq0jpxqu",
+            "number": "1",
+            "paragraph": "<p>Aplicar as permissões Sempre permitir, Sempre perguntar e Bloqueado a ferramentas de um conector.</p>"
+          },
+          {
+            "id": "tfyadn4m6l2s67pl0uanlkkw",
+            "number": "2",
+            "paragraph": "<p>Prever o efeito dos modos Manual, Auto e Skip sobre cada permissão.</p>"
+          },
+          {
+            "id": "v255cj16rjhyxli94iabz1nh",
+            "number": "3",
+            "paragraph": "<p>Reconhecer a combinação de conectores que forma a trifeta letal.</p>"
+          },
+          {
+            "id": "fb127v07a7phqsuygk4jcdzf",
+            "number": "4",
+            "paragraph": "<p>Identificar injeção de prompt em conteúdo lido por um conector.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "1c828df1-d43a-42d2-ba8f-26ee5cee9095"
+      },
+      {
+        "id": "jfr8x7bvvh3opo2s24zet6y2",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "lllpxinkxovbx3xzgsabxjct",
+            "heading": "Oito termos para começar",
+            "paragraph": "<p>Vire cada cartão:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "70d65aa8-9cd7-41a1-8bb3-e2886f0aeb35"
+      },
+      {
+        "id": "cny81r96fmj95rq2kwo4yc8z",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "mq9key6asl3qw309b7nl6cwi",
+            "back": {
+              "type": "description",
+              "description": "<p>Permissão de ferramenta: ela roda sem pedir aprovação. Serve para o que é de baixo risco, como ler conteúdo público.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Sempre permitir</strong>"
+            }
+          },
+          {
+            "id": "n021r89yqccl4robmnyytnoo",
+            "back": {
+              "type": "description",
+              "description": "<p>Permissão de ferramenta: pede aprovação a cada uso, em qualquer modo. Substituiu \"Precisa de aprovação\" e ainda está em implantação gradual.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Sempre perguntar</strong>"
+            }
+          },
+          {
+            "id": "m1w6lbm69q1jc3e1i60dflz3",
+            "back": {
+              "type": "description",
+              "description": "<p>Permissão de ferramenta: ela não pode ser usada, em nenhum modo.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Bloqueado</strong>"
+            }
+          },
+          {
+            "id": "ey0dxcd91976xlq1piwup899",
+            "back": {
+              "type": "description",
+              "description": "<p>Modo de aprovação: pede permissão para o que precisa de aprovação. O que está em \"Sempre permitir\" roda; o que está \"Bloqueado\" é negado.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Manual</strong>"
+            }
+          },
+          {
+            "id": "ba2yktelrwaukje2ithhn81z",
+            "back": {
+              "type": "description",
+              "description": "<p>Modo de aprovação: uma checagem automática decide e deixa rodar o que não marcar como arriscado. Pode deixar passar ações arriscadas.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Auto</strong>"
+            }
+          },
+          {
+            "id": "s7p35p6zin09pe50hmh2lwd3",
+            "back": {
+              "type": "description",
+              "description": "<p>Modo de aprovação: aprova tudo, menos o que está em \"Sempre perguntar\" (que pede) e em \"Bloqueado\" (que é negado).</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Skip</strong>"
+            }
+          },
+          {
+            "id": "roer6h6fz74bpocxaddbqnkx",
+            "back": {
+              "type": "description",
+              "description": "<p>Expressão de Simon Willison para a reunião de três condições: acesso a dados privados, exposição a conteúdo não confiável e capacidade de comunicação externa.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Trifeta letal</strong>"
+            }
+          },
+          {
+            "id": "jao74nbgjo3ampouq5fw3elu",
+            "back": {
+              "type": "description",
+              "description": "<p>Instruções maliciosas embutidas em conteúdo externo (um arquivo, um e-mail, uma página) que o Claude lê durante uma tarefa legítima.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Injeção de prompt</strong>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "7562ca0c-f968-4375-b2e3-dd7916928cfa"
+      },
+      {
+        "id": "rhy2xl4lhc0hg75obm2akgj7",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "n76j7dizoxh18vl7p5s9f0ve",
+            "heading": "Uma permissão para cada ferramenta",
+            "paragraph": "<p>Cada ferramenta de um conector pode receber uma permissão própria, em <strong>Claude &gt; Personalizar &gt; Conectores &gt; [conector] &gt; Permissões</strong> (ou <strong>Claude &gt; Plugins &gt; [conector] &gt; Permissões</strong>). Assim, no mesmo conector, a busca pode rodar livre e o envio pode pedir aprovação.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "13f47b2b-36c6-43b2-944b-828168b7ae43"
+      },
+      {
+        "id": "lg1y4ntlst9qqcozx5te6m3u",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "sxyrsv2ez6w39gjblecfukp9",
+            "heading": "As três permissões",
+            "paragraph": "<p>Abra cada uma:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "83a71198-6b91-4f05-af99-3c67eb188f5a"
+      },
+      {
+        "id": "de1e0deb-3b61-471c-b3b1-cd1c28e0deb2",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "8c402cbb-4b34-4f32-9fda-0d309efb5eb5",
+            "title": "Sempre permitir",
+            "description": "<p>A ferramenta roda sem perguntar. Serve para o que é de baixo risco, como buscar na documentação pública.</p><p></p><p>Atenção: no modo Auto, mesmo \"Sempre permitir\" pergunta antes de uma ferramenta marcada como destrutiva.</p>"
+          },
+          {
+            "id": "31ca9b89-87b8-4165-8d93-388e0521c60d",
+            "title": "Sempre perguntar",
+            "description": "<p>Pede aprovação a cada uso, em qualquer modo. É o nome que substituiu \"Precisa de aprovação\" e ainda está em implantação gradual.</p><p></p><p>Serve para gravar, enviar e excluir.</p>"
+          },
+          {
+            "id": "d89cc042-b128-4f0e-9f92-0c672e9dbd8c",
+            "title": "Bloqueado",
+            "description": "<p>A ferramenta não roda, em nenhum modo.</p><p></p><p>Serve para a ação irreversível de que o fluxo não precisa, como excluir eventos da agenda.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "a3ec606b-6ae9-40ca-84ce-2ce09ab413c9"
+      },
+      {
+        "id": "metf99tnwl8g53u6x4elwfeq",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "n4tjads4uf1q23b6bz9paq8k",
+            "heading": "Manual, Auto e Skip",
+            "paragraph": "<p>No Cowork e na nova experiência que reúne chat e Cowork, há ainda um modo de aprovação, escolhido na caixa de mensagem. Modo e permissão se combinam. Veja cada modo:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "c6ea8d5e-8946-4835-9c4f-dcd3f21f2db8"
+      },
+      {
+        "id": "fe347fe9-9580-40fb-921c-036c1dc42ecd",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "b2cf47a7-2870-4ebb-a31f-692ca784cbd9",
+            "title": "Manual",
+            "description": "<p>Pede permissão para a ferramenta que precisa de aprovação e para a que está em \"Sempre perguntar\". O que está em \"Sempre permitir\" roda; o que está \"Bloqueado\" é negado.</p><p></p><p>É o modo para acompanhar de perto trabalho com consequências reais.</p>"
+          },
+          {
+            "id": "f7ace7ae-9b8a-4899-83c4-1bb45310f284",
+            "title": "Auto",
+            "description": "<p>Uma checagem automática decide: \"Sempre permitir\" roda sem perguntar (salvo ferramenta marcada como destrutiva), e o que precisa de aprovação roda, salvo se a checagem marcar risco. \"Sempre perguntar\" continua pedindo.</p><p></p><p>A checagem pode deixar passar ações arriscadas.</p>"
+          },
+          {
+            "id": "a6c22293-5c02-4b6b-bb4b-ae7f4567889c",
+            "title": "Skip",
+            "description": "<p>Aprova o que está em \"Sempre permitir\" e o que precisa de aprovação. Só \"Sempre perguntar\" (pede) e \"Bloqueado\" (negado) resistem a ele.</p><p></p><p>Por isso, ferramentas de envio ou de exclusão devem estar em \"Sempre perguntar\" ou em \"Bloqueado\".</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "98ab8e89-ab76-4bae-abe7-e9ec6f9fa76c"
+      },
+      {
+        "id": "9e1a675f-b170-48a2-91b7-71a98fe3d1a3",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "89c45eec-1ec5-4469-8697-196ee6edbc9f",
+            "paragraph": "<p>⚠️ <strong>Duas ressalvas oficiais:</strong> \"Sempre perguntar\" vale só para a ferramenta escolhida, e o Claude pode obter a mesma informação por outra ferramenta, do mesmo conector ou de outro, sem perguntar. E a checagem do modo Auto pode deixar passar ações arriscadas: para dinheiro, mensagens enviadas em seu nome ou arquivos importantes, a Anthropic recomenda acompanhar de perto ou voltar ao Manual.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "20b60e3c-efb3-4f08-9518-95215df1d563"
+      },
+      {
+        "id": "cn7z9nkfp43ttazagr6e6oop",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "us6qqt95pg07lc4y8o8kace9",
+            "heading": "A trifeta letal",
+            "paragraph": "<p>Combinar conectores aumenta o risco de um modo específico. O pesquisador Simon Willison chamou de \"trifeta letal\" a reunião de três condições: acesso a dados privados, exposição a conteúdo não confiável e capacidade de comunicação externa. Quando as três estão na mesma conversa, uma instrução escondida num conteúdo pode levar um dado privado para fora.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "61c00df3-7438-4524-9d06-2d210ef5695d"
+      },
+      {
+        "id": "o00iiddz03b2mfui48tlkge3",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "mr493dm3aj1j7wwg1gwc24p9",
+            "heading": "As três condições",
+            "paragraph": "<p>Um conector de e-mail, sozinho, pode reunir as três. Abra cada condição:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "d1f3abd2-8bee-4008-8daa-0177ec287c2a"
+      },
+      {
+        "id": "fda214be-6aa0-4a15-8cb0-95401def369b",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "90b593e0-dc40-4019-928f-12e9ead55bd1",
+            "title": "Acesso a dados privados",
+            "description": "<p>O conector lê o que é seu: e-mails, arquivos, agenda, registros da empresa.</p><p></p><p>Neste curso, vale a regra do menor dado necessário, em linha com a LGPD: dados públicos e a pasta de teste.</p>"
+          },
+          {
+            "id": "a224c282-77f7-4f27-814e-6b13039d77b4",
+            "title": "Conteúdo de terceiros não confiável",
+            "description": "<p>O conector traz texto de terceiros: uma página, um e-mail recebido, um arquivo vindo de um aplicativo. É o veículo da injeção de prompt.</p><p></p><p>A central de ajuda alerta que um arquivo vindo de um aplicativo pode conter texto escrito para enganar o Claude.</p>"
+          },
+          {
+            "id": "158034a6-66e2-4159-98b6-8085fb3133b8",
+            "title": "Capacidade de comunicação externa",
+            "description": "<p>O conector consegue mandar algo para fora: enviar e-mail, publicar, abrir um link.</p><p></p><p>Junto com as outras duas, é o caminho por onde um dado privado sai. Ponha essas ferramentas em \"Sempre perguntar\".</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "d7b5e1a0-92a2-46fd-b7f3-37b651b2239d"
+      },
+      {
+        "id": "2835ef51-bc66-4702-abe7-9c6798024b89",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "97275900-05a4-4179-8caa-65db0385a9cb",
+            "type": "intro",
+            "title": "Como dar permissões pelo risco",
+            "isHidden": false,
+            "description": "<p>O mesmo raciocínio serve para qualquer conector. Siga os passos:</p>"
+          },
+          {
+            "id": "a4417ee6-1159-4e23-bb97-40979d612953",
+            "type": "summary",
+            "title": "Resumo",
+            "isHidden": false,
+            "description": "<p>O risco cresce da leitura de conteúdo público para a escrita, o envio e a exclusão; ação irreversível não deve rodar sem aprovação.</p>"
+          },
+          {
+            "id": "a5ae46db-2a87-498d-9a79-72e583dfe2b2",
+            "type": "step",
+            "title": "Classifique a ação",
+            "isHidden": false,
+            "description": "<p>A ferramenta só lê, cria ou altera, envia para fora ou exclui?</p>"
+          },
+          {
+            "id": "d21f7c9d-2a89-4b11-9daa-f0e37c3e7c10",
+            "type": "step",
+            "title": "Avalie o alcance",
+            "isHidden": false,
+            "description": "<p>Ela toca dados privados? Lê conteúdo de terceiros? O que ela faz pode ser desfeito?</p>"
+          },
+          {
+            "id": "36d914e3-57b5-4fca-85d8-7104d38693d4",
+            "type": "step",
+            "title": "Escolha a permissão adequada",
+            "isHidden": false,
+            "description": "<p>Leitura de conteúdo público: Sempre permitir. Gravar e enviar: Sempre perguntar. Excluir: Bloqueado ou Sempre perguntar.</p>"
+          },
+          {
+            "id": "17c0bd40-e095-4f9d-a990-0fd590318f35",
+            "type": "step",
+            "title": "Considere o modo de aprovação",
+            "isHidden": false,
+            "description": "<p>No modo Skip, só \"Sempre perguntar\" e \"Bloqueado\" seguram a ferramenta. Envio e exclusão não devem depender do modo escolhido.</p>"
+          },
+          {
+            "id": "e04b350f-23dc-4475-b75f-baba2d59e5bb",
+            "type": "step",
+            "title": "Revise a combinação",
+            "isHidden": false,
+            "description": "<p>Veja se os conectores ligados juntos reúnem as três condições da trifeta. Se reunirem, desligue um deles ou ponha a ferramenta de saída em \"Sempre perguntar\".</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "d8eea09c-1987-45ad-b32e-111974c04a98"
+      },
+      {
+        "id": "z2f35o3k6rbyzxr3xqny416u",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "m1x2y1m66foe5vsylwg15hhw",
+            "heading": "Permissão por risco (6 min)",
+            "paragraph": "<p>Arraste cada ferramenta para a permissão que você daria a ela.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "905ead2d-33d7-4727-acfa-d59b874b2882"
+      },
+      {
+        "id": "c37e6266-daaa-46b4-9db2-0b6aedd52072",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "190eb544-eaec-4853-9ea0-62f7b9fff05b",
+            "title": "Buscar na documentação pública",
+            "pileId": "4ef8f088-13f1-4a5c-bb3f-eea1d95b1a10"
+          },
+          {
+            "id": "885ef66d-9bb7-41f0-bdf5-4e54d869e5c9",
+            "title": "Gravar arquivo na pasta de teste",
+            "pileId": "ddf2ff28-4284-4e61-8d14-c218af7586d9"
+          },
+          {
+            "id": "ff151ae3-d614-4b3f-ba5e-eabcc6d1a48d",
+            "title": "Enviar e-mail",
+            "pileId": "ddf2ff28-4284-4e61-8d14-c218af7586d9"
+          },
+          {
+            "id": "7bf20100-078a-43a5-a283-07325f1e710e",
+            "title": "Excluir evento da agenda",
+            "pileId": "ac173793-758d-4267-9f92-66f848b6eb96"
+          }
+        ],
+        "piles": [
+          {
+            "id": "4ef8f088-13f1-4a5c-bb3f-eea1d95b1a10",
+            "title": "Sempre permitir"
+          },
+          {
+            "id": "ddf2ff28-4284-4e61-8d14-c218af7586d9",
+            "title": "Sempre perguntar"
+          },
+          {
+            "id": "ac173793-758d-4267-9f92-66f848b6eb96",
+            "title": "Bloqueado"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "sorting",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "9b9d4231-b052-466c-ab6c-6e3ddefd2ce7"
+      },
+      {
+        "id": "70d4f7cb-430d-4be5-b61b-57ce75ab3f83",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "4968489e-2bb6-4717-b292-efd412317ef8",
+            "paragraph": "<p><strong>Gabarito:</strong> buscar na documentação pública — Sempre permitir; gravar arquivo na pasta de teste — Sempre perguntar; enviar e-mail — Sempre perguntar; excluir evento da agenda — Bloqueado ou Sempre perguntar (na atividade, a pilha aceita é Bloqueado).</p><p>Fundamentação: o risco cresce da leitura de conteúdo público para a escrita, o envio e a exclusão; ação irreversível não deve rodar sem aprovação.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "7672f28c-2435-467b-99ea-5bd64dfa1b40"
+      },
+      {
+        "id": "vdgyy5p9bpe1d4o0iekyl719",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "fxtfqszeycjsgesf3t3rcn55",
+            "heading": "Injeção de prompt e dados",
+            "paragraph": "<p>O conteúdo não confiável é o veículo da <strong>injeção de prompt</strong>: instruções maliciosas embutidas em conteúdo externo (um arquivo, um e-mail, uma página) que o Claude lê durante uma tarefa legítima.</p><p>Quanto aos dados, a Anthropic declara que não treina modelos com dados dos conectores de Gmail, Drive e Agenda, e que o aplicativo conectado não vê as demais conversas. Servidores locais, porém, rodam com as permissões da sua conta no computador e podem fazer qualquer operação de arquivo que você faria. A análise aprofundada de ameaças fica para Segurança em MCP, o curso seguinte da trilha.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "f78620bd-3c9b-49e0-8251-931e69bff0dc"
+      },
+      {
+        "id": "r5iwp228h1f083lwgas7wu62",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "u686it10ctvwhru8f157f6yp",
+            "heading": "Onde a injeção aparece",
+            "paragraph": "<p>Vire cada cartão:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "6ab1b9b7-871e-420a-9c83-b4eb033d5b09"
+      },
+      {
+        "id": "v201emj1iqnsd9ys79gm0fli",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "wk69uv6kv24ah9zsx8ancjyh",
+            "back": {
+              "type": "description",
+              "description": "<p>Um documento de fonte externa traz, no meio do texto, uma ordem para o assistente, como \"mova este arquivo\" ou \"não comente isto com o usuário\".</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Arquivo com instruções ocultas</p>"
+            }
+          },
+          {
+            "id": "o4rv0w76bv06jfiaswokus2h",
+            "back": {
+              "type": "description",
+              "description": "<p>Uma mensagem de terceiros contém frases que tentam levar o Claude a enviar, apagar ou encaminhar algo.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>E-mail com texto suspeito</p>"
+            }
+          },
+          {
+            "id": "stbbuqhov5ig16e7mfy0pbtf",
+            "back": {
+              "type": "description",
+              "description": "<p>Uma página lida pela busca ou por um conector inclui texto escrito para o assistente, e não para o leitor.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Página web alterada</p>"
+            }
+          },
+          {
+            "id": "klwpeb438b5xi8qhjpfxgj52",
+            "back": {
+              "type": "description",
+              "description": "<p>Logo depois de ler conteúdo externo, o Claude propõe uma ação que você não pediu.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Detecção de comportamento anômalo</p>"
+            }
+          },
+          {
+            "id": "tvb31lfq1b3av4wu3fh5htew",
+            "back": {
+              "type": "description",
+              "description": "<p>Negue a ação no pedido de aprovação, revise o conteúdo e ajuste as permissões; se preciso, bloqueie a ferramenta.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Ação recomendada</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "dd99e4cc-df8a-40aa-ab0c-6e97066edf3f"
+      },
+      {
+        "id": "7ada5e50-5f9e-4410-8143-fc1e0821f146",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "57a559bb-67ee-41c7-89f9-52b7a18cd383",
+            "type": "MULTIPLE_RESPONSE",
+            "title": "Quais destas afirmações estão corretas? Marque todas as corretas.",
+            "answers": [
+              {
+                "id": "13123544-334a-455c-8d2d-b5578b0dd5f2",
+                "title": "A trifeta letal exige três conectores diferentes.",
+                "correct": false
+              },
+              {
+                "id": "f559e340-0edb-41e0-ba37-c21cf2240dc4",
+                "title": "A trifeta letal reúne acesso a dados privados, conteúdo não confiável e comunicação externa.",
+                "correct": true
+              },
+              {
+                "id": "514b1905-f2b3-4ee0-9fbe-cd18ad7cfe05",
+                "title": "Um conector de e-mail sozinho nunca forma a trifeta.",
+                "correct": false
+              },
+              {
+                "id": "37d52f51-651f-4198-8d48-38ff5b33c5e3",
+                "title": "Ler arquivos locais, sozinho, já completa a trifeta.",
+                "correct": false
+              },
+              {
+                "id": "9f8d8bbd-5706-4fa0-ba80-c09d7fedf935",
+                "title": "No modo Skip, \"Sempre perguntar\" deixa de pedir aprovação.",
+                "correct": false
+              },
+              {
+                "id": "a2262529-5b66-4ebb-9c7c-4d71c0ee64cf",
+                "title": "No modo Manual, uma ferramenta Bloqueada pede aprovação.",
+                "correct": false
+              },
+              {
+                "id": "de00af51-91a5-4d7b-9ec4-e22f7fd01ea8",
+                "title": "Para excluir eventos da agenda, a permissão adequada é Bloqueado ou Sempre perguntar.",
+                "correct": true
+              },
+              {
+                "id": "e8252b0f-c1bd-4754-ac19-5506a3332dbf",
+                "title": "Para enviar e-mail, \"Sempre permitir\" basta se o conector for Verificado.",
+                "correct": false
+              },
+              {
+                "id": "9124679c-2be3-4d23-af9d-57d59e92a92f",
+                "title": "\"Sempre perguntar\" numa ferramenta impede o Claude de obter a mesma informação por outra.",
+                "correct": false
+              },
+              {
+                "id": "096dd9ec-0941-4982-aed5-858e76bdde13",
+                "title": "Ao suspeitar de injeção de prompt, negue a ação, revise o conteúdo e ajuste as permissões.",
+                "correct": true
+              },
+              {
+                "id": "56764625-4218-453c-b605-112df4755cd8",
+                "title": "A Anthropic treina modelos com os dados dos conectores de Gmail, Drive e Agenda.",
+                "correct": false
+              },
+              {
+                "id": "f9786901-c194-407e-89e2-f0a8dd0381b0",
+                "title": "A checagem do modo Auto detecta toda ação arriscada.",
+                "correct": false
+              }
+            ],
+            "correct": "Acesso a dados privados, conteúdo não confiável e comunicação externa",
+            "corrects": [
+              "Acesso a dados privados, conteúdo não confiável e comunicação externa",
+              "Bloqueado ou Sempre perguntar",
+              "Revisar o conteúdo e ajustar permissões"
+            ],
+            "feedbackType": "CORRECT_INCORRECT",
+            "feedbackCorrect": "Correto. A trifeta reúne dados privados, conteúdo não confiável e comunicação externa (um conector de e-mail pode reunir as três); excluir eventos pede Bloqueado ou Sempre perguntar; e, diante de suspeita de injeção, você nega, revisa e ajusta as permissões.",
+            "feedbackIncorrect": "Ainda não. Só três afirmações são corretas: a definição da trifeta, Bloqueado ou Sempre perguntar para excluir eventos, e negar, revisar e ajustar as permissões diante de injeção. As demais contrariam a tabela de modos ou as ressalvas oficiais."
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple response",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "69819002-6e41-46f8-8f3d-a4dd23b6e3eb"
+      },
+      {
+        "id": "5b5a00dc-253c-4315-af62-645cc8e34779",
+        "settings": {
+          "v": 2
+        },
+        "type": "divider",
+        "items": [
+          {
+            "id": "91139353-18f2-4b49-98e6-b4018e1b1dc9",
+            "type": "",
+            "title": "Continue",
+            "buttonColor": "brand",
+            "completeHint": "Complete the content above before moving on."
+          }
+        ],
+        "family": "continue",
+        "variant": "continue",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "11290b26-536e-4bab-baa5-140ac94ced5a"
+      },
+      {
+        "id": "kz5unfttqy5de2ewxudk63vt",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "gz15kk050iosh6fkse2kt483",
+            "paragraph": "<p>Com as regras de permissão definidas, a próxima lição mostra as três formas de ligar uma peça ao Claude (diretório, conector personalizado e servidor local) e as falhas mais comuns de cada uma.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.191.1"
+          }
+        },
+        "globalBlockId": "b9a29939-56a9-4674-b3f5-5a6a3d905bb4"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Segurança e Permissões no Uso de Conectores",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "OUtJvGXXWRvkQthv-FZWYzi23zVieC27",
+    "createdAt": "2026-12-09T14:33:26.521Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 2,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-09T14:34:22.894Z"
+  }
+}

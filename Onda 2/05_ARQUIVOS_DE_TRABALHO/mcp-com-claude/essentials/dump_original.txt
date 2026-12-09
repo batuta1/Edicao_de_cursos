@@ -1,0 +1,1119 @@
+
+######## licao_01_Preparacao_e_Verificacao_Inicial.json  title='Preparação e Verificação Inicial'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Preparação: O Primeiro Passo para Integração Segura
+items.0.items.0.paragraph = <p>Antes de integrar qualquer conector no Claude, é fundamental entender quais recursos estão disponíveis, em quais ambientes eles funcionam e como garantir práticas seguras de teste. Uma preparação cuidadosa é a base para uma integração eficiente, protegendo tanto o fluxo de trabalho quanto os dados envolvidos. Este módulo mostra por que conhecer o ambiente e os recursos é o ponto de partida essencial para qualquer desenvolvedor ou equipe de TI.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Veja a seguir os objetivos de aprendizagem desta lição. Eles orientam o que você será capaz de realizar ao concluir este módulo.</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Identificar recursos de conexão disponíveis</p>
+items.2.items.1.paragraph = <p>Distinguir superfícies compatíveis</p>
+items.2.items.2.paragraph = <p>Localizar a página de conectores</p>
+items.2.items.3.paragraph = <p>Justificar o uso de ambiente de teste</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Termos Essenciais para Integração
+items.3.items.0.paragraph = <p>Revise cada flashcard para se familiarizar com os principais termos usados ao integrar conectores no Claude. Dominar esse vocabulário facilitará o entendimento dos próximos tópicos.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = O tipo de assinatura do Claude (Free, Pro, Max, Ultra, Team, Enterprise) que define quais recursos e conectores estão disponíveis para o usuário.
+items.4.items.0.front.description = <b>Plano do Claude</b>
+items.4.items.1.back.description = Um meio de conectar o Claude a um servidor MCP, permitindo acesso a ferramentas externas ou serviços.
+items.4.items.1.front.description = <b>Conector</b>
+items.4.items.2.back.description = Um conector remoto adicionado manualmente pelo usuário, usando uma URL específica, para acessar servidores MCP não listados no diretório oficial.
+items.4.items.2.front.description = <b>Conector personalizado</b>
+items.4.items.3.back.description = Um servidor MCP local instalado diretamente no computador do usuário, permitindo integração com arquivos e recursos locais.
+items.4.items.3.front.description = <b>Extensão de desktop</b>
+items.4.items.4.back.description = O ambiente onde o Claude opera, como web, desktop, mobile, Cowork ou Claude Code, determinando onde cada tipo de conector pode funcionar.
+items.4.items.4.front.description = <b>Superfície</b>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Recursos de Conexão por Plano do Claude
+items.5.items.0.paragraph = <p>Os recursos de conexão disponíveis no Claude variam conforme o plano contratado. Entender essas diferenças é essencial para saber quais conectores e funcionalidades você pode utilizar em seu ambiente de trabalho. A seguir, veja como cada plano libera diferentes opções para integração e automação.</p>
+
+--- [6] text/text/heading paragraph
+items.6.items.0.heading = Conectores e Funcionalidades por Plano
+items.6.items.0.paragraph = <p>Explore cada painel para descobrir quais conectores e recursos estão disponíveis em cada plano do Claude. Isso ajudará você a identificar as possibilidades e limitações do seu ambiente atual.</p>
+
+--- [7] interactive/interactive/accordion
+items.7.items.0.title = Free
+items.7.items.0.description = <p>O plano gratuito permite o uso de conectores do diretório, extensões de desktop e busca na web. É possível adicionar um conector personalizado remoto, limitado a um por conta. Recursos avançados como Claude Code, Pesquisa (Research) e tarefas agendadas não estão disponíveis.</p><p></p><p>Ideal para testes iniciais e pequenas integrações, o plano Free já oferece acesso básico a conectores essenciais, mas limita a automação e o uso de múltiplos conectores personalizados.</p>
+items.7.items.1.title = Pro
+items.7.items.1.description = <p>O plano Pro amplia o acesso, permitindo múltiplos conectores personalizados, além de todos os recursos do plano Free. Inclui também Claude Code, Pesquisa (Research) e tarefas agendadas, tornando-o adequado para fluxos mais complexos.</p><p></p><p>Com o Pro, você pode explorar integrações mais avançadas e automatizar tarefas, aproveitando a flexibilidade dos conectores personalizados.</p>
+items.7.items.2.title = Max
+items.7.items.2.description = <p>O plano Max oferece todos os recursos do Pro, com limites ainda maiores para conectores personalizados e projetos. É voltado para usuários que precisam de alto desempenho e múltiplas integrações simultâneas.</p><p></p><p>Além disso, o Max inclui funcionalidades exclusivas para grandes volumes de dados e automação intensiva.</p>
+items.7.items.3.title = Ultra
+items.7.items.3.description = <p>O Ultra é o plano mais completo, com todos os recursos dos planos anteriores e suporte a projetos em larga escala. Permite o máximo de conectores personalizados e recursos de automação.</p><p></p><p>Ideal para equipes que demandam integração total e máxima capacidade de customização.</p>
+items.7.items.4.title = Team / Enterprise
+items.7.items.4.description = <p>Os planos Team e Enterprise são voltados para organizações, permitindo que administradores habilitem conectores e extensões conforme a política interna. Incluem recursos proprietários e bibliotecas exclusivas.</p><p></p><p>Esses planos oferecem controle centralizado, suporte avançado e integração com ambientes corporativos, além de recursos de segurança aprimorados.</p>
+
+--- [8] text/impact/b
+items.8.items.0.paragraph = <p>⚠️ Os preços dos planos podem mudar. Sempre confira os valores atualizados antes de decidir por um upgrade ou contratação.</p>
+
+--- [9] text/text/heading paragraph
+items.9.items.0.heading = Superfícies Compatíveis de Conectores Remotos e Locais
+items.9.items.0.paragraph = <p>Além do plano, é importante saber em quais ambientes cada tipo de conector pode ser utilizado. Conectores remotos e extensões de desktop têm compatibilidades diferentes com as superfícies do Claude, como web, desktop, mobile, Cowork e Claude Code. Conhecer essas compatibilidades garante que você escolha o conector certo para cada situação.</p>
+
+--- [10] text/text/heading paragraph
+items.10.items.0.heading = Compatibilidade dos Conectores por Superfície
+items.10.items.0.paragraph = <p>Expanda cada aba para ver onde cada tipo de conector pode ser utilizado e quais requisitos específicos existem para cada ambiente. Isso ajudará você a planejar integrações de acordo com sua infraestrutura.</p>
+
+--- [11] interactive/interactive/tabs
+items.11.items.0.title = Web
+items.11.items.0.description = <p>Na versão web do Claude, é possível usar conectores remotos do diretório e conectores personalizados adicionados pela URL. Extensões de desktop e servidores locais não são suportados neste ambiente.</p><p></p><p>Esse ambiente é ideal para integrações rápidas com serviços em nuvem, como Slack ou Notion, sem necessidade de instalação local.</p>
+items.11.items.1.title = Mobile
+items.11.items.1.description = <p>No aplicativo móvel do Claude, os conectores remotos também estão disponíveis, permitindo integração com serviços externos diretamente do celular. Extensões de desktop e servidores locais não funcionam aqui.</p><p></p><p>O uso no mobile é prático para acessar ferramentas conectadas em movimento, mas limita integrações que dependem de recursos locais do computador.</p>
+items.11.items.2.title = Desktop
+items.11.items.2.description = <p>No Claude Desktop, tanto conectores remotos quanto extensões de desktop e servidores locais podem ser utilizados. Isso permite integrações com arquivos locais, bancos de dados e automações avançadas.</p><p></p><p>Para usar servidores locais, é necessário instalar o Node.js (versão 24 ou superior) e configurar o ambiente conforme as instruções do conector.</p>
+items.11.items.3.title = Cowork
+items.11.items.3.description = <p>No ambiente Cowork, conectores remotos são suportados, facilitando a colaboração entre equipes usando serviços em nuvem. Extensões de desktop e servidores locais não estão disponíveis neste modo.</p><p></p><p>O Cowork é ideal para fluxos colaborativos, mas integrações que exigem acesso local ao computador devem ser feitas no Desktop.</p>
+items.11.items.4.title = Claude Code
+items.11.items.4.description = <p>No Claude Code, é possível utilizar tanto conectores remotos quanto extensões de desktop e servidores locais. Isso oferece flexibilidade máxima para automação e integração de ferramentas de desenvolvimento.</p><p></p><p>Assim como no Desktop, é necessário garantir que o ambiente esteja configurado corretamente para suportar servidores locais e extensões.</p>
+
+--- [12] text/text/heading paragraph
+items.12.items.0.heading = Navegação nas Interfaces para Acessar Conectores
+items.12.items.0.paragraph = <p>Para configurar conectores no Claude, é importante saber onde encontrá-los na interface. A localização mudou entre versões: na interface anterior, acesse Claude &gt; Personalizar &gt; Conectores; na interface atual, vá em Claude &gt; Plugins. Em uma conversa, o caminho é sempre Claude &gt; "+" &gt; Conectores. Fique atento às mudanças de nomenclatura para não se perder durante a configuração.</p>
+
+--- [13] interactive/interactive-fullscreen/process
+items.13.items.0.title = Início do processo
+items.13.items.0.description = <p>Antes de integrar conectores, é preciso localizar os recursos certos e preparar o ambiente de teste. Siga os passos abaixo para garantir que tudo esteja pronto.</p>
+items.13.items.1.title = Resumo do processo
+items.13.items.1.description = <p>Ao seguir esses passos, você garante que está pronto para explorar e integrar conectores de forma organizada e segura.</p>
+items.13.items.2.title = Acesse Plugins ou Personalizar
+items.13.items.2.description = <p>Abra o Claude e localize a opção Plugins (ou Personalizar) na barra lateral. Essa é a porta de entrada para gerenciar conectores e extensões.</p>
+items.13.items.3.title = Caminho na Conversa
+items.13.items.3.description = <p>Durante uma conversa, clique em "+" e selecione Conectores &gt; Gerenciar conectores. Assim, você acessa a lista de conectores disponíveis para sua conta.</p>
+items.13.items.4.title = Verifique o Plano e Limite
+items.13.items.4.description = <p>Anote qual é o seu plano do Claude e confira, na tabela, quantos conectores personalizados ele permite. Essa informação é essencial para planejar suas integrações.</p>
+items.13.items.5.title = Crie a Pasta de Teste
+items.13.items.5.description = <p>Crie a pasta Documentos/curso-mcp em seu computador. Ela será usada como ambiente seguro para os exercícios, evitando riscos com dados pessoais.</p>
+
+--- [14] knowledgeCheck/knowledgeCheck/multiple choice
+items.14.items.0.title = Responda às perguntas sobre os recursos e funcionalidades do plano Free do Claude.
+items.14.items.0.answers.0.title = Tarefas agendadas
+items.14.items.0.answers.0.feedback = Tarefas agendadas não estão disponíveis no plano Free do Claude.
+items.14.items.0.answers.1.title = Extensões de desktop
+items.14.items.0.answers.1.feedback = Extensões de desktop não fazem parte do plano Free do Claude.
+items.14.items.0.answers.2.title = Claude Code
+items.14.items.0.answers.2.feedback = Claude Code é um recurso disponível no plano Free do Claude.
+items.14.items.0.answers.3.title = Plugins proprietários
+items.14.items.0.answers.3.feedback = Plugins proprietários não estão disponíveis no plano Free do Claude.
+
+--- [15] text/text/heading paragraph
+items.15.items.0.heading = Criação e Justificativa de Ambientes de Teste
+items.15.items.0.paragraph = <p>Ao realizar exercícios de integração, é fundamental criar um ambiente de teste dedicado, como a pasta Documentos/curso-mcp. Nunca utilize dados pessoais ou de clientes nesses testes. Os conectores operam com as permissões da sua conta, então um ambiente isolado limita o alcance de possíveis erros e protege informações sensíveis.</p>
+
+--- [16] text/impact/b
+items.16.items.0.paragraph = Sempre use dados e ambientes de teste para evitar riscos desnecessários durante a integração de conectores.
+
+--- [17] knowledgeCheck/knowledgeCheck/multiple choice
+items.17.items.0.title = Por que é importante criar uma pasta de teste dedicada e evitar dados pessoais ao testar conectores?
+items.17.items.0.answers.0.title = Para economizar espaço no computador
+items.17.items.0.answers.0.feedback = Economizar espaço não é o principal motivo para criar uma pasta de teste dedicada e evitar dados pessoais.
+items.17.items.0.answers.1.title = Para facilitar o backup automático
+items.17.items.0.answers.1.feedback = Facilitar o backup automático não é o objetivo principal dessa prática.
+items.17.items.0.answers.2.title = Para limitar riscos e proteger informações sensíveis
+items.17.items.0.answers.2.feedback = Criar uma pasta de teste dedicada e evitar dados pessoais ajuda a limitar riscos e proteger informações sensíveis durante os testes.
+items.17.items.0.answers.3.title = Para acelerar o carregamento do Claude
+items.17.items.0.answers.3.feedback = Acelerar o carregamento do Claude não está relacionado com a criação de uma pasta de teste dedicada ou evitar dados pessoais.
+
+--- [18] divider/continue/continue
+items.18.items.0.title = Continue
+
+--- [19] text/text/paragraph
+items.19.items.0.paragraph = <p>No próximo módulo, "O Mapa das Peças: Tipos de Conectores e Componentes", você irá aprofundar seu conhecimento sobre os diferentes tipos de conectores, suas funções e como escolher a melhor opção para cada cenário. Essa compreensão será essencial para montar fluxos de integração robustos e eficientes.</p>
+
+######## licao_02_O_Mapa_das_Pecas_Tipos_de_Conectores_e_Componentes.json  title='O Mapa das Peças: Tipos de Conectores e Componentes'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = O Mapa das Peças: Tipos de Conectores e Componentes
+items.0.items.0.paragraph = <p>Compreender os diferentes tipos de conectores e componentes disponíveis no Claude é fundamental para criar fluxos de integração robustos, compatíveis e seguros. Saber distinguir cada peça e sua função permite que você escolha a solução certa para cada cenário, evitando erros de configuração e garantindo o melhor desempenho possível.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você irá explorar os principais objetivos de aprendizagem. Ao final, você será capaz de identificar, diferenciar e aplicar os tipos de conectores e componentes do Claude em situações práticas.</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Definir tipos de conectores e componentes</p>
+items.2.items.1.paragraph = <p>Escolher entre conector remoto e extensão de desktop</p>
+items.2.items.2.paragraph = <p>Interpretar rótulos Verificado, Comunidade e Personalizado</p>
+items.2.items.3.paragraph = <p>Reconhecer mudanças de nomenclatura recentes</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Flashcards de Termos Essenciais
+items.3.items.0.paragraph = <p>Revise os principais termos e conceitos que serão essenciais para o restante da lição. Passe por cada flashcard para reforçar seu entendimento antes de avançar.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <span>Ligação entre o Claude e um servidor MCP, permitindo acesso a ferramentas externas.</span>
+items.4.items.0.front.description = <strong>Conector</strong>
+items.4.items.1.back.description = <span>Conector remoto adicionado manualmente pelo usuário, não listado oficialmente, mas com a mesma tecnologia dos conectores do diretório.</span>
+items.4.items.1.front.description = <strong>Conector Personalizado</strong>
+items.4.items.2.back.description = <span>Servidor MCP local instalado no computador, conectando recursos locais ao Claude Desktop ou Claude Code.</span>
+items.4.items.2.front.description = <strong>Extensão de Desktop</strong>
+items.4.items.3.back.description = <span>Pacote instalável que reúne skills, conectores, comandos e agentes, ampliando as funções do Claude.</span>
+items.4.items.3.front.description = <strong>Plugin</strong>
+items.4.items.4.back.description = <span>Instrução ou script carregado pelo Claude para executar tarefas específicas, conforme solicitado.</span>
+items.4.items.4.front.description = <strong>Skill</strong>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Definição e Funções dos Tipos de Conectores
+items.5.items.0.paragraph = <p>No Claude, o termo "conector" representa a ponte entre o assistente e um servidor MCP, funcionando como um cabo que conecta diferentes dispositivos a uma tomada. O servidor MCP é o ponto central que oferece ferramentas ao Claude, enquanto o conector é o meio pelo qual essa conexão se realiza. Existem diferentes tipos de conectores, cada um adequado para um contexto específico de uso.</p>
+
+--- [6] text/text/heading paragraph
+items.6.items.0.heading = Tipos de Conectores e Componentes do Claude
+items.6.items.0.paragraph = <p>Explore cada tipo de conector e componente para entender suas funções, onde atuam e exemplos práticos de aplicação.</p>
+
+--- [7] interactive/interactive/accordion
+items.7.items.0.title = Conector Remoto
+items.7.items.0.description = <p>Permite conectar o Claude a servidores MCP hospedados na internet, geralmente listados no diretório oficial da Anthropic. Ideal para integrar serviços em nuvem acessíveis por login, como Slack ou GitHub.</p><p></p><p>Funciona em todas as superfícies do Claude, incluindo web, desktop e mobile.</p>
+items.7.items.1.title = Conector Personalizado
+items.7.items.1.description = <p>É um conector remoto adicionado manualmente pelo usuário, utilizando uma URL pública de servidor MCP não listada oficialmente. Oferece flexibilidade para integrações específicas.</p><p></p><p>Também opera em todas as superfícies, mas requer configuração pelo próprio usuário.</p>
+items.7.items.2.title = Extensão de Desktop
+items.7.items.2.description = <p>Conecta o Claude a um servidor MCP local, instalado diretamente no computador do usuário. Usado para acessar arquivos locais ou bancos de dados sem versão em nuvem.</p><p></p><p>Funciona apenas no Claude Desktop e Claude Code.</p>
+items.7.items.3.title = Servidor Local
+items.7.items.3.description = <p>Configuração manual de um servidor MCP local, registrada no arquivo claude_desktop_config.json. Permite integrações avançadas e personalizadas.</p><p></p><p>Disponível exclusivamente no Claude Desktop.</p>
+items.7.items.4.title = Plugin
+items.7.items.4.description = <p>Pacote instalável que pode conter conectores, skills, comandos e agentes, facilitando a expansão das capacidades do Claude em diferentes superfícies.</p><p></p><p>O funcionamento depende do conteúdo do plugin e da superfície onde é instalado.</p>
+items.7.items.5.title = Skill
+items.7.items.5.description = <p>Conjunto de instruções ou scripts que o Claude executa quando uma tarefa específica é solicitada. Pode ser carregada automaticamente conforme a necessidade.</p><p></p><p>Funciona onde estiver instalada, conforme o contexto da tarefa.</p>
+
+--- [8] text/text/heading paragraph
+items.8.items.0.heading = Comparação dos Tipos de Conectores
+items.8.items.0.paragraph = <p>Conheça as diferenças entre os dois principais tipos de conectores disponíveis para integração com o Claude. Cada tipo atende a necessidades específicas, dependendo do ambiente e dos recursos que você deseja acessar.</p>
+
+--- [9] interactive/interactive/tabs
+items.9.items.0.title = Conector Remoto
+items.9.items.0.description = <p>O conector remoto é ideal para integrar serviços em nuvem, como Slack, Notion ou GitHub, que exigem autenticação online. Ele se conecta a servidores MCP hospedados na internet e pode ser selecionado diretamente no diretório do Claude.</p><p></p><p>Funciona em todas as superfícies do Claude: web, mobile, desktop, Cowork e Claude Code. É a escolha recomendada para qualquer ferramenta que opere via login em nuvem.</p>
+items.9.items.1.title = Extensão de Desktop
+items.9.items.1.description = <p>A extensão de desktop é utilizada para conectar recursos locais, como arquivos armazenados no computador, bancos de dados em localhost ou aplicativos sem versão em nuvem. Ela requer instalação local e configuração específica.</p><p></p><p>Seu funcionamento está restrito ao Claude Desktop e Claude Code, pois depende do acesso direto ao sistema de arquivos e recursos do computador do usuário.</p>
+
+--- [10] text/impact/b
+items.10.items.0.paragraph = Sempre use conector remoto para serviços em nuvem e extensão de desktop para recursos locais. Escolher o tipo certo evita erros e garante segurança.
+
+--- [11] text/text/heading paragraph
+items.11.items.0.heading = Significado dos Rótulos dos Conectores no Diretório do Claude
+items.11.items.0.paragraph = <p>Os conectores disponíveis no diretório do Claude possuem diferentes rótulos que indicam o nível de revisão e confiabilidade. Expanda cada painel para entender o que cada rótulo significa e quais são suas implicações.</p>
+
+--- [12] interactive/interactive/accordion
+items.12.items.0.title = Rótulo Verificado
+items.12.items.0.description = <p>Indica que a Anthropic testou o conector mais de perto, garantindo maior confiabilidade. No entanto, não equivale a uma auditoria de segurança completa.</p><p></p><p>Ideal para quem busca estabilidade e suporte oficial.</p>
+items.12.items.1.title = Rótulo Comunidade
+items.12.items.1.description = <p>Refere-se a conectores desenvolvidos por terceiros, com triagem automática. Pode apresentar maior variedade, mas o nível de revisão é menor.</p><p></p><p>Recomendado para quem precisa de integrações alternativas, com atenção à confiabilidade.</p>
+items.12.items.2.title = Rótulo Personalizado
+items.12.items.2.description = <p>Aplica-se a conectores adicionados manualmente pelo usuário, sem revisão oficial. Oferece máxima flexibilidade, mas exige cautela quanto à segurança.</p><p></p><p>Use apenas quando necessário e após avaliar os riscos envolvidos.</p>
+
+--- [13] text/text/heading paragraph
+items.13.items.0.heading = Linha do Tempo dos Conectores e Componentes do Claude
+items.13.items.0.paragraph = <p>Acompanhe a evolução dos nomes e formatos dos conectores e componentes do Claude. Esta linha do tempo ajuda a entender referências em materiais antigos e as mudanças recentes.</p>
+
+--- [14] interactive/interactive-fullscreen/timeline
+items.14.items.0.title = Lançamento do MCP
+items.14.items.0.description = <p>O MCP foi lançado com suporte apenas a servidores locais no Claude Desktop, marcando o início da integração de conectores.</p>
+items.14.items.1.title = Chegada das Integrations
+items.14.items.1.description = <p>Servidores remotos passaram a ser suportados na web, ampliando as possibilidades de integração.</p>
+items.14.items.2.title = Extensões de Desktop (.dxt)
+items.14.items.2.description = <p>Surgem as extensões de desktop no formato .dxt, facilitando a instalação local de servidores MCP.</p>
+items.14.items.3.title = Diretório de Conectores
+items.14.items.3.description = <p>O diretório oficial de conectores é lançado, permitindo a seleção facilitada de integrações remotas.</p>
+items.14.items.4.title = Novo Formato .mcpb
+items.14.items.4.description = <p>O formato de extensão é renomeado para .mcpb e passa a integrar o projeto MCP.</p>
+items.14.items.5.title = Personalizar vira Plugins
+items.14.items.5.description = <p>A função "Personalizar" é renomeada para "Plugins", consolidando a nomenclatura atual.</p>
+
+--- [15] interactive/interactive-fullscreen/process
+items.15.items.0.title = Introdução à Classificação de Ferramentas
+items.15.items.0.description = <p>Antes de integrar uma ferramenta ao Claude, é essencial identificar se ela deve ser conectada via conector remoto ou extensão de desktop.</p>
+items.15.items.1.title = Resumo da Classificação
+items.15.items.1.description = <p>Classificar corretamente garante integração eficiente e segura, evitando incompatibilidades e riscos desnecessários.</p>
+items.15.items.2.title = Identifique o tipo de serviço
+items.15.items.2.description = <p>Verifique se a ferramenta é um serviço em nuvem (acessado por login online) ou se roda localmente no computador.</p>
+items.15.items.3.title = Consulte o guia rápido
+items.15.items.3.description = <p>Para serviços em nuvem, opte por conector remoto. Para recursos locais, escolha extensão de desktop.</p>
+items.15.items.4.title = Exemplos práticos
+items.15.items.4.description = <p>Notion, GitHub e Slack são exemplos típicos de conector remoto. Pastas locais e bancos de dados em localhost usam extensão de desktop.</p>
+
+--- [16] text/text/heading paragraph
+items.16.items.0.heading = Classifique as Ferramentas: Conector Remoto ou Extensão de Desktop
+items.16.items.0.paragraph = <p>Teste sua habilidade de classificação! Arraste cada ferramenta para a categoria correta: <strong>conector remoto</strong> ou <strong>extensão de desktop</strong>. Reflita sobre os critérios apresentados e desafie-se a acertar todos.</p>
+
+--- [17] interactive/interactive-fullscreen/sorting
+items.17.items.0.title = Notion
+items.17.items.1.title = GitHub
+items.17.items.2.title = Servidor próprio com URL pública
+items.17.items.3.title = Slack
+items.17.items.4.title = Pasta Documentos
+items.17.items.5.title = Banco de dados em localhost
+items.17.items.6.title = Servidor próprio que roda no notebook
+items.17.items.7.title = Aplicativo de desktop sem nuvem
+items.17.piles.0.title = Conector Remoto
+items.17.piles.1.title = Extensão de Desktop
+
+--- [18] text/impact/b
+items.18.items.0.paragraph = <p><strong>Gabarito:</strong></p><ul><li><strong>Conector remoto:</strong> Notion, GitHub, servidor próprio com URL pública, Slack</li><li><strong>Extensão de desktop:</strong> pasta Documentos, banco de dados em localhost, servidor próprio que roda no notebook, aplicativo de desktop sem nuvem</li></ul><p>Use sempre o guia rápido para fundamentar sua escolha.</p>
+
+--- [19] knowledgeCheck/knowledgeCheck/multiple choice
+items.19.items.0.title = Qual rótulo indica que um conector foi testado pela Anthropic, mas não garante auditoria de segurança?
+items.19.items.0.answers.0.title = Comunidade
+items.19.items.0.answers.0.feedback = O rótulo 'Comunidade' indica que o conector foi criado e mantido pela comunidade, sem envolvimento direto da Anthropic.
+items.19.items.0.answers.1.title = Personalizado
+items.19.items.0.answers.1.feedback = O rótulo 'Personalizado' refere-se a conectores criados manualmente pelo usuário, não testados pela Anthropic.
+items.19.items.0.answers.2.title = Verificado
+items.19.items.0.answers.2.feedback = O rótulo 'Verificado' indica que o conector passou por auditoria de segurança completa.
+items.19.items.0.answers.3.title = Experimental
+items.19.items.0.answers.3.feedback = O rótulo 'Experimental' indica que o conector foi testado pela Anthropic, mas não garante auditoria de segurança.
+
+--- [20] divider/continue/continue
+items.20.items.0.title = Continue
+
+--- [21] text/text/paragraph
+items.21.items.0.paragraph = <p>No próximo módulo, você irá aprofundar seus conhecimentos em segurança e permissões no uso de conectores. Entender os tipos e aplicações de cada peça é o primeiro passo para garantir fluxos protegidos e minimizar riscos durante a integração. Prepare-se para explorar práticas essenciais de proteção e controle de acesso!</p>
+
+######## licao_03_Seguranca_e_Permissoes_no_Uso_de_Conectores.json  title='Segurança e Permissões no Uso de Conectores'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Segurança e Permissões: O Pilar da Integração
+items.0.items.0.paragraph = <p>Ao integrar conectores no Claude, a gestão de segurança e permissões torna-se fundamental para proteger dados, garantir conformidade e evitar ações indesejadas. Compreender como configurar e aplicar permissões é o primeiro passo para criar fluxos de trabalho robustos e livres de vulnerabilidades, especialmente em ambientes multifásicos e com múltiplos conectores.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você irá explorar práticas essenciais para proteger seus fluxos de integração. Ao final, você será capaz de:</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Aplicar permissões adequadas a cada ferramenta de um conector</p>
+items.2.items.1.paragraph = <p>Prever o efeito dos modos de aprovação sobre as permissões</p>
+items.2.items.2.paragraph = <p>Reconhecer combinações de conectores que aumentam o risco</p>
+items.2.items.3.paragraph = <p>Identificar e mitigar injeção de prompt em conteúdos externos</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Principais Termos de Segurança e Permissões
+items.3.items.0.paragraph = <p>Revise os principais termos de segurança e permissões antes de avançar. Cada conceito é fundamental para entender como proteger seus fluxos de integração.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <span>Permissão que autoriza a ferramenta a executar ações automaticamente, sem solicitar aprovação do usuário.</span>
+items.4.items.0.front.description = <strong>Sempre permitir</strong>
+items.4.items.1.back.description = <span>Permissão que exige aprovação do usuário antes de cada ação da ferramenta, aumentando o controle sobre operações sensíveis.</span>
+items.4.items.1.front.description = <strong>Sempre perguntar</strong>
+items.4.items.2.back.description = <span>Permissão que impede completamente o uso da ferramenta, bloqueando qualquer tentativa de execução.</span>
+items.4.items.2.front.description = <strong>Bloqueado</strong>
+items.4.items.3.back.description = <span>Modo em que toda ação precisa de aprovação explícita do usuário antes de ser realizada.</span>
+items.4.items.3.front.description = <strong>Manual</strong>
+items.4.items.4.back.description = <span>Modo em que o sistema tenta aprovar ações automaticamente, pedindo aprovação apenas quando detecta riscos.</span>
+items.4.items.4.front.description = <strong>Auto</strong>
+items.4.items.5.back.description = <span>Modo que aprova todas as ações sem pedir permissão, exceto para ferramentas marcadas como destrutivas.</span>
+items.4.items.5.front.description = <strong>Skip</strong>
+items.4.items.6.back.description = <span>Combinação de três fatores de risco: acesso a dados privados, conteúdo não confiável e comunicação externa.</span>
+items.4.items.6.front.description = <strong>Trifeta letal</strong>
+items.4.items.7.back.description = <span>Técnica maliciosa que insere instruções ocultas em conteúdos externos para manipular o comportamento do Claude.</span>
+items.4.items.7.front.description = <strong>Injeção de prompt</strong>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Permissões em Ferramentas de Conectores
+items.5.items.0.paragraph = <p>As permissões determinam o que cada ferramenta dentro de um conector pode fazer, controlando o acesso e a execução de ações em serviços integrados ao Claude. Os níveis disponíveis — Sempre permitir, Sempre perguntar e Bloqueado — são configurados individualmente para cada ferramenta, permitindo um ajuste fino de segurança conforme o risco envolvido em cada operação.</p>
+
+--- [6] text/text/heading paragraph
+items.6.items.0.heading = Tipos de Permissão
+items.6.items.0.paragraph = <p>Explore cada tipo de permissão para entender quando e como aplicá-las de forma segura e eficiente.</p>
+
+--- [7] interactive/interactive/accordion
+items.7.items.0.title = Sempre permitir
+items.7.items.0.description = <p>Autoriza a ferramenta a executar ações automaticamente, sem solicitar aprovação do usuário. Ideal para operações rotineiras e de baixo risco, como leitura de dados públicos.</p><p></p><p>Use com cautela em ferramentas que podem modificar dados ou realizar ações irreversíveis, pois não haverá confirmação prévia.</p>
+items.7.items.1.title = Sempre perguntar
+items.7.items.1.description = <p>Exige aprovação do usuário antes de cada ação da ferramenta. Recomendado para operações que envolvem escrita, envio de dados ou qualquer ação com impacto potencial.</p><p></p><p>Garante maior controle, mas pode tornar o fluxo menos ágil em tarefas repetitivas.</p>
+items.7.items.2.title = Bloqueado
+items.7.items.2.description = <p>Impede completamente o uso da ferramenta, bloqueando qualquer tentativa de execução. Deve ser aplicado a funções consideradas de alto risco ou desnecessárias para o fluxo.</p><p></p><p>É a opção mais restritiva e deve ser usada para evitar ações irreversíveis ou não autorizadas.</p>
+
+--- [8] text/text/heading paragraph
+items.8.items.0.heading = Modos de Aprovação e Permissões
+items.8.items.0.paragraph = <p>Compare os diferentes modos de aprovação e entenda como cada um interage com os níveis de permissão. Expanda cada aba para visualizar exemplos práticos e identificar o cenário ideal para cada modo.</p>
+
+--- [9] interactive/interactive/tabs
+items.9.items.0.title = Manual
+items.9.items.0.description = <p>No modo Manual, toda ação de uma ferramenta exige aprovação explícita do usuário, independentemente da permissão configurada. Isso oferece o máximo de controle, pois nada é executado sem consentimento.</p><p></p><p>É recomendado para operações críticas, como exclusão de dados ou envio de informações sensíveis, onde qualquer erro pode ter consequências sérias.</p>
+items.9.items.1.title = Auto
+items.9.items.1.description = <p>No modo Auto, o sistema tenta aprovar ações automaticamente, consultando o usuário apenas quando identifica riscos. Ferramentas com permissão "Sempre permitir" rodam sem perguntar, enquanto "Sempre perguntar" e "Precisa de aprovação" podem solicitar confirmação.</p><p></p><p>Esse modo equilibra agilidade e segurança, mas pode deixar passar ações arriscadas se a checagem automática não for suficiente.</p>
+items.9.items.2.title = Skip
+items.9.items.2.description = <p>No modo Skip, todas as ações são aprovadas automaticamente, exceto para ferramentas marcadas como destrutivas. É o modo mais permissivo e deve ser usado apenas em fluxos totalmente controlados e testados.</p><p></p><p>Ideal para automações repetitivas e ambientes de teste, mas não recomendado para operações com impacto real ou dados sensíveis.</p>
+
+--- [10] text/impact/b
+items.10.items.0.paragraph = <p>"Sempre perguntar" só protege a ferramenta selecionada; outras podem acessar os mesmos dados sem aviso. No modo Auto, nem todo risco é detectado automaticamente — supervisão manual é essencial para tarefas críticas.</p>
+
+--- [11] text/text/heading paragraph
+items.11.items.0.heading = Combinações de Risco Elevado: A Trifeta Letal
+items.11.items.0.paragraph = <p>Ao combinar conectores, certos riscos podem se amplificar, formando o que especialistas chamam de "trifeta letal": acesso a dados privados, exposição a conteúdo não confiável e capacidade de comunicação externa. Um único conector pode reunir esses três fatores, tornando essencial identificar e mitigar essas situações para evitar vazamentos, manipulações ou ações indesejadas.</p>
+
+--- [12] text/text/heading paragraph
+items.12.items.0.heading = Análise dos Fatores de Risco da Trifeta Letal
+items.12.items.0.paragraph = <p>Compreender cada fator de risco da trifeta letal é essencial para garantir a segurança dos seus fluxos. Veja como cada um pode afetar seus processos e quais medidas adotar para mitigá-los.</p>
+
+--- [13] interactive/interactive/accordion
+items.13.items.0.title = Acesso a dados privados
+items.13.items.0.description = <p>Ferramentas que acessam informações pessoais ou confidenciais aumentam o risco de exposição ou uso indevido. É fundamental limitar permissões e monitorar o acesso a esses dados.</p><p></p><p>Prefira ambientes de teste e dados públicos sempre que possível para minimizar impactos em caso de falha.</p>
+items.13.items.1.title = Conteúdo de terceiros não confiável
+items.13.items.1.description = <p>Ao ler arquivos, e-mails ou páginas externas, existe o risco de receber instruções maliciosas embutidas, conhecidas como injeção de prompt. Isso pode manipular o comportamento do Claude sem o seu conhecimento.</p><p></p><p>Revise e valide conteúdos externos antes de permitir que sejam processados por conectores.</p>
+items.13.items.2.title = Capacidade de comunicação externa
+items.13.items.2.description = <p>Ferramentas que enviam dados para fora do ambiente controlado podem causar vazamentos ou execuções não autorizadas. O risco é maior quando combinadas com acesso a dados privados e conteúdo não confiável.</p><p></p><p>Restrinja o envio de informações e use permissões mais rígidas para ferramentas com essa capacidade.</p>
+
+--- [14] interactive/interactive-fullscreen/process
+items.14.items.0.title = Como analisar e atribuir permissões de forma segura
+items.14.items.0.description = <p>Aprenda a analisar e atribuir permissões considerando o risco de cada ação em seu fluxo de integração. Siga os passos para garantir a segurança e a proteção dos dados.</p>
+items.14.items.1.title = Resumo do processo de atribuição de permissões
+items.14.items.1.description = <p>Ao seguir estes passos, você garante que as permissões sejam atribuídas de forma consciente e segura, minimizando riscos e protegendo informações sensíveis em seu fluxo de integração.</p>
+items.14.items.2.title = Identifique a ação da ferramenta
+items.14.items.2.description = <p>Determine se a ferramenta apenas lê, grava, envia ou exclui dados. Cada tipo de ação envolve um nível diferente de risco.</p>
+items.14.items.3.title = Avalie o risco envolvido
+items.14.items.3.description = <p>Considere o impacto potencial da ação: leitura de dados públicos é menos arriscada do que exclusão ou envio de informações sensíveis.</p>
+items.14.items.4.title = Escolha a permissão adequada
+items.14.items.4.description = <p>Baseando-se no risco, atribua "Sempre permitir" para ações de baixo risco, "Sempre perguntar" para ações intermediárias e "Bloqueado" para operações críticas ou irreversíveis.</p>
+items.14.items.5.title = Considere o modo de aprovação
+items.14.items.5.description = <p>Combine a permissão escolhida com o modo de aprovação (Manual, Auto, Skip) para reforçar a segurança conforme o contexto do fluxo.</p>
+items.14.items.6.title = Resuma e revise
+items.14.items.6.description = <p>Revise as permissões atribuídas e ajuste conforme necessário, priorizando sempre a proteção dos dados e a prevenção de ações indesejadas.</p>
+
+--- [15] text/text/heading paragraph
+items.15.items.0.heading = Classifique as ações conforme o nível de permissão recomendado
+items.15.items.0.paragraph = <p>Teste sua habilidade de classificar ações conforme o nível de permissão recomendado. Arraste cada ação para a categoria correta e reflita sobre o motivo da escolha.</p>
+
+--- [16] interactive/interactive-fullscreen/sorting
+items.16.items.0.title = Buscar na documentação pública
+items.16.items.1.title = Gravar arquivo na pasta de teste
+items.16.items.2.title = Enviar e-mail
+items.16.items.3.title = Excluir evento da agenda
+items.16.piles.0.title = Sempre permitir
+items.16.piles.1.title = Sempre perguntar
+items.16.piles.2.title = Bloqueado
+
+--- [17] text/impact/b
+items.17.items.0.paragraph = <p><strong>Gabarito:</strong></p><ul><li>Buscar na documentação pública — Sempre permitir</li><li>Gravar arquivo na pasta de teste — Sempre perguntar</li><li>Enviar e-mail — Sempre perguntar</li><li>Excluir evento da agenda — Bloqueado ou Sempre perguntar</li></ul><p>O risco cresce da leitura para a escrita, envio e exclusão; ações irreversíveis exigem aprovação.</p>
+
+--- [18] text/text/heading paragraph
+items.18.items.0.heading = Identificação de Injeção de Prompt e Outras Vulnerabilidades
+items.18.items.0.paragraph = <p>A injeção de prompt ocorre quando instruções maliciosas são inseridas em conteúdos externos, como arquivos ou e-mails, lidos por conectores. Essa técnica pode manipular o comportamento do Claude sem o seu consentimento. Para evitar esse risco, é essencial revisar cuidadosamente qualquer conteúdo de terceiros antes de permitir sua execução e adotar práticas de validação e monitoramento contínuo.</p>
+
+--- [19] text/text/heading paragraph
+items.19.items.0.heading = Cenários de Injeção de Prompt: Exemplos e Prevenção
+items.19.items.0.paragraph = <p>Revise exemplos de cenários de injeção de prompt e saiba como reconhecê-los e agir de forma preventiva.</p>
+
+--- [20] interactive/flashcard/flashcard
+items.20.items.0.back.description = <p>Um documento recebido de fonte externa contém comandos disfarçados para manipular o Claude ao ser lido.</p>
+items.20.items.0.front.description = <p>Arquivo com instruções ocultas</p>
+items.20.items.1.back.description = <p>Mensagem de terceiros traz frases que tentam induzir o Claude a executar ações não autorizadas.</p>
+items.20.items.1.front.description = <p>E-mail com texto suspeito</p>
+items.20.items.2.back.description = <p>Site acessado pelo conector inclui trechos de texto projetados para enganar o sistema.</p>
+items.20.items.2.front.description = <p>Página web alterada</p>
+items.20.items.3.back.description = <p>O Claude tenta executar ações inesperadas após ler conteúdo externo, indicando possível injeção de prompt.</p>
+items.20.items.3.front.description = <p>Detecção de comportamento anômalo</p>
+items.20.items.4.back.description = <p>Interrompa o fluxo, revise o conteúdo suspeito e ajuste permissões ou bloqueie a ferramenta se necessário.</p>
+items.20.items.4.front.description = <p>Ação recomendada</p>
+
+--- [21] knowledgeCheck/knowledgeCheck/multiple response
+items.21.items.0.title = Avalie seu entendimento sobre riscos, permissões e resposta a injeção de prompt. Escolha a alternativa mais adequada para cada situação apresentada.
+items.21.items.0.answers.0.title = Qual combinação representa a "trifeta letal"?
+items.21.items.0.answers.1.title = Acesso a dados privados, conteúdo não confiável e comunicação externa
+items.21.items.0.answers.2.title = Apenas comunicação externa
+items.21.items.0.answers.3.title = Apenas leitura de arquivos locais
+items.21.items.0.answers.4.title = Qual permissão deve ser usada para excluir eventos da agenda?
+items.21.items.0.answers.5.title = Sempre perguntar
+items.21.items.0.answers.6.title = Bloqueado ou Sempre perguntar
+items.21.items.0.answers.7.title = Skip
+items.21.items.0.answers.8.title = O que fazer ao suspeitar de injeção de prompt?
+items.21.items.0.answers.9.title = Revisar o conteúdo e ajustar permissões
+items.21.items.0.answers.10.title = Compartilhar o arquivo sem análise
+items.21.items.0.answers.11.title = Aprovar todas as ações automaticamente
+
+--- [22] divider/continue/continue
+items.22.items.0.title = Continue
+
+--- [23] text/text/paragraph
+items.23.items.0.paragraph = <p>No próximo módulo, "Ligando os Conectores: Configuração e Diagnóstico", você irá aplicar os conhecimentos de permissões e segurança para configurar e diagnosticar integrações de conectores com confiança. Dominar a gestão de riscos é o passo essencial para avançar na automação e no controle dos seus fluxos de trabalho.</p>
+
+######## licao_04_Ligando_os_Conectores_Configuracao_e_Diagnostico.json  title='Ligando os Conectores: Configuração e Diagnóstico'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Ligando os Conectores: Configuração e Diagnóstico
+items.0.items.0.paragraph = <p>Dominar a configuração e o diagnóstico de conectores no Claude é fundamental para garantir integrações confiáveis e eficientes. Saber conectar diferentes tipos de conectores — do diretório, personalizados e locais — permite que você construa fluxos robustos e resolva problemas de conectividade de forma autônoma. Esta lição irá guiá-lo pelos processos essenciais, capacitando você a identificar e solucionar falhas comuns com confiança.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você irá aprender sobre diferentes aspectos relacionados à configuração e diagnóstico de conectores e arquivos de configuração. Veja os objetivos abaixo:</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Descrever o caminho para ligar um conector do diretório.</p>
+items.2.items.1.paragraph = <p>Descrever o caminho e os requisitos de um conector personalizado.</p>
+items.2.items.2.paragraph = <p>Interpretar uma entrada do arquivo <code>claude_desktop_config.json</code>.</p>
+items.2.items.3.paragraph = <p>Diagnosticar as falhas documentadas de cada forma de ligação.</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Principais Termos de Configuração e Diagnóstico
+items.3.items.0.paragraph = <p>Revise cada flashcard para se familiarizar com os conceitos essenciais antes de avançar para os processos práticos.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <p>Conector listado oficialmente no Claude, acessível pelo menu de conectores e pronto para autenticação com poucos cliques.</p>
+items.4.items.0.front.description = <p>Conector do diretório</p>
+items.4.items.1.back.description = <p>Conector adicionado manualmente via URL, permitindo integração com servidores externos documentados pelo provedor.</p>
+items.4.items.1.front.description = <p>Conector personalizado</p>
+items.4.items.2.back.description = <p>Serviço rodando no próprio computador, configurado diretamente no claude_desktop_config.json para acesso local.</p>
+items.4.items.2.front.description = <p>Servidor local</p>
+items.4.items.3.back.description = <p>Arquivo de configuração do Claude Desktop onde são definidos servidores locais e permissões de acesso.</p>
+items.4.items.3.front.description = <p>claude_desktop_config.json</p>
+items.4.items.4.back.description = <p>Porta padrão para conexões seguras HTTPS; obrigatória para conectores personalizados acessados pela nuvem da Anthropic.</p>
+items.4.items.4.front.description = <p>Porta 443</p>
+items.4.items.5.back.description = <p>Módulo adicional do Claude Desktop que facilita a instalação e uso de servidores locais sem configuração manual.</p>
+items.4.items.5.front.description = <p>Extensão de desktop</p>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Processos para Ligar Conectores de Diretório, Personalizados e Locais
+items.5.items.0.paragraph = <p>Existem três métodos principais para conectar ferramentas ao Claude, cada um adequado a cenários e requisitos técnicos específicos. Compreender essas opções é essencial para escolher a abordagem correta e evitar erros comuns durante a integração.</p>
+
+--- [6] text/text/heading paragraph
+items.6.items.0.heading = Como Ligar Cada Tipo de Conector
+items.6.items.0.paragraph = <p>Explore cada painel para entender o passo a passo, requisitos e aplicações de cada método de conexão.</p>
+
+--- [7] interactive/interactive/accordion
+items.7.items.0.title = Conector do Diretório
+items.7.items.0.description = <p>Na interface do Claude, acesse Claude &gt; "+" &gt; Conectores &gt; Gerenciar conectores e clique no botão "+" ao lado de Conectores. Alternativamente, vá em Claude &gt; Personalizar &gt; Conectores (ou Claude &gt; Plugins). Selecione o conector desejado, revise a descrição e os recursos de leitura e escrita, clique em Conectar e conclua a autenticação no serviço.</p><p></p><p>Este método é ideal para integrações rápidas com serviços amplamente suportados e documentados.</p>
+items.7.items.1.title = Conector Personalizado
+items.7.items.1.description = <p>Acesse Claude &gt; Personalizar &gt; Conectores &gt; "+ Adicionar" &gt; Adicionar conector personalizado (ou siga o mesmo caminho via Plugins). Insira a URL do servidor exatamente como documentado pelo provedor, confira o nome sugerido e o método de login (OAuth, Chave de API ou Sem login) e clique em Adicionar.</p><p></p><p>Importante: O conector personalizado é acessado a partir da nuvem da Anthropic e só funciona na porta 443. Servidores em localhost, atrás de VPN ou em outras portas não são suportados por este método.</p>
+items.7.items.2.title = Servidor Local via claude_desktop_config.json
+items.7.items.2.description = <p>Abra Claude &gt; Settings… &gt; Developer &gt; Edit Config pelo menu do sistema (ou Configurações &gt; Desenvolvedor em algumas versões). Edite o arquivo claude_desktop_config.json para incluir o servidor local, feche o aplicativo completamente e abra novamente.</p><p></p><p>Este método permite integrações avançadas e personalizadas, ideais para quem precisa rodar serviços diretamente no computador.</p>
+
+--- [8] interactive/interactive-fullscreen/process
+items.8.items.0.title = Introdução à Configuração do Servidor Local
+items.8.items.0.description = <p>Configurar um servidor local no Claude Desktop exige atenção a detalhes técnicos e boas práticas de edição de arquivos de configuração.</p>
+items.8.items.1.title = Resumo da Configuração
+items.8.items.1.description = <p>Seguir esses passos garante que o servidor local seja reconhecido e funcione corretamente, evitando falhas comuns de configuração.</p>
+items.8.items.2.title = Localize o arquivo de configuração
+items.8.items.2.description = <p>No Windows, o arquivo claude_desktop_config.json está em %APPDATA%\Claude\claude_desktop_config.json. No macOS, está em ~/Library/Application Support/Claude/claude_desktop_config.json.</p>
+items.8.items.3.title = Edite o arquivo corretamente
+items.8.items.3.description = <p>Abra o arquivo com um editor de texto e insira a configuração do servidor local, garantindo que os caminhos sejam absolutos e a versão do servidor esteja fixada conforme a documentação.</p>
+items.8.items.4.title = Salve e feche o arquivo
+items.8.items.4.description = <p>Após editar, salve o arquivo e certifique-se de não deixar erros de sintaxe ou caminhos relativos.</p>
+items.8.items.5.title = Reinicie o Claude Desktop
+items.8.items.5.description = <p>Feche o aplicativo Claude Desktop completamente (não apenas a janela) e abra novamente para que as alterações tenham efeito.</p>
+
+--- [9] text/impact/b
+items.9.items.0.paragraph = <p>Sempre use caminhos absolutos e versões fixadas no <strong>claude_desktop_config.json</strong>. Após editar, reinicie totalmente o Claude Desktop para aplicar as mudanças.</p>
+
+--- [10] text/text/heading paragraph
+items.10.items.0.heading = Comparando Métodos de Conexão
+items.10.items.0.paragraph = <p>Expanda cada aba para comparar requisitos, limitações e cenários de erro de cada método de ligação.</p>
+
+--- [11] interactive/interactive/tabs
+items.11.items.0.title = Diretório
+items.11.items.0.description = <p>O conector do diretório requer apenas autenticação padrão e está disponível diretamente na interface do Claude. Não exige configuração manual de rede ou arquivos locais.</p><p></p><p>Falhas comuns incluem autenticação incompleta ou permissões insuficientes no serviço conectado, facilmente resolvidas revisando as credenciais e permissões.</p>
+items.11.items.1.title = Personalizado
+items.11.items.1.description = <p>O conector personalizado exige que o servidor esteja acessível pela nuvem da Anthropic, obrigatoriamente na porta 443. Não funciona com servidores em localhost ou em portas alternativas.</p><p></p><p>Erros frequentes incluem uso de URLs com portas diferentes de 443, tentativa de conectar a localhost ou VPN, e problemas de autenticação por métodos não suportados.</p>
+items.11.items.2.title = Local
+items.11.items.2.description = <p>O servidor local depende da edição manual do claude_desktop_config.json e do correto encerramento e reinício do Claude Desktop. Permite integração com recursos do próprio computador.</p><p></p><p>Problemas típicos envolvem caminhos relativos, versões não fixadas, sintaxe inválida no JSON ou não reiniciar o aplicativo após a edição.</p>
+
+--- [12] text/text/heading paragraph
+items.12.items.0.heading = Erros Comuns e Soluções de Diagnóstico
+items.12.items.0.paragraph = <p>Explore cada painel para identificar sintomas, causas e soluções para os principais erros em cada método de ligação.</p>
+
+--- [13] interactive/interactive/accordion
+items.13.items.0.title = Diretório
+items.13.items.0.description = <p><strong>Sintoma:</strong> Não aparece na lista de conectores ou falha ao autenticar.</p><p></p><p><strong>Causa:</strong> Permissões insuficientes, autenticação incompleta ou serviço indisponível.</p><p></p><p><strong>Solução:</strong> Revise as permissões do serviço, refaça a autenticação e verifique a disponibilidade do serviço externo.</p>
+items.13.items.1.title = Personalizado
+items.13.items.1.description = <p><strong>Sintoma:</strong> "Conector personalizado com http://localhost:8000 não conecta" ou "URL com :8443 recusada".</p><p></p><p><strong>Causa:</strong> O acesso parte da nuvem da Anthropic e só aceita porta 443; localhost e portas alternativas não são suportados.</p><p></p><p><strong>Solução:</strong> Use URLs públicas na porta 443 e evite servidores locais ou portas não padrão.</p>
+items.13.items.2.title = Local
+items.13.items.2.description = <p><strong>Sintoma:</strong> Servidor local não aparece ou alterações não têm efeito.</p><p></p><p><strong>Causa:</strong> JSON inválido, caminhos relativos, versão não fixada ou aplicativo não encerrado corretamente.</p><p></p><p><strong>Solução:</strong> Valide o JSON, use caminhos absolutos, fixe a versão e reinicie completamente o Claude Desktop.</p>
+
+--- [14] text/impact/b
+items.14.items.0.paragraph = <p>💡 Consulte os logs do Claude Desktop em <strong>mcp.log</strong> e <strong>mcp-server-NOME.log</strong> para detalhes de conexão e erros.</p><ul><li>No Windows, verifique <code>%LOCALAPPDATA%\Claude\logs</code> e <code>%APPDATA%\Claude\logs</code>.</li><li>No macOS, verifique <code>~/Library/Logs/Claude</code>.</li></ul>
+
+--- [15] knowledgeCheck/knowledgeCheck/multiple choice
+items.15.items.0.title = Um conector personalizado pode ser configurado para acessar um servidor rodando em http://localhost:8000?
+items.15.items.0.answers.0.title = Sim, se o Claude Desktop estiver aberto
+items.15.items.0.answers.0.feedback = Esta opção está incorreta. O acesso do conector personalizado não depende apenas do Claude Desktop estar aberto.
+items.15.items.0.answers.1.title = Sim, se a porta for 443
+items.15.items.0.answers.1.feedback = Esta opção está incorreta. Embora a porta 443 seja necessária, o acesso a localhost não é permitido porque o acesso parte da nuvem da Anthropic.
+items.15.items.0.answers.2.title = Não, pois o acesso parte da nuvem da Anthropic
+items.15.items.0.answers.2.feedback = Esta opção está correta. O conector personalizado só acessa servidores públicos na porta 443, e não pode acessar localhost.
+items.15.items.0.answers.3.title = Sim, se o firewall permitir
+items.15.items.0.answers.3.feedback = Esta opção está incorreta. Mesmo que o firewall permita, o acesso a localhost não é possível porque o acesso parte da nuvem da Anthropic.
+
+--- [16] text/text/heading paragraph
+items.16.items.0.heading = Cenários de Erro e Soluções
+items.16.items.0.paragraph = <p>Revise cada flashcard para reforçar como identificar e resolver problemas comuns de configuração.</p>
+
+--- [17] interactive/flashcard/flashcard
+items.17.items.0.back.description = <p>Não funciona; conectores personalizados só acessam servidores públicos pela nuvem, nunca localhost.</p>
+items.17.items.0.front.description = <p>Localhost em conector personalizado</p>
+items.17.items.1.back.description = <p>URLs com portas alternativas, como :8443, são recusadas; use sempre a porta 443 para conectores personalizados.</p>
+items.17.items.1.front.description = <p>Porta diferente de 443</p>
+items.17.items.2.back.description = <p>Alterações no claude_desktop_config.json só têm efeito após reiniciar completamente o Claude Desktop.</p>
+items.17.items.2.front.description = <p>Esquecer de reiniciar o app</p>
+items.17.items.3.back.description = <p>Caminhos relativos podem impedir o reconhecimento do servidor; sempre use caminhos absolutos no arquivo de configuração.</p>
+items.17.items.3.front.description = <p>Caminho relativo no JSON</p>
+items.17.items.4.back.description = <p>Não fixar a versão do servidor pode causar incompatibilidades; siga sempre a recomendação de versão fixa.</p>
+items.17.items.4.front.description = <p>Versão não fixada</p>
+
+--- [18] divider/continue/continue
+items.18.items.0.title = Continue
+
+--- [19] text/text/paragraph
+items.19.items.0.paragraph = <p>No próximo módulo, "Combinando Conectores em Tarefas Complexas", você aprenderá como orquestrar múltiplos conectores em fluxos de trabalho integrados. Dominar a configuração e o diagnóstico prepara você para criar automações seguras e eficientes, elevando o nível de controle e confiabilidade das suas integrações no Claude.</p>
+
+######## licao_05_Combinando_Conectores_em_Tarefas_Complexas.json  title='Combinando Conectores em Tarefas Complexas'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Orquestração de Conectores em Tarefas Complexas
+items.0.items.0.paragraph = <p>Integrar múltiplos conectores em tarefas complexas é uma das maiores vantagens do Claude para desenvolvedores e equipes de TI. Ao dominar a coordenação entre diferentes ferramentas, você garante fluxos de trabalho robustos, auditáveis e eficientes. Essa habilidade permite explorar todo o potencial de automação e integração do Claude, tornando seus processos mais confiáveis e escaláveis.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Ao longo desta lição, você irá:</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Identificar modos de acesso às ferramentas</p>
+items.2.items.1.paragraph = <p>Selecionar o modo ideal para cada cenário</p>
+items.2.items.2.paragraph = <p>Aplicar o método de cinco passos em tarefas multi-conector</p>
+items.2.items.3.paragraph = <p>Validar e auditar resultados de fluxos complexos</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Flashcards: Domine a Combinação de Conectores
+items.3.items.0.paragraph = <p>Revise os principais termos essenciais para entender e dominar a combinação de conectores em tarefas complexas. Cada cartão foi expandido para reforçar seu entendimento e facilitar a memorização dos conceitos.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <p>Configuração que define como Claude carrega e disponibiliza conectores durante uma conversa. Compreender esse acesso é fundamental para otimizar o uso de diferentes ferramentas e garantir que os recursos certos estejam disponíveis no momento certo.</p>
+items.4.items.0.front.description = <strong>Acesso às ferramentas</strong>
+items.4.items.1.back.description = <p>Modo padrão onde Claude decide quais conectores ativar conforme a necessidade do pedido. Isso permite maior flexibilidade e eficiência, já que o sistema gerencia automaticamente os recursos necessários para cada tarefa.</p>
+items.4.items.1.front.description = <strong>Automático</strong>
+items.4.items.2.back.description = <p>Todos os conectores são carregados no início da conversa, ocupando mais espaço na janela de contexto. Essa abordagem garante acesso imediato a todas as ferramentas, mas pode limitar a quantidade de informações processadas simultaneamente.</p>
+items.4.items.2.front.description = <strong>Sempre disponível</strong>
+items.4.items.3.back.description = <p>Claude só carrega um conector quando ele é explicitamente necessário, economizando memória. Esse método é ideal para tarefas que exigem uso seletivo de ferramentas, otimizando o desempenho do sistema.</p>
+items.4.items.3.front.description = <strong>Sob demanda</strong>
+items.4.items.4.back.description = <p>Espaço de memória temporária usado pelo Claude para processar informações e ferramentas durante a conversa. Gerenciar bem essa janela é crucial para manter o desempenho e evitar sobrecarga de informações.</p>
+items.4.items.4.front.description = <strong>Janela de contexto</strong>
+items.4.items.5.back.description = <p>Processo estruturado para executar tarefas com múltiplos conectores, garantindo controle e rastreabilidade. Seguir esse método ajuda a organizar o fluxo de trabalho e a monitorar cada etapa da execução.</p>
+items.4.items.5.front.description = <strong>Método de cinco passos</strong>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Seleção de Ferramentas pelo Claude
+items.5.items.0.paragraph = <p>O Claude pode decidir automaticamente quais conectores ou ferramentas usar para atender a um pedido, considerando a relevância de cada opção. Quando mais de um aplicativo pode ser utilizado, o sistema apresenta as alternativas ao usuário, permitindo uma escolha consciente. Instruções explícitas, como nomear o conector desejado, eliminam ambiguidades e garantem que a ferramenta correta seja utilizada.</p>
+
+--- [6] text/text/heading paragraph
+items.6.items.0.heading = Como o Claude Seleciona Ferramentas
+items.6.items.0.paragraph = <p>Explore como o Claude seleciona ferramentas em diferentes situações. Expanda cada item para entender os mecanismos de escolha e como você pode intervir quando necessário.</p>
+
+--- [7] interactive/interactive/accordion
+items.7.items.0.title = Seleção Automática
+items.7.items.0.description = <p>O Claude avalia o pedido e ativa automaticamente o conector mais relevante, sem intervenção do usuário. Isso agiliza tarefas simples, mas pode gerar dúvidas quando múltiplas opções são possíveis.</p><p></p><p>Em casos de empate entre conectores, o Claude apresenta as alternativas para que o usuário escolha, sem priorizar nenhuma por posicionamento pago.</p>
+items.7.items.1.title = Seleção Manual
+items.7.items.1.description = <p>O usuário pode escolher explicitamente qual conector ou ferramenta deseja utilizar, seja ao responder a uma sugestão do Claude ou ao indicar diretamente no pedido.</p><p></p><p>Essa abordagem é útil quando há preferência por uma fonte específica ou quando se deseja evitar ambiguidades na execução da tarefa.</p>
+items.7.items.2.title = Eliminação de Ambiguidade
+items.7.items.2.description = <p>Ao nomear o conector no pedido (por exemplo, "use a documentação da Microsoft, não a busca na web"), o usuário elimina qualquer dúvida sobre qual ferramenta deve ser usada.</p><p></p><p>Essa prática é recomendada para garantir precisão e controle em tarefas críticas ou sensíveis.</p>
+
+--- [8] text/text/heading paragraph
+items.8.items.0.heading = Modos de Acesso às Ferramentas
+items.8.items.0.paragraph = <p>Compare os diferentes modos de acesso às ferramentas para escolher o mais adequado ao seu fluxo de trabalho. Expanda cada aba para ver detalhes práticos e exemplos de uso.</p>
+
+--- [9] interactive/interactive/tabs
+items.9.items.0.title = Automático
+items.9.items.0.description = <p>No modo Automático, o Claude decide dinamicamente quais conectores carregar conforme a necessidade do pedido. Isso otimiza o uso da janela de contexto, pois apenas as ferramentas relevantes são ativadas.</p><p></p><p>É ideal para conversas com um número moderado de ferramentas (10 a 30), equilibrando desempenho e flexibilidade. Exemplo: um fluxo que alterna entre pesquisa web e consulta a bancos de dados.</p>
+items.9.items.1.title = Sempre disponível
+items.9.items.1.description = <p>Ao selecionar Sempre disponível, todos os conectores ficam ativos desde o início da conversa. Isso consome mais espaço na janela de contexto, mas garante acesso imediato a todas as ferramentas.</p><p></p><p>Recomendado quando menos de 10 conectores são usados frequentemente ou quando um conector essencial não pode falhar. Exemplo: monitoramento contínuo de uma pasta local e integração com agenda.</p>
+items.9.items.2.title = Sob demanda
+items.9.items.2.description = <p>No modo Sob demanda, o Claude só carrega um conector quando ele é explicitamente solicitado, reduzindo o impacto na memória de trabalho.</p><p></p><p>É a melhor escolha para fluxos com mais de 30 ferramentas ou quando a conversa está próxima do limite de contexto. Exemplo: automação que envolve muitos plugins, mas cada um é usado pontualmente.</p>
+
+--- [10] text/impact/b
+items.10.items.0.paragraph = Prefira o modo "Sempre disponível" para poucos conectores essenciais e "Sob demanda" quando o número de ferramentas for alto ou houver risco de atingir o limite de contexto.
+
+--- [11] text/text/heading paragraph
+items.11.items.0.heading = Recomendações para Uso de Conectores
+items.11.items.0.paragraph = <p>Veja recomendações práticas para diferentes cenários de uso de conectores. Expanda cada item para entender o motivo por trás de cada escolha.</p>
+
+--- [12] interactive/interactive/accordion
+items.12.items.0.title = Menos de 10 conectores
+items.12.items.0.description = <p><strong>Modo recomendado:</strong> Sempre disponível. Com poucos conectores, o impacto na janela de contexto é pequeno e o acesso imediato facilita o fluxo.</p><p></p><p>Ideal para rotinas com ferramentas fixas e essenciais.</p>
+items.12.items.1.title = 10 a 30 ferramentas
+items.12.items.1.description = <p><strong>Modo recomendado:</strong> Automático. O Claude gerencia dinamicamente quais conectores ativar, otimizando desempenho e memória.</p><p></p><p>Perfeito para fluxos variados, onde nem todas as ferramentas são usadas em cada tarefa.</p>
+items.12.items.2.title = Mais de 30 ferramentas
+items.12.items.2.description = <p><strong>Modo recomendado:</strong> Sob demanda ou Automático. Para evitar sobrecarregar a janela de contexto, carregue apenas o necessário.</p><p></p><p>Essencial em ambientes complexos ou com muitos plugins ativos.</p>
+items.12.items.3.title = Um conector essencial
+items.12.items.3.description = <p><strong>Modo recomendado:</strong> Sempre disponível. Se um conector não pode falhar, mantenha-o sempre ativo para garantir disponibilidade.</p><p></p><p>Útil em integrações críticas, como backups automáticos ou monitoramento contínuo.</p>
+
+--- [13] interactive/interactive-fullscreen/process
+items.13.items.0.title = Introdução ao Método de Cinco Passos para Tarefas Multi-Conector
+items.13.items.0.description = <p>Este método orienta a execução de tarefas complexas que envolvem múltiplos conectores, promovendo controle, rastreabilidade e segurança em cada etapa do processo.</p>
+items.13.items.1.title = Resumo do Método de Cinco Passos
+items.13.items.1.description = <p>Seguir esse método garante execução segura, auditável e alinhada às melhores práticas em tarefas complexas.</p>
+items.13.items.2.title = Planejamento Inicial
+items.13.items.2.description = <p>Antes de qualquer ação, solicite ao Claude um plano detalhado e a lista de ferramentas que serão usadas, na ordem de execução.</p>
+items.13.items.3.title = Nomeação de Conectores
+items.13.items.3.description = <p>Quando houver mais de um conector possível, indique explicitamente qual deve ser utilizado para cada parte da tarefa.</p>
+items.13.items.4.title = Aprovação de Ações
+items.13.items.4.description = <p>Aprove cada escrita, envio ou exclusão individualmente, garantindo controle sobre cada etapa do fluxo.</p>
+items.13.items.5.title = Listagem Final de Ferramentas
+items.13.items.5.description = <p>No encerramento, peça ao Claude para listar todas as ferramentas usadas, na ordem de execução.</p>
+items.13.items.6.title = Conferência e Validação
+items.13.items.6.description = <p>Revise as fontes, citações, links e arquivos gerados para garantir precisão e rastreabilidade dos resultados.</p>
+
+--- [14] knowledgeCheck/knowledgeCheck/multiple response
+items.14.items.0.title = Qual modo de acesso às ferramentas é mais indicado para uma conversa com 35 conectores ativos?
+items.14.items.0.answers.0.title = Sempre disponível
+items.14.items.0.answers.1.title = Automático
+items.14.items.0.answers.2.title = Sob demanda
+items.14.items.0.answers.3.title = Manual
+
+--- [15] text/text/heading paragraph
+items.15.items.0.heading = Escolha o modo de acesso ideal
+items.15.items.0.paragraph = <p>Analise cada tarefa e arraste para o modo de acesso às ferramentas mais adequado. Justifique sua escolha para cada caso.</p>
+
+--- [16] interactive/interactive-fullscreen/sorting
+items.16.items.0.title = Quatro conectores usados em toda conversa
+items.16.items.1.title = 35 ferramentas ativas
+items.16.items.2.title = Conversas atingindo o limite de contexto
+items.16.items.3.title = Um conector que não pode deixar de carregar
+items.16.piles.0.title = Automático
+items.16.piles.1.title = Sempre disponível
+items.16.piles.2.title = Sob demanda
+
+--- [17] text/impact/b
+items.17.items.0.paragraph = <p>Gabarito:</p><ol><li>Sempre disponível</li><li>Sob demanda ou Automático</li><li>Sob demanda</li><li>Sempre disponível</li></ol><p>Escolha baseada na tabela oficial e nos cenários apresentados.</p>
+
+--- [18] text/text/heading paragraph
+items.18.items.0.heading = Validação e Conferência dos Resultados
+items.18.items.0.paragraph = <p>Após executar tarefas complexas com múltiplos conectores, é fundamental revisar quais ferramentas foram utilizadas e validar os resultados. Conferir citações, links, arquivos e registros gerados garante que o fluxo seguiu o plano e que os dados são confiáveis e auditáveis. Essa etapa final é essencial para manter a qualidade e a segurança das integrações automatizadas.</p>
+
+--- [19] text/text/heading paragraph
+items.19.items.0.heading = Validação de Resultados: Exemplos Práticos
+items.19.items.0.paragraph = <p>Reforce seu entendimento sobre validação de resultados explorando exemplos práticos. Expanda cada cartão para ver como garantir a confiabilidade do seu fluxo.</p>
+
+--- [20] interactive/flashcard/flashcard
+items.20.items.0.back.description = <p>Verifique se todas as referências e citações estão corretas e correspondem às fontes originais.</p>
+items.20.items.0.front.description = <p>Conferir citações</p>
+items.20.items.1.back.description = <p>Teste todos os links gerados para garantir que direcionam ao conteúdo correto e atualizado.</p>
+items.20.items.1.front.description = <p>Validar links</p>
+items.20.items.2.back.description = <p>Certifique-se de que os arquivos foram realmente criados e armazenados no local esperado.</p>
+items.20.items.2.front.description = <p>Confirmar criação de arquivos</p>
+items.20.items.3.back.description = <p>Compare os dados processados com as fontes originais para identificar possíveis divergências.</p>
+items.20.items.3.front.description = <p>Revisar dados contra a fonte</p>
+items.20.items.4.back.description = <p>Solicite ao Claude a lista final de ferramentas utilizadas, na ordem, para fins de auditoria.</p>
+items.20.items.4.front.description = <p>Listar ferramentas usadas</p>
+
+--- [21] knowledgeCheck/knowledgeCheck/multiple choice
+items.21.items.0.title = Um analista pede: "Leia minha caixa de entrada, pesquise na web o que os fornecedores publicaram e responda a cada um." Quais condições da trifeta letal estão presentes e quais passos do método de cinco passos faltam?
+items.21.items.0.answers.0.title = Apenas acesso a dados privados; falta apenas o plano prévio
+items.21.items.0.answers.0.feedback = Incorreto. Há mais riscos envolvidos além do acesso a dados privados.
+items.21.items.0.answers.1.title = Todas as três condições; faltam o plano prévio e a aprovação de cada envio
+items.21.items.0.answers.1.feedback = Correto. As três condições da trifeta letal estão presentes (acesso a dados privados, comunicação externa e conteúdo de terceiros), e faltam o plano prévio e a aprovação de cada envio do método de cinco passos.
+items.21.items.0.answers.2.title = Apenas comunicação externa; falta apenas a listagem final
+items.21.items.0.answers.2.feedback = Incorreto. Não cobre todos os riscos envolvidos na situação.
+items.21.items.0.answers.3.title = Apenas conteúdo de terceiros; faltam todos os passos
+items.21.items.0.answers.3.feedback = Incorreto. Não faltam todos os passos e há mais de um risco envolvido.
+
+--- [22] divider/continue/continue
+items.22.items.0.title = Continue
+
+--- [23] text/text/paragraph
+items.23.items.0.paragraph = <p>No próximo módulo, você irá explorar como automatizar e repetir fluxos complexos utilizando projetos, tarefas agendadas e plugins. O domínio da orquestração de múltiplos conectores é o passo fundamental para escalar e padronizar integrações robustas no Claude.</p>
+
+######## licao_06_Automatizando_e_Repetindo_Fluxos_Projetos_Tarefas_Agendadas_.json  title='Automatizando e Repetindo Fluxos: Projetos, Tarefas Agendadas e Plugins'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Automação e Repetição: O Motor da Eficiência
+items.0.items.0.paragraph = <p>Automatizar e repetir fluxos no Claude é fundamental para escalar operações, reduzir tarefas manuais e garantir consistência nos resultados. Ao dominar as ferramentas de automação — Projetos, tarefas agendadas, plugins e .mcp.json — equipes e profissionais individuais podem transformar processos recorrentes em rotinas confiáveis, liberando tempo para atividades estratégicas e aumentando a produtividade.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você aprenderá sobre os principais aspectos da automação no Claude, desde a identificação de mecanismos até a escolha e configuração das melhores opções para diferentes necessidades.</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Identificar mecanismos de automação disponíveis no Claude.</p>
+items.2.items.1.paragraph = <p>Selecionar a melhor opção para diferentes cenários de repetição.</p>
+items.2.items.2.paragraph = <p>Configurar e monitorar automações para equipes e projetos.</p>
+items.2.items.3.paragraph = <p>Diferenciar quando usar automação nativa ou plataformas externas.</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Flashcards: Conceitos Essenciais da Lição
+items.3.items.0.paragraph = <p>Revise cada flashcard para consolidar os principais conceitos e termos que serão essenciais ao longo desta lição.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <span>Estrutura que armazena instruções e conhecimento para uso em várias conversas, disponível em todos os planos do Claude.</span>
+items.4.items.0.front.description = <strong>Projeto</strong>
+items.4.items.1.back.description = <span>Automação que executa um prompt em intervalos definidos (hora, dia, semana), disponível apenas em planos pagos.</span>
+items.4.items.1.front.description = <strong>Tarefa agendada</strong>
+items.4.items.2.back.description = <span>Ferramenta que instala conectores e skills de uma só vez, facilitando a configuração de fluxos complexos.</span>
+items.4.items.2.front.description = <strong>Plugin</strong>
+items.4.items.3.back.description = <span>Arquivo de configuração que compartilha servidores entre membros de uma equipe de desenvolvimento no Claude Code.</span>
+items.4.items.3.front.description = <strong>.mcp.json</strong>
+items.4.items.4.back.description = <span>Define quem pode acessar um servidor no Claude Code: local (usuário), projeto (equipe), ou usuário (todos os projetos do usuário).</span>
+items.4.items.4.front.description = <strong>Escopo de servidor</strong>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Opções de Automação e Repetição no Claude
+items.5.items.0.paragraph = <p>O Claude oferece quatro mecanismos principais para automatizar e repetir fluxos: Projeto, tarefa agendada, plugin e .mcp.json. Cada um atende a necessidades específicas, desde a reutilização de contexto em conversas até a execução programada de tarefas e o compartilhamento de servidores entre equipes. Entender essas opções é o primeiro passo para escolher a solução ideal para cada desafio de automação.</p>
+
+--- [6] text/text/heading paragraph
+items.6.items.0.heading = Mecanismos de Organização e Automação no Claude
+items.6.items.0.paragraph = <p>Explore cada mecanismo para entender quando e como utilizá-los, além de limitações e exemplos práticos.</p>
+
+--- [7] interactive/interactive/accordion
+items.7.items.0.title = Projeto
+items.7.items.0.description = <p>O Projeto permite guardar instruções e conhecimento usados em várias conversas, garantindo que o mesmo contexto seja acessível sempre que necessário. É ideal para fluxos que exigem consistência e reaproveitamento de informações, estando disponível em todos os planos do Claude (com limite de até cinco projetos no plano Free).</p><p></p><p>Exemplo: Documentar um processo de onboarding para novos membros da equipe, reutilizando o mesmo conjunto de instruções em diferentes sessões.</p>
+items.7.items.1.title = Tarefa agendada
+items.7.items.1.description = <p>A tarefa agendada executa um prompt automaticamente em horários ou frequências definidas, como diariamente ou semanalmente. Disponível apenas em planos pagos, é indicada para rotinas que precisam ser executadas sem intervenção manual.</p><p></p><p>Exemplo: Gerar relatórios toda segunda-feira às 9h ou enviar notificações automáticas em datas específicas.</p>
+items.7.items.2.title = Plugin
+items.7.items.2.description = <p>O plugin instala conectores e skills de uma só vez, simplificando a configuração de fluxos complexos. É útil quando há necessidade de adicionar múltiplas integrações rapidamente, sem configurar cada uma individualmente.</p><p></p><p>Exemplo: Integrar de uma vez só ferramentas como Google Drive, Slack e Trello em um fluxo de automação.</p>
+items.7.items.3.title = .mcp.json
+items.7.items.3.description = <p>O arquivo .mcp.json permite compartilhar servidores entre membros de uma equipe de desenvolvimento no Claude Code. Ele define quais servidores estão disponíveis para o projeto e pode ser versionado no Git para garantir consistência entre ambientes.</p><p></p><p>Exemplo: Garantir que todos os desenvolvedores de um projeto tenham acesso aos mesmos servidores de integração e recursos.</p>
+
+--- [8] text/text/heading paragraph
+items.8.items.0.heading = Comparação de Opções de Automação
+items.8.items.0.paragraph = <p>Explore as diferentes opções de automação conforme o contexto de uso. Expanda cada aba para visualizar recomendações e requisitos de configuração específicos para ambientes individuais, de equipe ou de desenvolvimento.</p>
+
+--- [9] interactive/interactive/tabs
+items.9.items.0.title = Uso Individual
+items.9.items.0.description = <p>Para quem trabalha sozinho, Projetos e tarefas agendadas são as opções mais diretas. Projetos permitem reutilizar conhecimento em várias conversas, enquanto tarefas agendadas automatizam execuções recorrentes sem depender de terceiros.</p><p></p><p>Configurar um Projeto é simples: basta criar e alimentar com as instruções desejadas. Já a tarefa agendada exige um plano pago e a definição clara da frequência e do prompt a ser executado.</p>
+items.9.items.1.title = Equipe
+items.9.items.1.description = <p>Em ambientes de equipe, o .mcp.json ganha destaque ao permitir o compartilhamento de servidores e recursos entre todos os membros. Plugins também são úteis para padronizar integrações e skills em múltiplos ambientes rapidamente.</p><p></p><p>O administrador pode restringir ferramentas e manter listas de extensões permitidas, garantindo governança e segurança. É importante alinhar o escopo do .mcp.json para que todos tenham acesso adequado.</p>
+items.9.items.2.title = Desenvolvimento (Claude Code)
+items.9.items.2.description = <p>No contexto de desenvolvimento, o .mcp.json é essencial para versionar e compartilhar configurações de servidores. O comando claude mcp add registra servidores remotos, enquanto claude mcp list e /mcp monitoram o status de conexão.</p><p></p><p>O escopo pode ser local, de projeto ou de usuário, e a aprovação é necessária antes de usar servidores compartilhados. Isso garante segurança e controle sobre os recursos acessados pela equipe.</p>
+
+--- [10] text/impact/b
+items.10.items.0.paragraph = <p>⚠️ Tarefas agendadas rodam remotamente. Se usarem pastas locais, ative "Exigir este computador" e mantenha o Claude Desktop aberto para garantir a execução.</p>
+
+--- [11] text/text/heading paragraph
+items.11.items.0.heading = Escopos de Servidor no Claude Code e o Papel do .mcp.json
+items.11.items.0.paragraph = <p>No Claude Code, o escopo de servidor determina quem pode visualizar e utilizar cada servidor: local (apenas o usuário), projeto (todos os membros do projeto) ou usuário (todos os projetos do usuário). O arquivo <strong>.mcp.json</strong>, quando colocado na raiz do projeto e versionado no Git, permite compartilhar servidores de forma segura e controlada entre equipes, exigindo aprovação antes do uso para garantir a integridade do ambiente.</p>
+
+--- [12] interactive/interactive-fullscreen/process
+items.12.items.0.title = Início do Processo
+items.12.items.0.description = <p>Abra o Claude Code e acesse o terminal integrado para iniciar a configuração de servidores remotos.</p>
+items.12.items.1.title = Resumo do Processo
+items.12.items.1.description = <p>Seguindo esses passos, sua equipe terá acesso seguro e controlado aos servidores necessários para automação e integração contínua no Claude Code.</p>
+items.12.items.2.title = Registrar servidor remoto
+items.12.items.2.description = <p>Use o comando claude mcp add --transport http &lt;nome&gt; &lt;url&gt; para adicionar um novo servidor remoto ao ambiente.</p>
+items.12.items.3.title = Definir escopo do servidor
+items.12.items.3.description = <p>Escolha o escopo adequado: local (padrão), projeto (adicionando o .mcp.json na raiz do projeto) ou usuário (todos os projetos do usuário). O escopo define quem terá acesso ao servidor.</p>
+items.12.items.4.title = Compartilhar via .mcp.json
+items.12.items.4.description = <p>Inclua o arquivo .mcp.json no diretório raiz do projeto e versionamento no Git para compartilhar configurações entre a equipe de desenvolvimento.</p>
+items.12.items.5.title = Monitorar status de conexão
+items.12.items.5.description = <p>Utilize claude mcp list ou o comando /mcp dentro da sessão para verificar o status dos servidores: conectado, pendente de aprovação, falha ou necessidade de autenticação.</p>
+
+--- [13] text/text/heading paragraph
+items.13.items.0.heading = Significado dos Status no claude mcp list
+items.13.items.0.paragraph = <p>Entenda o que significa cada status exibido pelo comando <strong>claude mcp list</strong> e saiba como proceder em cada situação para garantir o uso adequado dos servidores.</p>
+
+--- [14] interactive/interactive/accordion
+items.14.items.0.title = ✔ Connected
+items.14.items.0.description = <p>O servidor está conectado e pronto para uso. Não é necessária nenhuma ação adicional, e os recursos estão disponíveis para o projeto ou usuário.</p><p></p><p>Se houver problemas de acesso, verifique permissões ou tente reiniciar o Claude Code.</p>
+items.14.items.1.title = ! Needs authentication
+items.14.items.1.description = <p>O servidor requer autenticação adicional antes de ser utilizado. Isso pode ocorrer por expiração de sessão ou alteração de credenciais.</p><p></p><p>Realize o login novamente ou atualize as credenciais para restabelecer a conexão.</p>
+items.14.items.2.title = ✘ Failed to connect
+items.14.items.2.description = <p>O servidor não pôde ser conectado. As causas mais comuns são erros de configuração, indisponibilidade do servidor ou problemas de rede.</p><p></p><p>Revise o endereço, verifique se o servidor está online e confirme as configurações de firewall ou proxy.</p>
+items.14.items.3.title = ⏸ Pending approval
+items.14.items.3.description = <p>O uso do servidor está aguardando aprovação, geralmente porque foi compartilhado via .mcp.json em um projeto colaborativo.</p><p></p><p>Solicite aprovação ao administrador do projeto ou aguarde a liberação para acessar os recursos.</p>
+
+--- [15] text/text/heading paragraph
+items.15.items.0.heading = Critérios para Automação via Claude ou Plataformas Externas
+items.15.items.0.paragraph = <p>Nem todo fluxo repetível deve ser automatizado diretamente no Claude. Tarefas que envolvem julgamento humano ou interação conversacional são mais adequadas ao Claude com conectores. Já fluxos fixos, de alto volume e sem necessidade de validação podem ser delegados a plataformas externas como n8n ou Zapier. Avalie sempre o grau de automação desejado, o volume de tarefas e a necessidade de intervenção antes de escolher a solução.</p>
+
+--- [16] text/text/heading paragraph
+items.16.items.0.heading = Exemplos Práticos de Soluções de Automação
+items.16.items.0.paragraph = <p>Analise os exemplos abaixo para entender qual solução de automação é mais indicada em diferentes cenários. Expanda cada aba para ver detalhes e justificativas.</p>
+
+--- [17] interactive/interactive/tabs
+items.17.items.0.title = Conversa com julgamento humano
+items.17.items.0.description = <p>Quando o fluxo exige análise, decisão ou validação humana durante a execução, o Claude com conectores é a melhor escolha. Isso permite intervenções e ajustes em tempo real, mantendo o controle sobre o resultado.</p><p></p><p><strong>Exemplo:</strong> Aprovação de propostas comerciais antes do envio automático para clientes.</p>
+items.17.items.1.title = Fluxo fixo de alto volume
+items.17.items.1.description = <p>Para tarefas repetitivas, previsíveis e sem necessidade de julgamento, plataformas externas como n8n ou Zapier são mais eficientes. Elas executam grandes volumes de operações sem intervenção manual.</p><p></p><p><strong>Exemplo:</strong> Processamento automático de dados de planilhas para atualização de dashboards.</p>
+items.17.items.2.title = Tarefa recorrente com validação
+items.17.items.2.description = <p>Quando a tarefa precisa ser repetida, mas ainda exige conferência ou validação antes da conclusão, a tarefa agendada no Claude é recomendada. Assim, o usuário pode revisar e aprovar resultados antes de finalizar o fluxo.</p><p></p><p><strong>Exemplo:</strong> Geração semanal de relatórios para revisão antes do envio ao gestor.</p>
+items.17.items.3.title = Restrição administrativa em planos Team/Enterprise
+items.17.items.3.description = <p>Em ambientes corporativos, o administrador pode restringir ferramentas e definir listas de extensões permitidas. Nesses casos, a automação deve respeitar as políticas da organização e utilizar apenas recursos autorizados.</p><p></p><p><strong>Exemplo:</strong> Limitar integrações a ferramentas previamente aprovadas pelo setor de TI.</p>
+
+--- [18] knowledgeCheck/knowledgeCheck/multiple response
+items.18.items.0.title = Associe cada necessidade de automação à ferramenta mais adequada. Escolha a opção correta para cada caso.
+items.18.items.0.answers.0.title = Quero que a equipe de desenvolvimento tenha os mesmos servidores. (D) .mcp.json
+items.18.items.0.answers.1.title = Quero repetir toda segunda-feira às 9h. (B) Tarefa agendada
+items.18.items.0.answers.2.title = Quero o mesmo contexto em várias conversas. (A) Projeto
+items.18.items.0.answers.3.title = Quero instalar conectores e skills de uma vez. (C) Plugin
+
+--- [19] text/text/heading paragraph
+items.19.items.0.heading = Classificação de Cenários de Automação
+items.19.items.0.paragraph = <p>Analise cada cenário de automação apresentado e classifique-o conforme a solução mais indicada entre as categorias disponíveis. Considere os critérios de flexibilidade, integração, necessidade de validação humana e volume de tarefas.</p>
+
+--- [20] interactive/interactive-fullscreen/sorting
+items.20.items.0.title = Repetir fluxo com validação humana
+items.20.items.1.title = Executar tarefa fixa de alto volume
+items.20.items.2.title = Compartilhar servidores entre equipe de dev
+items.20.items.3.title = Instalar múltiplos conectores rapidamente
+items.20.items.4.title = Automatizar envio de relatórios semanais sem revisão
+items.20.piles.0.title = Claude (Projeto, tarefa agendada, plugin, .mcp.json)
+items.20.piles.1.title = Externa (n8n, Zapier)
+
+--- [21] text/impact/b
+items.21.items.0.paragraph = <p>Gabarito:</p><ol><li>(a) .mcp.json</li><li>(b) tarefa agendada</li><li>(c) Projeto</li><li>(d) plugin</li></ol><p>Use sempre o critério de necessidade e contexto para escolher a solução de automação.</p>
+
+--- [22] divider/continue/continue
+items.22.items.0.title = Continue
+
+--- [23] text/text/paragraph
+items.23.items.0.paragraph = <p>No próximo módulo, "Síntese e Aplicação Integrada: Elaborando a Ficha de Fluxo", você irá reunir todas as decisões tomadas até aqui para documentar, revisar e otimizar fluxos completos com múltiplos conectores. O domínio das opções de automação e repetição será fundamental para garantir robustez e eficiência em cada etapa do seu projeto.</p>
+
+######## licao_07_Sintese_e_Aplicacao_Integrada_Elaborando_a_Ficha_de_Fluxo.json  title='Síntese e Aplicação Integrada: Elaborando a Ficha de Fluxo'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Síntese Integrada: Da Teoria à Prática
+items.0.items.0.paragraph = <p>Chegou o momento de reunir todo o conhecimento adquirido ao longo do curso e aplicá-lo na construção de um fluxo completo e documentado. Integrar a seleção de conectores, configuração, permissões, prompts e automação é essencial para dominar a criação de integrações robustas e auditáveis no Claude. Ao sintetizar esses elementos, você garante que cada decisão seja consciente, revisável e repetível, elevando o padrão de qualidade dos seus fluxos.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta etapa, você consolidará habilidades essenciais para documentar, revisar e otimizar fluxos completos, prontos para execução e auditoria.</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Selecionar três conectores distintos</p>
+items.2.items.1.paragraph = <p>Justificar ligação e permissões</p>
+items.2.items.2.paragraph = <p>Estruturar prompts para o fluxo</p>
+items.2.items.3.paragraph = <p>Escolher método de repetição adequado</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Flashcards: Conceitos Fundamentais da Ficha de Fluxo
+items.3.items.0.paragraph = <p>Revise os principais conceitos que serão integrados na ficha de fluxo. Passe cada flashcard para garantir que você domina todos os elementos fundamentais antes de avançar.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <span>Define se o conector é de arquivo local, web ou serviço, determinando como será integrado ao fluxo.</span>
+items.4.items.0.front.description = <strong>Tipo de conector</strong>
+items.4.items.1.back.description = <span>Especifica como cada conector será conectado (diretório, personalizado, configuração local), impactando segurança e compatibilidade.</span>
+items.4.items.1.front.description = <strong>Forma de ligação</strong>
+items.4.items.2.back.description = <span>Indica o que cada ferramenta pode fazer (ler, gravar, enviar), exigindo aprovação explícita para ações críticas.</span>
+items.4.items.2.front.description = <strong>Permissão</strong>
+items.4.items.3.back.description = <span>Determina se as ferramentas estarão disponíveis automaticamente, sempre, ou sob demanda, influenciando desempenho e controle.</span>
+items.4.items.3.front.description = <strong>Modo de acesso às ferramentas</strong>
+items.4.items.4.back.description = <span>É o comando que orienta o fluxo, incluindo plano prévio e checklist final das ferramentas utilizadas.</span>
+items.4.items.4.front.description = <strong>Prompt estruturado</strong>
+items.4.items.5.back.description = <span>Define como o fluxo será automatizado (projeto, tarefa agendada, plugin, .mcp.json), conforme o plano do usuário.</span>
+items.4.items.5.front.description = <strong>Forma de repetição</strong>
+
+--- [5] text/text/heading paragraph
+items.5.items.0.heading = Construindo a Ficha de Fluxo
+items.5.items.0.paragraph = <p>Nesta seção, você será guiado pelo processo de montagem de uma ficha de fluxo completa. O objetivo é integrar, de forma prática, a seleção dos conectores, o método de ligação, as permissões, o modo de acesso, o prompt estruturado e a estratégia de repetição. Essa ficha servirá como referência para revisão, compartilhamento e execução segura do seu fluxo.</p>
+
+--- [6] interactive/interactive-fullscreen/process
+items.6.items.0.title = Introdução ao Preenchimento da Ficha de Fluxo
+items.6.items.0.description = <p>Neste guia, você aprenderá como preencher corretamente cada parte da ficha de fluxo, garantindo automação eficiente e segura das tarefas. Siga cada etapa para assegurar que todas as informações estejam completas e adequadas ao objetivo do fluxo.</p>
+items.6.items.1.title = Revisão Final da Ficha de Fluxo
+items.6.items.1.description = <p>Revise todos os itens preenchidos na ficha, garantindo que estejam completos, coerentes e prontos para revisão ou execução. Certifique-se de que todas as informações estejam corretas e alinhadas ao objetivo do fluxo.</p>
+items.6.items.2.title = Entenda o objetivo e reúna informações
+items.6.items.2.description = <p>Compreenda o propósito do fluxo a ser criado e reúna todas as informações necessárias sobre as tarefas que serão automatizadas. Isso garantirá clareza e direcionamento ao longo do preenchimento da ficha.</p>
+items.6.items.3.title = Liste e classifique conectores
+items.6.items.3.description = <p>Escolha três conectores de tipos diferentes: um de arquivo local, um de web e um de serviço. Registre cada um deles na ficha, garantindo variedade e cobertura das necessidades do fluxo.</p>
+items.6.items.4.title = Especifique a forma de ligação dos conectores
+items.6.items.4.description = <p>Para cada conector listado, defina se será ligado via diretório, conector personalizado ou configuração local. Justifique a escolha de cada método, considerando a praticidade e a segurança.</p>
+items.6.items.5.title = Defina permissões das ferramentas
+items.6.items.5.description = <p>Indique quais ferramentas podem escrever, enviar ou excluir dados no fluxo. Certifique-se de que cada permissão crítica tenha aprovação explícita, promovendo segurança e controle.</p>
+items.6.items.6.title = Escolha o modo de acesso às ferramentas
+items.6.items.6.description = <p>Justifique se o acesso às ferramentas será automático, sempre disponível ou sob demanda, conforme a tabela oficial. Registre a escolha na ficha, alinhando com as necessidades do fluxo.</p>
+items.6.items.7.title = Escreva um prompt estruturado
+items.6.items.7.description = <p>Redija um prompt que inclua o plano prévio do fluxo e solicite a lista final de ferramentas utilizadas. Isso promove conferência, transparência e facilita revisões futuras.</p>
+items.6.items.8.title = Selecione a forma de repetição do fluxo
+items.6.items.8.description = <p>Escolha o método de repetição compatível com o plano da conta: projeto, tarefa agendada, plugin ou arquivo .mcp.json. Registre a opção selecionada na ficha para garantir a execução adequada.</p>
+
+--- [7] text/text/heading paragraph
+items.7.items.0.heading = Componentes da Ficha de Fluxo: Boas Práticas e Erros Comuns
+items.7.items.0.paragraph = <p>Explore cada componente da ficha de fluxo para entender boas práticas e evitar erros comuns. Utilize as orientações abaixo para garantir a eficiência e a conformidade do seu fluxo.</p>
+
+--- [8] interactive/interactive/accordion
+items.8.items.0.title = Seleção dos conectores
+items.8.items.0.description = <p>Escolha conectores de tipos distintos (arquivo local, web, serviço) para garantir diversidade e cobertura do fluxo. Evite repetir tipos ou selecionar conectores incompatíveis com o plano.</p><p></p><p>Verifique sempre se os conectores escolhidos estão disponíveis no seu ambiente e plano.</p>
+items.8.items.1.title = Forma de ligação
+items.8.items.1.description = <p>Defina corretamente se o conector será ligado via diretório, personalizado ou configuração local. Não utilize servidores em localhost para conectores personalizados, pois isso pode gerar falhas de acesso.</p><p></p><p>Justifique a escolha com base na tabela oficial e nas necessidades do fluxo.</p>
+items.8.items.2.title = Permissões
+items.8.items.2.description = <p>Garanta que toda ferramenta de escrita, envio ou exclusão tenha aprovação explícita. Não deixe permissões críticas em modo automático sem justificativa.</p><p></p><p>Documente cada permissão na ficha para facilitar auditoria e revisão.</p>
+items.8.items.3.title = Modo de acesso
+items.8.items.3.description = <p>Justifique o modo de acesso às ferramentas (automático, sempre disponível, sob demanda) com base no número de conectores e na tabela oficial.</p><p></p><p>Evite sobrecarregar a janela de contexto, especialmente em fluxos com muitos conectores.</p>
+items.8.items.4.title = Prompt estruturado
+items.8.items.4.description = <p>Inclua no prompt o plano prévio e solicite a lista final de ferramentas utilizadas. Isso garante transparência e permite conferência dos resultados.</p><p></p><p>Evite prompts vagos ou sem checklist, pois dificultam a validação do fluxo.</p>
+items.8.items.5.title = Repetição
+items.8.items.5.description = <p>Escolha a forma de repetição compatível com o plano (projeto, tarefa agendada, plugin, .mcp.json). Não selecione métodos indisponíveis para sua conta.</p><p></p><p>Documente claramente a escolha para facilitar futuras execuções e revisões.</p>
+
+--- [9] text/impact/b
+items.9.items.0.paragraph = Combinar conectores é decidir, peça por peça, o que o assistente pode ler, o que pode gravar e quem aprova — e conferir na fonte antes de confiar no resultado.
+
+--- [10] text/text/heading paragraph
+items.10.items.0.heading = Identifique e Corrija Erros na Ficha de Fluxo
+items.10.items.0.paragraph = <p>Teste sua habilidade em identificar e corrigir erros comuns na ficha de fluxo. Arraste cada situação para a correção ou prática recomendada correspondente.</p>
+
+--- [11] interactive/interactive-fullscreen/sorting
+items.11.items.0.title = Selecionou dois conectores do mesmo tipo
+items.11.items.1.title = Não justificou o modo de acesso
+items.11.items.2.title = Permissão de escrita sem aprovação
+items.11.items.3.title = Prompt sem checklist final
+items.11.items.4.title = Escolheu repetição incompatível com o plano
+items.11.items.5.title = Trocar por conectores de tipos diferentes
+items.11.items.6.title = Justificar com base na tabela oficial
+items.11.items.7.title = Exigir aprovação explícita
+items.11.items.8.title = Incluir lista final de ferramentas
+items.11.items.9.title = Selecionar método compatível com o plano
+items.11.piles.0.title = Erro comum
+items.11.piles.1.title = Correção recomendada
+
+--- [12] knowledgeCheck/knowledgeCheck/multiple response
+items.12.items.0.title = Com base na ficha de fluxo apresentada, quais critérios de avaliação estão completos e coerentes? Selecione todas as opções corretas.
+items.12.items.0.answers.0.title = A) Todos os conectores são de tipos diferentes?
+items.12.items.0.answers.1.title = B) A forma de ligação está correta para cada conector?
+items.12.items.0.answers.2.title = C) O modo de acesso está justificado?
+items.12.items.0.answers.3.title = D) Todas as permissões críticas têm aprovação explícita?
+items.12.items.0.answers.4.title = E) O prompt pede o plano antes e a lista de ferramentas depois?
+items.12.items.0.answers.5.title = F) A forma de repetição é compatível com o plano?
+
+--- [13] text/impact/b
+items.13.items.0.paragraph = <ul><li>Três conectores de tipos diferentes</li><li>Forma de ligação correta para cada um</li><li>Modo de acesso justificado pela tabela oficial</li><li>Toda ferramenta de escrita, envio ou exclusão com aprovação</li><li>Prompt pede o plano antes e a lista de ferramentas depois</li><li>Forma de repetição compatível com o plano da conta</li></ul>
+
+--- [14] divider/continue/continue
+items.14.items.0.title = Continue
+
+--- [15] text/text/paragraph
+items.15.items.0.paragraph = <p>Parabéns! Agora você está apto a projetar, documentar e revisar fluxos robustos de integração usando Claude e conectores MCP. Lembre-se de praticar regularmente e revisar periodicamente as ferramentas conectadas, pois a plataforma evolui rapidamente. A ficha de fluxo é sua aliada para garantir segurança, repetibilidade e transparência em cada automação.</p>
+
+--- [16] text/impact/b
+items.16.items.0.paragraph = Para aprofundar seus conhecimentos, explore cursos avançados de MCP Hands On, segurança em MCP e multiagentes, além da documentação oficial do Claude Code e guias técnicos especializados.
+
+######## licao_08_Quiz.json  title='Quiz'
+
+--- [0] MULTIPLE_CHOICE/None/None
+items.0.answers.0.title = Bibliotecas exclusivas para administradores
+items.0.answers.0.feedback = Esse tipo de recurso está relacionado aos planos Team e Enterprise, não ao plano Pro em comparação com o Free.
+items.0.answers.1.title = Conectores remotos apenas na versão web
+items.0.answers.1.feedback = Conectores remotos dependem da superfície compatível, não são um recurso exclusivo liberado pela comparação entre Pro e Free.
+items.0.answers.2.title = Um conector personalizado por conta
+items.0.answers.2.feedback = Esse recurso está associado ao plano Free e não representa o diferencial que passa a ficar disponível no Pro em relação ao Free.
+items.0.answers.3.title = Múltiplos conectores personalizados
+items.0.answers.3.feedback = O plano Pro amplia o acesso e permite múltiplos conectores personalizados, diferentemente do plano Free, que limita esse recurso a um por conta.
+items.0.title = Qual recurso de conexão passa a ficar disponível no plano Pro em comparação com o plano Free?
+
+--- [1] MULTIPLE_CHOICE/None/None
+items.1.answers.0.title = Versionar o arquivo .mcp.json na raiz do projeto e acompanhar os servidores com claude mcp list ou /mcp.
+items.1.answers.0.feedback = Essa opção reúne a forma correta de compartilhar servidores com a equipe e de verificar o status das conexões no Claude Code.
+items.1.answers.1.title = Configurar uma tarefa agendada em plano pago e usar a frequência semanal para manter os servidores disponíveis.
+items.1.answers.1.feedback = Tarefas agendadas executam prompts em horários definidos, mas não compartilham servidores entre membros nem controlam o acesso no Claude Code.
+items.1.answers.2.title = Criar um Projeto com instruções reutilizáveis e revisar os resultados nas conversas da equipe.
+items.1.answers.2.feedback = Projetos ajudam a reutilizar contexto e instruções em várias conversas, mas não servem para compartilhar servidores no Claude Code nem para monitorar o status dessas conexões.
+items.1.answers.3.title = Instalar um plugin com conectores e skills para que todos os membros herdem os mesmos servidores automaticamente.
+items.1.answers.3.feedback = Plugins facilitam adicionar integrações e skills, mas não substituem o compartilhamento estruturado de servidores por .mcp.json no Claude Code.
+items.1.title = Em uma equipe de desenvolvimento que usa Claude Code, qual configuração melhor garante que todos os membros do projeto tenham acesso consistente aos mesmos servidores e possam monitorar o status dessas conexões ao longo do trabalho?
+
+--- [2] MULTIPLE_CHOICE/None/None
+items.2.answers.0.title = Skill
+items.2.answers.0.feedback = Essa opção pode parecer relacionada porque skills executam tarefas no Claude, mas elas não são o mecanismo usado para conectar um banco de dados local ao sistema.
+items.2.answers.1.title = Extensão de desktop
+items.2.answers.1.feedback = Essa é a opção correta porque um banco de dados em localhost é um recurso local e depende de acesso direto ao computador do usuário.
+items.2.answers.2.title = Plugin
+items.2.answers.2.feedback = Essa opção pode confundir porque plugins ampliam capacidades do Claude, mas não definem diretamente o tipo de conexão adequado para um banco de dados local.
+items.2.answers.3.title = Conector remoto
+items.2.answers.3.feedback = Essa opção parece plausível porque também é um tipo de integração com o Claude, mas se aplica a serviços em nuvem acessados pela internet, não a recursos locais em localhost.
+items.2.title = Você precisa integrar ao Claude um banco de dados que roda em localhost no seu computador. Qual opção é a mais adequada para essa situação?
+
+--- [3] MULTIPLE_CHOICE/None/None
+items.3.answers.0.title = Claude > Personalizar > Conectores > "+ Adicionar" > Adicionar conector personalizado, depois inserir a URL do servidor
+items.3.answers.0.feedback = Esse caminho se refere à configuração de um conector personalizado, que exige URL do servidor, e não ao uso de um conector do diretório disponível na lista oficial.
+items.3.answers.1.title = Claude > Settings… > Developer > Edit Config, depois editar o claude_desktop_config.json e reiniciar o aplicativo
+items.3.answers.1.feedback = Esse procedimento é usado para configurar um servidor local no Claude Desktop, não para ligar um conector do diretório pela interface de conectores.
+items.3.answers.2.title = Claude > "+" > Conectores > Gerenciar conectores > "+" ao lado de Conectores, depois selecionar o conector e clicar em Conectar
+items.3.answers.2.feedback = Esse é o caminho descrito para acessar um conector do diretório pela interface e iniciar a autenticação no serviço.
+items.3.answers.3.title = Claude > Plugins, depois informar uma porta 443 e autenticar o serviço diretamente no editor de configuração
+items.3.answers.3.feedback = Embora mencione elementos relacionados a conectores, mistura um menu alternativo com um requisito de conectores personalizados e uma ação de configuração que não faz parte do processo de um conector do diretório.
+items.3.title = No Claude, qual é o caminho mais adequado para ligar um conector do diretório e iniciar sua autenticação?
+
+--- [4] MULTIPLE_CHOICE/None/None
+items.4.answers.0.title = É a ligação entre o Claude e um servidor MCP, permitindo acesso a ferramentas externas.
+items.4.answers.0.feedback = Essa definição expressa com precisão a função do conector como ponte entre o assistente e o servidor MCP.
+items.4.answers.1.title = É uma instrução carregada pelo Claude para executar tarefas específicas quando solicitado.
+items.4.answers.1.feedback = Essa alternativa descreve uma skill, não um conector. Skills orientam tarefas; conectores viabilizam acesso a ferramentas externas.
+items.4.answers.2.title = É o servidor MCP instalado no computador, responsável por executar recursos locais.
+items.4.answers.2.feedback = Essa alternativa descreve o servidor MCP local ou uma configuração local, não o conector em si. O conector é o meio de ligação com o servidor, e não o próprio servidor.
+items.4.answers.3.title = É um pacote instalável que reúne conectores, skills, comandos e agentes.
+items.4.answers.3.feedback = Essa definição corresponde a plugin, que é um componente diferente e mais amplo do que um conector.
+items.4.title = Qual definição descreve corretamente um conector no Claude?
+
+--- [5] MULTIPLE_CHOICE/None/None
+items.5.answers.0.title = Liberar permissões amplas no início para evitar ajustes durante a execução do fluxo.
+items.5.answers.0.feedback = Essa opção parece prática, mas enfraquece o controle de acesso ao ampliar permissões além do necessário. Conveniência operacional não substitui uma configuração segura e controlada.
+items.5.answers.1.title = Concentrar a segurança na velocidade de resposta dos serviços conectados em cada etapa do fluxo.
+items.5.answers.1.feedback = Desempenho dos serviços pode afetar a eficiência do fluxo, mas não é o critério central para garantir segurança nem controle de permissões entre conectores.
+items.5.answers.2.title = Centralizar a documentação do fluxo após a implantação como principal forma de controlar permissões.
+items.5.answers.2.feedback = Documentar o fluxo é importante para manutenção e auditoria, mas, sozinha, essa ação não controla de fato quais acessos estão liberados durante a execução.
+items.5.answers.3.title = Definir permissões mínimas por conector e revisar os acessos antes de executar o fluxo.
+items.5.answers.3.feedback = Essa prática reduz exposição desnecessária e mantém controle efetivo sobre o que cada etapa do fluxo pode acessar ou executar.
+items.5.title = Ao configurar um fluxo multifásico no Claude com conectores de arquivos locais, web e serviços, qual prática oferece mais segurança e controle sobre permissões durante a execução?
+
+--- [6] MATCHING/None/None
+items.6.answers.0.title = Manter o mesmo conjunto de instruções e conhecimento disponível em várias conversas
+items.6.answers.1.title = Executar automaticamente um prompt toda segunda-feira às 9h
+items.6.answers.2.title = Adicionar conectores e skills de uma só vez para montar um fluxo complexo
+items.6.answers.3.title = Garantir que toda a equipe de desenvolvimento use os mesmos servidores no Claude Code
+items.6.title = Associe cada cenário ao mecanismo de automação mais adequado no Claude. Considere qual necessidade é central em cada caso, como reutilizar contexto, executar algo em horários definidos, instalar integrações rapidamente ou compartilhar servidores com uma equipe.
+
+--- [7] MULTIPLE_CHOICE/None/None
+items.7.answers.0.title = No conector do diretório, a falha decorre de versão não fixada; no conector personalizado, a falha decorre de autenticação incompleta.
+items.7.answers.0.feedback = Versão não fixada é um problema de servidor local, e o erro do conector personalizado no cenário está ligado à porta 8443, não à autenticação.
+items.7.answers.1.title = No conector do diretório, a falha decorre de permissões locais do JSON; no conector personalizado, a falha decorre de serviço indisponível no desktop.
+items.7.answers.1.feedback = Permissões locais do JSON se relacionam a servidor local, e indisponibilidade no desktop não é a causa principal do erro de porta em um conector personalizado.
+items.7.answers.2.title = No conector do diretório, a falha decorre de caminho relativo; no conector personalizado, a falha decorre do uso de porta diferente de 443.
+items.7.answers.2.feedback = A segunda parte está correta para o conector personalizado, mas caminho relativo é um problema associado à configuração de servidor local, não ao conector do diretório.
+items.7.answers.3.title = No conector do diretório, a falha decorre de autenticação incompleta; no conector personalizado, a falha decorre do uso de porta diferente de 443.
+items.7.answers.3.feedback = Essa combinação corresponde exatamente aos dois problemas descritos no cenário.
+items.7.title = Um usuário tentou ligar um conector do diretório e um conector personalizado. No primeiro caso, a autenticação foi iniciada, mas não concluída. No segundo, foi usada uma URL pública com a porta 8443. Qual combinação de diagnóstico identifica corretamente a causa principal de falha em cada método?
+
+--- [8] MULTIPLE_CHOICE/None/None
+items.8.answers.0.title = Projeto, tarefa agendada, conector e .mcp.json.
+items.8.answers.0.feedback = A opção parece plausível porque conectores se relacionam à automação, mas “conector” não é um dos quatro mecanismos principais listados; nesse conjunto, o termo correto é “plugin”.
+items.8.answers.1.title = Projeto, plugin, .mcp.json e claude mcp list.
+items.8.answers.1.feedback = O comando “claude mcp list” é relacionado ao monitoramento de servidores, não a um mecanismo principal de automação. Por isso, a lista mistura um comando operacional com mecanismos reais.
+items.8.answers.2.title = Projeto, tarefa agendada, plugin e .mcp.json.
+items.8.answers.2.feedback = Essa é a lista correta dos quatro mecanismos principais de automação apresentados para uso no Claude.
+items.8.answers.3.title = Projeto, tarefa agendada, plugin e escopo de servidor.
+items.8.answers.3.feedback = “Escopo de servidor” é um conceito importante de configuração e acesso no Claude Code, mas não é um dos quatro mecanismos principais de automação.
+items.8.title = Quais opções listam corretamente os quatro mecanismos principais de automação disponíveis no Claude?
+
+--- [9] MATCHING/None/None
+items.9.answers.0.title = Automático
+items.9.answers.1.title = Sempre disponível
+items.9.answers.2.title = Sob demanda
+items.9.title = Associe cada cenário ao modo de acesso às ferramentas mais adequado. Considere o número de conectores, o risco de sobrecarga da janela de contexto e a necessidade de disponibilidade imediata para decidir corretamente.
+
+--- [10] MULTIPLE_CHOICE/None/None
+items.10.answers.0.title = Sempre permitir com modo Skip
+items.10.answers.0.feedback = Embora a permissão para leitura pública possa ser adequada, o modo Skip é permissivo demais e é indicado apenas para fluxos totalmente controlados e testados, não sendo a melhor combinação geral para controle adequado.
+items.10.answers.1.title = Sempre permitir com modo Auto
+items.10.answers.1.feedback = Para uma ferramenta que apenas lê documentação pública, a permissão mais adequada é de baixo atrito, e o modo Auto mantém o fluxo ágil com avaliação automática quando necessário.
+items.10.answers.2.title = Sempre perguntar com modo Manual
+items.10.answers.2.feedback = Essa configuração oferece alto controle, mas é mais restritiva do que o necessário para uma leitura pública e reduz a agilidade do fluxo sem ganho proporcional de segurança nesse caso.
+items.10.answers.3.title = Bloqueado com modo Auto
+items.10.answers.3.feedback = Bloquear a ferramenta impede seu uso, o que não faz sentido para uma operação permitida e de baixo risco como consultar documentação pública.
+items.10.title = Em um fluxo com vários conectores, uma ferramenta apenas consulta documentação pública e não modifica nem envia dados. Qual configuração combina melhor agilidade com controle adequado para essa ferramenta?
+
+--- [11] MULTIPLE_CHOICE/None/None
+items.11.answers.0.title = Para acelerar a configuração inicial dos conectores no ambiente
+items.11.answers.0.feedback = Uma pasta de teste pode facilitar a prática, mas sua criação não tem como finalidade principal aumentar a velocidade da configuração.
+items.11.answers.1.title = Para limitar riscos e proteger informações sensíveis durante os testes
+items.11.answers.1.feedback = Essa é a justificativa correta porque um ambiente de teste isolado reduz o impacto de erros e evita exposição de dados sensíveis.
+items.11.answers.2.title = Para permitir que qualquer conector acesse mais recursos do computador
+items.11.answers.2.feedback = Conectores operam com as permissões já existentes da conta; criar uma pasta de teste não amplia corretamente o acesso nem é seu objetivo principal.
+items.11.answers.3.title = Para melhorar a organização visual dos arquivos usados na integração
+items.11.answers.3.feedback = Organização pode ser um benefício secundário, mas não é a principal justificativa de segurança para criar um ambiente de teste dedicado.
+items.11.title = Ao testar conectores no Claude, qual é a melhor justificativa para criar uma pasta de teste dedicada, como Documentos/curso-mcp?
+
+--- [12] FILL_IN_THE_BLANK/None/None
+items.12.answers.0.title = aprovação explícita
+items.12.title = Para garantir a segurança e a conformidade dos fluxos, toda permissão crítica de escrita, envio ou exclusão deve ter __________.
+
+--- [13] FILL_IN_THE_BLANK/None/None
+items.13.answers.0.title = aprovação de ações
+items.13.title = No método de cinco passos para tarefas multi-conector, a etapa em que cada escrita, envio ou exclusão deve ser aprovada individualmente é __________
+
+--- [14] FILL_IN_THE_BLANK/None/None
+items.14.answers.0.title = conectores
+items.14.title = Para garantir variedade e cobertura das necessidades do fluxo, a ficha deve registrar três __________ de tipos diferentes e justificar sua ligação e permissões.
+
+--- [15] MULTIPLE_CHOICE/None/None
+items.15.answers.0.title = True
+items.15.answers.0.feedback = Correto. A injeção de prompt ocorre quando instruções maliciosas são inseridas em conteúdos externos, como arquivos, e-mails ou páginas web, com potencial de influenciar o comportamento do sistema.
+items.15.answers.1.title = False
+items.15.answers.1.feedback = Incorreto. A afirmação é verdadeira. O conteúdo explica que a injeção de prompt acontece quando instruções ocultas ou maliciosas são embutidas em conteúdos externos para manipular o comportamento do sistema.
+items.15.title = A injeção de prompt acontece quando conteúdos externos incluem instruções maliciosas que podem manipular o comportamento do sistema.
+
+--- [16] MULTIPLE_CHOICE/None/None
+items.16.answers.0.title = False
+items.16.answers.0.feedback = Incorreto. A afirmação é verdadeira porque a configuração detalhada dos conectores MCP é justamente o que viabiliza a combinação coordenada de arquivos locais, web e serviços em fluxos de trabalho multifásicos.
+items.16.answers.1.title = True
+items.16.answers.1.feedback = Correto. A configuração detalhada dos conectores MCP é parte essencial para combinar adequadamente diferentes fontes, como arquivos locais, web e serviços, em fluxos de trabalho multifásicos.
+items.16.title = A configuração detalhada dos conectores MCP permite definir como arquivos locais, web e serviços serão combinados em fluxos de trabalho multifásicos.

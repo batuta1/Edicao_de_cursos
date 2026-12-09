@@ -1,0 +1,51 @@
+<!--titulo: Ficha de fluxo-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Ficha de fluxo</span>
+  <h1 id="t">A ficha do seu fluxo com três conectores</h1>
+  <p class="sub">Preencha os seis itens para um fluxo do seu trabalho ou para o exemplo do curso: planilha CSV de vendas numa pasta local + população do IBGE por um conector personalizado + documentação da Microsoft Learn. A ficha se monta abaixo; copie e salve como <strong>ficha-do-fluxo.md</strong>.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="campos"></div>
+  <h2 style="margin-top:18px">Sua ficha</h2>
+  <pre class="saida" id="saida"></pre>
+  <div class="opcoes" style="margin-top:10px"><button type="button" class="btn principal" id="copiar">Copiar a ficha</button></div>
+  <div class="feedback" id="msg" aria-live="polite"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<style>
+  .campo label { display: block; font-weight: 600; color: var(--azul); margin-bottom: 6px; }
+  .campo small { display: block; color: var(--suave); margin-bottom: 6px; font-size: 13px; }
+  .campo textarea { min-height: 74px; resize: vertical; }
+</style>
+<script>
+  var CAMPOS = [
+    ['Peças e tipo de cada uma', 'Três peças de tipos diferentes: arquivo local, web, serviço.', 'Ex.: Filesystem (arquivo local); Microsoft Learn (web/documentação); IBGE (serviço de dados).'],
+    ['Forma de ligar', 'Diretório, conector personalizado, extensão de desktop ou claude_desktop_config.json.', 'Ex.: Filesystem no claude_desktop_config.json; Microsoft Learn e IBGE como conectores personalizados pela URL pública (porta 443).'],
+    ['Acesso às ferramentas', 'Automático, Sempre disponível ou Sob demanda, com a justificativa da tabela oficial.', 'Ex.: Sempre disponível: menos de 10 conectores, usados em toda conversa.'],
+    ['Permissões de escrita ou envio', 'Cada ferramenta que grava, envia ou exclui, com a sua permissão.', 'Ex.: write_file e move_file do Filesystem em Sempre perguntar; nada é enviado para fora.'],
+    ['Prompt', 'Com plano antes da ação e lista de ferramentas no fim.', 'Ex.: Antes de agir, me mostre o plano... Peça aprovação antes de gravar. No final, liste as ferramentas usadas, na ordem.'],
+    ['Forma de repetição', 'Projeto, tarefa agendada, plugin ou .mcp.json, compatível com o seu plano.', 'Ex.: Free: Projeto com o prompt nas instruções. Pago: .mcp.json no escopo de projeto do Claude Code.']
+  ];
+  var cont = document.getElementById('campos'), areas = [];
+  CAMPOS.forEach(function (c, i) {
+    var d = document.createElement('div'); d.className = 'item campo';
+    d.innerHTML = '<label for="c' + i + '"></label><small></small>';
+    d.firstChild.textContent = (i + 1) + '. ' + c[0]; d.lastChild.textContent = c[1];
+    var ta = document.createElement('textarea'); ta.id = 'c' + i; ta.placeholder = c[2];
+    ta.addEventListener('input', atualizar); d.appendChild(ta); cont.appendChild(d); areas.push(ta);
+  });
+  function atualizar() {
+    var n = 0, txt = '# Ficha do fluxo\n';
+    areas.forEach(function (a, i) {
+      var v = a.value.trim(); if (v.length >= 8) n++;
+      txt += '\n## ' + (i + 1) + '. ' + CAMPOS[i][0] + '\n' + (v || '[a preencher]') + '\n';
+    });
+    txt += '\n## Ferramentas usadas (colar depois da execução)\n[a preencher]\n';
+    document.getElementById('saida').textContent = txt;
+    document.getElementById('placar').textContent = n + ' de ' + CAMPOS.length + ' itens preenchidos';
+    document.getElementById('barra').style.width = (100 * n / CAMPOS.length) + '%';
+    if (n === CAMPOS.length) concluir('final', 'Ficha completa. Copie, salve e confira os seis critérios de avaliação logo abaixo.');
+  }
+  ligarCopia('copiar', 'saida', 'msg', 'Ficha');
+  atualizar();
+</script>

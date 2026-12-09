@@ -1,0 +1,45 @@
+<!--titulo: Permissão + modo: o que acontece?-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Exercício</span>
+  <h1 id="t">Permissão + modo: o que acontece?</h1>
+  <p class="sub">A permissão é definida por ferramenta; o modo (Manual, Auto ou Skip) é escolhido na caixa de mensagem do Cowork. Para cada combinação, diga o que o Claude faz quando quer usar a ferramenta, segundo a tabela oficial da central de ajuda.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+  <details>
+    <summary>Ver a tabela oficial</summary>
+    <div style="overflow-x:auto"><table class="tab">
+      <thead><tr><th>Permissão da ferramenta</th><th>Manual</th><th>Auto</th><th>Skip</th></tr></thead>
+      <tbody>
+        <tr><td>Sempre permitir</td><td>Aprovado</td><td>Roda sem perguntar (salvo ferramenta marcada como destrutiva)</td><td>Aprovado</td></tr>
+        <tr><td>Precisa de aprovação</td><td>Pede permissão</td><td>Roda, salvo se a checagem automática marcar risco</td><td>Aprovado</td></tr>
+        <tr><td>Sempre perguntar</td><td>Pede</td><td>Pede</td><td>Pede</td></tr>
+        <tr><td>Bloqueado</td><td>Negado</td><td>Negado</td><td>Negado</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</section>
+<style>
+  .tab { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; border-radius: 12px; overflow: hidden; }
+  .tab th, .tab td { border: 1px solid var(--linha); padding: 8px 10px; text-align: left; vertical-align: top; }
+  .tab th { background: var(--azul); color: #fff; }
+  @media (max-width: 420px) { .tab { font-size: 12px; } .tab th, .tab td { padding: 6px 5px; } }
+</style>
+<script>
+  classificador({
+    casos: [
+      { t: 'Sempre permitir + modo Manual', r: 'roda', p: 'No Manual, "Sempre permitir" continua aprovado: o modo Manual não desfaz a permissão que você deu.' },
+      { t: 'Sempre perguntar + modo Skip', r: 'pede', p: '"Sempre perguntar" pede em qualquer modo, inclusive no Skip.' },
+      { t: 'Bloqueado + modo Auto', r: 'negado', p: 'Ferramenta bloqueada é negada em todos os modos.' },
+      { t: 'Precisa de aprovação + modo Manual', r: 'pede', p: 'No Manual, a ferramenta que precisa de aprovação pede permissão.' },
+      { t: 'Precisa de aprovação + modo Skip', r: 'roda', p: 'O Skip aprova o que "precisa de aprovação". Só "Sempre perguntar" e "Bloqueado" resistem a ele.' },
+      { t: 'Sempre perguntar + modo Auto', r: 'pede', p: 'Nem a checagem automática do Auto passa por cima de "Sempre perguntar".' },
+      { t: 'Bloqueado + modo Skip', r: 'negado', p: 'Nenhum modo libera uma ferramenta bloqueada.' }
+    ],
+    opcoes: { roda: 'Roda sem perguntar', pede: 'Pede aprovação', negado: 'É negada' },
+    dicaErro: 'Lembre: "Sempre perguntar" pede em todos os modos, "Bloqueado" é negado em todos, e o Skip aprova o resto.',
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'combinações resolvidas',
+    aoConcluir: function () { document.getElementById('final').textContent = 'Resumo: para uma ferramenta de envio, exclusão ou gravação importante, "Sempre perguntar" é a única permissão (além de "Bloqueado") que nenhum modo atropela.'; }
+  });
+</script>
