@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa do treino_claude.xlsx</title>
+<style>
+  :root { --azul:#152f4d; --azul-2:#2b5582; --azul-claro:#e8eef5; --areia:#f6f3ee; --tinta:#1d2733; --suave:#5a6775; --linha:#d5dde6; --ok:#1f7a4d; --ok-claro:#e7f5ee; --marca:#f0b45a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:transparent; }
+  body { font-family:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--tinta); line-height:1.45; }
+  .card { padding:24px 20px; border-radius:18px; border:1px solid var(--linha); background:linear-gradient(180deg,#fff 0%,var(--areia) 100%); }
+  .rotulo { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--azul-2); background:var(--azul-claro); padding:4px 10px; border-radius:999px; }
+  h1 { margin:12px 0 4px; font-size:22px; color:var(--azul); }
+  .sub { margin:0 0 16px; color:var(--suave); font-size:15px; }
+  .abas { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  .aba { background:#fff; border:1px solid var(--linha); border-radius:14px; overflow:hidden; }
+  .aba h2 { margin:0; font-size:15px; color:#fff; background:var(--azul-2); padding:8px 12px; display:flex; justify-content:space-between; gap:8px; }
+  .aba h2 small { font-weight:400; opacity:.85; }
+  .aba.dash h2 { background:var(--azul); }
+  .aba ul { list-style:none; margin:0; padding:8px 0; }
+  .aba li { display:grid; grid-template-columns:34px 1fr auto; gap:8px; align-items:center; padding:4px 12px; font-size:14px; }
+  .col { font-family:Consolas, "Courier New", monospace; font-weight:700; color:var(--azul-2); background:var(--azul-claro); border-radius:6px; text-align:center; padding:1px 0; font-size:13px; }
+  .tag { font-size:11.5px; font-weight:700; border-radius:999px; padding:2px 8px; white-space:nowrap; background:#f3f5f8; color:var(--suave); }
+  .tag.l1 { background:#fff3dc; color:#7a5310; } .tag.l2 { background:var(--ok-claro); color:var(--ok); } .tag.l3 { background:var(--azul-claro); color:var(--azul); }
+  .fluxo { margin:14px 0 0; padding:12px 14px; border-radius:12px; background:#fff; border:1px dashed var(--azul-2); font-size:14.5px; }
+  .fluxo strong { color:var(--azul); }
+  .leg { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; font-size:13px; color:var(--suave); align-items:center; }
+</style>
+</head>
+<body>
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Mapa do arquivo</span>
+  <h1 id="t">O que já existe no seu treino_claude.xlsx</h1>
+  <p class="sub">O Dashboard não cria dados novos: ele lê o que você montou nas lições anteriores. Depois do primeiro passo da missão (excluir a linha duplicada do cliente 102), seu arquivo deve ficar assim.</p>
+  <div class="leg">Feito na: <span class="tag l1">Lição 1</span><span class="tag l2">Lição 2</span><span class="tag l3">Lição 3</span></div>
+  <div class="abas">
+    <div class="aba">
+      <h2>Clientes <small>linhas 2 a 9 · 8 clientes</small></h2>
+      <ul>
+        <li><span class="col">A–F</span><span>ID, Nome, Email, Data, Receita, Status</span><span class="tag l1">Lição 1</span></li>
+        <li><span class="col">G</span><span>Classificação (SES)</span><span class="tag l2">Lição 2</span></li>
+        <li><span class="col">H</span><span>Nome_Limpo (valores fixos)</span><span class="tag l1">Lição 1</span></li>
+      </ul>
+    </div>
+    <div class="aba">
+      <h2>Vendas <small>linhas 2 a 7</small></h2>
+      <ul>
+        <li><span class="col">A–D</span><span>ID_Cliente, Produto, Valor, Data</span><span class="tag l2">Lição 2</span></li>
+        <li><span class="col">E</span><span>Nome_Cliente (PROCX ou PROCV)</span><span class="tag l2">Lição 2</span></li>
+      </ul>
+    </div>
+    <div class="aba">
+      <h2>Diagnóstico</h2>
+      <ul>
+        <li><span class="col">A</span><span>Problemas encontrados pelo Claude</span><span class="tag l1">Lição 1</span></li>
+      </ul>
+    </div>
+    <div class="aba dash">
+      <h2>Dashboard <small>novo</small></h2>
+      <ul>
+        <li><span class="col">A–B</span><span>5 indicadores (lê E e G de Clientes)</span><span class="tag l3">Lição 3</span></li>
+        <li><span class="col">D–E</span><span>Top 3 por receita (lê E e H)</span><span class="tag l3">Lição 3</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="fluxo"><strong>Clientes → Dashboard:</strong> como as fórmulas do Dashboard apontam para a aba Clientes, qualquer mudança lá aparece aqui sozinha. A coluna E precisa ter só números: a receita do Eduardo Rocha já foi corrigida na lição 2.</p>
+</section>
+</body>
+</html>

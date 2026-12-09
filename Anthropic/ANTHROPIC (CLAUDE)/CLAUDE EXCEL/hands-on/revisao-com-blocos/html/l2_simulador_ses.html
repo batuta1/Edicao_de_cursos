@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A ordem importa no SES</title>
+<style>
+  :root { --azul:#152f4d; --azul-2:#2b5582; --azul-claro:#e8eef5; --areia:#f6f3ee; --tinta:#1d2733; --suave:#5a6775; --linha:#d5dde6; --ok:#1f7a4d; --ok-claro:#e7f5ee; --erro:#a33a2b; --erro-claro:#fbecea; --marca:#f0b45a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:transparent; }
+  body { font-family:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--tinta); line-height:1.45; }
+  .card { padding:24px 20px; border-radius:18px; border:1px solid var(--linha); background:linear-gradient(180deg,#fff 0%,var(--areia) 100%); }
+  .rotulo { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--azul-2); background:var(--azul-claro); padding:4px 10px; border-radius:999px; }
+  h1 { margin:12px 0 4px; font-size:22px; color:var(--azul); }
+  .sub { margin:0 0 16px; color:var(--suave); font-size:15px; }
+  .clientes { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin-bottom:16px; }
+  .clientes button { font:inherit; text-align:left; background:#fff; border:1.5px solid var(--linha); border-radius:12px; padding:8px 10px; cursor:pointer; color:var(--tinta); }
+  .clientes button strong { display:block; color:var(--azul); font-size:14.5px; }
+  .clientes button span { font-size:13px; color:var(--suave); }
+  .clientes button[aria-pressed="true"] { border-color:var(--azul); box-shadow:0 0 0 2px var(--azul) inset; }
+  button:focus-visible { outline:3px solid var(--marca); outline-offset:2px; }
+  .versoes { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+  .versao { background:#fff; border:1px solid var(--linha); border-radius:14px; padding:14px; }
+  .versao h2 { font-size:15px; margin:0 0 4px; color:var(--azul); }
+  .versao .f { font-family:Consolas, "Courier New", monospace; font-size:12.5px; color:var(--suave); margin-bottom:10px; overflow-wrap:anywhere; }
+  .conds { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+  .conds li { font-size:14px; border-radius:8px; padding:6px 10px; background:#f3f5f8; color:var(--suave); display:flex; justify-content:space-between; gap:8px; }
+  .conds li.v { background:var(--ok-claro); color:var(--ok); font-weight:700; }
+  .conds li.pulada { opacity:.45; text-decoration:line-through; }
+  .res { margin-top:10px; font-weight:700; font-size:15px; border-radius:10px; padding:8px 12px; }
+  .res.certo { background:var(--ok-claro); color:var(--ok); }
+  .res.errado { background:var(--erro-claro); color:var(--erro); }
+  .fb { margin-top:14px; font-size:14.5px; min-height:20px; }
+</style>
+</head>
+<body>
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Simulador</span>
+  <h1 id="t">A ordem das condições no SES</h1>
+  <p class="sub">Escolha um cliente da aba Clientes e compare as duas versões da fórmula. O SES testa as condições de cima para baixo e para na primeira verdadeira.</p>
+  <div class="clientes" role="group" aria-label="Clientes"></div>
+  <div class="versoes">
+    <div class="versao" id="v1"><h2>Regra de Inativo primeiro</h2><div class="f">=SES(F2="Inativo";"Cancelado"; E2&gt;=50000;"Premium"; E2&gt;=25000;"Padrão"; VERDADEIRO;"Em risco")</div><ol class="conds"></ol><div class="res"></div></div>
+    <div class="versao" id="v2"><h2>Regra de Inativo no fim</h2><div class="f">=SES(E2&gt;=50000;"Premium"; E2&gt;=25000;"Padrão"; F2="Inativo";"Cancelado"; VERDADEIRO;"Em risco")</div><ol class="conds"></ol><div class="res"></div></div>
+  </div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+</section>
+<script>
+  var CLIENTES = [
+    {id:101, nome:'Ana Silva', r:45000, s:'Ativo'}, {id:102, nome:'Bruno Santos', r:28000, s:'Ativo'},
+    {id:103, nome:'Carlos Lima', r:62000, s:'Ativo'}, {id:104, nome:'(Nome vazio)', r:15000, s:'Inativo'},
+    {id:105, nome:'Eduardo Rocha', r:33000, s:'Ativo'}, {id:106, nome:'Fernanda Lima', r:41000, s:'Ativo'},
+    {id:107, nome:'João Pedro Silva', r:19000, s:'Ativo'}, {id:108, nome:'Marcos Oliveira', r:55000, s:'Inativo'}
+  ];
+  function fmt(n) { return n.toLocaleString('pt-BR'); }
+  var V1 = [
+    {t:'F2="Inativo"', f:function (c) { return c.s === 'Inativo'; }, r:'Cancelado'},
+    {t:'E2>=50000', f:function (c) { return c.r >= 50000; }, r:'Premium'},
+    {t:'E2>=25000', f:function (c) { return c.r >= 25000; }, r:'Padrão'},
+    {t:'VERDADEIRO', f:function () { return true; }, r:'Em risco'}
+  ];
+  var V2 = [V1[1], V1[2], V1[0], V1[3]];
+  var grupo = document.querySelector('.clientes');
+  var atual = 7;
+  CLIENTES.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<strong></strong><span></span>';
+    b.querySelector('strong').textContent = c.id + ' · ' + c.nome;
+    b.querySelector('span').textContent = 'Receita ' + fmt(c.r) + ' · ' + c.s;
+    b.addEventListener('click', function () { atual = i; render(); });
+    grupo.appendChild(b);
+  });
+  function avaliar(regras, c, el) {
+    var ol = el.querySelector('.conds'); ol.innerHTML = '';
+    var achou = null;
+    regras.forEach(function (rg) {
+      var li = document.createElement('li');
+      var ok = achou === null && rg.f(c);
+      li.innerHTML = '<span></span><span></span>';
+      li.firstChild.textContent = rg.t + ' → "' + rg.r + '"';
+      if (achou !== null) { li.className = 'pulada'; li.lastChild.textContent = 'não testada'; }
+      else if (ok) { li.className = 'v'; li.lastChild.textContent = 'VERDADEIRO'; achou = rg.r; }
+      else { li.lastChild.textContent = 'falso'; }
+      ol.appendChild(li);
+    });
+    return achou;
+  }
+  function render() {
+    var c = CLIENTES[atual];
+    grupo.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === atual ? 'true' : 'false'); });
+    var certo = avaliar(V1, c, document.getElementById('v1'));
+    var outro = avaliar(V2, c, document.getElementById('v2'));
+    var r1 = document.querySelector('#v1 .res'), r2 = document.querySelector('#v2 .res');
+    r1.textContent = 'Resultado: ' + certo; r1.className = 'res certo';
+    r2.textContent = 'Resultado: ' + outro; r2.className = 'res ' + (outro === certo ? 'certo' : 'errado');
+    document.getElementById('fb').textContent = outro === certo
+      ? 'Para este cliente, as duas versões dão o mesmo resultado. Experimente um cliente inativo com receita alta.'
+      : 'Aqui a ordem fez diferença: com a regra de Inativo no fim, o SES parou antes de chegar a ela, e um cliente inativo saiu como "' + outro + '".';
+  }
+  render();
+</script>
+</body>
+</html>

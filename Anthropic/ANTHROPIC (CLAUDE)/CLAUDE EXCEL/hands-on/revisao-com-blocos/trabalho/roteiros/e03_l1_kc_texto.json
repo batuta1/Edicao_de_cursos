@@ -1,0 +1,10 @@
+{"licao": 0, "posicao": 18, "blocos": [
+ {"modelo": "knowledgecheck-knowledgecheck-multiple-choice.json", "itens": [{
+   "title": "No diagnóstico, o Claude apontou como problema a receita \"R$ 33.000\" do cliente 105. Por que esse valor atrapalha as fórmulas da planilha?",
+   "answers": [
+     {"title": "O Excel não aceita o símbolo R$ em nenhuma circunstância", "correct": false, "feedback": "Não. O Excel mostra R$ sem problema quando é um formato de moeda aplicado a um número. O problema aqui é o valor ter sido gravado como texto."},
+     {"title": "Gravado como texto, o valor deixa de ser número, e fórmulas como SOMA e MÉDIA o ignoram", "correct": true, "feedback": "Correto. Com símbolo e ponto digitados, o Excel guarda uma sequência de caracteres, não um número. SOMA e MÉDIA pulam a célula e comparações numéricas dão resultado errado, sem aviso."},
+     {"title": "O Claude não consegue interpretar valores monetários", "correct": false, "feedback": "Não. Foi justamente o Claude que identificou o problema. A limitação é do Excel, que trata o valor como texto."},
+     {"title": "O Excel só aceita vírgula como separador decimal, nunca ponto", "correct": false, "feedback": "Não. Em R$ 33.000 o ponto é separador de milhar. O problema é o valor inteiro estar gravado como texto."}
+   ]}]}
+]}

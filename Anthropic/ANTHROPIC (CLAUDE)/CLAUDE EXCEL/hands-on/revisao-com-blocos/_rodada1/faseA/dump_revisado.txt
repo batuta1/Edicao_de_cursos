@@ -1,0 +1,342 @@
+==================== 0 Diagnóstico e Limpeza Avançada de Dados com Claude
+-- [0] text/text/heading paragraph
+  [0].heading: Diagnóstico e Limpeza de Dados: o Raio-X que Todo Analista Precisa
+  [0].paragraph: <p>Toda planilha que chega de outra pessoa esconde os mesmos problemas: duplicatas, campos vazios, datas em formatos diferentes, nomes digitados de jeitos diferentes. Nesta lição, você usa o Claude para encontrar esses problemas em segundos e aplica fórmulas do Excel para corrigi-los — do diagnóstico inicial até a limpeza em massa de dezenas de registros.</p>
+-- [1] text/text/paragraph
+  [0].paragraph: <p>São habilidades para usar toda vez que receber uma base de origem desconhecida, antes de confiar em qualquer análise feita em cima dela. Ao final desta lição, você será capaz de:</p>
+-- [2] list/list/numbered
+  [0].paragraph: <p>Pedir ao Claude um diagnóstico de qualidade de uma base colada no chat</p>
+  [1].paragraph: <p>Padronizar nomes em massa com PRI.MAIÚSCULA e ARRUMAR</p>
+  [2].paragraph: <p>Converter fórmulas em valores fixos e validar o resultado linha a linha</p>
+  [3].paragraph: <p>Reconhecer os limites das fórmulas de texto e quando vale passar para o Power Query</p>
+-- [3] text/impact/b
+  [0].paragraph: <p>🔑 <strong>A regra de ouro:</strong> quando a resposta do Claude vier estranha ou genérica, o primeiro suspeito é o pedido. Diga o que tem na planilha, o que você quer e qual é o seu Excel (versão e idioma), e tente de novo. E confira sempre o resultado na planilha antes de confiar nele: o Claude também erra.</p>
+-- [4] text/text/heading paragraph
+  [0].heading: O que você precisa ter aberto agora
+  [0].paragraph: <ul><li>Microsoft Excel 2019 ou Microsoft 365 (o 365 é o mais indicado: o PROCX, usado na lição 2, não existe no 2019)</li><li>Um navegador com o claude.ai aberto e uma conta ativa (o plano gratuito basta)</li><li>Este curso aberto em outra janela, para consultar enquanto pratica</li><li>Um arquivo novo no Excel, salvo como <strong>treino_claude.xlsx</strong>: ele vai crescer ao longo das três lições</li></ul>
+-- [5] divider/continue/continue
+  [0].title: Continue
+  [0].buttonColor: brand
+  [0].completeHint: Complete the content above before moving on.
+-- [6] text/text/heading paragraph
+  [0].heading: Diagnóstico de Dados com Claude
+  [0].paragraph: <p>Duplicatas, campos vazios, datas em formatos diferentes e números gravados como texto não costumam gerar mensagem de erro: as fórmulas simplesmente devolvem resultados errados. Por isso o diagnóstico vem antes de qualquer análise. O Claude faz esse diagnóstico a partir de uma amostra colada no chat, e a precisão da resposta depende da precisão do pedido: quanto mais você disser o que quer verificar (campos obrigatórios, formato esperado das datas, ID que não pode se repetir), melhor.</p>
+-- [7] text/impact/b
+  [0].paragraph: <p>Você recebeu uma planilha de outra pessoa. Tem dados, tem colunas, mas você não sabe nem se os dados estão corretos. Antes de fazer qualquer análise, você precisa de um "raio-X" da planilha — e o Claude faz isso em segundos, se você pedir do jeito certo.</p><p>Ao final desta oficina, você vai saber pedir ao Claude que analise a estrutura de qualquer base de dados e aponte os problemas antes que eles estraguem sua análise.</p>
+-- [8] text/text/paragraph
+  [0].paragraph: <p>Para este diagnóstico, você vai usar:</p>
+-- [9] list/list/numbered
+  [0].paragraph: <p>Excel 2019 ou Microsoft 365</p>
+  [1].paragraph: <p>Claude (claude.ai)</p>
+  [2].paragraph: <p>A planilha de exemplo que você vai montar agora mesmo</p>
+-- [10] interactive/interactive-fullscreen/process
+  [0].title: Introdução ao Diagnóstico Passo a Passo
+  [0].description: <p>Neste exercício, você aprenderá a criar uma planilha de clientes no Excel, identificar problemas de qualidade nos dados com o auxílio do Claude, registrar os problemas encontrados e buscar soluções práticas utilizando fórmulas do Excel.</p>
+  [1].title: Resumindo o processo
+  [1].description: <p>Você montou uma planilha de exemplo, pediu um diagnóstico ao Claude, registrou os problemas e já buscou a primeira solução prática. Esse ciclo é a base para qualquer análise de dados eficiente.</p>
+  [2].title: Preparar a planilha de exemplo
+  [2].description: <p>No Excel, renomeie a primeira aba do arquivo <strong>treino_claude.xlsx</strong> para <strong>Clientes</strong> (clique duas vezes no nome da aba). Digite os dados abaixo a partir de A1, um campo por coluna (A a F):</p><ul><li>ID | Nome | Email | Data_Cadastro | Receita | Status</li><li>101 | ana silva | ana@empresa.com | 15/03/2021 | 45000 | Ativo</li><li>102 | BRUNO SANTOS | bruno@empresa.com | '2021-07-22 | 28000 | ativo</li><li>103 | Carlos Lima | carlos@empresa.com | 20/11/2020 | 62000 | Ativo</li><li>102 | Bruno Santos | bruno@empresa.com | 22/07/2021 | 28000 | Ativo</li><li>104 | <em>(deixe vazio)</em> | diana@empresa.com | 01/04/2022 | 15000 | Inativo</li><li>105 | Eduardo Rocha | eduardo@empresa.com | 10/06/2022 | 'R$ 33.000 | Ativo</li></ul><p>Digite exatamente assim, com os erros propositais: eles são o exercício. O apóstrofo antes de 2021-07-22 e de R$ 33.000 impede que o Excel converta esses valores sozinho; ele não aparece na célula. Salve (Ctrl+S).</p>
+  [3].title: Copiar dados para o Claude
+  [3].description: <p>Selecione o intervalo A1 até F7 (cabeçalho + 6 linhas de dados). Copie com Ctrl+C. Vá ao Claude e abra uma nova conversa. No campo de mensagem, cole os dados com Ctrl+V e adicione o seguinte texto antes dos dados colados:</p><blockquote>Tenho uma planilha de clientes com os dados abaixo. Faça um diagnóstico completo de qualidade: identifique campos vazios, formatos inconsistentes, duplicatas e qualquer outro problema que possa atrapalhar uma análise. Liste os problemas em ordem de prioridade e explique cada um em uma linha.</blockquote>
+  [4].title: Enviar e analisar a resposta
+  [4].description: <p>Pressione Enter para enviar e leia a resposta completa do Claude. Volte ao Excel, crie uma aba chamada <strong>Diagnóstico</strong> e escreva <strong>Problemas encontrados</strong> em A1. Em A2, A3, A4 e seguintes, registre cada problema que o Claude apontou, um por célula. Os problemas ficam numa aba própria porque as colunas G e H da aba Clientes vão receber, mais adiante, a classificação e os nomes limpos.</p>
+  [5].title: Pedir solução para o Claude
+  [5].description: <p>No mesmo chat do Claude (não abra outro), envie esta mensagem:</p><blockquote>Dos problemas que você listou, qual é o mais fácil de corrigir agora mesmo com uma fórmula do Excel? Me dê a fórmula pronta.</blockquote><p>Leia a resposta e anote a fórmula sugerida.</p>
+-- [11] text/impact/b
+  [0].paragraph: <p>🏁 <strong>Ponto de controle:</strong> antes de enviar, confira o campo de mensagem do Claude: o prompt de diagnóstico no início e, logo abaixo, as sete linhas coladas (cabeçalho + seis clientes), com as colunas separadas.</p>
+-- [12] text/impact/b
+  [0].paragraph: <p><strong>Dica:</strong> O Claude provavelmente vai identificar pelo menos cinco problemas nessa planilha. Se ele encontrou menos que três, tente enviar o prompt novamente pedindo para ser mais detalhado.</p>
+-- [13] text/impact/d
+  [0].paragraph: <p><strong>✅ Deu certo?</strong></p><p>A resposta do Claude (e a sua aba Diagnóstico) deve trazer pelo menos:</p><ul><li>o ID 102 duplicado (Bruno Santos aparece duas vezes);</li><li>o Nome vazio do cliente 104;</li><li>datas em dois formatos (DD/MM/AAAA e AAAA-MM-DD);</li><li>nomes com maiúsculas e minúsculas misturadas ("ana silva", "BRUNO SANTOS");</li><li>a receita do cliente 105 gravada como texto ("R$ 33.000"), que não entra em somas e médias.</li></ul><p>Ele também pode apontar o Status "ativo" em minúsculas. Se os cinco itens acima apareceram, o diagnóstico está completo.</p>
+-- [14] text/text/heading paragraph
+  [0].heading: Se travar, veja como resolver os principais obstáculos.
+  [0].paragraph: <p>Enfrentou algum problema durante o diagnóstico? Expanda cada item para encontrar soluções rápidas para os obstáculos mais comuns.</p>
+-- [15] interactive/interactive/accordion
+  [0].title: O Claude respondeu de forma genérica, sem apontar problemas específicos
+  [0].description: <p>Confira se os dados foram mesmo colados junto com o prompt. Se foram, deixe o pedido mais específico: diga que o ID não pode se repetir e que as datas deveriam estar todas em DD/MM/AAAA.</p>
+  [1].title: Os dados aparecem bagunçados no Claude (sem colunas)
+  [1].description: <p>Tente copiar a tabela, colar em um arquivo de texto (Notepad), e de lá copiar para o Claude.</p>
+  [2].title: O Claude disse que não consegue ver a planilha
+  [2].description: <p>Ele só vê o que está na conversa. Selecione as células, copie e cole no campo de mensagem como texto. O claude.ai também aceita anexar o arquivo .xlsx, mas neste exercício colar a amostra é mais rápido e garante que ele analise exatamente as células que você escolheu.</p>
+-- [16] text/text/heading paragraph
+  [0].heading: Quer ir além?
+  [0].paragraph: <p>Se sobrou tempo, use a mesma conversa para aprofundar o diagnóstico:</p>
+-- [17] interactive/interactive/accordion
+  [0].title: Amplie a base e repita o diagnóstico
+  [0].description: <p>Adicione mais 10 linhas de dados fictícios à planilha e peça ao Claude para repetir o diagnóstico — veja se ele encontra novos padrões de erro.</p>
+  [1].title: Peça uma estimativa de impacto
+  [1].description: <p>Pergunte ao Claude quantas linhas da planilha têm algum tipo de problema, para dimensionar o tamanho da limpeza necessária.</p>
+  [2].title: Descubra a chave única da base
+  [2].description: <p>Pergunte ao Claude quais colunas seriam boas candidatas a "chave única" — um identificador que não se repete em nenhuma linha.</p>
+  [3].title: Entenda por que a chave única importa
+  [3].description: <p>Peça ao Claude para explicar como uma chave única evita duplicatas e erros de cruzamento em análises futuras.</p>
+-- [18] divider/continue/continue
+  [0].title: Continue
+  [0].buttonColor: brand
+  [0].completeHint: Complete the content above before moving on.
+-- [19] text/text/heading paragraph
+  [0].heading: Limpeza e Padronização em Massa
+  [0].paragraph: <p>Quando a mesma pessoa aparece como "ANA SILVA", "ana silva" e "Ana Silva", filtros, tabelas dinâmicas e contagens tratam cada variação como um cliente diferente, e o relatório sai errado. Corrigir à mão não escala. Nesta parte, você pede ao Claude uma fórmula que corrige maiúsculas e espaços de uma vez e a aplica na coluna inteira.</p>
+-- [20] text/impact/b
+  [0].paragraph: <p>Alguém exportou a base do sistema antigo e os nomes vieram um caos: alguns em CAIXA ALTA, outros em minúsculas, muitos com espaços sobrando no começo, no fim ou no meio. Corrigir um por um levaria horas. Com o Claude e duas funções de texto do Excel, leva minutos.</p><p>Ao final desta oficina, você terá a coluna <strong>Nome_Limpo</strong> com os nomes padronizados e convertidos em valores fixos, e saberá combinar funções de texto para resolver variações desse problema.</p>
+-- [21] text/text/paragraph
+  [0].paragraph: <p>Para esta oficina, você vai usar:</p>
+-- [22] list/list/numbered
+  [0].paragraph: <p>Excel (qualquer versão)</p>
+  [1].paragraph: <p>Claude (claude.ai)</p>
+  [2].paragraph: <p>A aba Clientes do arquivo treino_claude.xlsx</p>
+-- [23] interactive/interactive-fullscreen/process
+  [0].title: Introdução à Limpeza de Nomes no Excel
+  [0].description: <p>Neste passo a passo, você aprenderá como limpar e padronizar nomes em uma planilha do Excel, corrigindo problemas comuns como letras maiúsculas/minúsculas inconsistentes e espaços extras. O processo inclui a prática com dados bagunçados, aplicação de fórmulas e validação dos resultados.</p>
+  [1].title: Resumo do Processo de Limpeza de Nomes
+  [1].description: <p>Você praticou a limpeza em massa, aplicou fórmulas inteligentes e consolidou os resultados. Esse método é escalável para bases muito maiores.</p>
+  [2].title: Ampliar a bagunça para praticar
+  [2].description: <p>Na aba Clientes, acrescente três clientes com nomes propositalmente bagunçados, nas linhas 8, 9 e 10:</p><ul><li>106 | FERNANDA LIMA | fernanda@empresa.com | 12/01/2023 | 41000 | Ativo</li><li>107 | joão pedro silva | joao@empresa.com | 20/05/2023 | 19000 | Ativo</li><li>108 | Marcos  Oliveira | marcos@empresa.com | 30/08/2023 | 55000 | Inativo</li></ul><p>Atenção ao digitar: o nome da Fernanda leva um espaço antes e outro depois, e o do Marcos, dois espaços entre o primeiro e o segundo nome. É proposital.</p>
+  [3].title: Criar a coluna Nome_Limpo
+  [3].description: <p>Clique na célula <strong>H1</strong> e escreva <strong>Nome_Limpo</strong>. As fórmulas vão ocupar H2 a H10, uma por cliente.</p>
+  [4].title: Pedir a fórmula ao Claude
+  [4].description: <p>Vá ao Claude e envie a mensagem abaixo:</p><ul><li>Tenho uma coluna de nomes no Excel (coluna B, linhas 2 a 10) com três tipos de problema:<ol><li>Nomes em CAIXA ALTA (ex: "FERNANDA LIMA")</li><li>Nomes em minúsculas (ex: "joão pedro silva")</li><li>Espaços extras no início, no fim ou entre palavras (ex: " FERNANDA LIMA " ou "Marcos  Oliveira")</li></ol></li><li>Quero uma fórmula única na coluna H que corrija os três problemas de uma vez e deixe o nome com a primeira letra de cada palavra em maiúscula (ex: "Fernanda Lima"). Meu Excel está em português. Me explique cada função usada e em que ordem elas são executadas.</li></ul>
+  [5].title: Aplicar a fórmula sugerida
+  [5].description: <p>Clique em H2 e digite a fórmula sugerida pelo Claude. Em Excel em português, ela deve ser parecida com:</p><ul><li>=PRI.MAIÚSCULA(ARRUMAR(B2))</li></ul><p>Em Excel em inglês:</p><ul><li>=PROPER(TRIM(B2))</li></ul><p>Pressione Enter e confira o resultado. Depois arraste a alça de preenchimento (o quadradinho no canto inferior direito da célula) de H2 até H10, cobrindo todos os clientes.</p>
+  [6].title: Validar o resultado
+  [6].description: <p>Confira linha por linha:</p><ul><li>H2: "Ana Silva" (era "ana silva")</li><li>H3: "Bruno Santos" (era "BRUNO SANTOS")</li><li>H6: vazia, porque o Nome do cliente 104 está vazio</li><li>H8: "Fernanda Lima", sem os espaços nas pontas</li><li>H9: "João Pedro Silva"</li><li>H10: "Marcos Oliveira", com um espaço só entre os nomes</li></ul>
+  [7].title: Converter fórmulas em valores
+  [7].description: <p>Selecione H2:H10 e copie (Ctrl+C). Clique com o botão direito em H2 e escolha <strong>Colar Especial → Valores</strong> (o ícone com "123"). As fórmulas viram texto fixo: clique em H2 e veja que a barra de fórmulas mostra o nome, não a fórmula. A partir daqui, a coluna H não depende mais da coluna B. Mesmo assim, <strong>não apague a coluna B neste curso</strong>: as próximas lições usam as colunas nas posições atuais.</p>
+-- [24] text/impact/b
+  [0].paragraph: <p><strong>🤓 Curiosidade técnica — pode pular sem prejuízo:</strong> funções aninhadas são executadas de dentro para fora. Em =PRI.MAIÚSCULA(ARRUMAR(B2)), o Excel primeiro tira os espaços sobrando (ARRUMAR) e entrega o texto limpo para PRI.MAIÚSCULA, que acerta as maiúsculas. É como descascar camadas: cada função trabalha sobre o resultado da anterior.</p>
+-- [25] text/impact/b
+  [0].paragraph: <p><strong>🏁 Ponto de controle:</strong> na aba <strong>Clientes</strong>, a coluna H (<em>Nome_Limpo</em>) mostra os nomes padronizados de H2 a H10, ao lado dos originais da coluna B, e a barra de fórmulas de H2 mostra texto, não fórmula.</p>
+-- [26] text/impact/b
+  [0].paragraph: <p><strong>Dica:</strong> pergunte ao Claude onde essa fórmula falha. PRI.MAIÚSCULA põe maiúscula em toda palavra, então "joão da silva" vira "João Da Silva", e abreviações como "dra." viram "Dra." — às vezes certo, às vezes não. Saber o limite antes de aplicar em 10 mil linhas economiza horas.</p>
+-- [27] text/impact/b
+  [0].paragraph: <p>✅ <strong>Deu certo?</strong></p><p>A coluna H mostra todos os nomes com a primeira letra de cada palavra em maiúscula e sem espaços extras, e continua igual depois do Colar Especial → Valores. Para tirar a prova, apague B2 por um instante: H2 deve continuar "Ana Silva". Desfaça com Ctrl+Z.</p>
+-- [28] text/text/heading paragraph
+  [0].heading: Se travar, veja como resolver os principais obstáculos.
+  [0].paragraph: <p>Enfrentou algum problema durante a limpeza? Expanda cada item para encontrar soluções rápidas para os obstáculos mais comuns.</p>
+-- [29] interactive/interactive/accordion
+  [0].title: Problema: A fórmula retorna #NOME?
+  [0].description: <p>O nome das funções depende do idioma do Excel. Em português, use =PRI.MAIÚSCULA(ARRUMAR(B2)); em inglês, =PROPER(TRIM(B2)). Se a fórmula do Claude veio no outro idioma, diga a ele qual é o seu.</p>
+  [1].title: Problema: Os espaços extras continuam aparecendo
+  [1].description: <p>Confira se a fórmula tem as duas funções e aponta para a coluna B. Se tiver e o espaço continuar, ele provavelmente veio de texto copiado da web (espaço não separável, que ARRUMAR não remove). Nesse caso, use =PRI.MAIÚSCULA(ARRUMAR(SUBSTITUIR(B2;CARACT(160);" "))).</p>
+  [2].title: Problema: O "Colar Especial → Valores" não aparece
+  [2].description: <p>Use o menu: Página Inicial → seta abaixo de Colar → Colar Especial → Valores. Ou pressione Ctrl+Alt+V, que abre a janela de Colar Especial.</p>
+-- [30] text/text/heading paragraph
+  [0].heading: Quer ir além?
+  [0].paragraph: <p>Pronto para avançar? Experimente desafios extras para dominar ainda mais a limpeza de dados em Excel.</p>
+-- [31] interactive/interactive/accordion
+  [0].title: Remover caracteres especiais dos nomes
+  [0].description: <p>Peça ao Claude uma fórmula que também remova caracteres especiais (como acentos) dos nomes, para uso em sistemas que não aceitam acentuação.</p>
+  [1].title: Usar SUBSTITUIR para trocar abreviações
+  [1].description: <p>Experimente SUBSTITUIR (SUBSTITUTE, em inglês) para trocar uma abreviação específica: =SUBSTITUIR(H2;"Sr.";"Senhor").</p>
+  [2].title: Limpeza de texto em grandes bases com Power Query
+  [2].description: <p>Pergunte ao Claude como usar Power Query para fazer limpeza de texto em bases com mais de 10.000 linhas — ele vai explicar quando vale a pena mudar de ferramenta.</p>
+  [3].title: Compare fórmulas empilhadas com Power Query
+  [3].description: <p>Peça ao Claude para listar vantagens e desvantagens de cada abordagem, para você decidir rapidamente qual usar em cada situação.</p>
+==================== 1 Cruzamento de Tabelas e Regras de Classificação Inteligentes
+-- [0] text/text/heading paragraph
+  [0].heading: Cruzamento Inteligente de Tabelas e Classificação Automática
+  [0].paragraph: <p>Você tem clientes numa aba e vendas em outra, e o PROCV que tentou ontem devolveu #N/A na metade das células. Ou o gestor pediu uma coluna nova de classificação com três regras diferentes, e empilhar vários SE deixou a fórmula ilegível. Nesta lição, o Claude te ajuda a escolher a função certa para cada situação e a entender por que ela funciona — não só a copiar.</p>
+-- [1] text/text/paragraph
+  [0].paragraph: <p>Ao final desta lição, você será capaz de:</p>
+-- [2] list/list/numbered
+  [0].paragraph: <p>Cruzar duas abas por um campo comum (o ID do cliente)</p>
+  [1].paragraph: <p>Escolher entre PROCX e PROCV com SEERRO conforme a versão do Excel</p>
+  [2].paragraph: <p>Tratar IDs que não existem na tabela de origem</p>
+  [3].paragraph: <p>Transformar regras de negócio em uma fórmula de classificação</p>
+  [4].paragraph: <p>Usar SES ou SE encadeado, na ordem certa de prioridade</p>
+-- [3] divider/continue/continue
+  [0].title: Continue
+  [0].buttonColor: brand
+  [0].completeHint: Complete the content above before moving on.
+-- [4] text/text/heading paragraph
+  [0].heading: Cruzando Tabelas no Excel com Claude
+  [0].paragraph: <p>Cruzar tabelas é buscar, a partir de um identificador numa tabela (o ID do cliente na aba Vendas), uma informação em outra (o nome dele na aba Clientes) — o que nos bancos de dados se chama <em>join</em>. O Excel tem três caminhos: o PROCV, o mais conhecido; o PROCX, mais moderno, no Microsoft 365 e no Excel 2021 em diante; e ÍNDICE com CORRESP, o mais flexível. Qual usar depende da sua versão, e por isso ela precisa estar no prompt: uma fórmula pensada para a versão errada simplesmente não funciona.</p>
+-- [5] text/impact/b
+  [0].paragraph: <p>Você tem a lista de clientes em uma aba e o registro de vendas em outra. Precisava juntar as duas — e o PROCV que você tentou ontem retornou #N/A em metade das células. Clássico. Hoje você vai resolver isso com o Claude como assistente, e entender de verdade o que está acontecendo por baixo dos panos.</p><p>Ao final desta oficina, você terá cruzado duas tabelas e trazido o nome do cliente para a tabela de vendas — usando a função certa para o seu Excel.</p>
+-- [6] text/text/paragraph
+  [0].paragraph: <p>Para este exercício, você vai usar:</p>
+-- [7] list/list/numbered
+  [0].paragraph: <p>Excel (versão 2019 ou 365)</p>
+  [1].paragraph: <p>Claude (claude.ai)</p>
+  [2].paragraph: <p>O arquivo treino_claude.xlsx da lição 1, com a aba Clientes preenchida até a linha 10</p>
+-- [8] interactive/interactive-fullscreen/process
+  [0].title: Introdução ao Processo
+  [0].description: <p>Nesta sequência, você vai criar uma tabela de vendas, pedir ao Claude a fórmula ideal para cruzar dados, aplicar a solução e validar o resultado.</p>
+  [1].title: Resumo do Processo
+  [1].description: <p>Ao final, você terá cruzado as tabelas com precisão, tratado exceções e compreendido o motivo de eventuais falhas de correspondência.</p>
+  [2].title: Criar a tabela de vendas
+  [2].description: <p>No arquivo treino_claude.xlsx, crie uma nova aba (botão + ao lado das abas), renomeie para <strong>Vendas</strong> e digite os dados a partir de A1:</p><ul><li>ID_Cliente | Produto | Valor_Venda | Data_Venda</li><li>101 | Consultoria | 8500 | 15/01/2024</li><li>103 | Treinamento | 4200 | 18/01/2024</li><li>105 | Licença | 2900 | 22/01/2024</li><li>101 | Suporte | 1500 | 05/02/2024</li><li>103 | Consultoria | 6800 | 10/02/2024</li><li>109 | Licença | 3300 | 14/02/2024</li></ul><p>Na célula E1, escreva <strong>Nome_Cliente</strong>. Repare no ID 109: ele não existe na aba Clientes. É proposital.</p>
+  [3].title: Solicitar a fórmula ao Claude
+  [3].description: <p>No Claude, envie a seguinte mensagem:</p><p>Tenho duas abas no Excel:<br>Aba "Clientes" (colunas A a F, linhas 2 a 10): ID, Nome, Email, Data_Cadastro, Receita, Status<br>Aba "Vendas" (colunas A a D, linhas 2 a 7): ID_Cliente, Produto, Valor_Venda, Data_Venda<br>Quero trazer o Nome do cliente para a coluna E da aba Vendas, cruzando pelo ID. Meu Excel é o Microsoft 365, em português. Qual função usar? Me dê a fórmula pronta para colocar em E2, com tratamento para quando o ID não existir na aba Clientes.</p><p>Se o seu Excel for o 2019, troque a versão no texto: o PROCX não existe nele.</p>
+  [4].title: Aplicar a fórmula e preencher os dados
+  [4].description: <p>Volte ao Excel, clique em E2 e digite a fórmula sugerida pelo Claude. No Microsoft 365 em português, ela deve ser parecida com:</p><p>=PROCX(A2;Clientes!$A$2:$A$10;Clientes!$B$2:$B$10;"Não encontrado")</p><p>No Excel 2019, a versão equivalente usa PROCV com SEERRO:</p><p>=SEERRO(PROCV(A2;Clientes!$A$2:$B$10;2;FALSO);"Não encontrado")</p><p>Em Excel em inglês, os nomes são XLOOKUP, VLOOKUP e IFERROR, com vírgula no lugar do ponto e vírgula. Arraste a fórmula de E2 até E7.</p>
+  [5].title: Validar o resultado e tratar exceções
+  [5].description: <p>Confira se os nomes aparecem para os IDs 101, 103 e 105 e se o ID 109 mostra "Não encontrado". Depois pergunte ao Claude: Por que o ID 109 retornou "Não encontrado"? Isso é um problema de dados ou de fórmula? A resposta esperada: é um problema de dados (o cliente não está cadastrado), e a fórmula fez exatamente o que devia.</p>
+-- [9] text/impact/b
+  [0].paragraph: <p><strong>Curiosidade técnica — pode pular sem prejuízo:</strong> o PROCX (XLOOKUP, em inglês), disponível no Microsoft 365 e no Excel 2021 em diante, é o sucessor do PROCV. A diferença prática mais importante: você indica separadamente a coluna onde buscar e a coluna que quer de volta. Assim, a busca não precisa estar na primeira coluna e some aquele número mágico "2" ou "3" do PROCV, que quebra quando alguém insere uma coluna no meio.</p>
+-- [10] text/impact/b
+  [0].paragraph: <p><strong>Ponto de controle:</strong> no Excel, na aba <strong>Vendas</strong>, a coluna E mostra os nomes preenchidos por fórmula e o ID 109 exibe "Não encontrado".</p>
+-- [11] text/impact/b
+  [0].paragraph: <p>✅ Deu certo? A coluna E da aba Vendas deve mostrar:</p><ul><li>"ana silva" (como está na coluna B) para o 101, nas duas vendas dele;</li><li>"Carlos Lima" para o 103, nas duas vendas;</li><li>"Eduardo Rocha" para o 105;</li><li>"Não encontrado" para o 109.</li></ul><p>Se quiser os nomes já padronizados, peça ao Claude a mesma fórmula buscando na coluna H (Nome_Limpo).</p>
+-- [12] text/text/heading paragraph
+  [0].heading: Como resolver obstáculos ao cruzar tabelas no Excel
+  [0].paragraph: <p>Se a coluna E não ficou como esperado, abra o item que descreve o seu caso:</p>
+-- [13] interactive/interactive/accordion
+  [0].title: A fórmula retorna #NOME?
+  [0].description: <p>O nome da função não bate com o seu Excel. Em português, use PROCX (ou PROCV); em inglês, XLOOKUP (ou VLOOKUP). Se for o Excel 2019, o PROCX não existe: peça ao Claude a versão com PROCV e SEERRO.</p>
+  [1].title: Todos os resultados mostram "Não encontrado"
+  [1].description: <p>Confira se o nome da aba na fórmula é o mesmo da aba real (Clientes!) e se os IDs são do mesmo tipo nas duas abas: um 101 digitado como texto (alinhado à esquerda) não casa com um 101 numérico.</p>
+  [2].title: A fórmula funciona em E2 mas fica errada nas outras linhas
+  [2].description: <p>Os intervalos da aba Clientes precisam do símbolo $ (referência absoluta), como $A$2:$A$10. Sem ele, o intervalo escorrega uma linha a cada célula que você arrasta para baixo.</p>
+-- [14] text/text/heading paragraph
+  [0].heading: Desafios Extras: Aprofunde seu Domínio em Cruzamento de Tabelas
+  [0].paragraph: <p>Pronto para ir além? Experimente estes desafios para consolidar e expandir seus conhecimentos em cruzamento de tabelas no Excel.</p>
+-- [15] interactive/interactive/accordion
+  [0].title: Adicionar Receita_Cliente
+  [0].description: <p>Crie a coluna F, Receita_Cliente, e traga a Receita da aba Clientes (coluna E) com a mesma lógica de busca.</p>
+  [1].title: Calcular total de vendas por cliente
+  [1].description: <p>Peça ao Claude uma fórmula com SOMASE que calcule, na aba Clientes, o total vendido a cada cliente segundo a aba Vendas.</p>
+  [2].title: Comparar funções de busca
+  [2].description: <p>Pergunte ao Claude qual é a diferença entre PROCV, XLOOKUP e ÍNDICE/CORRESP, e quando usar cada um.</p>
+-- [16] divider/continue/continue
+  [0].title: Continue
+  [0].buttonColor: brand
+  [0].completeHint: Complete the content above before moving on.
+-- [17] text/text/heading paragraph
+  [0].heading: Classificação Inteligente de Clientes
+  [0].paragraph: <p>Classificar clientes por regra de negócio é transformar uma decisão do gestor em fórmula. Com duas categorias, um SE basta; com três ou mais, os SE encadeados ficam difíceis de ler. A função SES (IFS, em inglês), disponível a partir do Excel 2019, lista os pares condição → resultado em linha reta. E a ordem importa: o SES devolve o resultado da primeira condição verdadeira, então a regra mais prioritária vem primeiro.</p>
+-- [18] text/impact/b
+  [0].paragraph: <p>Seu gestor pediu uma coluna nova: cada cliente deve ser classificado como "Premium", "Padrão" ou "Em risco", seguindo regras que ele definiu em uma reunião. São três condições diferentes, e você não lembra como empilhar vários SE um dentro do outro sem se perder nos parênteses. O Claude vai montar a lógica por você — e você vai entender o que ele fez.</p><p>Ao final desta oficina, você terá uma coluna de classificação funcionando com lógica condicional real, e vai saber pedir ao Claude qualquer variação dessa regra.</p>
+-- [19] text/text/paragraph
+  [0].paragraph: <p>Para esta etapa, você vai usar:</p>
+-- [20] list/list/numbered
+  [0].paragraph: <p>Excel (versão 2019 ou 365)</p>
+  [1].paragraph: <p>Claude (claude.ai)</p>
+  [2].paragraph: <p>A aba Clientes do arquivo treino_claude.xlsx (com a receita "R$ 33.000" ainda por corrigir)</p>
+-- [21] interactive/interactive-fullscreen/process
+  [0].title: Introdução ao Processo de Classificação de Clientes
+  [0].description: <p>Você vai definir regras de classificação, pedir ao Claude as fórmulas certas, corrigir dados problemáticos, aplicar as fórmulas e validar os resultados.</p>
+  [1].title: Resumo do Processo
+  [1].description: <p>Você terá uma coluna de classificação dinâmica, pronta para múltiplas regras e fácil de adaptar conforme novas demandas.</p>
+  [2].title: Definir Regras de Negócio
+  [2].description: <p>Leia as regras que o gestor definiu para a receita:</p><ul><li>Receita ≥ 50.000 → Premium</li><li>Receita entre 25.000 e 49.999 → Padrão</li><li>Receita &lt; 25.000 → Em risco</li></ul><p>Uma quarta regra, de status, chega no último passo.</p>
+  [3].title: Pedir Fórmulas ao Claude
+  [3].description: <p>No Claude, envie:</p><p>Tenho uma planilha Excel com a coluna E chamada "Receita" (valores numéricos, sem texto, sem R$), nas linhas 2 a 10. Quero criar uma coluna G chamada "Classificação" com estas regras:<br>Receita maior ou igual a 50000 → "Premium"<br>Receita entre 25000 e 49999 → "Padrão"<br>Receita menor que 25000 → "Em risco"<br>Meu Excel é o Microsoft 365, em português. Me dê a fórmula para a célula G2 usando SES. Depois mostre a mesma lógica usando SE encadeado, para comparar. Explique a diferença de legibilidade entre as duas.</p>
+  [4].title: Corrigir Valores Problemáticos
+  [4].description: <p>Antes de aplicar a fórmula, corrija a receita do cliente 105: clique em E7, apague "R$ 33.000" e digite apenas 33000 (número puro, sem R$ e sem ponto). Sem essa correção, o Excel compara texto com número e erra: numa comparação, texto conta como maior que qualquer número, e o Eduardo sairia como "Premium".</p>
+  [5].title: Aplicar Fórmulas e Validar Resultados
+  [5].description: <p>Digite em G2 a fórmula SES sugerida pelo Claude, por exemplo:</p><p>=SES(E2&gt;=50000;"Premium";E2&gt;=25000;"Padrão";E2&lt;25000;"Em risco")</p><p>Arraste de G2 até G10. Depois teste: mude por um instante E4 (Carlos Lima, 62000) para 20000 e veja G4 virar "Em risco". Desfaça com Ctrl+Z.</p>
+  [6].title: Adicionar Segunda Regra (Status Inativo)
+  [6].description: <p>O gestor acrescentou uma regra que vale antes de todas: cliente com Status "Inativo" é "Cancelado", qualquer que seja a receita. Peça ao Claude, no mesmo chat, para incluir essa condição como a primeira da fórmula. O resultado deve ser parecido com:</p><p>=SES(F2="Inativo";"Cancelado";E2&gt;=50000;"Premium";E2&gt;=25000;"Padrão";VERDADEIRO;"Em risco")</p><p>Aplique em G2 e arraste até G10.</p>
+-- [22] text/impact/b
+  [0].paragraph: <p><strong>Dica:</strong> o SES é uma lista de "se… então…" escrita em linha reta, sem parêntese dentro de parêntese. E ele para na primeira condição verdadeira: se a regra de "Inativo" ficasse no fim, o Marcos Oliveira (55000, Inativo) sairia como "Premium".</p>
+-- [23] text/impact/b
+  [0].paragraph: <p><strong>Ponto de controle:</strong> no Excel, na aba <strong>Clientes</strong>, a coluna <strong>G</strong> (Classificação) está preenchida de G2 a G10, e E7 contém o número 33000.</p>
+-- [24] text/impact/b
+  [0].paragraph: <p>✅ Deu certo? A coluna G deve mostrar:</p><ul><li>"Cancelado" para os clientes 104 (Diana, com o Nome vazio) e 108 (Marcos Oliveira), que estão inativos;</li><li>"Premium" para Carlos Lima (62000);</li><li>"Em risco" para João Pedro Silva (19000);</li><li>"Padrão" para os demais.</li></ul><p>Se bateu, você combinou duas regras de naturezas diferentes numa única fórmula, na ordem certa.</p>
+-- [25] text/text/heading paragraph
+  [0].heading: Como resolver obstáculos na classificação de clientes no Excel
+  [0].paragraph: <p>Se a coluna G não ficou como esperado, abra o item que descreve o seu caso:</p>
+-- [26] interactive/interactive/accordion
+  [0].title: A fórmula retorna #NOME?
+  [0].description: <p>Em Excel em português, a função se chama SES; IFS é o nome em inglês. Se o seu Excel for anterior ao 2019, ele não tem SES: peça ao Claude a versão com SE encadeado.</p>
+  [1].title: Receitas baixas aparecem como "Premium"
+  [1].description: <p>Há receita gravada como texto. Numa comparação, o Excel considera texto maior que qualquer número, então "R$ 33.000" passa no teste E2&gt;=50000. Clique na célula: texto fica alinhado à esquerda, número à direita. Redigite só o número.</p>
+  [2].title: A condição de "Inativo" não funciona
+  [2].description: <p>A comparação F2="Inativo" não diferencia maiúsculas de minúsculas, então o problema costuma ser outro: um espaço sobrando ("Inativo ") ou erro de digitação. Confira a célula ou peça ao Claude a versão com ARRUMAR(F2).</p>
+-- [27] text/text/heading paragraph
+  [0].heading: Desafios Extras: Classificação de Clientes
+  [0].paragraph: <p>Quer ir além? Aprofunde sua prática em classificação de clientes com estes desafios extras.</p>
+-- [28] interactive/interactive/accordion
+  [0].title: Adicionar categoria VIP
+  [0].description: <p>Adicione uma quarta categoria: clientes com receita acima de 100.000 são "VIP". Atenção à ordem: essa condição precisa vir antes da de Premium.</p>
+  [1].title: Criar coluna de Ação recomendada
+  [1].description: <p>Peça ao Claude uma coluna "Ação recomendada" usando PARÂMETRO (SWITCH, em inglês) sobre a coluna Classificação — por exemplo, "Premium" → "Oferecer upgrade".</p>
+  [2].title: Comparar PARÂMETRO e SES
+  [2].description: <p>Pergunte ao Claude quando é melhor usar PARÂMETRO em vez de SES.</p>
+==================== 2 Montagem e Automação de Mini-Dashboards Analíticos
+-- [0] text/text/heading paragraph
+  [0].heading: Projeto Final: Monte seu Mini-Dashboard de Clientes
+  [0].paragraph: <p>Nas oficinas anteriores você diagnosticou dados, cruzou tabelas e classificou clientes por regra de negócio. Agora é hora de juntar cada peça num único lugar: uma aba de Dashboard que resume a base inteira em poucos indicadores, prontos para uma reunião de gestão.</p>
+-- [1] text/text/paragraph
+  [0].paragraph: <p>Ao final, você terá uma aba com total de clientes, receita total, receita média, as contagens por classificação e o ranking dos três maiores clientes — tudo calculado por fórmulas que se atualizam quando a base muda. Ao final desta lição, você será capaz de:</p>
+-- [2] list/list/numbered
+  [0].paragraph: <p>Estruturar uma aba de dashboard no Excel para análise de clientes.</p>
+  [1].paragraph: <p>Solicitar e aplicar fórmulas de indicadores-chave ao Claude.</p>
+  [2].paragraph: <p>Formatar e validar resultados de forma automatizada.</p>
+  [3].paragraph: <p>Criar rankings dinâmicos de clientes.</p>
+  [4].paragraph: <p>Utilizar prompts estratégicos para resolver desafios recorrentes.</p>
+  [5].paragraph: <p>Reconhecer quando migrar para ferramentas mais avançadas.</p>
+-- [3] divider/continue/continue
+  [0].title: Continue
+  [0].buttonColor: brand
+  [0].completeHint: Complete the content above before moving on.
+-- [4] text/impact/b
+  [0].paragraph: <h2>🎯 A missão</h2><p>Chegou o momento de juntar tudo. Você vai construir, do zero, uma aba de resumo que transforma a base de clientes em informações de verdade: quem são os melhores clientes, qual é a receita por classificação, quem está em risco. É o tipo de coisa que aparece em reuniões de gestão — e agora você sabe fazer.</p><p>O Claude vai ser o seu par nessa missão: você descreve o que precisa, ele sugere a fórmula, você aplica e valida.</p>
+-- [5] interactive/interactive-fullscreen/process
+  [0].title: Introdução à Criação de um Dashboard no Excel
+  [0].description: <p>Neste tutorial, você aprenderá a criar um Dashboard simples no Excel utilizando dados de clientes. O processo envolve a criação de indicadores, aplicação de fórmulas, formatação de resultados e validação automática dos dados.</p>
+  [1].title: Resumo do Processo de Criação do Dashboard
+  [1].description: <p>Você aprendeu a criar um Dashboard no Excel, incluindo a configuração dos indicadores, aplicação de fórmulas, formatação dos resultados, adição de ranking de clientes e validação automática dos dados. Agora, seu Dashboard está pronto para monitorar os principais indicadores do seu negócio de forma dinâmica.</p>
+  [2].title: Início do Projeto
+  [2].description: <p>Primeiro, resolva o último problema do diagnóstico: o cliente 102 está duplicado. Na aba <strong>Clientes</strong>, clique com o botão direito no número da linha 3 (BRUNO SANTOS, data 2021-07-22) e escolha <strong>Excluir</strong>. Fica a versão mais limpa do Bruno, e a base passa a ter 8 clientes, nas linhas 2 a 9. As fórmulas da aba Vendas se ajustam sozinhas.</p><p>Depois, crie uma nova aba chamada <strong>Dashboard</strong>. Na célula A1, escreva <strong>Indicador</strong> e, em B1, <strong>Valor</strong>. Preencha as etiquetas dos indicadores em A2 a A6:<br>A2: Total de clientes<br>A3: Receita total<br>A4: Receita média por cliente<br>A5: Clientes Premium<br>A6: Clientes em risco</p>
+  [3].title: Solicitar Fórmulas ao Claude
+  [3].description: <p>No Claude, envie a seguinte mensagem de uma vez:</p><p>Tenho uma aba chamada "Clientes" com estas colunas: A = ID, B = Nome, C = Email, D = Data_Cadastro, E = Receita, F = Status, G = Classificação (valores: "Premium", "Padrão", "Em risco", "Cancelado"), H = Nome_Limpo. Os dados vão da linha 2 até a linha 9 (8 clientes). Meu Excel é o Microsoft 365, em português. Preciso das seguintes fórmulas para uma aba de Dashboard: 1. Contar quantos clientes existem 2. Somar a receita total 3. Calcular a receita média por cliente 4. Contar quantos clientes têm Classificação = "Premium" 5. Contar quantos clientes têm Classificação = "Em risco". Me dê cada fórmula separada, já referenciando a aba Clientes.</p>
+  [4].title: Aplicar as Fórmulas no Excel
+  [4].description: <p>Volte à aba Dashboard. Em B2, digite (ou cole) a fórmula de total de clientes sugerida pelo Claude, por exemplo:</p><p>=CONT.VALORES(Clientes!A2:A9)</p><p>Em B3, a receita total:</p><p>=SOMA(Clientes!E2:E9)</p><p>Em B4, a receita média:</p><p>=MÉDIA(Clientes!E2:E9)</p><p>Em B5, o número de clientes Premium:</p><p>=CONT.SE(Clientes!G2:G9;"Premium")</p><p>Em B6, o número de clientes em risco:</p><p>=CONT.SE(Clientes!G2:G9;"Em risco")</p><p>Com a base do curso, os resultados são: B2 = 8, B3 = 298000, B4 = 37250, B5 = 1 e B6 = 1.</p>
+  [5].title: Formatar os Resultados
+  [5].description: <p>Selecione B3 e B4 e aplique o formato de moeda (<strong>Página Inicial</strong> → grupo <strong>Número</strong> → botão R$). Selecione B2, B5 e B6 e deixe-os como número inteiro, sem casas decimais (<strong>Página Inicial</strong> → <strong>Número</strong> → Diminuir Casas Decimais, se aparecerem).</p>
+  [6].title: Adicionar Ranking de Clientes
+  [6].description: <p>Na célula D1 da aba Dashboard, escreva <strong>Top Clientes por Receita</strong>. Em D2, escreva <strong>Nome</strong> e, em E2, <strong>Receita</strong>. No Claude, pergunte: Na aba "Dashboard", quero mostrar os 3 clientes com maior receita, buscando os dados da aba "Clientes" (Nome_Limpo na coluna H, Receita na coluna E, linhas 2 a 9). Me dê uma forma simples de fazer isso — pode ser com fórmulas ou com os passos no Excel. Aplique a solução nas células D3:E5. O resultado esperado é Carlos Lima (62.000), Marcos Oliveira (55.000) e Ana Silva (45.000).</p>
+  [7].title: Validar o Dashboard
+  [7].description: <p>Volte à aba Clientes e mude por um instante a receita do Bruno Santos (E4) de 28000 para 200000. Na aba Dashboard, a receita total, a média, a contagem de Premium (de 1 para 2) e o ranking (com o Bruno no topo) devem mudar sozinhos. Desfaça a mudança com Ctrl+Z.</p>
+  [8].title: Checklist Final
+  [8].description: <p>Confira se todos os indicadores e o ranking estão preenchidos e formatados corretamente. O Dashboard deve responder automaticamente a qualquer alteração na base de dados.</p>
+-- [6] text/impact/b
+  [0].paragraph: <p>🏁 <strong>Ponto de controle:</strong> na aba <strong>Dashboard</strong> do Excel, todos os indicadores devem aparecer preenchidos e formatados. Este é o entregável final do projeto.</p>
+-- [7] knowledgeCheck/knowledgeCheck/multiple choice
+  [0].title: Ao alterar a receita de um cliente na aba Clientes, o que deve acontecer automaticamente no Dashboard?
+  [0].answers[0].title: Nada muda
+  [0].answers[0].feedback: Incorreto. As fórmulas do Dashboard estão vinculadas à aba Clientes (como =SOMA(Clientes!E2:E9)), então qualquer mudança na base é recalculada na hora.
+  [0].answers[1].title: Apenas a célula de receita total se atualiza
+  [0].answers[1].feedback: Incorreto. Todos os indicadores que dependem da coluna alterada — receita total, média e as contagens por classificação — se atualizam juntos.
+  [0].answers[2].title: Todos os indicadores relacionados se atualizam automaticamente
+  [0].answers[2].feedback: Correto. Como as fórmulas do Dashboard referenciam a aba Clientes diretamente, qualquer alteração na base recalcula todos os indicadores automaticamente, sem nenhuma intervenção manual.
+  [0].answers[3].title: É necessário atualizar manualmente cada célula
+  [0].answers[3].feedback: Incorreto. Não há atualização manual: as fórmulas recalculam sozinhas sempre que a base de dados muda.
+  [0].feedbackType: CHOICE
+-- [8] text/text/heading paragraph
+  [0].heading: 🏁 Como saber que terminou
+  [0].paragraph: <p>A aba <strong>Dashboard</strong> existe no <em>treino_claude.xlsx</em> e mostra, com a base do curso: <strong>B2</strong> = 8 clientes; <strong>B3</strong> = R$ 298.000,00; <strong>B4</strong> = R$ 37.250,00; <strong>B5</strong> = 1 cliente Premium; <strong>B6</strong> = 1 cliente Em risco. O ranking em <strong>D3:E5</strong> traz Carlos Lima, Marcos Oliveira e Ana Silva. Ao mudar uma receita na aba <strong>Clientes</strong>, tudo isso se atualiza sozinho. E pelo menos uma das fórmulas veio do Claude — e você consegue explicar o que ela faz.</p>
+-- [9] divider/continue/continue
+  [0].title: Continue
+  [0].buttonColor: brand
+  [0].completeHint: Complete the content above before moving on.
+-- [10] text/text/heading paragraph
+  [0].heading: Situações que você pode resolver com prompts estratégicos no Claude
+  [0].paragraph: <p>Explore abaixo exemplos de desafios comuns em Excel e o prompt exato para pedir ajuda ao Claude. Use essas sugestões sempre que enfrentar situações parecidas no seu dia a dia.</p>
+-- [11] interactive/interactive/accordion
+  [0].title: Descobrir erro em fórmula
+  [0].description: <p>"Minha fórmula [cole a fórmula aqui] está retornando [tipo de erro]. Os dados estão assim: [cole 3 linhas de exemplo]. O que está errado e como corrijo?"</p><p></p><p>Use este prompt para identificar rapidamente problemas em fórmulas que não funcionam como esperado.</p>
+  [1].title: Pedir fórmula sem saber o nome
+  [1].description: <p>"Preciso de uma fórmula que faça o seguinte: dados de entrada [exemplo], resultado esperado [exemplo]. Qual função usar e como escrever?"</p><p></p><p>Ideal para quando você sabe o que quer, mas não conhece a função certa no Excel.</p>
+  [2].title: Limpar dados bagunçados
+  [2].description: <p>"Minha planilha tem os seguintes problemas: [descreva ou cole uma amostra]. Em que ordem devo limpar isso e qual fórmula uso em cada etapa?"</p><p></p><p>Esse prompt ajuda a estruturar o processo de limpeza de dados, tornando-o mais eficiente.</p>
+  [3].title: Detectar e sinalizar duplicatas
+  [3].description: <p>"Tenho uma coluna chamada [nome] e quero marcar as linhas onde o valor aparece mais de uma vez. Como faço para destacar essas linhas com uma fórmula ou formatação condicional?"</p><p></p><p>Use para identificar rapidamente duplicidades e evitar erros em análises.</p>
+  [4].title: Automatizar tarefas mensais
+  [4].description: <p>"Todo mês eu faço os seguintes passos manualmente: [liste cada passo]. Qual é a forma mais simples de automatizar isso no Excel — fórmula, Power Query ou macro? Comece pela mais fácil."</p><p></p><p>Perfeito para transformar tarefas repetitivas em processos automáticos e ganhar tempo.</p>
+  [5].title: Validar resultado de fórmula
+  [5].description: <p>"Criei esta fórmula: [cole a fórmula]. Os dados de teste são: [cole 4 a 5 linhas]. O resultado esperado é [descreva]. A fórmula está correta? Se não, o que precisa mudar?"</p><p></p><p>Utilize para garantir que suas fórmulas entregam exatamente o que você espera.</p>
+-- [12] text/text/heading paragraph
+  [0].heading: Quer ir além?
+  [0].paragraph: <p>Se você quer expandir ainda mais sua automação, explore as opções abaixo. Cada uma abre portas para análises mais avançadas e processos ainda mais eficientes.</p>
+-- [13] interactive/interactive/accordion
+  [0].title: Quando migrar para macros VBA
+  [0].description: <p>Se você realiza tarefas repetitivas e complexas que exigem múltiplos passos, considere pedir ao Claude um roteiro para criar uma macro VBA. Ele pode te ajudar a automatizar processos que vão além das fórmulas tradicionais.</p><p></p><p>Exemplo de prompt: "Tenho este processo manual: [descreva]. Como posso automatizar com VBA? Me dê o passo a passo."</p>
+  [1].title: Explorar o Power Query
+  [1].description: <p>Para bases de dados grandes ou transformações em massa, o Power Query é a ferramenta ideal. Peça ao Claude dicas para importar, limpar e transformar dados sem precisar de fórmulas.</p><p></p><p>Exemplo de prompt: "Quero limpar e padronizar uma base de 50.000 linhas. Como começo no Power Query?"</p>
+  [2].title: Automatizar análises completas
+  [2].description: <p>Se você já domina dashboards e quer ir além, peça ao Claude sugestões para automatizar relatórios inteiros, integrando Excel com outras ferramentas ou criando fluxos de trabalho automáticos.</p><p></p><p>Exemplo de prompt: "Como posso gerar relatórios automáticos semanais a partir dos dados do Excel?"</p>
+-- [14] text/text/paragraph
+  [0].paragraph: <p>Seu <em>treino_claude.xlsx</em> agora tem a aba Clientes diagnosticada, limpa e classificada, a aba Vendas cruzada com ela e um Dashboard que se atualiza sozinho. Mais do que as fórmulas, você praticou um ciclo que serve para qualquer base: descrever o problema com precisão (dados, objetivo, versão e idioma do Excel), pedir ao Claude uma solução explicada, testar em poucas linhas, validar e só então aplicar em escala. Próximos passos naturais: as funções de matriz dinâmica FILTRO, CLASSIFICAR e ÚNICO, o Power Query para bases grandes e as macros VBA para rotinas repetidas — sempre com o Claude ajudando a montar e a conferir.</p>
