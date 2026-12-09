@@ -1,0 +1,44 @@
+URL: https://help.openai.com/pt-br/articles/8983778-chat-and-file-retention-in-chatgpt
+Acesso: 2026-12-09
+
+Chat e retenção de arquivos no ChatGPT | OpenAI Help Center
+# Chat e retenção de arquivos no ChatGPT
+Entenda como os chats e os arquivos são armazenados e o que acontece quando você os arquiva ou exclui.
+Atualizado: 8 days ago
+# Visão geral
+O tempo de retenção depende do tipo de conversa ou arquivo, da ação realizada e de qualquer política de retenção de dados do espaço de trabalho que se aplique.
+As conversas regulares e arquivadas permanecem salvas em sua conta. Os chats temporários seguem regras de retenção diferentes.
+# Chats
+As conversas regulares e arquivadas permanecem salvas em sua conta até que você as exclua ou que uma política de retenção de dados aplicável ao espaço de trabalho as remova.
+Arquivar uma conversa não altera seu período de retenção.
+Ao excluir um bate-papo salvo:
+- O ChatGPT remove isso da visualização da sua conta imediatamente.
+- A OpenAI programa a exclusão permanente do chat de seus sistemas em até 30 dias, a menos que o chat já tenha sido desidentificado e desvinculado da sua conta ou que a OpenAI precise retê-lo por mais tempo por motivos de segurança ou obrigações legais.
+- Não é possível restaurar um chat apagado no ChatGPT ou através do Suporte da OpenAI.
+Para obter instruções sobre como excluir ou arquivar conversas, consulte: Excluindo e arquivando conversas no ChatGPT.
+A página Controles de dados no ChatGPT explica as opções disponíveis para treinamento de modelos, exportação de dados e exclusão da conta.
+# Chat temporário
+As conversas temporárias não aparecem no seu histórico de conversas, a menos que você as salve. A OpenAI poderá manter uma cópia por até 30 dias por motivos de segurança.
+Se você salvar um chat temporário, ele se tornará um chat normal e seguirá as regras de retenção para chats salvos.
+Para obter mais informações sobre bate-papo temporário, consulte: Bate-papo temporário no ChatGPT.
+# Arquivos salvos na Biblioteca ou no Space
+Os arquivos carregados ou criados no ChatGPT podem ser salvos separadamente da conversa em que foram usados. Dependendo da sua conta, você pode encontrar esses arquivos na Biblioteca ou no Space.
+Ao excluir um chat, você pode ver a opção Também excluir arquivos enviados ou criados neste chat. Se a caixa de seleção estiver marcada quando você confirmar a exclusão, o ChatGPT moverá os arquivos elegíveis desse chat, incluindo capturas de tela, para a Lixeira. Se você desmarcar a caixa de seleção ou não vir essa opção, os arquivos salvos separadamente na Biblioteca ou no Space serão mantidos. Para remover também essa cópia, exclua o arquivo da Biblioteca ou do Space.
+Nos espaços de trabalho corporativos, educacionais e de saúde, os arquivos salvos seguem a política de retenção do espaço de trabalho.
+Para saber mais sobre os arquivos salvos, consulte: Como usar a Biblioteca para gerenciar arquivos no ChatGPT. Para saber como encontrar arquivos salvos no Space, consulte: Primeiros passos com o ChatGPT Space.
+# Arquivos em GPTs e projetos
+Os arquivos carregados como conhecimento em um GPT personalizado são retidos até que o GPT seja excluído.
+Os arquivos adicionados a um projeto, incluindo um projeto compartilhado, são retidos até que o projeto ou o arquivo seja excluído ou que uma política de retenção de espaço de trabalho aplicável os remova.
+Após a exclusão do GPT, projeto ou arquivo, a OpenAI programa a exclusão permanente dos dados associados em até 30 dias, a menos que obrigações legais ou de segurança exijam um período de retenção mais longo.
+# Considerações sobre conformidade empresarial
+Os arquivos da biblioteca estão disponíveis por meio dos endpoints da API de Conformidade específicos da biblioteca enquanto estiverem ativos.
+Os arquivos que não forem salvos na Biblioteca podem expirar independentemente das configurações de retenção do chat. Para espaços de trabalho corporativos, alguns arquivos temporários podem expirar após 48 horas, a menos que outro período de retenção se aplique.
+Após um arquivo da Biblioteca ser excluído, expirar de acordo com a política de retenção do espaço de trabalho ou se tornar inativo por qualquer outro motivo, ele não estará mais disponível por meio do endpoint da API de Conformidade ativo. Os backups da OpenAI podem retê-lo por até 30 dias adicionais, a menos que a OpenAI precise retê-lo por mais tempo por motivos de segurança ou obrigações legais.
+Uma solicitação para um arquivo inativo pode retornar um erro como:
+{
+ "erro":
+ {
+ Mensagem: "Arquivo não encontrado no espaço de trabalho."
+ "type": "invalid_request_error"
+ }
+}

@@ -1,0 +1,48 @@
+URL: https://help.openai.com/pt-br/articles/8555535-managing-gpt-access-in-enterprise-and-edu-workspaces
+Acesso: 2026-12-09
+
+Como gerenciar o acesso ao GPT nos workspaces Enterprise e Edu | OpenAI Help Center
+# Como gerenciar o acesso ao GPT nos workspaces Enterprise e Edu
+Como o acesso, a colaboração e o uso do GPT são gerenciados em espaços de trabalho corporativos e educacionais.
+Atualizado: 2 days ago
+Estamos planejando descontinuar os GPTs personalizados e ajudar as pessoas que os criaram a migrar seus fluxos de trabalho para plugins. Os plugins reúnem instruções reutilizáveis, arquivos de referência e aplicativos conectados.
+Para os espaços de trabalho corporativos afetados, a criação de novos GPTs foi encerrada em 26 de outubro de 2026. Os espaços de trabalho FedRAMP não estão sujeitos a esse prazo para criação e ainda podem criar GPTs. Os GPTs existentes que ainda não foram migrados continuam podendo ser usados e editados até a respectiva data de descontinuação. Após a migração, o GPT original passa a ser somente leitura. A data padrão de descontinuação é 11 de dezembro de 2026. Para os espaços de trabalho FedRAMP e aqueles com adiamento aprovado que atendam aos critérios, a data será 28 de fevereiro de 2027.
+A transição abrange todos os planos do ChatGPT, mas as restrições à criação de GPTs e o acesso à migração variam de acordo com a conta ou o espaço de trabalho. Siga as orientações do aviso aplicável ao seu caso. Para ver as datas, as etapas de migração e o que esperar em outros planos, consulte as Perguntas frequentes sobre a descontinuação e migração de GPTs personalizados.
+# Visão geral
+Este artigo explica como os controles de workspace relacionados a GPT afetam a criação, o compartilhamento, o acesso e a governança nos workspaces Enterprise e Edu. Destina-se a proprietários e administradores do workspace que gerenciam o acesso ao GPT para a organização.
+## Disponibilidade
+A disponibilidade dos recursos do GPT varia conforme o plano e as permissões do workspace. Para obter detalhes gerais sobre disponibilidade, consulte: GPTs no ChatGPT.
+A criação de novos GPTs foi encerrada em 26 de outubro de 2026 nos espaços de trabalho Enterprise afetados, com exceção dos espaços de trabalho FedRAMP. Os GPTs existentes que ainda não foram migrados continuam podendo ser usados e editados até a respectiva data de descontinuação. Após a migração, o GPT original passa a ser somente leitura. Para ver as datas e as orientações sobre a migração, consulte as Perguntas frequentes sobre a descontinuação e migração de GPTs personalizados.
+As funções do espaço de trabalho não se sobrepõem à disponibilidade do produto. Para migrar um GPT individualmente, quem o criou ou um administrador do espaço de trabalho pode realizar a migração, desde que o acesso necessário esteja habilitado. No momento, para recuperar o inventário completo de GPTs para uma migração em massa, é necessário ser proprietário do espaço de trabalho.
+# Permissões e funções (RBAC)
+Os recursos a seguir podem ser configurados em Configurações do ambiente de trabalho seguro > Permissões e funções. Você pode configurá-los no nível do ambiente de trabalho seguro ou atribuí-los por meio de funções personalizadas:
+- Quem pode criar ou editar GPTs por meio das configurações do workspace e das permissões de função.
+- Se GPTs podem ser compartilhados e se o compartilhamento é limitado a apenas por convite, apenas ao workspace ou a níveis de compartilhamento mais amplos.
+- Se os usuários podem acessar GPTs de terceiros, apenas GPTs de terceiros aprovados pelo proprietário ou nenhum GPT de terceiros.
+Para saber mais sobre como configurar as permissões do ambiente de trabalho seguro e as funções personalizadas, consulte Controles de acesso baseados em funções para o ChatGPT Enterprise.
+# Controles no nível do workspace
+O seguinte pode ser configurado em Configurações do workspace > GPTs. São aplicadas no nível do workspace e não podem ser personalizadas para funções individuais no momento.
+## Aplicativos
+Os administradores do workspace podem controlar se os aplicativos podem ser usados em GPTs criados no workspace. Se os aplicativos estiverem desativados, os GPTs criados em seu workspace não poderão usar aplicativos. Essa configuração não se aplica a GPTs de terceiros.
+## Ações
+Os proprietários do espaço de trabalho também podem restringir as ações de GPT a domínios específicos permitidos para GPTs criados no workspace. Se Permitir todos os domínios para ações de GPT estiver desativado e a lista estiver vazia, as ações de GPT serão bloqueadas. Permitir um domínio pai também permite seus subdomínios.
+Se um GPT usar ações que não estejam em conformidade com as restrições de domínio do espaço de trabalho, essas ações poderão ser rejeitadas ou ficar indisponíveis até que sejam atualizadas ou removidas.
+Para obter instruções sobre como configurar aplicativos ou ações em um GPT, consulte: Criando e editando GPTs e Como configurar ações em GPTs.
+# Colaboração e propriedade
+Em workspaces gerenciados, os GPTs podem oferecer suporte à colaboração por meio de permissões de compartilhamento. Dependendo do nível de permissão atribuído, os colaboradores poderão:
+- Use um GPT com função de chat.
+- Veja a configuração com Permissão para visualizar configurações.
+- Atualize para Permissão para editar.
+Os GPTs também têm um dono. Algumas ações de gerenciamento de GPT no nível do workspace, incluindo alterações de propriedade e determinadas ações de aprovação do workspace, são restritas aos proprietários do workspace.
+Para obter instruções sobre como compartilhar um GPT e atribuir permissões, consulte: Compartilhar e publicar GPTs.
+## Continuidade da propriedade
+Se o proprietário de um GPT for desativado ou removido de um workspace gerenciado pelo fluxo padrão de remoção, o GPT não fica sem proprietário. A propriedade é transferida para o proprietário do workspace, e o GPT é marcado como não atribuído para que os proprietários do workspace possam revisá-lo ou reatribuí-lo, se necessário.
+Se o criador original for readicionado posteriormente ao workspace, a propriedade poderá ser restaurada automaticamente para essa pessoa. Os proprietários do workspace também podem reatribuir manualmente a propriedade do GPT a outro membro do workspace a qualquer momento.
+## Compartilhamento de grupo gerenciado por SCIM
+Quando disponível, os proprietários do ambiente de trabalho seguro podem usar Visível para usuários do ambiente de trabalho seguro para controlar se grupos gerenciados pelo SCIM são exibidos quando as pessoas compartilham GPTs ou projetos. Essa configuração não concede acesso à lista completa de grupos do ambiente de trabalho seguro. Se as configurações de identidade do Ambiente de trabalho seguro forem somente leitura e o controle não estiver disponível, consulte a equipe responsável pela sua conta da OpenAI sobre as opções compatíveis.
+Para obter orientações sobre como configurar e gerenciar grupos, consulte Provisionamento e gerenciamento de SCIM.
+# Conformidade
+As conversas com os GPTs estão disponíveis na Plataforma de Conformidade. Para obter detalhes técnicos, consulte Referência da API de mensagens de conversa.
+# Relatórios
+As análises do workspace incluem uma seção de GPT em que pessoas elegíveis com permissão de visualização podem acompanhar a adoção de GPT e outras métricas.
+Para obter mais informações sobre as métricas disponíveis e sobre as análises do workspace, consulte: Análises do workspace no ChatGPT Enterprise e Edu.
