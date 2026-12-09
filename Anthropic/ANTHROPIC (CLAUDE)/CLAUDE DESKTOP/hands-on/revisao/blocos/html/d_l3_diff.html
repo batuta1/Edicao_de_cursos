@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como ler a diff view</title>
+<style>
+  :root { --azul:#152f4d; --azul-2:#2b5582; --azul-claro:#e8eef5; --areia:#f6f3ee; --tinta:#1d2733; --suave:#5a6775; --linha:#d5dde6; --add:#e6f4ea; --add-borda:#2e8b57; --rem:#fbe9e7; --rem-borda:#c0392b; --ctx:#f3f4f6; --marca:#f0b45a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:transparent; }
+  body { font-family:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--tinta); line-height:1.45; }
+  .card { padding:24px 20px; border-radius:18px; border:1px solid var(--linha); background:linear-gradient(180deg,#fff 0%,var(--areia) 100%); }
+  .rotulo { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--azul-2); background:var(--azul-claro); padding:4px 10px; border-radius:999px; }
+  h1 { margin:12px 0 4px; font-size:22px; color:var(--azul); }
+  .sub { margin:0 0 14px; color:var(--suave); font-size:15px; }
+  .diff { background:#fff; border:1px solid var(--linha); border-radius:12px; overflow:hidden; font-family:Consolas, "Courier New", monospace; font-size:13.5px; }
+  .diff .arq { background:var(--azul); color:#fff; padding:6px 12px; font-size:12.5px; }
+  .ln { display:grid; grid-template-columns:28px 1fr; padding:4px 10px; border-left:4px solid transparent; cursor:pointer; }
+  .ln:focus-visible { outline:3px solid var(--marca); outline-offset:-3px; }
+  .ln .s { font-weight:700; }
+  .ctx { background:var(--ctx); color:#555; }
+  .rem { background:var(--rem); border-left-color:var(--rem-borda); }
+  .add { background:var(--add); border-left-color:var(--add-borda); }
+  .rem .s { color:var(--rem-borda); } .add .s { color:var(--add-borda); }
+  .legenda { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-top:14px; }
+  .item { background:#fff; border:1.5px solid var(--linha); border-radius:12px; padding:10px 12px; font-size:14px; }
+  .item.ativo { border-color:var(--azul-2); box-shadow:0 0 0 3px var(--azul-claro); }
+  .item b { display:block; color:var(--azul); margin-bottom:2px; }
+  .dica { margin-top:12px; font-size:14px; color:var(--suave); }
+</style>
+</head>
+<body>
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Antes de aceitar</span>
+  <h1 id="t">Como ler a diff view</h1>
+  <p class="sub">Este é o tipo de tela que aparece quando o Claude propõe mudar a seção "O que é isso" do README.md. Clique numa linha (ou use Tab e Enter) para ver o que cada cor significa.</p>
+  <div class="diff" role="list">
+    <div class="arq">README.md</div>
+    <div class="ln ctx" role="listitem" tabindex="0" data-tipo="ctx"><span class="s"> </span><span>## O que é isso</span></div>
+    <div class="ln rem" role="listitem" tabindex="0" data-tipo="rem"><span class="s">−</span><span>[Descreva brevemente para que serve este projeto]</span></div>
+    <div class="ln add" role="listitem" tabindex="0" data-tipo="add"><span class="s">+</span><span>Pasta de testes para aprender a usar o Claude Desktop com segurança.</span></div>
+    <div class="ln add" role="listitem" tabindex="0" data-tipo="add"><span class="s">+</span><span>Aqui ficam os arquivos usados nas práticas do curso.</span></div>
+    <div class="ln ctx" role="listitem" tabindex="0" data-tipo="ctx"><span class="s"> </span><span>## O que tem aqui</span></div>
+  </div>
+  <div class="legenda">
+    <div class="item" id="i-rem"><b>Vermelho (−): sai</b>Texto que existe hoje e que a alteração apaga. Confira se nada importante está indo embora.</div>
+    <div class="item" id="i-add"><b>Verde (+): entra</b>Texto novo proposto pelo Claude. Confira se ele respeita o limite do seu prompt (aqui, até três frases).</div>
+    <div class="item" id="i-ctx"><b>Cinza: contexto</b>Linhas que não mudam. Aparecem só para você se localizar no arquivo. Se uma seção que você mandou preservar aparecer em vermelho, rejeite.</div>
+  </div>
+  <p class="dica" aria-live="polite" id="dica">Regra prática: só clique em "Accept" depois de ler todas as linhas verdes e vermelhas.</p>
+</section>
+<script>
+  var mapa = { rem:'i-rem', add:'i-add', ctx:'i-ctx' };
+  function ativar(tipo) {
+    document.querySelectorAll('.item').forEach(function (i) { i.classList.remove('ativo'); });
+    document.getElementById(mapa[tipo]).classList.add('ativo');
+  }
+  document.querySelectorAll('.ln').forEach(function (l) {
+    l.addEventListener('click', function () { ativar(l.dataset.tipo); });
+    l.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ativar(l.dataset.tipo); } });
+  });
+</script>
+</body>
+</html>

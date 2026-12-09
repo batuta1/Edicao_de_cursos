@@ -17,6 +17,9 @@ A Onda 2 é feita **trilha por trilha**. Primeiro entram os cursos que faltam pa
 | 9 | [09-mcp-com-chatgpt-hands-on.md](09-mcp-com-chatgpt-hands-on.md) | MCP com ChatGPT | T3 — Agentes e MCP | ⏳ ementa pronta (28/11); falta Rise |
 | 10 | [10-seguranca-em-mcp-essentials.md](10-seguranca-em-mcp-essentials.md) | Segurança em MCP | T3, T14 e J5 (último curso de cada) | ⏳ ementa pronta (30/11); falta Rise |
 | 11 | [11-mcp-com-claude-hands-on.md](11-mcp-com-claude-hands-on.md) | MCP com Claude (Onda 3, trazido para fechar a T6) | T6 — Construindo com MCP | ⏳ ementa pronta (08/12; Essentials 129 min, Hands On 120 min); falta Rise |
+| 12 | [12-claude-code-no-vscode-hands-on.md](12-claude-code-no-vscode-hands-on.md) | Claude Code no VSCode - Hands On (curso existente: oficina nova de MCP e subagentes) | T6 — Construindo com MCP (último pedaço) e T4 | ⏳ prompt pronto (09/12); falta rodar a pesquisa |
+
+O 12 é diferente dos outros: o curso já existe. A pesquisa serve a uma ou duas oficinas novas (MCP no Claude Code e subagentes) e à correção das oficinas atuais, e não a um curso do zero. Em 09/12 os textos do curso publicado foram revisados (login sem chave de API, ícone Spark, modos de permissão, `/mcp`): pacote em `Anthropic/ANTHROPIC (CLAUDE)/CLAUDE VSCODE/hands-on/revisao/saidas/`. No mesmo dia, o Claude Desktop - Hands On, que fecha a T3, teve a revisão de texto que nomeia o MCP (`Anthropic/ANTHROPIC (CLAUDE)/CLAUDE DESKTOP/hands-on/revisao/saidas/`).
 
 ## Próximos: os cursos de MCP do João (R5)
 

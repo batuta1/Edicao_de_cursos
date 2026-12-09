@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual aba usar?</title>
+<style>
+  :root { --azul:#152f4d; --azul-2:#2b5582; --azul-claro:#e8eef5; --areia:#f6f3ee; --tinta:#1d2733; --suave:#5a6775; --linha:#d5dde6; --ok:#1f7a4d; --ok-claro:#e7f5ee; --erro:#a23b2a; --erro-claro:#fbecea; --marca:#f0b45a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:transparent; }
+  body { font-family:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--tinta); line-height:1.45; }
+  .card { padding:24px 20px; border-radius:18px; border:1px solid var(--linha); background:linear-gradient(180deg,#fff 0%,var(--areia) 100%); }
+  .rotulo { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--azul-2); background:var(--azul-claro); padding:4px 10px; border-radius:999px; }
+  h1 { margin:12px 0 4px; font-size:22px; color:var(--azul); }
+  .sub { margin:0 0 16px; color:var(--suave); font-size:15px; }
+  .caso { background:#fff; border:1.5px solid var(--linha); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .caso p { margin:0 0 10px; font-size:15px; }
+  .botoes { display:flex; flex-wrap:wrap; gap:8px; }
+  button { font:inherit; font-size:14px; font-weight:600; padding:8px 16px; border-radius:999px; border:1.5px solid var(--azul-2); background:#fff; color:var(--azul); cursor:pointer; }
+  button:hover { background:var(--azul-claro); }
+  button:focus-visible { outline:3px solid var(--marca); outline-offset:2px; }
+  button.certo { background:var(--ok); border-color:var(--ok); color:#fff; }
+  button.errado { background:var(--erro-claro); border-color:var(--erro); color:var(--erro); }
+  .fb { margin-top:10px; font-size:14px; border-radius:10px; }
+  .fb:empty { display:none; }
+  .fb.ok { background:var(--ok-claro); color:var(--ok); padding:10px 12px; }
+  .fb.nao { background:var(--erro-claro); color:var(--erro); padding:10px 12px; }
+  .placar { font-size:14px; color:var(--suave); margin-top:4px; }
+</style>
+</head>
+<body>
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Treino rápido</span>
+  <h1 id="t">Qual aba resolve cada situação?</h1>
+  <p class="sub">Para cada situação, escolha a aba do Claude Desktop que você usaria. A pergunta-chave é sempre a mesma: o Claude precisa abrir um arquivo do seu computador?</p>
+
+  <div class="caso" data-certa="Chat" data-ok="Correto. É uma consulta conceitual: não há arquivo do computador envolvido." data-nao="Ainda não. Não há arquivo do computador envolvido: é uma explicação conceitual, trabalho da aba Chat.">
+    <p><strong>1.</strong> Um docente quer uma explicação sobre avaliação por competências para incluir na ementa.</p>
+    <div class="botoes"><button>Chat</button><button>Code</button><button>Cowork</button></div>
+    <div class="fb" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="caso" data-certa="Code" data-ok="Correto. O relatório está salvo no computador: a aba Code abre a pasta e lê o arquivo." data-nao="Ainda não. O relatório está salvo no computador, e é a aba Code que abre a pasta do projeto e lê o arquivo.">
+    <p><strong>2.</strong> Uma analista precisa que o Claude revise um relatório salvo no computador dela.</p>
+    <div class="botoes"><button>Chat</button><button>Code</button><button>Cowork</button></div>
+    <div class="fb" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="caso" data-certa="Chat" data-ok="Correto. O texto vai ser colado na caixa de mensagem: não é preciso abrir pasta nenhuma." data-nao="Ainda não. O estudante vai colar o texto na caixa de mensagem, então não é preciso abrir pasta: basta a aba Chat.">
+    <p><strong>3.</strong> Um estudante quer o resumo de um texto que ele vai copiar e colar na caixa de mensagem.</p>
+    <div class="botoes"><button>Chat</button><button>Code</button><button>Cowork</button></div>
+    <div class="fb" role="status" aria-live="polite"></div>
+  </div>
+
+  <p class="placar" id="placar" aria-live="polite">0 de 3 situações resolvidas.</p>
+</section>
+<script>
+  var casos = document.querySelectorAll('.caso');
+  var placar = document.getElementById('placar');
+  function contar() {
+    var n = document.querySelectorAll('.caso.resolvido').length;
+    placar.textContent = n === casos.length
+      ? 'As três resolvidas. Repare que a aba Cowork não foi a resposta de nenhuma: ela é para tarefas longas e automáticas, depois que você dominar Chat e Code.'
+      : n + ' de ' + casos.length + ' situações resolvidas.';
+  }
+  casos.forEach(function (caso) {
+    var fb = caso.querySelector('.fb');
+    caso.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        caso.querySelectorAll('button').forEach(function (x) { x.className = ''; });
+        if (b.textContent === caso.dataset.certa) {
+          b.className = 'certo'; fb.textContent = caso.dataset.ok; fb.className = 'fb ok'; caso.classList.add('resolvido');
+        } else {
+          b.className = 'errado'; fb.textContent = caso.dataset.nao; fb.className = 'fb nao';
+        }
+        contar();
+      });
+    });
+  });
+</script>
+</body>
+</html>

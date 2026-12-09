@@ -1,0 +1,36 @@
+{
+ "licao": 2,
+ "posicao": 10,
+ "blocos": [
+  {
+   "modelo": "knowledgecheck-knowledgecheck-multiple-choice.json",
+   "itens": [
+    {
+     "title": "Você quer que o Claude diagnostique um bug lógico na função processar_notas(). Qual destes prompts dá a ele o que precisa para achar a causa?",
+     "answers": [
+      {
+       "title": "Meu código está com erro. Pode ajudar?",
+       "correct": false,
+       "feedback": "Não. Falta tudo o que importa: o input usado, o resultado esperado e o resultado obtido. O Claude teria de adivinhar qual é o erro."
+      },
+      {
+       "title": "A função processar_notas() retornou (6.5, 2) quando passei a lista [5, 6, 7, 8]. Esperava (6.5, 3). Analise o notas.py aberto e aponte a causa. Não corrija ainda.",
+       "correct": true,
+       "feedback": "Correto. Ele traz o input, o esperado e o obtido, e limita o pedido ao diagnóstico. Assim você confere o raciocínio do Claude antes de autorizar qualquer mudança."
+      },
+      {
+       "title": "Tem um bug. Corrija tudo.",
+       "correct": false,
+       "feedback": "Não. Além de não descrever o bug, pede a correção sem diagnóstico. Você perderia a chance de entender o erro e de revisar a causa antes."
+      },
+      {
+       "title": "O código não funciona. Reescreva a função do zero.",
+       "correct": false,
+       "feedback": "Não. Reescrever tudo esconde a causa do bug e troca um código que você conhece por outro que ainda precisa revisar inteiro."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

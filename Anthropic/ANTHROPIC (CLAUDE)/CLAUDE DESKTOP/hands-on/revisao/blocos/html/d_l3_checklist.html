@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist do projeto final</title>
+<style>
+  :root { --azul:#152f4d; --azul-2:#2b5582; --azul-claro:#e8eef5; --areia:#f6f3ee; --tinta:#1d2733; --suave:#5a6775; --linha:#d5dde6; --ok:#1f7a4d; --ok-claro:#e7f5ee; --marca:#f0b45a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:transparent; }
+  body { font-family:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--tinta); line-height:1.45; }
+  .card { padding:24px 20px; border-radius:18px; border:1px solid var(--linha); background:linear-gradient(180deg,#fff 0%,var(--areia) 100%); }
+  .rotulo { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--azul-2); background:var(--azul-claro); padding:4px 10px; border-radius:999px; }
+  h1 { margin:12px 0 4px; font-size:22px; color:var(--azul); }
+  .sub { margin:0 0 14px; color:var(--suave); font-size:15px; }
+  .barra { height:8px; background:var(--azul-claro); border-radius:999px; overflow:hidden; margin-bottom:14px; }
+  .barra span { display:block; height:100%; width:0; background:var(--ok); transition:width .25s ease; }
+  ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  label { display:grid; grid-template-columns:24px 1fr; gap:10px; align-items:start; background:#fff; border:1.5px solid var(--linha); border-radius:12px; padding:10px 12px; cursor:pointer; font-size:14.5px; }
+  label:has(input:checked) { border-color:var(--ok); background:var(--ok-claro); }
+  input { width:20px; height:20px; margin:1px 0 0; accent-color:var(--ok); }
+  input:focus-visible { outline:3px solid var(--marca); outline-offset:2px; }
+  label strong { color:var(--azul); }
+  .fb { margin-top:14px; font-size:14.5px; min-height:22px; border-radius:12px; }
+  .fb.ok { background:var(--ok-claro); color:var(--ok); padding:12px 14px; font-weight:600; }
+  @media (prefers-reduced-motion: reduce) { .barra span { transition:none; } }
+</style>
+</head>
+<body>
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Projeto final</span>
+  <h1 id="t">Sua sessão de trabalho está completa?</h1>
+  <p class="sub">Abra a pasta projeto-final-claude e marque cada item que você conferiu. O curso continua quando os dez estiverem marcados.</p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <ul>
+    <li><label><input type="checkbox"><span><strong>Estrutura:</strong> a pasta tem README.md, .gitignore e pelo menos um arquivo de conteúdo.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>README claro:</strong> ele descreve o projeto, a tarefa da sessão e os critérios de qualidade esperados.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Proteção de dados:</strong> o .gitignore lista as exclusões mínimas, e nenhum segredo real está na pasta.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Prompt:</strong> o pedido usou pelo menos dois dos quatro elementos (Contexto, Tarefa, Limite, Formato).</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Diff view:</strong> li as linhas verdes e vermelhas antes de decidir.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Decisão justificada:</strong> sei dizer por que aceitei ou rejeitei a alteração.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Abas certas:</strong> usei a aba Code para trabalhar no projeto e a aba Chat para a consulta final.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Tarefa real:</strong> o projeto e a tarefa resolvem uma necessidade minha de verdade.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Coerência:</strong> o README combina com o arquivo de trabalho e com o prompt enviado.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Próxima sessão:</strong> anotei pelo menos uma sugestão do Claude ou um ajuste que vou testar da próxima vez.</span></label></li>
+  </ul>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+</section>
+<script>
+  var caixas = document.querySelectorAll('input[type=checkbox]');
+  var fb = document.getElementById('fb'), barra = document.getElementById('barra');
+  var concluido = false;
+  function atualizar() {
+    var n = 0;
+    caixas.forEach(function (c) { if (c.checked) n++; });
+    barra.style.width = (n / caixas.length * 100) + '%';
+    if (n === caixas.length) {
+      fb.textContent = 'Tudo conferido: você completou uma sessão de trabalho real com o Claude Desktop. Pode continuar.';
+      fb.className = 'fb ok';
+      if (!concluido) { concluido = true; window.parent.postMessage({ type: 'complete' }, '*'); }
+    } else {
+      fb.textContent = n + ' de ' + caixas.length + ' itens conferidos.';
+      fb.className = 'fb';
+    }
+  }
+  caixas.forEach(function (c) { c.addEventListener('change', atualizar); });
+  atualizar();
+</script>
+</body>
+</html>

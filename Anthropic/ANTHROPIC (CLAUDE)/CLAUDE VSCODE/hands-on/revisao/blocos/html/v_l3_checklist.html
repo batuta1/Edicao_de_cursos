@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist do projeto final</title>
+<style>
+  :root { --azul:#152f4d; --azul-2:#2b5582; --azul-claro:#e8eef5; --areia:#f6f3ee; --tinta:#1d2733; --suave:#5a6775; --linha:#d5dde6; --ok:#1f7a4d; --ok-claro:#e7f5ee; --marca:#f0b45a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:transparent; }
+  body { font-family:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--tinta); line-height:1.45; }
+  .card { padding:24px 20px; border-radius:18px; border:1px solid var(--linha); background:linear-gradient(180deg,#fff 0%,var(--areia) 100%); }
+  .rotulo { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--azul-2); background:var(--azul-claro); padding:4px 10px; border-radius:999px; }
+  h1 { margin:12px 0 4px; font-size:22px; color:var(--azul); }
+  .sub { margin:0 0 14px; color:var(--suave); font-size:15px; }
+  code { font-family:Consolas, "Courier New", monospace; font-size:13.5px; background:var(--azul-claro); color:var(--azul); border-radius:5px; padding:1px 5px; }
+  .barra { height:8px; background:var(--azul-claro); border-radius:999px; overflow:hidden; margin-bottom:14px; }
+  .barra span { display:block; height:100%; width:0; background:var(--ok); transition:width .25s ease; }
+  ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  label { display:grid; grid-template-columns:24px 1fr; gap:10px; align-items:start; background:#fff; border:1.5px solid var(--linha); border-radius:12px; padding:10px 12px; cursor:pointer; font-size:14.5px; }
+  label:has(input:checked) { border-color:var(--ok); background:var(--ok-claro); }
+  input { width:20px; height:20px; margin:1px 0 0; accent-color:var(--ok); }
+  input:focus-visible { outline:3px solid var(--marca); outline-offset:2px; }
+  label strong { color:var(--azul); }
+  .fb { margin-top:14px; font-size:14.5px; min-height:22px; border-radius:12px; }
+  .fb.ok { background:var(--ok-claro); color:var(--ok); padding:12px 14px; font-weight:600; }
+  @media (prefers-reduced-motion: reduce) { .barra span { transition:none; } }
+</style>
+</head>
+<body>
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Projeto final</span>
+  <h1 id="t">Seu turma.py está pronto?</h1>
+  <p class="sub">Abra o turma.py no VS Code e marque cada item que você conferiu no arquivo.</p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <ul>
+    <li><label><input type="checkbox"><span><strong>Legibilidade:</strong> não sobrou nenhuma variável de uma letra só (<code>x</code>, <code>r</code>, <code>d</code>, <code>i</code>, <code>t</code>, <code>m</code>, <code>ap</code>).</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Nomes:</strong> as duas funções têm nomes que dizem o que elas fazem.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Tipos:</strong> há type hints nos parâmetros e no retorno de pelo menos uma função.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Documentação:</strong> há docstring em pelo menos uma função.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Robustez:</strong> o código trata a lista vazia sem travar.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Cabeçalho:</strong> o topo do arquivo tem o cabeçalho do módulo, com descrição, exemplos e a nota sobre lista vazia.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Teste:</strong> o comando no terminal rodou sem erro e devolveu valores coerentes.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Compreensão:</strong> consigo explicar, com minhas palavras, o que cada função faz.</span></label></li>
+  </ul>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+</section>
+<script>
+  var caixas = document.querySelectorAll('input[type=checkbox]');
+  var fb = document.getElementById('fb'), barra = document.getElementById('barra');
+  function atualizar() {
+    var n = 0;
+    caixas.forEach(function (c) { if (c.checked) n++; });
+    barra.style.width = (n / caixas.length * 100) + '%';
+    if (n === caixas.length) {
+      fb.textContent = 'Missão cumprida: o módulo legado virou um turma.py limpo, documentado e testado.';
+      fb.className = 'fb ok';
+    } else {
+      fb.textContent = n + ' de ' + caixas.length + ' itens conferidos.';
+      fb.className = 'fb';
+    }
+  }
+  caixas.forEach(function (c) { c.addEventListener('change', atualizar); });
+  atualizar();
+</script>
+</body>
+</html>

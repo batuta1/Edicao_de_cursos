@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vago ou contextualizado?</title>
+<style>
+  :root { --azul:#152f4d; --azul-2:#2b5582; --azul-claro:#e8eef5; --areia:#f6f3ee; --tinta:#1d2733; --suave:#5a6775; --linha:#d5dde6; --ok:#1f7a4d; --ok-claro:#e7f5ee; --erro:#a23b2a; --erro-claro:#fbecea; --marca:#f0b45a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:transparent; }
+  body { font-family:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--tinta); line-height:1.45; }
+  .card { padding:24px 20px; border-radius:18px; border:1px solid var(--linha); background:linear-gradient(180deg,#fff 0%,var(--areia) 100%); }
+  .rotulo { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--azul-2); background:var(--azul-claro); padding:4px 10px; border-radius:999px; }
+  h1 { margin:12px 0 4px; font-size:22px; color:var(--azul); }
+  .sub { margin:0 0 16px; color:var(--suave); font-size:15px; }
+  .caso { background:#fff; border:1.5px solid var(--linha); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .caso code { display:block; font-family:Consolas, "Courier New", monospace; font-size:13.5px; background:var(--azul-claro); color:var(--azul); border-radius:8px; padding:8px 10px; margin-bottom:10px; white-space:pre-wrap; }
+  .botoes { display:flex; flex-wrap:wrap; gap:8px; }
+  button { font:inherit; font-size:14px; font-weight:600; padding:8px 16px; border-radius:999px; border:1.5px solid var(--azul-2); background:#fff; color:var(--azul); cursor:pointer; }
+  button:hover { background:var(--azul-claro); }
+  button:focus-visible { outline:3px solid var(--marca); outline-offset:2px; }
+  button.certo { background:var(--ok); border-color:var(--ok); color:#fff; }
+  button.errado { background:var(--erro-claro); border-color:var(--erro); color:var(--erro); }
+  .fb { margin-top:10px; font-size:14px; border-radius:10px; }
+  .fb:empty { display:none; }
+  .fb.ok { background:var(--ok-claro); color:var(--ok); padding:10px 12px; }
+  .fb.nao { background:var(--erro-claro); color:var(--erro); padding:10px 12px; }
+  .placar { font-size:14px; color:var(--suave); margin-top:4px; }
+</style>
+</head>
+<body>
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Treino rápido</span>
+  <h1 id="t">Vago ou contextualizado?</h1>
+  <p class="sub">Classifique cada prompt. Um prompt contextualizado diz em que arquivo e em que função o Claude deve olhar, o que você quer e o que ele não deve fazer ainda.</p>
+
+  <div class="caso" data-certa="Vago" data-ok="Correto. Não diz qual código, nem o que você quer saber sobre ele." data-nao="Ainda não. Repare que ele não cita arquivo nem função: o Claude teria de adivinhar.">
+    <code>O que esse código faz?</code>
+    <div class="botoes"><button>Vago</button><button>Contextualizado</button></div>
+    <div class="fb" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="caso" data-certa="Contextualizado" data-ok="Correto. Cita o arquivo, a função, o que fazer e o limite: não modificar." data-nao="Ainda não. Ele cita o arquivo (notas.py), a função (processar_notas()), o pedido e o limite (sem modificar).">
+    <code>Tenho o arquivo notas.py aberto com a função processar_notas(). Explique o que ela faz sem modificar o arquivo.</code>
+    <div class="botoes"><button>Vago</button><button>Contextualizado</button></div>
+    <div class="fb" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="caso" data-certa="Vago" data-ok="Correto. Melhorar o quê, em qual arquivo, em que sentido? Sem isso, o Claude escolhe por você." data-nao="Ainda não. Não há arquivo, função nem critério de melhoria: o Claude decidiria tudo sozinho.">
+    <code>Melhore isso.</code>
+    <div class="botoes"><button>Vago</button><button>Contextualizado</button></div>
+    <div class="fb" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="caso" data-certa="Contextualizado" data-ok="Correto. Diz onde olhar, o que entregar (uma lista) e o limite: não mexer no código ainda." data-nao="Ainda não. Ele cita a função e o arquivo, pede uma lista de problemas e proíbe mexer no código: é contextualizado.">
+    <code>Analise a função processar_notas() no arquivo notas.py. Liste os problemas de legibilidade. Não mexa no código ainda.</code>
+    <div class="botoes"><button>Vago</button><button>Contextualizado</button></div>
+    <div class="fb" role="status" aria-live="polite"></div>
+  </div>
+
+  <p class="placar" id="placar" aria-live="polite">0 de 4 prompts classificados.</p>
+</section>
+<script>
+  var casos = document.querySelectorAll('.caso');
+  var placar = document.getElementById('placar');
+  function contar() {
+    var n = document.querySelectorAll('.caso.resolvido').length;
+    placar.textContent = n === casos.length
+      ? 'Os quatro classificados. Use os dois contextualizados como modelo nas próximas oficinas.'
+      : n + ' de ' + casos.length + ' prompts classificados.';
+  }
+  casos.forEach(function (caso) {
+    var fb = caso.querySelector('.fb');
+    caso.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        caso.querySelectorAll('button').forEach(function (x) { x.className = ''; });
+        if (b.textContent === caso.dataset.certa) {
+          b.className = 'certo'; fb.textContent = caso.dataset.ok; fb.className = 'fb ok'; caso.classList.add('resolvido');
+        } else {
+          b.className = 'errado'; fb.textContent = caso.dataset.nao; fb.className = 'fb nao';
+        }
+        contar();
+      });
+    });
+  });
+</script>
+</body>
+</html>
