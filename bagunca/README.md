@@ -30,11 +30,11 @@ Cópia dos pacotes SCORM finais de `Onda 2/01_FINALIZADO_subir-na-LMS/` da branc
 | `gemini-chat/` | Essentials e Hands-on, FINAL com blocos v1 | Sim, `Cursos/Google/gemini-chat-*` |
 | `ia-para-analise-de-dados/` | Essentials e Hands-on, FINAL com blocos v1 | Sim, `Cursos/iaclube/ia-para-analise-de-dados-*` |
 | `revisao-bibliografica/` | Essentials e Hands-on, FINAL com blocos v2 | Sim, `Cursos/iaclube/revisao-bibliografica-*` |
-| `deepl/` | Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
-| `educacao-com-ia/` | Planejamento e Avaliação com IA para Educadores, Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
-| `ferramentas-do-chatgpt/` | Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
-| `mcp-com-chatgpt/` | Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
-| `mcp-com-claude/` | Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
-| `seguranca-em-mcp/` | Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
+| `deepl/` | Essentials e Hands-on, REVISADO v1 | Sim, `Cursos/DeepL/deepl-*` (`scorm/v4`) |
+| `educacao-com-ia/` | Planejamento e Avaliação com IA para Educadores, Essentials e Hands-on, REVISADO v1 | Sim, `Cursos/iaclube/educacao-com-ia-planejamento-e-avaliacao-*` (`scorm/v3`) |
+| `ferramentas-do-chatgpt/` | Essentials e Hands-on, REVISADO v1 | Sim, `Cursos/OpenAI/ferramentas-do-chatgpt-*` (`scorm/v3`) |
+| `mcp-com-chatgpt/` | Essentials e Hands-on, REVISADO v1 | Sim, `Cursos/OpenAI/mcp-com-chatgpt-*` (`scorm/v3`) |
+| `mcp-com-claude/` | Essentials e Hands-on, REVISADO v1 | Sim, `Cursos/Anthropic/mcp-com-claude-*` (`scorm/v3`) |
+| `seguranca-em-mcp/` | Essentials e Hands-on, REVISADO v1 | Sim, `Cursos/iaclube/seguranca-em-mcp-*` (`scorm/v3`) |
 
-Os seis temas marcados com **Não** ainda precisam de uma pasta em `Cursos/` (skill `Skills/organizar-pasta-de-cursos`).
+Os seis últimos temas da tabela ganharam pasta em `Cursos/` no mesmo dia, com todas as versões e o material de apoio. Com isso, todos os temas desta seção também estão em `Cursos/`.
