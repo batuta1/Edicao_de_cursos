@@ -1,0 +1,59 @@
+<!--titulo: Ficha de tradução do CP-07/2026-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Atividade integradora</span>
+  <h1 id="t">Preencha a ficha de tradução do CP-07/2026</h1>
+  <p class="sub">Seis decisões, na ordem do trabalho real. A ficha se monta abaixo; copie e guarde. O conteúdo seguinte, com o exemplo resolvido, é liberado quando os seis itens estiverem preenchidos.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="campos"></div>
+  <h2 style="margin-top:18px">Sua ficha</h2>
+  <pre class="saida" id="saida"></pre>
+  <div class="opcoes" style="margin-top:10px"><button type="button" class="btn principal" id="copiar">Copiar a ficha</button></div>
+  <div class="feedback" id="msg" aria-live="polite"></div>
+  <div class="feedback aviso" id="alerta" aria-live="polite"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<style>
+  .campo label { display: block; font-weight: 600; color: var(--azul); margin-bottom: 6px; }
+  .campo small { display: block; color: var(--suave); margin-bottom: 6px; font-size: 13px; }
+  .campo textarea { min-height: 74px; resize: vertical; }
+</style>
+<script>
+  var CAMPOS = [
+    ['Envio', 'O documento pode ir ao DeepL gratuito? Justifique.', 'Ex.: Pode ir: ... (motivo)'],
+    ['Caminho', 'Texto ou arquivo, compatível com o plano. Cite formato, tamanho e cota.', 'Ex.: Arquivo DOCX, porque ...'],
+    ['Destino', 'Idioma de destino e tratamento.', 'Ex.: ...'],
+    ['Glossário', 'As cinco entradas, no formato termo → tradução, com ao menos um termo que não se traduz.', 'Ex.: termo de origem → tradução da casa'],
+    ['Revisão', 'Três pontos prioritários, entre os erros típicos da lição 6.', 'Ex.: 1) ... 2) ... 3) ...'],
+    ['Frase de uso', 'A frase que acompanha a tradução e exclui a fé pública.', 'Ex.: Tradução de trabalho feita com DeepL e revisada por ...']
+  ];
+  var cont = document.getElementById('campos'), areas = [];
+  CAMPOS.forEach(function (c, i) {
+    var d = document.createElement('div'); d.className = 'item campo';
+    var l = document.createElement('label'); l.setAttribute('for', 'c' + i); l.textContent = (i + 1) + '. ' + c[0];
+    var s = document.createElement('small'); s.textContent = c[1];
+    var ta = document.createElement('textarea'); ta.id = 'c' + i; ta.placeholder = c[2];
+    ta.addEventListener('input', atualizar); d.appendChild(l); d.appendChild(s); d.appendChild(ta); cont.appendChild(d); areas.push(ta);
+  });
+  function atualizar() {
+    var n = 0, txt = 'FICHA DE TRADUÇÃO — CP-07/2026\n';
+    areas.forEach(function (a, i) {
+      var v = a.value.trim(); if (v.length >= 6) n++;
+      txt += '\n' + (i + 1) + '. ' + CAMPOS[i][0] + ': ' + (v || '[a preencher]');
+    });
+    document.getElementById('saida').textContent = txt;
+    document.getElementById('placar').textContent = n + ' de ' + CAMPOS.length + ' itens preenchidos';
+    document.getElementById('barra').style.width = (100 * n / CAMPOS.length) + '%';
+    var al = document.getElementById('alerta'), msgs = [];
+    var dest = areas[2].value.trim();
+    if (dest.length >= 6 && /portugu[eê]s/i.test(dest) && !/brasil|pt-br/i.test(dest)) msgs.push('💡 Critério "destino": para o público brasileiro, o destino é "Português (Brasil)"; "Português" sozinho é de Portugal.');
+    var uso = areas[5].value.trim();
+    if (uso.length >= 6 && !/f[eé] p[uú]blica/i.test(uso)) msgs.push('💡 Critério "frase de uso": a frase precisa dizer que a tradução não tem fé pública.');
+    var gl = areas[3].value.trim();
+    if (gl.length >= 6 && !/northbridge/i.test(gl)) msgs.push('💡 Critério "glossário": inclua ao menos um termo que não se traduz, como o nome do órgão.');
+    al.textContent = msgs.join(' '); al.className = msgs.length ? 'feedback aviso' : 'feedback';
+    if (n === CAMPOS.length) concluir('final', 'Ficha completa. Copie, guarde e compare com o exemplo resolvido logo abaixo.');
+  }
+  ligarCopia('copiar', 'saida', 'msg', 'Ficha');
+  atualizar();
+</script>

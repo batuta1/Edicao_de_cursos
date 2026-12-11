@@ -1,0 +1,35 @@
+<!--titulo: Ficha e verificação do Projeto Final-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Projeto Final</span>
+  <h1 id="t">A ficha do assistente e a verificação final</h1>
+  <p class="sub">Copie o modelo da ficha para o seu editor e preencha os oito itens. Depois, marque cada item da verificação: o conteúdo seguinte é liberado quando os seis estiverem marcados.</p>
+  <pre class="saida" id="ficha">Ficha do assistente
+- Recipiente e rota:
+- Descrição (quando usar):
+- Regras (3 "Quando X → faça Y" + recusa):
+- Arquivos de referência (sem dado pessoal):
+- Testes feitos e resultado:
+- Resultado do pedido de extração:
+- Controles de dados e permissões de apps:
+- Repetição (tarefa agendada ou lembrete):</pre>
+  <div class="opcoes" style="margin-top:10px"><button type="button" class="btn principal" id="copiar">Copiar o modelo da ficha</button></div>
+  <div class="feedback" id="msg" aria-live="polite"></div>
+  <h2 style="margin-top:18px">🏁 Como saber que terminou</h2>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  ligarCopia('copiar', 'ficha', 'msg', 'Modelo');
+  checklist([
+    'As 6 violações do gabarito da Oficina 2 foram apontadas.',
+    'As 3 regras novas aparecem na revisão do seu texto.',
+    'Nenhum dado pessoal ou código interno nas instruções nem nos arquivos.',
+    'O pedido de extração foi feito e o resultado está na ficha.',
+    'A revisão semanal está agendada ou anotada.',
+    'A ficha tem os oito itens preenchidos.'
+  ], 'lista', 'placar', 'barra', 'itens verificados', function () {
+    concluir('final', 'Projeto Final concluído. Siga para A Parte dos Dez.');
+  });
+</script>

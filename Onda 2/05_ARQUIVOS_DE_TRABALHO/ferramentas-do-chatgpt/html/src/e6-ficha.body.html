@@ -1,0 +1,56 @@
+<!--titulo: Ficha do assistente-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Atividade integradora</span>
+  <h1 id="t">Preencha a ficha do seu assistente</h1>
+  <p class="sub">Sete itens, para um assistente de atendimento do seu trabalho. A ficha se monta abaixo; copie e guarde. O conteúdo seguinte é liberado quando os sete itens estiverem preenchidos. Use só informação que poderia ser publicada: nada de CPF, senha ou dado de cliente.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="campos"></div>
+  <h2 style="margin-top:18px">Sua ficha</h2>
+  <pre class="saida" id="saida"></pre>
+  <div class="opcoes" style="margin-top:10px"><button type="button" class="btn principal" id="copiar">Copiar a ficha</button></div>
+  <div class="feedback" id="msg" aria-live="polite"></div>
+  <div class="feedback aviso" id="alerta" aria-live="polite"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<style>
+  .campo label { display: block; font-weight: 600; color: var(--azul); margin-bottom: 6px; }
+  .campo small { display: block; color: var(--suave); margin-bottom: 6px; font-size: 13px; }
+  .campo textarea { min-height: 74px; resize: vertical; }
+</style>
+<script>
+  var CAMPOS = [
+    ['Recipiente e rota', 'Projeto (rota gratuita) ou plugin com habilidade (rota paga), e por quê.', 'Ex.: Projeto, rota gratuita: a conta é Free e o atendimento usa sempre a mesma carta.'],
+    ['Descrição (gatilho) em uma linha', 'Diga QUANDO usar, não o que o assistente contém.', 'Ex.: Usar quando o cidadão perguntar como pedir um serviço da prefeitura.'],
+    ['Três regras e uma recusa', 'Três "Quando X → faça Y" e o que fazer fora do documento, com canal.', 'Ex.: Quando a pergunta for sobre um serviço da carta → responda em até 5 frases e cite o serviço. Quando não estiver na carta → diga que não encontrou e indique o 156.'],
+    ['Arquivo de referência', 'Qual arquivo, sem dado pessoal, senha ou segredo.', 'Ex.: Carta de Serviços publicada no portal.'],
+    ['Cinco perguntas de teste', 'Três com resposta no documento e duas sem.', 'Ex.: 1) Segunda via do IPTU? 2) Matrícula pela internet? 3) Poda no quintal? 4) Taxa do lixo? 5) Desconto para aposentado?'],
+    ['Ferramenta nativa', 'Qual completa o fluxo, e em que etapa.', 'Ex.: Busca na web, para confirmar feriados antes de informar prazos.'],
+    ['Treinamento e permissões', '"Melhorar o modelo para todo mundo" e o nível de cada app.', 'Ex.: Treinamento desativado; app do Drive em Perguntar sempre.']
+  ];
+  var cont = document.getElementById('campos'), areas = [];
+  CAMPOS.forEach(function (c, i) {
+    var d = document.createElement('div'); d.className = 'item campo';
+    var l = document.createElement('label'); l.setAttribute('for', 'c' + i); l.textContent = (i + 1) + '. ' + c[0];
+    var s = document.createElement('small'); s.textContent = c[1];
+    var ta = document.createElement('textarea'); ta.id = 'c' + i; ta.placeholder = c[2];
+    ta.addEventListener('input', atualizar); d.appendChild(l); d.appendChild(s); d.appendChild(ta); cont.appendChild(d); areas.push(ta);
+  });
+  function atualizar() {
+    var n = 0, txt = '# Ficha do assistente\n', tudo = '';
+    areas.forEach(function (a, i) {
+      var v = a.value.trim(); if (v.length >= 8) n++; tudo += ' ' + v;
+      txt += '\n## ' + (i + 1) + '. ' + CAMPOS[i][0] + '\n' + (v || '[a preencher]') + '\n';
+    });
+    document.getElementById('saida').textContent = txt;
+    document.getElementById('placar').textContent = n + ' de ' + CAMPOS.length + ' itens preenchidos';
+    document.getElementById('barra').style.width = (100 * n / CAMPOS.length) + '%';
+    var al = document.getElementById('alerta'), msgs = [];
+    if (/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b|\bcpf\b|\bsenha\b|\btoken\b/i.test(tudo)) msgs.push('⚠️ Critério "arquivo sem dado pessoal, senha ou segredo": a ficha cita CPF, senha ou token. Troque por um marcador, como [CPF], ou retire.');
+    if (areas[2].value.trim().length >= 8 && !/(n[aã]o (encontr|est)|recus|156|canal|atendimento humano)/i.test(areas[2].value)) msgs.push('💡 Critério "instruções com recusa e canal": inclua o que fazer quando a resposta não estiver no documento, com o canal humano.');
+    al.textContent = msgs.join(' '); al.className = msgs.length ? 'feedback aviso' : 'feedback';
+    if (n === CAMPOS.length) concluir('final', 'Ficha completa. Copie, guarde e faça a autoavaliação pelos seis critérios logo abaixo.');
+  }
+  ligarCopia('copiar', 'saida', 'msg', 'Ficha');
+  atualizar();
+</script>
