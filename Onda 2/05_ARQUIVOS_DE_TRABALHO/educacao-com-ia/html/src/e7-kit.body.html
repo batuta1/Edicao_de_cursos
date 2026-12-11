@@ -1,0 +1,54 @@
+<!--titulo: Planejador do kit de aula-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Atividade integradora</span>
+  <h1 id="t">Planeje o seu kit de aula</h1>
+  <p class="sub">Preencha os seis passos para uma habilidade que você vai ensinar (ou para EF05MA04, o exemplo do curso). O planejamento se monta abaixo; copie e guarde. O conteúdo seguinte é liberado quando os seis passos estiverem preenchidos. Nenhum dado de aluno entra aqui.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="campos"></div>
+  <h2 style="margin-top:18px">Seu planejamento</h2>
+  <pre class="saida" id="saida"></pre>
+  <div class="opcoes" style="margin-top:10px"><button type="button" class="btn principal" id="copiar">Copiar o planejamento</button></div>
+  <div class="feedback" id="msg" aria-live="polite"></div>
+  <div class="feedback aviso" id="alerta" aria-live="polite"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<style>
+  .campo label { display: block; font-weight: 600; color: var(--azul); margin-bottom: 6px; }
+  .campo small { display: block; color: var(--suave); margin-bottom: 6px; font-size: 13px; }
+  .campo textarea { min-height: 74px; resize: vertical; }
+</style>
+<script>
+  var CAMPOS = [
+    ['Habilidade da BNCC', 'Código e texto, copiados do PDF.', 'Ex.: (EF05MA04) Identificar frações equivalentes.'],
+    ['Entrada do plano', 'Ano, componente, duração, recursos, formato e pedido de lista de conferência.', 'Ex.: 5º ano, Matemática, 50 min, papel e lápis de cor, formato 5E; no fim, liste o que eu preciso conferir.'],
+    ['Três níveis da atividade principal', 'A com apoio, B padrão, C desafio, com a mesma habilidade.', 'Ex.: A: pintar 1/2 e 2/4 em tiras iguais; B: duas frações equivalentes a 1/3; C: equivalente a 3/4 com denominador 20.'],
+    ['Questão discursiva e critérios da rubrica', 'A questão e os três critérios.', 'Ex.: Ana comeu 2/4 e Bia 1/2: quem comeu mais? Critérios: compreensão, estratégia, comunicação.'],
+    ['Três itens do checklist de maior risco', 'Quais e por quê, para esta aula.', 'Ex.: 1 (código), 2 (contas com frações) e 6 (tempos de uma aula de 50 min).'],
+    ['Registro de uso de IA', 'Ferramenta, data, o que será gerado, o que você vai conferir e quem revisa.', 'Ex.: Plano elaborado com apoio de [ferramenta] em [data] e revisado por [cargo].']
+  ];
+  var cont = document.getElementById('campos'), areas = [];
+  CAMPOS.forEach(function (c, i) {
+    var d = document.createElement('div'); d.className = 'item campo';
+    var l = document.createElement('label'); l.setAttribute('for', 'c' + i); l.textContent = (i + 1) + '. ' + c[0];
+    var s = document.createElement('small'); s.textContent = c[1];
+    var ta = document.createElement('textarea'); ta.id = 'c' + i; ta.placeholder = c[2];
+    ta.addEventListener('input', atualizar); d.appendChild(l); d.appendChild(s); d.appendChild(ta); cont.appendChild(d); areas.push(ta);
+  });
+  function atualizar() {
+    var n = 0, txt = '# Planejamento do kit de aula\n', tudo = '';
+    areas.forEach(function (a, i) {
+      var v = a.value.trim(); if (v.length >= 8) n++; tudo += ' ' + v;
+      txt += '\n## ' + (i + 1) + '. ' + CAMPOS[i][0] + '\n' + (v || '[a preencher]') + '\n';
+    });
+    document.getElementById('saida').textContent = txt;
+    document.getElementById('placar').textContent = n + ' de ' + CAMPOS.length + ' passos preenchidos';
+    document.getElementById('barra').style.width = (100 * n / CAMPOS.length) + '%';
+    var al = document.getElementById('alerta');
+    if (/\b(laudo|cid|diagn[oó]stic\w*|tea|tdah)\b/i.test(tudo)) { al.textContent = '⚠️ Critério "nenhum dado pessoal de aluno": retire laudo, CID ou diagnóstico e descreva a necessidade em comportamento.'; al.className = 'feedback aviso'; }
+    else { al.textContent = ''; al.className = 'feedback'; }
+    if (n === CAMPOS.length) concluir('final', 'Planejamento completo. Copie, guarde e faça a autoavaliação pelos seis critérios logo abaixo.');
+  }
+  ligarCopia('copiar', 'saida', 'msg', 'Planejamento');
+  atualizar();
+</script>

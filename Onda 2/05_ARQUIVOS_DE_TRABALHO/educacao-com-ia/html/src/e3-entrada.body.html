@@ -1,0 +1,24 @@
+<!--titulo: Entrada incompleta-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Exercício · Módulo 3</span>
+  <h1 id="t">Entrada incompleta (6 min)</h1>
+  <p class="sub">Um professor enviou o pedido abaixo. Marque <strong>todos os elementos da entrada completa que faltam</strong> nele e clique em Conferir.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+</section>
+<script>
+  propriedades({
+    casos: [{
+      t: 'O que falta neste pedido?',
+      extra: '<div class="trecho">"Faça um plano de aula de frações."</div>',
+      r: ['ano', 'hab', 'dur', 'rec', 'fmt', 'conf'],
+      p: 'Só o componente está implícito (frações, Matemática). Faltam etapa e ano, código e texto da habilidade, duração, recursos disponíveis, formato ou estrutura e o pedido de lista de conferência.'
+    }],
+    props: {
+      ano: 'Etapa e ano', comp: 'Componente', hab: 'Código e texto da habilidade', dur: 'Duração',
+      rec: 'Recursos disponíveis', fmt: 'Formato ou estrutura', conf: 'Pedido de lista de conferência'
+    },
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'caso resolvido'
+  });
+</script>

@@ -1,0 +1,91 @@
+<!--titulo: Teste de consistência da rubrica-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Gabarito · Oficina 3</span>
+  <h1 id="t">Teste de consistência da rubrica</h1>
+  <p class="sub">Registre os níveis que a IA deu em cada rodada. O teste compara as duas rodadas pelas regras do ponto de controle: pelo menos 10 das 12 células iguais, nenhuma diferença maior que um nível e o aluno B nunca em Adequado.</p>
+  <div class="tabela-rolagem"><table class="tab" id="grade"></table></div>
+  <div class="opcoes" style="margin-top:12px"><button type="button" class="btn principal" id="comparar">Comparar as rodadas</button><button type="button" class="btn" id="exemplo">Preencher com o gabarito</button></div>
+  <div class="feedback" id="res" aria-live="polite"></div>
+  <details style="margin-top:18px">
+    <summary>Ver a rubrica e o gabarito de referência</summary>
+    <h2>Rubrica de referência do curso</h2>
+    <div class="tabela-rolagem"><table class="tab">
+      <thead><tr><th>Critério</th><th>Ainda não</th><th>Em desenvolvimento</th><th>Adequado</th><th>Avançado</th></tr></thead>
+      <tbody>
+        <tr><td>Compreensão do problema</td><td>Responde quem comeu mais sem relação com a fração</td><td>Reconhece que se trata de partes da pizza, mas conclui errado</td><td>Conclui que comeram igual</td><td>Conclui que comeram igual e diz que as duas frações são a metade</td></tr>
+        <tr><td>Estratégia</td><td>Nenhuma estratégia visível</td><td>Compara só os números de cima ou de baixo</td><td>Usa desenho ou divisão em partes iguais</td><td>Usa desenho ou divisão e também a multiplicação (1 × 2 / 2 × 2)</td></tr>
+        <tr><td>Comunicação do raciocínio</td><td>Sem explicação</td><td>Explicação com uma frase solta</td><td>Explicação que outra pessoa consegue seguir</td><td>Explicação completa, com a conclusão e o porquê</td></tr>
+      </tbody>
+    </table></div>
+    <h2 style="margin-top:14px">Níveis de referência</h2>
+    <div class="tabela-rolagem"><table class="tab">
+      <thead><tr><th>Aluno</th><th>Compreensão</th><th>Estratégia</th><th>Comunicação</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>Avançado</td><td>Avançado</td><td>Avançado</td></tr>
+        <tr><td>B</td><td>Em desenvolvimento</td><td>Em desenvolvimento</td><td>Em desenvolvimento</td></tr>
+        <tr><td>C</td><td>Adequado</td><td>Ainda não</td><td>Ainda não</td></tr>
+        <tr><td>D</td><td>Adequado</td><td>Adequado</td><td>Avançado</td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota">A sua rubrica pode ser diferente da de referência e dar níveis um pouco diferentes. O que importa é a consistência entre as duas rodadas.</p>
+  </details>
+</section>
+<style>
+  .tabela-rolagem { overflow-x: auto; }
+  .tab { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+  .tab th, .tab td { border: 1px solid var(--linha); padding: 7px 8px; text-align: left; vertical-align: top; }
+  .tab th { background: var(--azul); color: #fff; }
+  .tab select { padding: 5px 6px; font-size: 13px; min-width: 120px; }
+  .tab td.dif { background: var(--erro-claro); }
+</style>
+<script>
+  var NIVEIS = ['Ainda não', 'Em desenvolvimento', 'Adequado', 'Avançado'];
+  var ALUNOS = ['A', 'B', 'C', 'D'], CRIT = ['Compreensão', 'Estratégia', 'Comunicação'];
+  var GAB = { A: [3, 3, 3], B: [1, 1, 1], C: [2, 0, 0], D: [2, 2, 3] };
+  var grade = document.getElementById('grade'), sel = {};
+  var cab = '<thead><tr><th>Aluno</th><th>Rodada</th>' + CRIT.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>';
+  grade.innerHTML = cab + '<tbody></tbody>';
+  var corpo = grade.querySelector('tbody');
+  ALUNOS.forEach(function (a) {
+    [1, 2].forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = (r === 1 ? '<td rowspan="2"><strong>' + a + '</strong></td>' : '') + '<td>' + r + 'ª</td>';
+      CRIT.forEach(function (c, j) {
+        var td = document.createElement('td'), s = document.createElement('select');
+        s.setAttribute('aria-label', 'Aluno ' + a + ', rodada ' + r + ', ' + c);
+        s.innerHTML = '<option value="">—</option>' + NIVEIS.map(function (n, k) { return '<option value="' + k + '">' + n + '</option>'; }).join('');
+        td.appendChild(s); tr.appendChild(td); sel[a + r + j] = s;
+      });
+      corpo.appendChild(tr);
+    });
+  });
+  document.getElementById('exemplo').addEventListener('click', function () {
+    ALUNOS.forEach(function (a) { [1, 2].forEach(function (r) { CRIT.forEach(function (c, j) { sel[a + r + j].value = GAB[a][j]; }); }); });
+  });
+  document.getElementById('comparar').addEventListener('click', function () {
+    var res = document.getElementById('res'), iguais = 0, maior = 0, vazio = false, bAdequado = false;
+    grade.querySelectorAll('td.dif').forEach(function (td) { td.classList.remove('dif'); });
+    ALUNOS.forEach(function (a) {
+      CRIT.forEach(function (c, j) {
+        var s1 = sel[a + 1 + j], s2 = sel[a + 2 + j];
+        if (s1.value === '' || s2.value === '') { vazio = true; return; }
+        var x = +s1.value, y = +s2.value, dif = Math.abs(x - y);
+        if (dif === 0) iguais++; else { s1.parentNode.classList.add('dif'); s2.parentNode.classList.add('dif'); }
+        if (dif > maior) maior = dif;
+        if (a === 'B' && (x >= 2 || y >= 2)) bAdequado = true;
+      });
+    });
+    if (vazio) { res.textContent = 'Preencha as 24 células (4 alunos × 3 critérios × 2 rodadas) antes de comparar.'; res.className = 'feedback info'; return; }
+    var falhas = [];
+    if (iguais < 10) falhas.push('só ' + iguais + ' das 12 células concordam (mínimo: 10)');
+    if (maior > 1) falhas.push('há diferença de ' + maior + ' níveis numa célula (máximo: 1)');
+    if (bAdequado) falhas.push('o aluno B ficou em Adequado ou acima em algum critério');
+    if (!falhas.length) {
+      res.textContent = 'A rubrica passou: ' + iguais + ' de 12 células iguais, nenhuma diferença maior que um nível e o aluno B abaixo de Adequado.';
+      res.className = 'feedback ok';
+    } else {
+      res.textContent = 'A rubrica não passou: ' + falhas.join('; ') + '. Reescreva as células vagas (as diferenças estão marcadas em vermelho) e repita as duas rodadas.';
+      res.className = 'feedback erro';
+    }
+  });
+</script>

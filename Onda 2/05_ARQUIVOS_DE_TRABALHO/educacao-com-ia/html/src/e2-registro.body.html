@@ -1,0 +1,43 @@
+<!--titulo: Registro de uso de IA-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Ferramenta · Módulo 2</span>
+  <h1 id="t">Monte o seu registro de uso de IA</h1>
+  <p class="sub">Preencha os cinco campos para um material seu (ou para o exemplo de cada campo). O registro se monta abaixo, pronto para colar no fim do material, como pede o art. 14, § 2º da Resolução CNE/CP 1/2026. Nada do que você digitar sai desta página.</p>
+  <div class="grid" id="campos"></div>
+  <h2 style="margin-top:18px">Seu registro</h2>
+  <pre class="saida" id="saida"></pre>
+  <div class="opcoes" style="margin-top:10px"><button type="button" class="btn principal" id="copiar">Copiar o registro</button></div>
+  <div class="feedback" id="msg" aria-live="polite"></div>
+  <div class="feedback aviso" id="alerta" aria-live="polite"></div>
+</section>
+<style>
+  .campo label { display: block; font-weight: 600; color: var(--azul); margin-bottom: 6px; }
+</style>
+<script>
+  var CAMPOS = [
+    ['Ferramenta', 'Ex.: Teachy (plano gratuito)'],
+    ['Data', 'Ex.: 10/12/2026'],
+    ['O que foi gerado', 'Ex.: plano de aula de 50 min para EF05MA04 e três versões da atividade principal'],
+    ['O que foi alterado na revisão', 'Ex.: código corrigido de EF05MA30 para EF05MA04; tempo da atividade principal reduzido para 20 min'],
+    ['Revisado por (cargo)', 'Ex.: professora regente do 5º ano']
+  ];
+  var cont = document.getElementById('campos'), inputs = [];
+  CAMPOS.forEach(function (c, i) {
+    var d = document.createElement('div'); d.className = 'item campo';
+    var l = document.createElement('label'); l.setAttribute('for', 'c' + i); l.textContent = c[0];
+    var inp = document.createElement('input'); inp.type = 'text'; inp.id = 'c' + i; inp.placeholder = c[1];
+    inp.addEventListener('input', atualizar); d.appendChild(l); d.appendChild(inp); cont.appendChild(d); inputs.push(inp);
+  });
+  function valor(i) { return inputs[i].value.trim() || '[' + CAMPOS[i][0].toLowerCase() + ']'; }
+  function atualizar() {
+    document.getElementById('saida').textContent = 'Registro de uso de IA\nEste material foi elaborado com apoio de ' + valor(0) + ' em ' + valor(1) +
+      '. A IA gerou: ' + valor(2) + '. Na revisão, foram feitas as seguintes alterações: ' + valor(3) +
+      '. Revisado por: ' + valor(4) + '.';
+    var tudo = inputs.map(function (x) { return x.value; }).join(' ');
+    var al = document.getElementById('alerta');
+    if (/\b(laudo|cid|diagn[oó]stic|tea|tdah)\b/i.test(tudo)) { al.textContent = '⚠️ O registro não traz dado de aluno: retire laudo, CID ou diagnóstico.'; al.className = 'feedback aviso'; }
+    else { al.textContent = ''; al.className = 'feedback'; }
+  }
+  ligarCopia('copiar', 'saida', 'msg', 'Registro');
+  atualizar();
+</script>

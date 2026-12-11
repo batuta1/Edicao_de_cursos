@@ -1,0 +1,35 @@
+<!--titulo: Pedido sem dado pessoal-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Exercício · Módulo 4</span>
+  <h1 id="t">Pedido sem dado pessoal (6 min)</h1>
+  <p class="sub">Reescreva o pedido abaixo indicando a necessidade e a forma, sem dado pessoal. Os três critérios de êxito são conferidos enquanto você escreve. O texto fica só nesta página.</p>
+  <div class="item"><p class="f">Pedido original</p><div class="extra"><div class="trecho">"Adapte a atividade para o Pedro, que tem TEA."</div></div></div>
+  <label for="texto" style="display:block;font-weight:600;color:var(--azul);margin:14px 0 6px">Sua versão</label>
+  <textarea id="texto" rows="4" placeholder="Adapte a atividade para alunos que..."></textarea>
+  <div id="criterios" style="margin-top:12px"></div>
+  <details style="margin-top:12px">
+    <summary>Ver um exemplo</summary>
+    <p>"Adapte a atividade para alunos que precisam de instruções curtas, uma por linha, com figura de apoio. Mantenha a habilidade EF05MA04."</p>
+  </details>
+</section>
+<script>
+  var CRIT = [
+    ['Sem nome e sem diagnóstico', function (t) { return t.length > 10 && !/\b(pedro|jo[aã]o|maria|tea|tdah|autis\w*|laudo|cid|diagn[oó]stic\w*|s[ií]ndrome|defici[eê]ncia)\b/i.test(t); }, 'retire nome, laudo, CID, diagnóstico ou condição'],
+    ['Necessidade descrita em comportamento', function (t) { return /(precisa|instru|frase|curt|apoio|visual|figura|linha|passo|tempo|leitura)/i.test(t); }, 'diga o que o aluno precisa: instruções curtas, uma por linha, apoio visual...'],
+    ['Mesma habilidade', function (t) { return /EF05MA04|mesma habilidade|mantenha a habilidade/i.test(t); }, 'diga que a habilidade continua a mesma (por exemplo, "Mantenha a habilidade EF05MA04")']
+  ];
+  var caixa = document.getElementById('criterios'), linhas = [];
+  CRIT.forEach(function (c) {
+    var d = document.createElement('div'); d.className = 'feedback info'; d.style.display = 'block'; caixa.appendChild(d); linhas.push(d);
+  });
+  function conferir() {
+    var t = document.getElementById('texto').value.trim();
+    CRIT.forEach(function (c, i) {
+      var ok = c[1](t);
+      linhas[i].textContent = (ok ? '✓ ' : '○ ') + c[0] + (ok || !t ? '' : ': ' + c[2]);
+      linhas[i].className = 'feedback ' + (ok ? 'ok' : (t ? 'erro' : 'info'));
+    });
+  }
+  document.getElementById('texto').addEventListener('input', conferir);
+  conferir();
+</script>

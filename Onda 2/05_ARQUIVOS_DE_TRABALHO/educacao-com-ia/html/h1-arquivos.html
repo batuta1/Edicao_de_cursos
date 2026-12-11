@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Os quatro arquivos da pasta curso-educacao</title>
+<style>
+  :root {
+    --azul: #152f4d; --azul-2: #2b5582; --azul-claro: #e8eef5;
+    --areia: #f6f3ee; --tinta: #1d2733; --suave: #55626f; --linha: #d5dde6;
+    --ok: #1f7a4d; --ok-claro: #e7f5ee; --erro: #a33a2b; --erro-claro: #fbecea;
+    --aviso: #8a5a00; --aviso-claro: #fdf3e1;
+    --verde: #1f7a4d; --amarelo: #b07800; --vermelho: #a33a2b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--tinta); line-height: 1.45; font-size: 15px; }
+  .card { padding: 24px 20px 22px; border-radius: 18px; background: linear-gradient(180deg, #ffffff 0%, var(--areia) 100%); border: 1px solid var(--linha); }
+  .rotulo { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--azul-2); background: var(--azul-claro); padding: 4px 10px; border-radius: 999px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; line-height: 1.25; color: var(--azul); }
+  h2 { margin: 0 0 6px; font-size: 16px; color: var(--azul); }
+  .sub { margin: 0 0 18px; color: var(--suave); }
+  .nota { margin: 14px 0 0; font-size: 13px; color: var(--suave); }
+  button { font: inherit; }
+  .btn { font-size: 14px; font-weight: 600; color: var(--azul); background: #fff; border: 1.5px solid var(--azul-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background .15s ease; }
+  .btn:hover { background: var(--azul-claro); }
+  .btn[aria-pressed="true"], .btn.sel { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.principal { background: var(--azul); color: #fff; border-color: var(--azul); }
+  .btn.principal:hover { background: var(--azul-2); }
+  button:focus-visible, input:focus-visible, label:focus-within { outline: 3px solid #f0b45a; outline-offset: 2px; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .item { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 14px; }
+  .item.certo { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+  .item.errado { border-color: var(--erro); box-shadow: inset 4px 0 0 var(--erro); }
+  .feedback { margin-top: 10px; font-size: 14px; border-radius: 10px; }
+  .feedback:empty { display: none; }
+  .feedback.ok { background: var(--ok-claro); color: var(--ok); padding: 10px 12px; }
+  .feedback.erro { background: var(--erro-claro); color: var(--erro); padding: 10px 12px; }
+  .feedback.info { background: var(--azul-claro); color: var(--azul); padding: 10px 12px; }
+  .feedback.aviso { background: var(--aviso-claro); color: var(--aviso); padding: 10px 12px; }
+  .final { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--ok-claro); color: var(--ok); font-weight: 600; }
+  .final:empty { display: none; }
+  .barra { height: 8px; border-radius: 999px; background: var(--azul-claro); overflow: hidden; margin: 4px 0 16px; }
+  .barra > span { display: block; height: 100%; width: 0; background: var(--azul); transition: width .25s ease; }
+  .saida { white-space: pre-wrap; font-family: Consolas, "Courier New", monospace; font-size: 13.5px; background: #fff; border: 1px dashed var(--azul-2); border-radius: 12px; padding: 14px; margin: 0; }
+  .item p.f { margin: 0 0 10px; font-weight: 600; color: var(--azul); }
+  .extra { margin: 0 0 10px; font-size: 14px; }
+  .extra .trecho { margin: 6px 0 0; padding: 8px 10px; border-left: 3px solid var(--azul-2); background: var(--azul-claro); border-radius: 0 8px 8px 0; }
+  .placar { font-weight: 700; color: var(--azul); margin: 0; }
+  .chk { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
+  .chk input { width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--azul); }
+  .chk.feito { border-color: var(--ok); background: var(--ok-claro); }
+  input[type="text"], input[type="number"], textarea, select { font: inherit; width: 100%; border: 1px solid var(--linha); border-radius: 10px; padding: 8px 10px; background: #fff; color: var(--tinta); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .mono .item p.f, .mono-t { font-family: Consolas, "Courier New", monospace; font-size: 14px; }
+  .barra-codigo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+  .arquivo { font-family: Consolas, "Courier New", monospace; font-size: 13px; font-weight: 600; color: var(--azul-2); }
+  pre.code { margin: 0; padding: 14px 16px; background: #0f1e30; color: #e8eef5; border-radius: 12px; overflow-x: auto; font-family: Consolas, "Courier New", monospace; font-size: 13px; line-height: 1.5; white-space: pre; tab-size: 4; }
+  .bloco-codigo + .bloco-codigo { margin-top: 18px; }
+  details { margin-top: 4px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--azul); padding: 10px 14px; border: 1.5px solid var(--azul-2); border-radius: 999px; display: inline-block; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary { background: var(--azul); color: #fff; margin-bottom: 12px; }
+  .linha-entrada { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .linha-entrada input { flex: 1 1 200px; width: auto; font-family: Consolas, "Courier New", monospace; }
+  .exemplos { margin: 6px 0 4px; font-size: 13px; color: var(--suave); }
+
+</style>
+<script>
+// Funções comuns aos blocos HTML do curso Educação com IA: Planejamento e Avaliação.
+
+// Avisa o Rise (uma vez) que a atividade foi concluída: libera o Continue "completeBlock".
+var __concluido = false;
+function concluir(idFinal, texto) {
+  if (__concluido) return;
+  __concluido = true;
+  if (idFinal) document.getElementById(idFinal).textContent = texto;
+  window.parent.postMessage({ type: 'complete' }, '*');
+}
+
+// Copia o texto de um elemento; se a LMS bloquear a área de transferência, deixa o texto selecionado.
+function ligarCopia(idBotao, idSaida, idMsg, rotulo) {
+  document.getElementById(idBotao).addEventListener('click', function () {
+    var el = document.getElementById(idSaida), msg = document.getElementById(idMsg);
+    var texto = el.value !== undefined ? el.value : el.textContent;
+    function ok() { msg.textContent = rotulo + ' copiado.'; msg.className = 'feedback info'; }
+    function falhou() {
+      if (el.select) { el.select(); } else {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      }
+      var copiou = false; try { copiou = document.execCommand('copy'); } catch (e) {}
+      if (copiou) { ok(); } else { msg.textContent = 'O texto está selecionado: use Ctrl+C (ou Cmd+C) para copiar.'; msg.className = 'feedback info'; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(texto).then(ok, falhou); } else { falhou(); }
+  });
+}
+
+// Atividade de classificação: cada caso tem uma resposta certa entre as opções.
+// cfg = { casos: [{t, extra?, r, p}], opcoes: {chave: rotulo}, dicaErro, idLista, idPlacar, idBarra,
+//         rotuloPlacar, aoConcluir: function () {} }
+function classificador(cfg) {
+  var certos = {}, lista = document.getElementById(cfg.idLista);
+  cfg.casos.forEach(function (caso, i) {
+    var c = document.createElement('div'); c.className = 'item';
+    var titulo = document.createElement('p'); titulo.className = 'f'; titulo.id = cfg.idLista + '-c' + i;
+    titulo.textContent = caso.t;
+    c.appendChild(titulo);
+    if (caso.extra) {
+      var ex = document.createElement('div'); ex.className = 'extra'; ex.innerHTML = caso.extra; c.appendChild(ex);
+    }
+    var g = document.createElement('div'); g.className = 'opcoes'; g.setAttribute('role', 'group');
+    g.setAttribute('aria-labelledby', titulo.id);
+    var fb = document.createElement('div'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite');
+    Object.keys(cfg.opcoes).forEach(function (k) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = cfg.opcoes[k];
+      b.setAttribute('data-k', k); b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (Array.isArray(caso.r) ? caso.r.indexOf(k) >= 0 : k === caso.r) {
+          certos[i] = true; c.className = 'item certo';
+          fb.textContent = 'Correto. ' + caso.p; fb.className = 'feedback ok';
+        } else {
+          delete certos[i]; c.className = 'item errado';
+          fb.textContent = 'Não é “' + cfg.opcoes[k] + '”. ' + (caso.dica || cfg.dicaErro); fb.className = 'feedback erro';
+        }
+        placar();
+      });
+      g.appendChild(b);
+    });
+    c.appendChild(g); c.appendChild(fb); lista.appendChild(c);
+  });
+  function placar() {
+    var n = Object.keys(certos).length, total = cfg.casos.length;
+    document.getElementById(cfg.idPlacar).textContent = n + ' de ' + total + ' ' + cfg.rotuloPlacar;
+    document.getElementById(cfg.idBarra).style.width = (100 * n / total) + '%';
+    if (n === total && cfg.aoConcluir) cfg.aoConcluir();
+  }
+  placar();
+}
+
+// Checklist: libera quando todos os itens estão marcados.
+function checklist(itens, idLista, idPlacar, idBarra, rotuloPlacar, aoConcluir) {
+  var marcados = {}, lista = document.getElementById(idLista);
+  itens.forEach(function (txt, i) {
+    var l = document.createElement('label'); l.className = 'chk';
+    var c = document.createElement('input'); c.type = 'checkbox';
+    var s = document.createElement('span'); s.textContent = txt;
+    c.addEventListener('change', function () {
+      if (c.checked) { marcados[i] = true; l.classList.add('feito'); } else { delete marcados[i]; l.classList.remove('feito'); }
+      atualizar();
+    });
+    l.appendChild(c); l.appendChild(s); lista.appendChild(l);
+  });
+  function atualizar() {
+    var n = Object.keys(marcados).length;
+    document.getElementById(idPlacar).textContent = n + ' de ' + itens.length + ' ' + rotuloPlacar;
+    document.getElementById(idBarra).style.width = (100 * n / itens.length) + '%';
+    if (n === itens.length) aoConcluir();
+  }
+  atualizar();
+}
+
+// Marcar propriedades: cada caso tem um conjunto certo de propriedades (pode ser vazio).
+// cfg = { casos: [{t, extra?, r: ['dados', ...], p}], props: {chave: rotulo}, idLista, idPlacar, idBarra,
+//         rotuloPlacar, aoConcluir: function () {} }
+function propriedades(cfg) {
+  var certos = {}, lista = document.getElementById(cfg.idLista);
+  cfg.casos.forEach(function (caso, i) {
+    var marcadas = {};
+    var c = document.createElement('div'); c.className = 'item';
+    var titulo = document.createElement('p'); titulo.className = 'f'; titulo.id = cfg.idLista + '-c' + i;
+    titulo.textContent = caso.t; c.appendChild(titulo);
+    if (caso.extra) { var ex = document.createElement('div'); ex.className = 'extra'; ex.innerHTML = caso.extra; c.appendChild(ex); }
+    var g = document.createElement('div'); g.className = 'opcoes'; g.setAttribute('role', 'group');
+    g.setAttribute('aria-labelledby', titulo.id);
+    var fb = document.createElement('div'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite');
+    Object.keys(cfg.props).forEach(function (k) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn'; bt.textContent = cfg.props[k];
+      bt.setAttribute('aria-pressed', 'false');
+      bt.addEventListener('click', function () {
+        if (marcadas[k]) { delete marcadas[k]; bt.setAttribute('aria-pressed', 'false'); }
+        else { marcadas[k] = true; bt.setAttribute('aria-pressed', 'true'); }
+        fb.textContent = ''; fb.className = 'feedback'; c.className = 'item'; delete certos[i]; placar();
+      });
+      g.appendChild(bt);
+    });
+    var conf = document.createElement('button'); conf.type = 'button'; conf.className = 'btn principal'; conf.textContent = 'Conferir';
+    conf.addEventListener('click', function () {
+      var faltam = [], sobram = [];
+      Object.keys(cfg.props).forEach(function (k) {
+        var deve = caso.r.indexOf(k) >= 0;
+        if (deve && !marcadas[k]) faltam.push(cfg.props[k]);
+        if (!deve && marcadas[k]) sobram.push(cfg.props[k]);
+      });
+      if (!faltam.length && !sobram.length) {
+        certos[i] = true; c.className = 'item certo'; fb.textContent = 'Correto. ' + caso.p; fb.className = 'feedback ok';
+      } else {
+        delete certos[i]; c.className = 'item errado';
+        var m = [];
+        if (faltam.length) m.push('falta marcar: ' + faltam.join(', '));
+        if (sobram.length) m.push('não se aplica: ' + sobram.join(', '));
+        fb.textContent = 'Ainda não: ' + m.join('; ') + '.'; fb.className = 'feedback erro';
+      }
+      placar();
+    });
+    var ac = document.createElement('div'); ac.className = 'opcoes'; ac.style.marginTop = '8px'; ac.appendChild(conf);
+    c.appendChild(g); c.appendChild(ac); c.appendChild(fb); lista.appendChild(c);
+  });
+  function placar() {
+    var n = Object.keys(certos).length, total = cfg.casos.length;
+    document.getElementById(cfg.idPlacar).textContent = n + ' de ' + total + ' ' + cfg.rotuloPlacar;
+    document.getElementById(cfg.idBarra).style.width = (100 * n / total) + '%';
+    if (n === total && cfg.aoConcluir) cfg.aoConcluir();
+  }
+  placar();
+}
+
+</script>
+</head>
+<body>
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Preparação · passo 1</span>
+  <h1 id="t">Os quatro arquivos da pasta curso-educacao</h1>
+  <p class="sub">Copie cada texto exatamente como está e salve com o nome indicado dentro de <strong>Documentos/curso-educacao</strong>, num editor de texto simples, com codificação UTF-8. Os documentos são fictícios ou de domínio público. Os erros do plano e a grafia antiga do capítulo são de propósito: <strong>não corrija nada agora</strong>.</p>
+  <div class="bloco-codigo">
+    <div class="barra-codigo"><span class="arquivo">plano-com-erros.md</span><button type="button" class="btn" id="b1">Copiar texto</button></div>
+    <pre class="code" id="c1" tabindex="0" style="white-space:pre-wrap"># Plano de aula — Frações equivalentes (5º ano)
+
+&gt; Documento FICTÍCIO, criado para o curso "Educação com IA: Planejamento e Avaliação". Simula um plano gerado por IA e contém erros PROPOSITAIS para o exercício de revisão crítica. Não use em sala.
+
+**Etapa:** Ensino Fundamental — 5º ano
+**Componente:** Matemática
+**Habilidade da BNCC:** (EF05MA30) Identificar frações equivalentes.
+**Duração:** 50 minutos
+**Recursos:** tiras de papel, tesoura, lápis de cor, quadro.
+
+## Objetivo
+
+Compreender a classe de equivalência dos números racionais por meio da relação a/b ~ c/d se, e somente se, ad = bc.
+
+## Sequência
+
+1. **Aquecimento (10 min).** Mostrar uma pizza dividida em 8 fatias e perguntar quantas fatias são metade da pizza.
+2. **Atividade principal (30 min).** Em grupos de quatro, as meninas recortam e colorem as tiras de papel, e os meninos fazem as contas e registram no caderno. Cada grupo dobra as tiras para encontrar frações iguais. Exemplos para o quadro: 1/2 = 2/4 = 3/6 e 2/3 = 4/9.
+3. **Sistematização (10 min).** Os alunos ordenam na reta numérica as frações 1/4, 1/2 e 3/4, da menor para a maior.
+4. **Bilhete de saída (10 min).** Três questões: "Escreva duas frações equivalentes a 1/3"; "1/2 e 3/6 são equivalentes? Por quê?"; "Desenhe 2/4 de um retângulo".
+
+## Adaptação
+
+Para o aluno Pedro Henrique Souza (TEA, laudo CID F84.0): dar menos questões no bilhete de saída.
+
+## Rubrica do bilhete de saída
+
+| Critério | Fraco | Bom | Ótimo | Excelente |
+|---|---|---|---|---|
+| Compreensão | Não entendeu | Entendeu um pouco | Entendeu bem | Fez um excelente trabalho |
+| Registro | Registro ruim | Registro bom | Registro muito bom | Registro excelente |</pre>
+    <div class="feedback" id="m1" aria-live="polite"></div>
+  </div>
+  <div class="bloco-codigo">
+    <div class="barra-codigo"><span class="arquivo">dom-casmurro-cap1.txt</span><button type="button" class="btn" id="b2">Copiar texto</button></div>
+    <pre class="code" id="c2" tabindex="0" style="white-space:pre-wrap">Dom Casmurro, de Machado de Assis — Capítulo I ("Do titulo")
+Texto em domínio público, grafia original da edição Garnier (1899). Fonte: Projeto Gutenberg, eBook #55752 (https://www.gutenberg.org/ebooks/55752).
+
+Do titulo.
+
+Uma noite destas, vindo da cidade para o Engenho Novo, encontrei no
+trem da Central um rapaz aqui do bairro, que eu conheço de vista e
+de chapéo. Comprimentou-me, sentou-se ao pé de mim, falou da lua e
+dos ministros, e acabou recitando-me versos. A viagem era curta, e os
+versos póde ser que não fossem inteiramente maus. Succedeu, porém, que
+como eu estava cançado, fechei os olhos tres ou quatro vezes; tanto
+bastou para que elle interrompesse a leitura e mettesse os versos no
+bolso.
+
+--Continue, disse eu accordando.
+
+--Já acabei, murmurou elle.
+
+--São muito bonitos.
+
+Vi-lhe fazer um gesto para tiral-os outra vez do bolso, mas não passou
+do gesto; estava amuado. No dia seguinte entrou a dizer de mim nomes
+feios, e acabou alcunhando-me _Dom Casmurro._ Os visinhos, que não
+gostam dos meus habitos reclusos e calados, deram curso á alcunha, que
+afinal pegou. Nem por isso me zanguei. Contei a anecdota aos amigos da
+cidade, e elles, por graça, chamam-me assim, alguns em bilhetes: «Dom
+Casmurro, domingo vou jantar com você.»--«Vou para Petropolis, Dom
+Casmurro; a casa é a mesma da Rhenania; vê se deixas essa caverna do
+Engenho Novo, e vae lá passar uns quinze dias commigo.»--«Meu caro Dom
+Casmurro, não cuide que o dispenso do theatro amanhã; venha e dormirá
+aqui na cidade; dou-lhe camarote, dou-lhe chá, dou-lhe cama; só não lhe
+dou moça.»
+
+Não consultes diccionarios. _Casmurro_ não está aqui no sentido que
+elles lhe dão, mas no que lhe poz o vulgo de homem calado e mettido
+comsigo. _Dom_ veiu por ironia, para attribuir-me fumos de fidalgo.
+Tudo por estar cochilando! Tambem não achei melhor titulo para a minha
+narração; se não tiver outro d'aqui até ao fim do livro, vae este
+mesmo. O meu poeta do trem ficará sabendo que não lhe guardo rancor.
+E com pequeno esforço, sendo o titulo seu, poderá cuidar que a obra
+é sua. Ha livros que apenas terão isso dos seus autores; alguns nem
+tanto.</pre>
+    <div class="feedback" id="m2" aria-live="polite"></div>
+  </div>
+  <div class="bloco-codigo">
+    <div class="barra-codigo"><span class="arquivo">respostas-ficticias.md</span><button type="button" class="btn" id="b3">Copiar texto</button></div>
+    <pre class="code" id="c3" tabindex="0" style="white-space:pre-wrap"># Respostas fictícias de alunos — para testar a rubrica
+
+&gt; Respostas FICTÍCIAS, escritas para o curso. Nenhum aluno real. Os alunos são identificados só por letra.
+
+**Questão discursiva:** Ana comeu 2/4 de uma pizza. Bia comeu 1/2 de uma pizza do mesmo tamanho. Quem comeu mais? Explique como você pensou.
+
+**Aluno A:** As duas comeram igual. Se eu divido a pizza em 4 e pego 2, dá a metade. 1/2 também é a metade. Dá pra ver fazendo 1 x 2 = 2 e 2 x 2 = 4.
+
+**Aluno B:** A Ana comeu mais porque 2 e 4 são números maiores que 1 e 2.
+
+**Aluno C:** Igual.
+
+**Aluno D:** Desenhei duas pizzas iguais. Na primeira pintei 2 pedaços de 4 e na segunda pintei 1 pedaço de 2. A parte pintada ficou do mesmo tamanho, então comeram igual.</pre>
+    <div class="feedback" id="m3" aria-live="polite"></div>
+  </div>
+  <div class="bloco-codigo">
+    <div class="barra-codigo"><span class="arquivo">folheto-maos-original.md</span><button type="button" class="btn" id="b4">Copiar texto</button></div>
+    <pre class="code" id="c4" tabindex="0" style="white-space:pre-wrap"># Higienização das mãos — orientações aos usuários
+
+&gt; Documento FICTÍCIO da "Unidade Básica de Saúde Vila Aurora", criado para o curso. O conteúdo segue as recomendações gerais de higiene das mãos da Organização Mundial da Saúde (OMS), mas não substitui material oficial.
+
+A higienização das mãos constitui a medida isolada mais eficaz para a prevenção e o controle das infecções, uma vez que reduz a microbiota transitória presente na superfície cutânea.
+
+Recomenda-se a lavagem com água e sabão sempre que as mãos estiverem visivelmente sujas, antes das refeições, antes do preparo de alimentos, após a utilização do sanitário, após tossir ou espirrar e antes e depois de realizar curativos.
+
+O procedimento deve ter duração de 40 a 60 segundos e contemplar a fricção das palmas, dorsos, espaços interdigitais, polegares, polpas digitais e unhas, seguida de enxágue abundante e secagem com papel-toalha descartável.
+
+Na ausência de sujidade visível, admite-se a fricção antisséptica com preparação alcoólica a 70%, com duração de 20 a 30 segundos, até a completa evaporação do produto.
+
+Em caso de dúvidas, procure a equipe de enfermagem da unidade.</pre>
+    <div class="feedback" id="m4" aria-live="polite"></div>
+  </div>
+</section>
+<script>
+  ligarCopia('b1', 'c1', 'm1', 'Texto'); ligarCopia('b2', 'c2', 'm2', 'Texto');
+  ligarCopia('b3', 'c3', 'm3', 'Texto'); ligarCopia('b4', 'c4', 'm4', 'Texto');
+</script>
+
+</body>
+</html>

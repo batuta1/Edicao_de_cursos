@@ -1,0 +1,59 @@
+<!--titulo: Gabarito do nivelamento-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Gabarito · Oficina 2</span>
+  <h1 id="t">Confira o texto nivelado</h1>
+  <p class="sub">Cole o texto que a IA produziu: a medição de forma é automática. Depois, marque cada um dos 8 fatos que você encontrar nele. O texto fica só nesta página e não é enviado a lugar nenhum.</p>
+  <h2>1. A forma</h2>
+  <textarea id="texto" rows="8" aria-label="Texto nivelado" placeholder="Cole aqui o texto nivelado para o 6º ano"></textarea>
+  <div class="grid" style="margin-top:12px" id="medidas"></div>
+  <h2 style="margin-top:20px">2. Os 8 fatos que não podem faltar</h2>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="feedback aviso" style="display:block">⚠️ Reprova: inventar fato (nome do rapaz, final da história), trocar "casmurro" pelo sentido do dicionário ("teimoso") ou apagar a ironia do "Dom".</div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  var ANTIGAS = ['elle', 'elles', 'theatro', 'diccionarios', 'commigo', 'comsigo', 'chapéo', 'cançado', 'succedeu', 'mettesse', 'accordando', 'visinhos', 'habitos', 'anecdota', 'poz', 'veiu', 'tambem', 'titulo', 'vae', 'tres', 'póde', 'attribuir', 'mettido'];
+  var FATOS = [
+    'O narrador voltava de trem da cidade para o Engenho Novo.',
+    'Um rapaz do bairro, conhecido "de vista e de chapéu", sentou ao lado e recitou versos.',
+    'Cansado, o narrador fechou os olhos algumas vezes, e o rapaz guardou os versos.',
+    'O rapaz ficou chateado e no dia seguinte começou a chamá-lo de Dom Casmurro.',
+    'Os vizinhos, que não gostam do jeito calado dele, espalharam o apelido.',
+    'Os amigos da cidade também o chamam assim, até em bilhetes.',
+    '"Casmurro" aqui é homem calado e fechado; "Dom" foi por ironia, como se fosse nobre.',
+    'Ele adotou o apelido como título do livro e não guarda rancor do poeta.'
+  ];
+  var forma = { palavras: false, frases: false, grafia: false }, fatosOk = false;
+  function medida(rotulo, valor, ok, dica) {
+    var d = document.createElement('div'); d.className = 'item ' + (ok ? 'certo' : 'errado');
+    var t = document.createElement('p'); t.className = 'f'; t.textContent = rotulo; d.appendChild(t);
+    var v = document.createElement('div'); v.textContent = valor + (ok ? ' ✓' : ' · ' + dica); d.appendChild(v);
+    return d;
+  }
+  function medir() {
+    var txt = document.getElementById('texto').value.trim(), caixa = document.getElementById('medidas');
+    caixa.innerHTML = '';
+    if (!txt) { forma = { palavras: false, frases: false, grafia: false }; verificar(); return; }
+    var palavras = txt.split(/\s+/).filter(function (w) { return /[0-9A-Za-zÀ-ÿ]/.test(w); }).length;
+    var frases = txt.split(/[.!?…]+[\s"»”]*/).map(function (f) { return f.trim(); }).filter(Boolean);
+    var maior = 0; frases.forEach(function (f) { var n = f.split(/\s+/).length; if (n > maior) maior = n; });
+    var achadas = [];
+    txt.toLowerCase().split(/[^a-zà-ÿ]+/).forEach(function (w) { if (ANTIGAS.indexOf(w) >= 0 && achadas.indexOf(w) < 0) achadas.push(w); });
+    forma.palavras = palavras >= 150 && palavras <= 250;
+    forma.frases = maior <= 20;
+    forma.grafia = achadas.length === 0;
+    caixa.appendChild(medida('Tamanho (150 a 250 palavras)', palavras + ' palavras', forma.palavras, palavras < 150 ? 'peça um texto um pouco mais longo' : 'peça um texto mais curto'));
+    caixa.appendChild(medida('Frases de até 20 palavras', 'a maior tem ' + maior, forma.frases, 'peça frases mais curtas'));
+    caixa.appendChild(medida('Ortografia atual', achadas.length ? 'grafia antiga: ' + achadas.join(', ') : 'nenhuma grafia antiga', forma.grafia, 'peça a ortografia atual'));
+    verificar();
+  }
+  function verificar() {
+    if (forma.palavras && forma.frases && forma.grafia && fatosOk) {
+      concluir('final', 'Ponto de controle cumprido: a forma está certa e os 8 fatos estão no texto. Confira ainda se nenhum fato foi inventado.');
+    }
+  }
+  checklist(FATOS, 'lista', 'placar', 'barra', 'fatos encontrados', function () { fatosOk = true; verificar(); });
+  document.getElementById('texto').addEventListener('input', medir);
+</script>
