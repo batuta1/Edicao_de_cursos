@@ -38,3 +38,13 @@ Cópia dos pacotes SCORM finais de `Onda 2/01_FINALIZADO_subir-na-LMS/` da branc
 | `seguranca-em-mcp/` | Essentials e Hands-on, REVISADO v1 | Sim, `Cursos/iaclube/seguranca-em-mcp-*` (`scorm/v3`) |
 
 Os seis últimos temas da tabela ganharam pasta em `Cursos/` no mesmo dia, com todas as versões e o material de apoio. Com isso, todos os temas desta seção também estão em `Cursos/`.
+
+## Cursos do Claude revisados em dez 2026 (cópia de 11 dez 2026)
+
+Cópia do pacote final de três cursos Hands-on do Claude revisados na branch `joao` (pastas `Anthropic/ANTHROPIC (CLAUDE)/…/hands-on/revisao/` e `Cursos/Anthropic/claude-excel-hands-on/`, commit `2cc7fc0`). Os originais continuam na `joao`; o conteúdo é idêntico ao de lá.
+
+| Tema | Pacote | Em `Cursos/` |
+|---|---|---|
+| `claude-code-no-vscode/` | Hands-on, revisão de texto + blocos (`-blocos-v2`) | `Cursos/Anthropic/claude-code-no-vscode-hands-on/scorm/v3` |
+| `claude-desktop/` | Hands-on, revisão de texto + blocos | `Cursos/Anthropic/claude-desktop-hands-on/scorm/v5` (ver o aviso sobre o identificador do pacote no `scorm/README.md` de lá) |
+| `claude-excel/` | Hands-on, FINAL com blocos v2 | `Cursos/Anthropic/claude-excel-hands-on/scorm/v2` (ver o aviso sobre o identificador do pacote no `scorm/README.md` de lá) |
