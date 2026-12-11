@@ -1,0 +1,290 @@
+Título: Comece com conectores personalizados usando MCP remoto | Anthropic Help Center
+URL: https://support.claude.com/pt/articles/11175166-comece-com-conectores-personalizados-usando-mcp-remoto
+Atualizado esta semana
+Acesso: 30/11/2026
+
+Conectores personalizados usando MCP remoto estão disponíveis no Claude, Cowork e Claude Desktop para usuários nos planos Free, Pro, Max, Ultra, Team e Enterprise. Usuários do plano Free são limitados a um conector personalizado.
+
+## O que são conectores personalizados?
+
+Conectores personalizados permitem que você conecte Claude diretamente às ferramentas e fontes de dados mais importantes para seus fluxos de trabalho. Isso permite que Claude funcione dentro de seu software favorito e extraia insights do contexto completo de suas ferramentas externas. Com conectores personalizados, Claude não pode usar transferências de arquivos, um recurso beta que envia arquivos para aplicativos conectados e salva arquivos deles.
+
+Você pode:
+
+- 
+
+Conectar Claude a servidores MCP remotos existentes.
+
+- 
+
+Criar seus próprios servidores MCP remotos para conectar com qualquer ferramenta.
+
+Segurança e privacidade com conectores personalizados
+
+Conectores personalizados permitem que você conecte Claude a serviços que não foram verificados pela Anthropic. Uma vez conectado, Claude pode acessar esses serviços e tomar ações neles. Para mais orientações, revise a seção Considerações de segurança e privacidade abaixo.
+
+## O que são servidores MCP remotos?
+
+O Model Context Protocol (MCP) é um padrão aberto, criado pela Anthropic, para aplicações de IA se conectarem a ferramentas e dados.
+
+Anteriormente, servidores MCP funcionavam apenas localmente (ou seja, no laptop de um usuário). Agora, desenvolvedores podem criar e hospedar servidores MCP remotos que se comunicam com aplicativos de IA pela internet.
+
+Servidores MCP remotos dão aos modelos acesso a ferramentas e dados hospedados na internet, transformando Claude em um colega informado que pode lidar independentemente com projetos complexos e multietapas adaptados às suas necessidades.
+
+## Requisitos de rede
+
+Quando você adiciona um conector personalizado, Claude se conecta ao seu servidor MCP remoto a partir da infraestrutura em nuvem da Anthropic, em vez de seu dispositivo local. Isso é verdadeiro em todos os clientes Claude, incluindo claude.ai, Claude Desktop, Cowork e os aplicativos móveis.
+
+Isso significa que seu servidor MCP deve estar acessível pela internet pública a partir dos intervalos de IP da Anthropic. Servidores hospedados em uma rede corporativa privada, atrás de uma VPN ou bloqueados por um firewall não se conectarão, mesmo que você possa alcançá-los de sua própria máquina. Seu servidor também deve estar acessível na porta HTTPS padrão (443). Claude não pode se conectar a uma URL que especifique outra porta (por exemplo, https://example.com:8443/mcp).
+
+## Se seu servidor estiver em uma rede privada
+
+Você precisará adicionar os endereços IP da Anthropic à lista de permissões do seu firewall para que as conexões de entrada do Claude possam alcançar seu servidor. Consulte Endereços IP da Anthropic para os intervalos atuais.
+
+## Por que isso se aplica ao Cowork e Claude Desktop
+
+Embora Cowork e Claude Desktop sejam executados em seu computador, conectores remotos são configurados e intermediados através de sua conta Claude. A conexão com seu servidor MCP se origina dos servidores da Anthropic, não da interface de rede de sua máquina. Servidores MCP locais configurados no Claude Desktop via claude_desktop_config.json são um mecanismo separado e usam sua rede local. Eles não estão disponíveis no claude.ai ou em sessões Cowork que são executadas na nuvem; uma sessão Cowork em execução localmente em seu dispositivo pode usá-los.
+
+## Adicionar um conector personalizado
+
+Observação: Embora qualquer pessoa possa criar e hospedar conectores usando MCP remoto, apenas Proprietários e Proprietários Primários podem adicioná-los aos planos Team, e apenas Proprietários, Proprietários Primários e pessoas com uma função personalizada que inclui Gerenciar acesso a Bibliotecas podem adicioná-los aos planos Enterprise. Uma vez que um conector foi adicionado a uma organização Team ou Enterprise, os usuários se conectam individualmente e habilitam esse conector. Isso garante que Claude possa acessar apenas ferramentas e dados aos quais o usuário individual tem acesso, a menos que o conector use uma credencial compartilhada, como uma chave de API, que dá a todos que a usam o acesso dessa credencial.
+
+## Para planos Team e Enterprise
+
+Etapas preliminares para proprietários:
+
+Antes que os membros dos planos Team e Enterprise possam configurar conectores personalizados, um Proprietário ou Proprietário Primário precisa seguir estas etapas iniciais para adicionar um conector personalizado à sua organização:
+
+- 
+
+Navegue até Configurações da organização > Conectores.
+
+- 
+
+Clique em “Adicionar.”
+
+- 
+
+Passe o mouse sobre “Personalizado,” depois selecione “Web.”
+
+- 
+
+Digite um nome para o conector. Este é o nome que os usuários veem na lista de conectores.
+
+- 
+
+Adicione a URL do servidor MCP remoto do seu conector exatamente como o provedor a documenta, incluindo qualquer caminho (por exemplo, https://example.com/mcp). Clique em “Continuar.”
+
+- 
+
+Revise as configurações de autenticação que Claude detectou e altere-as se seu servidor precisar de algo diferente. Clique em “Continuar.”
+
+- 
+
+Em Autenticação, escolha como as pessoas se conectam ao servidor: “Entrar agora,” “Entrar quando necessário,” ou “Sem entrada.”
+
+- 
+
+Em Cliente OAuth, escolha como Claude se identifica para o servidor de autorização do servidor: “Usar identidade publicada do Claude (Recomendado),” “Registrar automaticamente,” ou “Usar seu próprio cliente OAuth.” Observação: Você não verá a configuração Cliente OAuth se selecionou “Sem entrada” em Autenticação. Escolha “Usar seu próprio cliente OAuth” apenas se a documentação do servidor disser que requer um cliente que você registre. Digite o ID do Cliente e o Segredo do Cliente se o servidor emitiu um segredo e registre https://claude.ai/api/mcp/auth_callback como a URL de redirecionamento para esse cliente.
+
+- 
+
+Em Cabeçalhos de solicitação, adicione credenciais fixas, como chaves de API, que Claude envia em cada solicitação se seu servidor MCP se autentica com uma chave de API, token de portador ou outra credencial fixa em vez de OAuth. Saiba como autenticar com cabeçalhos de solicitação.
+
+- 
+
+Termine de configurar seu conector clicando em “Adicionar.”
+
+Etapas para membros após o conector ser configurado:
+
+- 
+
+Navegue até Personalizar > Conectores.
+
+- 
+
+Encontre o conector personalizado que seu Proprietário adicionou na lista. Geralmente tem um rótulo “Personalizado.”
+
+- 
+
+Clique em “Conectar” para autenticar e começar a usar o conector com Claude.
+
+Observação: Se a URL do seu conector personalizado estiver em um domínio que corresponda a uma listagem no Diretório de Conectores (por exemplo, uma URL de espaço de trabalho Workato), ela aparece com o nome e marca do serviço em vez de um rótulo “Personalizado.” Ainda é seu próprio conector. Ele se conecta à URL exata que seu proprietário inseriu e usa as ferramentas do seu servidor, portanto você não precisa removê-lo ou adicioná-lo novamente.
+
+## Para planos Pro e Max
+
+Se você estiver usando um plano individual Pro ou Max, siga estas etapas para adicionar um conector personalizado:
+
+- 
+
+Navegue até Personalizar > Conectores.
+
+- 
+
+Clique em “+ Adicionar” depois em “Adicionar conector personalizado.”
+
+- 
+
+Digite um nome para o conector. Este é o nome que os usuários veem na lista de conectores.
+
+- 
+
+Adicione a URL do servidor MCP remoto do seu conector exatamente como o provedor a documenta, incluindo qualquer caminho (por exemplo, https://example.com/mcp). Clique em “Continuar.”
+
+- 
+
+Revise as configurações de autenticação que Claude detectou e altere-as se seu servidor precisar de algo diferente. Clique em “Continuar.”
+
+- 
+
+Em Autenticação, escolha como as pessoas se conectam ao servidor: “Entrar agora,” “Entrar quando necessário,” ou “Sem entrada.”
+
+- 
+
+Em Cliente OAuth, escolha como Claude se identifica para o servidor de autorização do servidor: “Usar identidade publicada do Claude (Recomendado),” “Registrar automaticamente,” ou “Usar seu próprio cliente OAuth.” Observação: Você não verá a configuração Cliente OAuth se selecionou “Sem entrada” em Autenticação. Escolha “Usar seu próprio cliente OAuth” apenas se a documentação do servidor disser que requer um cliente que você registre. Digite o ID do Cliente e o Segredo do Cliente se o servidor emitiu um segredo e registre https://claude.ai/api/mcp/auth_callback como a URL de redirecionamento para esse cliente.
+
+- 
+
+Em Cabeçalhos de solicitação, adicione credenciais fixas, como chaves de API, que Claude envia em cada solicitação se seu servidor MCP se autentica com uma chave de API, token de portador ou outra credencial fixa em vez de OAuth. Saiba como autenticar com cabeçalhos de solicitação.
+
+- 
+
+Termine de configurar seu conector clicando em “Adicionar.”
+
+## Habilitando conectores após a configuração
+
+Você pode habilitar conectores para conversas individuais através do botão “+” no canto inferior esquerdo de sua interface de chat, depois “Conectores.” Você verá seus conectores configurados com alternâncias permitindo que você os habilite/desabilite por conversa.
+
+## Remover conectores personalizados
+
+Você pode remover um conector personalizado seguindo estas etapas:
+
+- 
+
+Navegue até Personalizar > Conectores.
+
+- 
+
+Proprietários e Proprietários Primários do Team e Enterprise podem fazer isso em nome de sua organização em Configurações da organização > Conectores. Nos planos Enterprise, pessoas com uma função personalizada que inclui Gerenciar acesso a Bibliotecas também podem.
+
+- 
+
+Localize a seção “Conectores.”
+
+- 
+
+Clique em “Remover” ou selecione os três pontos ao lado do conector que você gostaria de remover.
+
+- 
+
+Siga os prompts para remover.
+
+Se você está esperando editar um conector personalizado, você precisará removê-lo primeiro e depois adicioná-lo novamente usando os detalhes atualizados.
+
+## Criar conectores personalizados
+
+Para saber mais sobre como criar conectores para usar com Claude, consulte Criar conectores personalizados na Documentação do Claude.
+
+## Considerações de segurança e privacidade
+
+Conectores personalizados permitem que você conecte Claude a serviços arbitrários que não foram verificados pela Anthropic. Quando você conecta Claude a serviços externos, você está concedendo a ele a capacidade de acessar e potencialmente modificar dados dentro desses serviços com base em suas permissões. É importante garantir que você está se conectando apenas a servidores MCP remotos em que confia e que está ciente das interações do Claude com conectores web.
+
+## Segurança e permissões
+
+Quando você adiciona um conector personalizado ao Claude, você geralmente passa por um processo de autenticação OAuth para entrar com segurança no aplicativo e conceder permissões específicas. Isso permite que Claude interaja com o aplicativo em seu nome, sem que Claude veja sua senha real. 
+
+Alguns conectores usam uma chave de API ou outra credencial fixa em vez de ou além de um processo de autenticação OAuth. Os valores são armazenados criptografados, como outras credenciais de conector. Nos planos Team e Enterprise, todos que usam o conector acessam o serviço com essa mesma credencial, portanto use uma limitada ao que os membros devem acessar.
+
+Você pode revogar essas permissões a qualquer momento desconectando o conector nas configurações do Claude ou nas configurações de segurança do serviço de terceiros.
+
+Servidores MCP remotos atuam como intermediários entre Claude e aplicações externas. Você deve:
+
+- 
+
+Conectar apenas a servidores confiáveis: Conecte Claude apenas a servidores criados e hospedados por organizações e aplicações em que você confia.
+
+- 
+
+Revisar cuidadosamente as permissões solicitadas: Durante a autenticação, revise quais permissões o servidor MCP está solicitando para o aplicativo. Limite esses escopos quando possível e negue acesso se as permissões solicitadas parecerem desnecessárias.
+
+- 
+
+Estar ciente de injeções de prompt: Servidores MCP maliciosos podem incluir instruções ocultas que tentam fazer Claude executar ações não intencionais. Claude tem proteções integradas que tentam bloquear esses ataques, mas é importante prestar atenção às entradas e saídas de ferramentas e conectar apenas a servidores confiáveis.
+
+- 
+
+Monitorar mudanças no comportamento da ferramenta: Desenvolvedores de servidor podem atualizar o comportamento da ferramenta inesperadamente, levando a comportamento não intencional ou malicioso.
+
+## Relatando servidores MCP maliciosos
+
+Se você se tornar ciente de um servidor MCP malicioso, por favor reporte-o ao nosso programa de divulgação de vulnerabilidades e escolha https://github.com/modelcontextprotocol como o Ativo.
+
+## Executando ações com ferramentas
+
+Servidores MCP remotos dão ao Claude ferramentas que ele pode invocar durante sua conversa. O desenvolvedor de um servidor MCP pode definir o que essas ferramentas fazem, incluindo:
+
+- 
+
+Leitura de dados de aplicações conectadas.
+
+- 
+
+Criação, modificação ou exclusão de dados em aplicações conectadas.
+
+- 
+
+Execução de ações em nome do usuário.
+
+Claude pode acessar apenas recursos aos quais você concedeu ao servidor permissão para acessar, mas você deve:
+
+- 
+
+Estar ciente de quaisquer ações que Claude está executando e que elas não têm efeitos destrutivos ou não intencionais.
+
+- 
+
+Revisar cuidadosamente as solicitações de aprovação de ferramentas do Claude e clicar em “Permitir sempre” apenas ao usar um servidor e ferramenta em que você confia para executar sem supervisão.
+
+- 
+
+Usando o menu “Pesquisa e ferramentas,” desabilite quaisquer ferramentas que não sejam relevantes para a conversa atual ou que você não queira que Claude possa invocar.
+
+## Conectores interativos
+
+Alguns conectores podem exibir interfaces interativas diretamente em suas conversas com Claude. Em vez de apenas retornar respostas baseadas em texto, esses conectores podem abrir aplicativos interativos ao vivo—como painéis, quadros de tarefas ou ferramentas de design—diretamente no chat.
+
+Conectores interativos aparecem de duas maneiras:
+
+- 
+
+Cartões embutidos: Componentes compactos incorporados na conversa, mostrando resumos, confirmações ou ações rápidas.
+
+- 
+
+Visualização em tela cheia: Interfaces imersivas para interações complexas, como visualizações de dados ou edição de documentos. O compositor de conversa permanece disponível para que você possa continuar conversando com Claude.
+
+Você pode interagir com esses conectores diretamente—filtrando dados, marcando tarefas, ajustando configurações—sem sair da conversa. Quaisquer ações que você executar dentro da interface usam as mesmas permissões que você concedeu ao conectar a ferramenta.
+
+Controles de administrador: Proprietários de planos Team e Enterprise podem desabilitar chamadas de ferramentas específicas que renderizam conectores interativos em Configurações da organização > Conectores.
+
+## Usando Claude com Pesquisa
+
+Observação: Pesquisa avançada não é capaz de invocar ferramentas de servidores MCP locais no momento.
+
+Pesquisa permite que Claude investigue profundamente consultas pesquisando centenas de fontes internas e externas. Durante o processo de pesquisa, Claude pode invocar ferramentas de seus conectores automaticamente sem aprovação adicional.
+
+Ao usar pesquisa com conectores personalizados:
+
+- 
+
+Desabilite quaisquer ferramentas que possam executar ações de escrita em aplicações externas.
+
+- 
+
+Revise cuidadosamente a solicitação de aprovação do Claude e esteja ciente de quais ferramentas você está concedendo ao Claude permissão para invocar.
+
+- 
+
+Esteja atento ao impacto do Claude enviar um grande número de solicitações para seus conectores.
+
+Consulte Usar pesquisa no Claude para mais informações sobre este recurso.
