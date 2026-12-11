@@ -1,0 +1,146 @@
+URL: https://help.openai.com/pt-br/articles/20001338-managing-chatgpt-sites-for-your-workspace
+Acesso: 2026-12-09
+
+Como gerenciar o ChatGPT Sites no seu workspace | OpenAI Help Center
+# Como gerenciar o ChatGPT Sites no seu workspace
+Gerencie a criação, a publicação e o compartilhamento de Sites e o acesso a apps conectados no seu Ambiente de trabalho seguro.
+Atualizado: 4 days ago
+# Visão geral
+O ChatGPT Sites permite que os membros do espaço de trabalho criem e compartilhem Sites hospedados a partir do ChatGPT. Os proprietários e administradores do espaço de trabalho podem ajudar a definir quem pode criar Sites, quem pode publicá-los, como eles são compartilhados e como devem ser revisados ou removidos quando necessário.
+Para os recursos de apps conectados, os administradores do espaço de trabalho controlam quais plugins compatíveis os Sites podem usar. Cada visitante autoriza o acesso por meio da própria conta conectada, e suas permissões existentes no app continuam valendo.
+## Disponibilidade
+Este artigo é destinado a proprietários e administradores do ChatGPT Business e Enterprise. Os controles disponíveis dependem do seu plano e da configuração do espaço de trabalho.
+A prévia do Sites para administradores está sendo disponibilizada gradualmente para espaços de trabalho Enterprise elegíveis. Os administradores podem revisar o acesso antes de ativar o Sites para os membros. As configurações do espaço de trabalho e as permissões das funções determinam quem pode usar o Sites. A publicação pública é controlada separadamente.
+Os recursos de apps conectados têm seus próprios requisitos de disponibilidade. As configurações do espaço de trabalho e da organização continuam valendo. O suporte à residência de dados no Sites não concede acesso a apps conectados.
+## Residência de dados
+Em espaços de trabalho com residência de dados nos EUA ou na UE, os novos Sites usam automaticamente a região já definida para o espaço de trabalho no armazenamento e na hospedagem compatíveis. O Sites está disponível em espaços de trabalho com residência de dados em outras regiões, mas essa configuração regional de residência de dados não se aplica atualmente ao armazenamento e à hospedagem do Sites.
+Os Sites existentes permanecem no local atual e não são migrados automaticamente. A hospedagem regional do Sites é separada da residência de inferência para o processamento do modelo. Para mais informações, consulte: Residência de dados e residência de inferência no ChatGPT.
+# Defina as políticas do espaço de trabalho
+Antes de ativar o Sites de forma ampla, decida:
+- Quem pode criar Sites.
+- Se a publicação pública deve ser permitida.
+- Que conteúdo pode ser publicado.
+- Como sua organização lidará com questões de suporte, revisão, remoção e conformidade.
+Revise os requisitos de residência de dados do espaço de trabalho e o escopo de suporte do Sites antes que os membros criem Sites. Os Sites existentes permanecem no local atual e não são migrados automaticamente.
+# Ative ou limite o Sites
+O Sites vem ativado por padrão nos espaços de trabalho Business. Os proprietários e administradores do Enterprise podem usar controles de acesso baseados em função (RBAC) para decidir quem pode criar Sites e quem pode publicá-los.
+Revise o acesso atual dos membros ao Sites e suas permissões de publicação pública antes de ativar o Sites de forma mais ampla.
+Se o Sites aparecer em Prévia para administradores, selecione Definir acesso no lançamento ou Editar acesso no lançamento para escolher o acesso no lançamento. O Acesso no lançamento é separado do acesso atual à prévia.
+Para manter o Sites desativado no lançamento, defina as opções relevantes de Acesso no lançamento como Desativado e salve as alterações. Reabra a configuração para verificar se a opção Desativado foi salva.
+Siga o prazo informado no aviso de lançamento para solicitar a não ativação. Se você solicitou a não ativação por um processo anterior, entre em contato com o Suporte da OpenAI para confirmar a solicitação.
+Para obter ajuda com um aviso de lançamento ou uma solicitação de não ativação, consulte: Como entrar em contato com o Suporte da OpenAI.
+A publicação pública vem desativada por padrão nos espaços de trabalho Enterprise. Para permitir que os membros publiquem Sites publicamente:
+- Ative a publicação pública em Configurações do espaço de trabalho.
+- Use o RBAC para conceder aos usuários ou grupos apropriados permissão para criar e publicar Sites.
+Se um membro não conseguir usar o Sites, verifique se:
+- O Sites está ativado para o espaço de trabalho.
+- O membro tem uma função elegível ou pertence a um grupo elegível.
+- O membro está conectado ao espaço de trabalho correto.
+Essas configurações controlam a criação e a publicação de Sites. O acesso a apps conectados também depende das configurações do espaço de trabalho, da aprovação de cada visitante e da política do tenant, quando aplicável.
+# Gerencie o acesso a apps conectados
+Nos espaços de trabalho compatíveis, um Site pode usar os apps conectados de cada visitante. Por exemplo, um painel compartilhado pode mostrar informações da conta do visitante que fez login.
+Para usar apps conectados:
+- O Site deve ser restrito a um espaço de trabalho.
+- O visitante deve pertencer a esse espaço de trabalho.
+- O visitante deve aprovar o acesso pela própria conta conectada.
+Se um Site solicitar acesso de gravação, cada visitante deverá aprová-lo para a própria conta conectada. As permissões existentes do visitante no app continuam valendo. Essa aprovação não concede às tarefas agendadas em segundo plano acesso aos apps conectados do visitante.
+Antes de permitir um plugin no Sites, revise as informações que ele pode acessar e as ações que pode executar.
+Se a política do tenant bloquear o acesso, um administrador global deverá:
+- Abrir o Console de Administração da OpenAI.
+- Em Acesso externo, abrir ChatGPT Sites.
+- Selecionar Acesso e definir Apps conectados como Permitido.
+Os proprietários e administradores do espaço de trabalho não são automaticamente administradores globais. Os espaços de trabalho sem tenant não têm esse controle.
+Se nenhuma política explícita de apps conectados tiver sido definida para o Sites, o acesso será permitido no nível da organização. As políticas do tenant já salvas continuam em vigor.
+Para ver as etapas de acesso e aprovação do tenant, consulte: Como gerenciar seu tenant no Console de Administração.
+## Permita um plugin no Sites
+Nas configurações de Sites do plugin, revise Permitir que visitantes do site usem este plugin.
+A escolha salva por um administrador substitui a configuração padrão. Se nenhuma escolha tiver sido salva:
+- Business: os plugins disponíveis são permitidos por padrão.
+- Enterprise: os plugins disponíveis ficam desativados por padrão.
+Um plugin pode estar disponível no ChatGPT, mas desativado no Sites. Ativá-lo para o Sites não concede aos membros acesso ao app nem conecta uma conta para eles. Cada visitante ainda precisa aprovar o acesso solicitado pelo Site.
+## Verifique o acesso de um membro do espaço de trabalho
+Se um Site não conseguir usar o app conectado de um membro, verifique primeiro as configurações do espaço de trabalho:
+- O acesso a apps conectados pelo Sites está disponível no espaço de trabalho.
+- Se o espaço de trabalho tiver um tenant, ele permite o acesso a apps conectados pelo ChatGPT Sites. Um administrador global pode verificar isso em Acesso externo no Console de Administração da OpenAI.
+- A opção Permitir que visitantes do site usem este plugin está ativada para o plugin do app.
+- O app em questão está ativado para o espaço de trabalho.
+Em seguida, verifique a configuração do membro:
+- O Site é restrito ao espaço de trabalho, e o membro pertence a esse espaço de trabalho.
+- O app está conectado à conta do membro, e o membro selecionou a conta conectada desejada.
+- O membro fez login, revisou as permissões solicitadas pelo Site e aprovou o acesso.
+- O membro tem as permissões necessárias no app conectado.
+A aprovação do tenant, quando exigida, abrange os Sites atuais e futuros. Cada visitante ainda precisa aprovar o acesso pela própria conta. A aprovação do tenant não concede a todos os Sites acesso aos dados de todos os membros.
+Compartilhar um Site, permitir a publicação pública ou convidar um visualizador externo não aprova o acesso a apps conectados.
+Para ver as etapas de criação de um Site com apps conectados e de aprovação do acesso de visitantes, consulte: Como criar e usar o ChatGPT Sites.
+# Gerenciar publicação e acesso
+Se o seu espaço de trabalho Enterprise usa permissões baseadas em funções e um membro não consegue encontrar colegas ao compartilhar um Site, acesse Configurações do espaço de trabalho > Permissões e funções e revise a permissão Ver membros e grupos do espaço de trabalho para a função atribuída a esse membro. Ative essa permissão se for adequado para sua organização. Em seguida, peça ao membro que atualize o ChatGPT e tente novamente. Essa permissão controla a visibilidade do diretório de membros; a publicação pública e os convites externos têm permissões separadas.
+Um Site pode ser compartilhado com:
+- Apenas seu proprietário e os administradores do espaço de trabalho.
+- Membros ativos do espaço de trabalho.
+- Usuários ativos ou grupos selecionados, quando houver suporte.
+- Qualquer pessoa na internet, se a publicação pública estiver ativada e o membro tiver permissão para publicar.
+O proprietário pode conceder a um membro ativo do mesmo espaço de trabalho o acesso Pode editar. Os editores podem salvar alterações e, após a primeira publicação pelo proprietário, publicar versões posteriores no mesmo URL.
+Os editores também podem inspecionar o banco de dados em produção e publicar código que use os segredos e o armazenamento do Site. Conceda acesso de edição apenas a colaboradores de confiança.
+Nas configurações do próprio Site, o proprietário pode:
+- Gerenciar quem tem acesso.
+- Alterar o nome ou o URL do Site.
+- Transferir a propriedade para outro membro ativo do espaço de trabalho.
+- Definir configurações exclusivas do proprietário, como segredos e domínios personalizados.
+Os proprietários e administradores do espaço de trabalho também podem transferir a propriedade para outro membro ativo do mesmo espaço de trabalho.
+O proprietário pode alterar o acesso de um editor para Pode visualizar ou removê-lo. Isso impede que a pessoa faça edições. Verifique as demais configurações de público do Site para saber se a pessoa ainda pode visualizá-lo.
+Quando os domínios personalizados estiverem ativados para os Sites do espaço de trabalho, o proprietário do Site poderá conectar um domínio sob seu controle. Se os controles não aparecerem ou uma ação for negada, confirme quem é o proprietário do Site, a disponibilidade no espaço de trabalho e as permissões de Sites antes de investigar problemas de DNS.
+Para configurar um domínio, consulte: Criar e usar o ChatGPT Sites.
+O compartilhamento público disponibiliza um Site fora do espaço de trabalho, de acordo com o público selecionado no processo de publicação.
+Os controles disponíveis variam conforme o plano e a configuração do espaço de trabalho.
+## Revise as permissões de túneis
+Um túnel permite que um Site se conecte a um serviço na rede privada da sua empresa, como uma API interna.
+Antes de conectar um Site a um túnel:
+- Confirme que o proprietário do Site e a pessoa que está conectando o túnel têm acesso ao Sites. A opção Permitir que membros conectem túneis privados deve estar ativada para ambas as pessoas.
+- Use um túnel disponível para o espaço de trabalho do Site. Se o Site já for público, torne-o privado antes de adicionar um novo túnel.
+- Confirme com o responsável pelo serviço quais dados o Site pode acessar e quais ações pode executar.
+Para tornar o Site público, a opção Permitir Sites públicos com túneis privados deve estar ativada tanto para o proprietário quanto para a pessoa que o está publicando. O espaço de trabalho também deve permitir a publicação pública. Antes de publicar, verifique o que os visitantes poderão ver e fazer pelo Site.
+Os túneis não alteram as permissões dos visitantes nos apps conectados.
+Para saber mais sobre configuração, permissões e solução de problemas de túneis, consulte: Como conectar o ChatGPT Sites a serviços privados com túneis.
+## Visualizadores externos
+Os proprietários de Sites podem convidar pessoas específicas de fora do espaço de trabalho para visualizar um Site.
+Nos espaços de trabalho Business, os criadores podem convidar visualizadores externos usando suas permissões existentes do Sites nas Configurações do espaço de trabalho.
+Nos espaços de trabalho Enterprise, a pessoa que envia o convite precisa de uma permissão separada para convidar visualizadores externos. Siga as etapas abaixo para ativar essa permissão no Enterprise.
+Os proprietários e administradores do espaço de trabalho podem gerenciar visualizadores externos em Configurações do espaço de trabalho > Sites.
+Nos espaços de trabalho Enterprise:
+- Acesse Configurações do espaço de trabalho > Permissões e funções.
+- Selecione a função que poderá convidar visualizadores externos ou escolha as configurações padrão do espaço de trabalho.
+- Em Acesso antecipado > Sites, verifique se o Sites está ativado para essa função ou para o espaço de trabalho.
+- Ative Permitir que membros convidem visitantes externos para sites na função selecionada.
+Um visualizador externo deve fazer login com a conta do ChatGPT que recebeu o convite para o Site. Ele pode visualizar o Site, mas não pode editá-lo. O convite não o adiciona ao seu espaço de trabalho nem torna o Site público.
+A permissão para convidar visualizadores externos é separada da permissão para publicar publicamente. Os visualizadores externos também não atendem ao requisito de pertencer ao espaço de trabalho para usar os recursos de apps conectados.
+Remover um convite pode não revogar o acesso que a pessoa tem por meio de outra configuração de público. Após adicionar ou remover um visualizador externo:
+- Verifique a lista de acesso salva.
+- Verifique se outra configuração de público ainda concede acesso à pessoa.
+- Teste como o Site aparece para os visitantes desejados.
+Se a opção de convite externo não estiver disponível ou uma alteração não surtir efeito, confirme o espaço de trabalho selecionado, a função e a permissão de quem envia o convite para convidar visualizadores externos, além do app ou navegador usado. Se o problema persistir, consulte: Como entrar em contato com o Suporte da OpenAI.
+# Revise o acesso a plugins hospedados em Sites
+Um Site novo ou existente pode hospedar um servidor MCP e um plugin. Verifique se o destinatário pode acessar tanto o plugin quanto o Site que o hospeda. Compartilhar ou instalar apenas o plugin não concede ao destinatário acesso ao Site.
+O destinatário também pode precisar autorizar um app ou aprovar uma ação solicitada. O acesso ao Site não substitui essas aprovações.
+Verifique separadamente as permissões para:
+- Publicar o Site publicamente.
+- Convidar alguém para visualizar o Site.
+- Compartilhar o plugin.
+- Publicar o plugin em um diretório do espaço de trabalho.
+Para mais informações sobre a hospedagem de plugins em um Site, incluindo as permissões específicas de administrador que você precisa ativar, leia: Como hospedar um plugin com o ChatGPT Sites.
+Para saber mais sobre controles de acesso a plugins, consulte: Controles de administrador, segurança e conformidade para plugins e apps.
+# Considerações sobre dados, conformidade e residência de dados
+Os Sites podem envolver prompts, instruções, arquivos, código do site, artefatos gerados, URLs hospedados, armazenamento e logs necessários para operar e proteger o Site.
+Em espaços de trabalho com residência de dados nos EUA ou na UE, os novos Sites usam automaticamente a região já definida para o espaço de trabalho no armazenamento e na hospedagem compatíveis. O Sites está disponível em espaços de trabalho com residência de dados em outras regiões, mas essa configuração regional de residência de dados não se aplica atualmente ao armazenamento e à hospedagem do Sites.
+Os Sites existentes permanecem no local atual e não são migrados automaticamente. A hospedagem regional do Sites é separada da residência de inferência para o processamento do modelo. Para mais informações, consulte: Residência de dados e residência de inferência no ChatGPT.
+Se a região de hospedagem de um Site não for a esperada, verifique a região designada para o espaço de trabalho e quando o Site foi criado. Os Sites existentes permanecem no local atual e não são migrados automaticamente.
+## Política recomendada para o espaço de trabalho
+- Forneça aos membros diretrizes claras para criar Sites que atendam aos requisitos de segurança, confidencialidade, privacidade e outros da sua organização.
+- Defina uma política sobre quando a publicação pública é permitida.
+- Exija uma revisão antes de publicar sites que incluam conteúdo confidencial, sensível ou de terceiros.
+- Decida quem pode aprovar Sites públicos e quem pode removê-los.
+- Documente onde os membros devem denunciar Sites suspeitos, maliciosos, que violem direitos ou que não sejam seguros.
+- Designe uma pessoa responsável por manter cada Site atualizado e lidar com questões de acesso. Planeje a transferência de responsabilidades antes que essa pessoa saia da equipe.
+- Revise o Site após alterações significativas em seu conteúdo, nos serviços conectados ou no público.
+# Perguntas frequentes
+## Os espaços de trabalho Enterprise pagam pela hospedagem e pelo uso de Sites?
+Atualmente, os espaços de trabalho Enterprise estão isentos de cobranças pela execução e hospedagem de Sites. A criação ou edição de um Site continua sendo contabilizada no uso do Codex. Os limites de uso e armazenamento continuam valendo.

@@ -1,0 +1,169 @@
+
+Plataforma de Conformidade da OpenAI para clientes empresariais e de ensino
+Obtenha dados de auditoria e conformidade em seu workspace.
+Atualizado: 25 days ago
+Documentação da API de Conformidade
+A 
+referência da API de administração
+ está disponível publicamente.
+Obtenha acesso
+A Plataforma de Conformidade está disponível para os espaços de trabalho do ChatGPT Enterprise e do ChatGPT Edu.
+Para acessar os dados de conformidade do espaço de trabalho, peça a um proprietário ou administrador do espaço de trabalho que crie uma chave de administrador com escopo do espaço de trabalho e as permissões necessárias para sua integração. Somente um proprietário do espaço de trabalho pode conceder acesso amplo aos dados de conformidade ou à permissão 
+Mensagens de conversa
+. Um proprietário ou administrador do espaço de trabalho pode conceder acesso a categorias individuais de logs compatíveis, como logs de auditoria, autenticação ou aplicativos.
+Para consultar os requisitos de configuração e de função, consulte 
+Gerenciamento de chaves de administrador no Admin Console
+.
+Se sua empresa ou escola precisar de um plano elegível, entre em contato com 
+nossa equipe de vendas
+ ou com seu gerente de contas da OpenAI.
+Como funciona
+A Plataforma de Conformidade fornece acesso a registros e metadados do seu workspace do ChatGPT, que você pode conectar com suas ferramentas de eDiscovery, DLP ou SIEM.
+A Plataforma de Conformidade suporta dois padrões de acesso complementares:
+Plataforma de Logs de Conformidade
+ para eventos de log de conformidade imutáveis e somente de acréscimo para fins de auditoria.
+API de Conformidade com Estado
+ para consultar o estado no momento da solicitação. Esses recursos são úteis para combinar dados referenciados a partir de eventos mencionados anteriormente e para tipos de dados legados para fins de auditoria.
+Você pode usar a 
+documentação da API
+ e 
+o guia de início rápido
+ para aprender como ingerir dados em seu SIEM ou data lake.
+As ferramentas de 
+eDiscovery
+ ajudam a identificar, coletar e fornecer informações eletrônicas que podem ser usadas como prova em processos judiciais.
+As organizações utilizam essas ferramentas durante litígios, investigações ou auditorias. Elas permitem que as equipes jurídicas examinem grandes volumes de dados para encontrar documentos e comunicações relevantes de forma eficiente.
+As ferramentas 
+DLP
+ (Prevenção de Perda de Dados) são usadas para detectar e prevenir violações de dados, exfiltração de dados e o uso ou acesso não autorizado a informações confidenciais dentro de uma organização.
+São comumente utilizados para proteger a propriedade intelectual e garantir a conformidade com leis e regulamentações de privacidade, como GDPR, HIPAA, etc. Os sistemas DLP monitoram, detectam e bloqueiam dados sensíveis durante o uso (ações no endpoint), em trânsito (tráfego de rede) e em repouso (armazenamento de dados).
+As ferramentas 
+SIEM
+ (Security Information and Event Management) fornecem análises em tempo real de alertas de segurança gerados por aplicativos e hardware de rede.
+São utilizados para detecção de ameaças, gestão de incidentes de segurança e conformidade. Ao agregar e analisar dados de logs, os sistemas SIEM ajudam a identificar comportamentos anômalos e ameaças potenciais.
+Conversas trancadas
+As mensagens de chats trancados nos espaços de trabalho do ChatGPT Enterprise e do ChatGPT Edu são incluídas nos registros de mensagens de conversas disponibilizados pela Plataforma de Compliance. O PIN da conta controla o acesso a essas conversas no ChatGPT, mas não impede o acesso autorizado por meio da Plataforma de Compliance.
+Analise as alterações de política e configuração do Codex
+As alterações feitas pela interface 
+Políticas e configurações
+ do Codex são registradas nos logs de auditoria do espaço de trabalho. Administradores autorizados podem consultar esse histórico no 
+Console de Administração
+ ou recuperar os logs por meio da API de Compliance.Use esses registros para investigar alterações nos controles do Codex do espaço de trabalho. A consulta aos logs no 
+Console de Administração
+ exige uma função elegível no espaço de trabalho. A recuperação de logs pela API de Compliance requer uma chave de administrador com as permissões de log necessárias.
+Para ver os endpoints e schemas de eventos disponíveis, consulte a 
+referência da API de administrador
+. Para acessar os logs de auditoria do espaço de trabalho no 
+Console de Administração
+, consulte: 
+Gerenciar seu tenant no Console de Administração
+.
+Retenção de dados com a API de Compliance
+A plataforma Compliance Logs retém os dados por 30 dias. Caso seja desejado um período de retenção mais longo, os consumidores devem implementar um sistema para baixar continuamente todos os registros e retê-los de acordo com suas políticas.
+Os dados apagados não podem ser recuperados. Esta API não oferece a capacidade de excluir quaisquer dados registrados internamente, especificamente para fins de auditoria ou segurança dentro da OpenAI. Todas as solicitações autenticadas para esta API são registradas para fins de segurança e conformidade. Quando um item é excluído usando esta API, ele também é removido de todos os índices de pesquisa e recuperação de produção. Os dados são mantidos internamente por um período não superior a 30 dias após uma solicitação de exclusão.
+Aviso de descontinuação
+Em 
+5 de março de 2026
+, foi lançado um novo sistema de registro de conversas, descontinuando a antiga rota com estado.
+Pode ser necessária alguma ação:
+ a rota com estado foi removida em 
+5 de junho de 2026
+. Siga as instruções da 
+documentação da API
+ para migrar suas integrações para a nova fonte o mais rápido possível.
+Integrações de parceiros
+Para ajudar a cumprir os requisitos de conformidade, os clientes podem usar integrações de API de conformidade de provedores de eDiscovery, prevenção contra perda de dados (DLP) e segurança.
+Com uma assinatura do OpenAI Enterprise, você pode usar o 
+Cisco Identity Intelligence
+ para identificar quem na sua organização tem acesso aos modelos da OpenAI.
+Atualmente, os registros de mensagens de conversas atualizados na Plataforma de Logs de Conformidade são compatíveis com:
+Concentric AI
+CrowdStrike
+Cyberhaven
+Elastic
+Enkrypt AI
+Forcepoint
+Global Relay
+Microsoft Purview
+Netskope
+Palo Alto Networks
+Relatividade
+Smarsh
+Telescópio
+Tenable (anteriormente Apex Security)
+Theta Lake
+TrojAI
+Varonis
+Zenity
+Zscaler
+Todos os parceiros suportam a ingestão dos outros tipos de dados. Você pode ler mais sobre a API de Compliance em nossa 
+postagem no blog
+.
+Guias de configuração de parceiros
+Cisco Identity Intelligence
+Conecte o Cisco Identity Intelligence à OpenAI
+Cyberhaven
+Cyberhaven: documentação do ChatGPT Enterprise
+Elastic
+Configure a integração do ChatGPT Enterprise com o Elastic
+Microsoft
+Microsoft Purview: Use o Microsoft Purview para gerenciar a segurança e a conformidade de dados do ChatGPT Enterprise.
+Microsoft Purview: Desvendando o poder do Microsoft Purview para o ChatGPT Enterprise (blog)
+Netskope
+Netskope: Configure o ChatGPT Enterprise para a API de Próxima Geração de Proteção de Dados.
+Netskope: API de Conformidade Empresarial Netskope + ChatGPT
+Comunidade Netskope: Demonstração – Configurar a API de Conformidade Empresarial do ChatGPT
+Netskope: Aviso prévio — Migração para a Plataforma de Logs de Conformidade para o ChatGPT Enterprise
+Palo Alto Networks
+Comece a escanear o aplicativo ChatGPT Enterprise.
+Relatividade
+Relativity: fonte de dados do ChatGPT Enterprise
+Tenable (anteriormente Apex Security)
+Exposição da Tenable AI: Integração do ChatGPT Enterprise
+TrojAI
+TrojAI: Integração da API de Conformidade da OpenAI
+Telescópio
+Teleskope: Documentação de implementação do conector OpenAI
+Theta Lake
+Theta Lake: Resumo da integração com a OpenAI
+Varonis
+Guia do Usuário para Integração do ChatGPT para Empresas com o Varonis SaaS
+Zenity
+Zenity: Segurança para Agentes de IA — Zenity para ChatGPT Enterprise
+Zscaler
+Zscaler: Adicionando locatários de aplicativos SaaS
+Solucionar problemas em uma integração de parceiros da API de Compliance
+Se você encontrar um problema ao usar a 
+integração de parceiros da API de Compliance
+, entre em contato primeiro com o provedor de serviços parceiro. Como ele tem visibilidade sobre o comportamento da própria integração, poderá determinar se o problema está do lado do parceiro ou se exige suporte da OpenAI.
+Clientes que usam a integração de parceiros
+Entre em contato primeiro com seu parceiro da API de Compliance e certifique-se de incluir os 
+proprietários da conta do ambiente de trabalho seguro
+ no e-mail.
+Ao entrar em contato com o provedor de serviços parceiro, inclua as seguintes informações
+ID do ambiente de trabalho seguro
+Captura de tela do erro observado no serviço do parceiro
+Mensagem de erro completa
+Data, hora e fuso horário em que o problema começou
+Caso o parceiro determine que o problema pode estar relacionado à API de Conformidade ou à configuração do OpenAI, 
+ele abrirá um chamado de suporte usando o ícone de bate-papo no canto inferior direito desta página.
+Certifique-se de que você e um proprietário da conta do ambiente de trabalho seguro estejam incluídos no chamado de suporte criado pelo parceiro.
+Depois de ser incluído no chamado de suporte criado pelo parceiro, o 
+proprietário da conta do ambiente de trabalho seguro
+ deverá 
+confirmar explicitamente
+ que o Suporte da OpenAI pode revisar os detalhes específicos do Ambiente de trabalho seguro fornecidos pelo parceiro.
+Integradores parceiros
+Os clientes que usam sua integração entrarão em contato com você primeiro quando encontrarem um problema no serviço de integração.
+Solucione o problema relatado e determine se ele foi causado pela integração do parceiro ou se pode estar relacionado à OpenAI ou à API de Compliance.
+Se o problema parecer estar relacionado à OpenAI ou à API de Compliance, abra um chamado de suporte usando o ícone de bate-papo no canto inferior direito desta página e inclua as seguintes informações. O cliente final não deve precisar abrir um chamado de suporte separado nem atuar como intermediário entre a OpenAI e o parceiro.
+ID do ambiente de trabalho seguro do cliente
+Detalhes do erro que indicam que o problema pode estar relacionado à OpenAI ou à API de Compliance
+Mensagem de erro completa
+ID da solicitação
+Data, hora e fuso horário da solicitação afetada
+Se o problema afeta um cliente ou vários clientes
+Certifique-se de 
+incluir o usuário que entrou em contato, bem como o proprietário da conta
+ informado pelo cliente, no chamado de suporte
+A solução de problemas deverá continuar em um único chamado de suporte compartilhado entre o Suporte da OpenAI, o cliente final e o integrador parceiro.

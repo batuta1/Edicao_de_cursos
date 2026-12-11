@@ -1,0 +1,103 @@
+URL: https://help.openai.com/en/articles/11325361-troubleshooting-gpts
+Acesso: 2026-12-09
+
+Troubleshooting GPTs | OpenAI Help Center
+# Troubleshooting GPTs
+Diagnose common GPT issues related to performance, configuration, sharing, and workspace policies.
+Updated: 5 days ago
+We’re planning to retire custom GPTs and help creators move their workflows to plugins. Plugins bring reusable instructions, reference files, and connected apps together.
+For affected Enterprise workspaces, new GPT creation ended on October 26, 2026. FedRAMP workspaces are excluded from this creation cutoff and can still create GPTs. Existing unmigrated GPTs remain usable and editable until their applicable retirement date. After migration, the original GPT becomes read-only. Standard retirement is scheduled for December 11, 2026. FedRAMP workspaces and workspaces with a qualifying, approved deferral have a retirement date of February 28, 2027.
+The transition includes all ChatGPT plans, but creation restrictions and migration access depend on the account or workspace. Follow the notice for yours. For dates, migration steps, and what to expect on other plans, see: Custom GPT retirement and migration FAQ.
+Personal ChatGPT accounts, including Free, Go, Plus, and Pro, cannot create or publish new GPTs. Existing GPTs remain usable and can still be edited if existing plan and permission requirements are met.
+In managed workspaces, GPT features depend on workspace settings and permissions. For current availability details, see: GPTs in ChatGPT.
+# Performance issues
+## GPT is not following instructions
+Review the GPT’s instructions for conflicting or overly broad guidance.
+- Shorten instructions where possible.
+- Remove duplicate or conflicting rules.
+- Use more explicit structure for multi-step behavior, such as: When X happens, do Y.
+- Add one or two clear examples if the behavior needs to be more consistent.
+If the GPT still behaves inconsistently, test smaller changes in Preview so it is easier to identify what improved or broke the behavior.
+## GPT is not using attached knowledge files well
+Check whether the answer should actually depend on the uploaded files.
+- Use clearer, more text-forward source files when possible.
+- Try narrower prompts that refer more directly to the uploaded material.
+- Confirm that the needed information is actually present in the files.
+- If possible, simplify complex PDFs, slides, or layouts into cleaner text-based formats.
+- Avoid relying on images alone. Images included in files may not be reliably interpreted. Ensure you include clear text or annotations describing any important visuals.
+Knowledge works best for reference material. Put rules, tone, and workflow behavior in instructions, not in uploaded files.
+## Links are not clickable
+If the GPT is returning plain text instead of linked text, update the instructions to say how links should be formatted.
+For example, you can tell the GPT to format links as Markdown: [text](url).
+This is usually a formatting issue in the GPT’s instructions, not a sharing or access problem.
+## File downloads fail
+If a GPT cannot generate or return downloadable files, first confirm that Code Interpreter & Data Analysis is enabled for the GPT.
+If the issue continues:
+- Retry with a smaller output file.
+- Check whether the file generation step completed successfully.
+- Test the same task again in Preview.
+Some download failures are generic file-link errors, so the issue is not always the GPT configuration itself.
+# Issues while creating or editing a GPT
+## I can’t create a new GPT
+New GPT creation is not available on personal ChatGPT accounts, including Free, Go, Plus, and Pro. This is an account eligibility restriction, not a technical error.
+Existing GPTs remain usable and can still be edited if existing plan and permission requirements are met.
+New GPT creation ended on October 26, 2026 for affected Enterprise workspaces, with the exception of FedRAMP workspaces. Existing unmigrated GPTs remain usable and editable until their applicable retirement date. After migration, the original GPT becomes read-only. For dates and migration guidance, see: Custom GPT retirement and migration FAQ.
+Check whether the issue is new GPT creation, editing an existing unmigrated GPT, or editing a migrated source GPT. Changing workspace permissions does not restore creation after the cutoff, with the exception of FedRAMP workspaces where this cutoff does not apply. In a FedRAMP workspace, check whether your workspace role allows you to create GPTs. For new workflows, see: Plugins in ChatGPT.
+## Capabilities are missing
+If a capability is not visible, it may not be available for that account or workspace.
+Check whether:
+- The feature is available for the respective subscription plan.
+- The workspace allows that feature.
+- The user has the required role permissions in a managed workspace.
+For workspace restrictions, see: Managing GPT access in Enterprise and Edu workspaces.
+## Apps or actions are unavailable
+Apps and actions are separate integration paths, and one GPT cannot use both at the same time.
+Check whether:
+- The workspace has apps disabled.
+- The GPT already has actions configured, which prevents apps from being used.
+- The GPT uses action domains that are not allowed by workspace policy.
+In managed workspaces, admins can disable apps for workspace-created GPTs and can restrict which domains GPT actions can use.
+# Issues when sharing
+## Sharing options are grayed out
+Personal ChatGPT accounts cannot publish new GPTs. This is expected and cannot be resolved by completing a builder profile, changing a GPT’s configuration, or submitting an appeal.
+For an otherwise available sharing or publishing option, check whether:
+- The workspace allows that level of sharing.
+- The GPT is eligible for public sharing.
+These troubleshooting steps apply only when the account or workspace is eligible for the selected sharing or publishing option.
+The GPT uses apps, which can block public link sharing and GPT Store publishing.
+- The GPT uses public actions without a valid Privacy Policy URL.
+- The Builder Profile requirements for public publishing are complete.
+For more on sharing and publishing, see: Sharing and Publishing GPTs.
+## GPT is inaccessible or not found
+In managed workspaces, a GPT may be unavailable because of how it was shared or because of workspace restrictions.
+Check whether:
+- The GPT was shared at a level the workspace allows.
+- The GPT is a third-party GPT blocked by workspace policy.
+- Data residency requirements limit access to workspace-created GPTs only.
+- The GPT depends on Apps or Actions that are not allowed in that workspace.
+If the GPT uses blocked Action domains, the GPT may still be visible, but the Actions themselves may be unavailable or rejected.
+## Public publishing is blocked
+Personal ChatGPT accounts cannot publish new GPTs to the GPT Store. This is expected and cannot be resolved by completing a builder profile, changing GPT settings, verifying a domain, or submitting an appeal.
+Existing GPTs remain usable and can still be edited if existing plan and permission requirements are met.
+For an eligible GPT in a managed workspace, check whether:
+- Your workspace permits public publishing.
+- The builder profile is complete.
+- The GPT has a category, if one is required.
+- Any public actions have a valid Privacy Policy URL.
+- The GPT was blocked by a moderation or policy review.
+If a policy or moderation decision blocks an otherwise available publishing option, you can submit an appeal if that option is available. An appeal does not change account or workspace publishing eligibility.
+While an appeal is pending, you may still be able to use the GPT privately, but you cannot edit, update, or share it until the appeal is resolved or canceled.
+# Report a GPT for content violation
+If you believe a GPT violates policy or should be reviewed, use the in-product reporting option when it is available. For detailed instructions, see: Reporting Content in ChatGPT and OpenAI Platforms.
+When you report an issue, include:
+- The GPT name or link.
+- What happened?
+- Timestamps, if relevant.
+# Check whether your account can use this feature
+Check whether the action is unavailable for your account or workspace. New creation and publishing are unavailable on personal accounts. New creation in affected Enterprise workspaces, with the exception of FedRAMP workspaces, and editing a migrated source GPT are also expected restrictions. An unexpected failure to use or edit an existing unmigrated GPT is a separate issue.
+For other issues, if you are unsure whether the cause is the GPT’s setup, sharing configuration, or workspace policy:
+- Test the GPT in Preview.
+- Confirm which capabilities, Apps, or Actions are enabled.
+- Check how the GPT is shared.
+- In managed workspaces, review workspace settings and role permissions.
+- If publishing is available but blocked for this GPT, check the reason shown and follow any instructions to make changes or appeal.
