@@ -15,3 +15,26 @@ Pastas que não deu para encaixar em `Cursos/` e precisam de uma pessoa olhar. P
 | `chatgpt-no-vscode/` | Planejamento do curso ChatGPT no VS Code (ementa, carga horária e roteiros, de `Criacao de Cursos/GPT/chatgpt-no-vscode/`) | Não há SCORM. A skill manda curso sem SCORM ficar fora da principal (branch `joao`). Decidir: criar `Cursos/OpenAI/chatgpt-no-vscode-*` só com `base/`, ou apagar. |
 
 Quando uma pasta for resolvida, tire-a daqui e atualize a tabela.
+
+## Cursos finalizados da Onda 2 (cópia de 11 dez 2026)
+
+Cópia dos pacotes SCORM finais de `Onda 2/01_FINALIZADO_subir-na-LMS/` da branch `joao` (commit `2cc7fc0`), um tema por pasta, em `<tema>/scorm/`. Os originais continuam na `joao`; isto é só uma cópia, com o conteúdo idêntico ao de lá.
+
+| Tema | Pacotes | Já está em `Cursos/`? |
+|---|---|---|
+| `analise-de-dados-em-python-com-ia/` | Essentials e Hands-on, FINAL com blocos v1 | Sim, `Cursos/iaclube/analise-de-dados-em-python-com-ia-*` |
+| `chatgpt-chat/` | Essentials e Hands-on, FINAL com blocos v1 | Sim, `Cursos/OpenAI/chatgpt-chat-*` |
+| `checagem-de-fontes/` | Essentials e Hands-on, FINAL com blocos v1 | Sim, `Cursos/iaclube/checagem-de-fontes-*` |
+| `construindo-servidores-mcp/` | Essentials e Hands-on, REVISADO v1 | Sim, `Cursos/iaclube/servidores-mcp-*` (`scorm/v3`) |
+| `deep-research/` | Essentials e Hands-on, FINAL com blocos v1 | Sim, `Cursos/iaclube/deep-research-*` |
+| `gemini-chat/` | Essentials e Hands-on, FINAL com blocos v1 | Sim, `Cursos/Google/gemini-chat-*` |
+| `ia-para-analise-de-dados/` | Essentials e Hands-on, FINAL com blocos v1 | Sim, `Cursos/iaclube/ia-para-analise-de-dados-*` |
+| `revisao-bibliografica/` | Essentials e Hands-on, FINAL com blocos v2 | Sim, `Cursos/iaclube/revisao-bibliografica-*` |
+| `deepl/` | Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
+| `educacao-com-ia/` | Planejamento e Avaliação com IA para Educadores, Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
+| `ferramentas-do-chatgpt/` | Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
+| `mcp-com-chatgpt/` | Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
+| `mcp-com-claude/` | Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
+| `seguranca-em-mcp/` | Essentials e Hands-on, REVISADO v1 | **Não**, só aqui |
+
+Os seis temas marcados com **Não** ainda precisam de uma pasta em `Cursos/` (skill `Skills/organizar-pasta-de-cursos`).
