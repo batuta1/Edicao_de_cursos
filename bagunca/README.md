@@ -46,5 +46,5 @@ Cópia do pacote final de três cursos Hands-on do Claude revisados na branch `j
 | Tema | Pacote | Em `Cursos/` |
 |---|---|---|
 | `claude-code-no-vscode/` | Hands-on, revisão de texto + blocos (`-blocos-v2`) | `Cursos/Anthropic/claude-code-no-vscode-hands-on/scorm/v3` |
-| `claude-desktop/` | Hands-on, revisão de texto + blocos | `Cursos/Anthropic/claude-desktop-hands-on/scorm/v5` (ver o aviso sobre o identificador do pacote no `scorm/README.md` de lá) |
-| `claude-excel/` | Hands-on, FINAL com blocos v2 | `Cursos/Anthropic/claude-excel-hands-on/scorm/v2` (ver o aviso sobre o identificador do pacote no `scorm/README.md` de lá) |
+| `claude-desktop/` | Hands-on, revisão de texto + blocos: use o `-blocos-v2.zip`, com versão de pacote nova; o `-blocos.zip` tem a versão do curso já publicado | `Cursos/Anthropic/claude-desktop-hands-on/scorm/v5` |
+| `claude-excel/` | Hands-on, FINAL com blocos v2: use o `-pacote-v2.zip`, com versão de pacote nova; o `FINAL-com-blocos-v2.zip` tem a versão do curso já publicado | `Cursos/Anthropic/claude-excel-hands-on/scorm/v2` |
