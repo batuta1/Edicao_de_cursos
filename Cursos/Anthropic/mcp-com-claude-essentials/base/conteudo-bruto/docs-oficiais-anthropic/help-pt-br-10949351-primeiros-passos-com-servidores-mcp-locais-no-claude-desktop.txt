@@ -1,0 +1,144 @@
+Título: Primeiros passos com servidores MCP locais no Claude Desktop | Anthropic Help Center
+URL: https://support.claude.com/pt/articles/10949351-primeiros-passos-com-servidores-mcp-locais-no-claude-desktop
+Atualizado em: 2026-12-06
+Acesso: 08/12/2026
+
+O Model Context Protocol (MCP) é um protocolo aberto que permite integração perfeita entre aplicações LLM e fontes de dados e ferramentas externas.⁠ Com a introdução de extensões de desktop, instalar e gerenciar servidores MCP locais ficou significativamente mais fácil.
+
+## Extensões de Desktop
+
+As extensões de desktop fornecem uma forma simplificada de instalar e gerenciar servidores MCP locais através de pacotes instaláveis com um clique.⁠ Em vez de configurar manualmente arquivos JSON e gerenciar dependências, agora você pode instalar servidores MCP locais no seu computador tão facilmente quanto extensões de navegador.
+
+Nota: Se você é um desenvolvedor que deseja listar uma extensão de desktop (um servidor MCP local para Claude Desktop) no diretório, envie-a através do formulário de envio de extensão de desktop <https://clau.de/desktop-extention-submission>.⁠ Para enviar um plugin ou um conector remoto, use o portal do desenvolvedor <https://claude.ai/directory/manage>.⁠ Consulte Enviando seu plugin <https://claude.com/docs/plugins/submit> para saber o que cada rota aceita.
+
+## Instalando extensões de desktop do diretório
+
+- Navegue até Configurações > Aplicativo de desktop e selecione “Gerenciar” ao lado de Extensões (ou Configurações > Extensões no layout de Configurações mais antigo) no Claude Desktop.
+
+- Clique em “Procurar extensões” para visualizar nosso diretório e clique em qualquer ferramenta revisada pela Anthropic que deseje usar.⁠ Clique em “Instalar” na extensão desejada.
+
+- Configure as configurações necessárias (como chaves de API) através da interface amigável.
+
+- A extensão estará automaticamente disponível em suas conversas.
+
+## Instalando extensões de desktop personalizadas
+
+- Navegue até Configurações > Aplicativo de desktop e selecione “Gerenciar” ao lado de Extensões (ou Configurações > Extensões no layout de Configurações mais antigo) no Claude Desktop.
+
+- Clique em “Configurações avançadas” e encontre a seção Desenvolvedor de Extensão.
+
+- Clique em “Instalar Extensão…”
+
+- Selecione o arquivo .mcpb e siga os prompts para instalar.
+
+## Controles de administrador para extensões de desktop
+
+Proprietários e proprietários primários de planos Team e Enterprise podem gerenciar o acesso da equipe a extensões de desktop usando dois controles:
+
+- Ativar ou desativar extensões de desktop públicas dependendo dos padrões de segurança da sua organização.
+
+- Fazer upload de extensões de desktop personalizadas e disponibilizá-las para sua equipe para instalação com um clique.
+
+Esses controles permitem que as organizações personalizem totalmente seus registros adicionando apenas as extensões que a equipe precisa acessar e removendo outras.
+
+### Ativando/desativando extensões específicas em planos Team e Enterprise
+
+Proprietários e proprietários primários de organizações Team e Enterprise podem gerenciar quais extensões de desktop estão ativadas para sua organização e acessíveis a outros membros via Claude Desktop.⁠ Consulte Ativando e usando a lista de permissões de extensão de desktop
+
+para instruções específicas.
+
+### Criar e fazer upload de extensões personalizadas para sua organização
+
+Os uploads de extensões de desktop personalizadas permitem que planos Team e Enterprise aproveitem fluxos de trabalho específicos da organização que não estão disponíveis no diretório público.⁠ Após criar uma extensão de desktop personalizada, proprietários e proprietários primários podem navegar até Configurações > Aplicativo de desktop, selecionar “Gerenciar” ao lado de Extensões (ou Configurações > Extensões no layout de Configurações mais antigo) e clicar em “Configurações avançadas” para acessar a seção Desenvolvedor de Extensão:
+
+ <https://downloads.intercomcdn.com/i/o/lupk8zyo/1681607607/ba6e379d2769d190f0970a0adaed/AD_4nXd4aZkqjJFpiXMPF28Pih7HmSJ9pPsnoWAfVgiLdFRFiTkO92YtXteIjvDHaPl7T0tjfpRTBOlyrMbQ_aciCNDgfIuEvV3szmKvt72x5O51DMSClXOYWk1JIRIzylwkj3joXqZcLw?expires=1796700600&signature=aee1475409af9151042255e9c1b811c4e054927aeb077797a43f60ee5c0dd2e5&req=dSYvF89%2BmodfXvMW1HO4zWbPxUZ4Nz00Hn9K2IaIG2J3wVnkNSmnHbmmxceK%0AfZOViqWBpGUvO6qhna8%3D%0A>
+
+Clique em “Instalar Extensão…” e selecione o arquivo .mcpb.⁠ Siga os prompts para instalar e configurar sua extensão de desktop personalizada.⁠ Para informações mais detalhadas, consulte nossa documentação do desenvolvedor de extensão de desktop <https://github.com/anthropics/mcpb>.
+
+## Controles de política empresarial
+
+Nota: Os controles de política empresarial no nível da máquina do usuário substituirão qualquer controle no aplicativo (lista de bloqueio e lista de permissões).⁠ Se você deseja usar um controle no aplicativo, certifique-se de que `isDesktopExtensionEnabled` e `isDesktopExtensionDirectoryEnabled` não estão definidos como “false” para que a lista de permissões possa preencher o registro disponível.
+
+Para controlar extensões de desktop através de políticas do sistema, consulte nossa documentação de configuração empresarial de desktop.
+
+## Resolvendo problemas de instalação de extensão de desktop
+
+### A extensão não será instalada
+
+- Certifique-se de que está executando a versão mais recente do Claude Desktop.
+
+- Verifique se o arquivo de extensão não está corrompido baixando-o novamente.
+
+- Verifique se você tem espaço em disco suficiente para a instalação.
+
+### A extensão aparece instalada, mas as ferramentas não estão disponíveis
+
+- Reinicie o Claude Desktop para atualizar o registro de extensões.
+
+- Verifique as configurações de configuração da extensão para campos obrigatórios ausentes.
+
+- Verifique se as chaves de API ou credenciais de autenticação foram inseridas corretamente.
+
+### Problemas de configuração de extensão
+
+- Navegue até Configurações > Aplicativo de desktop e selecione “Gerenciar” ao lado de Extensões (ou Configurações > Extensões no layout de Configurações mais antigo), depois clique na extensão para revisar suas configurações.
+
+- Certifique-se de que todos os campos de configuração obrigatórios estão preenchidos.
+
+- Verifique se os caminhos de arquivo (se aplicável) apontam para diretórios existentes aos quais você tem acesso.
+
+### Erros de permissão ou segurança
+
+- No macOS, verifique Preferências do Sistema > Segurança e Privacidade se receber avisos de segurança.
+
+- No Windows e Linux, certifique-se de que o Claude Desktop tem as permissões necessárias para acessar os diretórios necessários.
+
+- Para ambientes empresariais, verifique se as extensões de desktop estão ativadas através das políticas da sua organização.
+
+## Perguntas frequentes do desenvolvedor
+
+### Como verifico se meus servidores MCP estão conectados corretamente no Claude Desktop?
+
+Clique no botão “+” na parte inferior da caixa de chat dentro do Claude Desktop e selecione “Conectores.” Isso mostrará seus servidores MCP conectados e suas ferramentas.⁠ Alternativamente, vá para a seção Servidores MCP locais da página Extensões (Configurações > Aplicativo de desktop, depois “Gerenciar” ao lado de Extensões), ou para Configurações > Desenvolvedor, em Este computador, no layout de Configurações mais antigo, para ver o status da conexão e verificar os logs de qualquer servidor MCP.
+
+Os arquivos de log estão em `~/Library/Logs/Claude` no macOS e `%LOCALAPPDATA%\Claude\logs` no Windows.⁠ `mcp.log` cobre conexões, e `mcp-server-NAME.log` contém os erros de cada servidor.
+
+### Como converto meu servidor MCP existente em uma extensão de desktop?
+
+- Adicione um arquivo manifest.json ao diretório do seu servidor MCP com os metadados necessários.
+
+- Empacote-o usando o comando `mcpb pack`.
+
+- Consulte a documentação do MCPB <https://github.com/anthropics/mcpb> para instruções detalhadas.
+
+### Quais linguagens de programação são suportadas para extensões de desktop?
+
+As extensões de desktop suportam Node.js, Python e servidores MCP binários.⁠ O Claude Desktop inclui um ambiente Node.js integrado, portanto a instalação do Node.js não é necessária.
+
+### Como lidar com configurações sensíveis como chaves de API?
+
+Marque os campos de configuração como “sensitive”: true em seu manifest.json.⁠ O Claude Desktop criptografará automaticamente esses valores usando o armazenamento seguro do sistema operacional (Keychain no macOS, Gerenciador de Credenciais no Windows e gerenciador de chaveiro da sua distribuição no Linux).
+
+### Posso distribuir minha extensão de desktop personalizada de forma privada?
+
+Sim, você pode compartilhar arquivos .mcpb diretamente com usuários ou equipes específicas.⁠ Para distribuição mais ampla, você pode enviar extensões para o diretório oficial.
+
+### Como faço para depurar problemas com minha extensão de desktop?
+
+Ative o registro de depuração nas configurações do Claude Desktop, verifique os logs de extensão no painel de configurações de Extensões e consulte o guia de depuração do MCP para solução de problemas específicos do protocolo.
+
+### O que acontece quando minha extensão precisa de atualizações?
+
+As extensões do diretório oficial são atualizadas automaticamente por padrão.⁠ Para extensões distribuídas de forma privada, os usuários precisarão instalar manualmente os arquivos .mcpb atualizados.
+
+## Interessado em aprender mais sobre MCP?
+
+Para informações mais detalhadas sobre como criar seus próprios clientes e servidores MCP, recomendamos revisar os seguintes recursos:
+
+- Guia de início rápido do MCP <https://modelcontextprotocol.io/docs/getting-started/intro> - Um tutorial passo a passo perfeito para começar com integração básica do MCP.
+
+- Github do Model Context Protocol <https://github.com/modelcontextprotocol> - Contém a documentação técnica completa, exemplos de código e guias de implementação.
+
+- Guia para depuração de integrações MCP <https://modelcontextprotocol.io/docs/tools/debugging> - Dicas de solução de problemas e soluções para desafios comuns de implementação.
+
+Se você precisar de mais orientação, visite nosso guia sobre Como obter suporte para opções de suporte adicionais.

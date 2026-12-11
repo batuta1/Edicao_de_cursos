@@ -1,0 +1,148 @@
+Título: Enviar arquivos para aplicativos conectados e salvar arquivos deles | Anthropic Help Center
+URL: https://support.claude.com/pt/articles/18534325-enviar-arquivos-para-aplicativos-conectados-e-salvar-arquivos-deles
+Atualizado em: 2026-12-03
+Acesso: 08/12/2026
+
+Claude pode enviar um arquivo para um aplicativo que você conectou, e pode salvar um arquivo que o aplicativo oferece.⁠ Por exemplo, Claude pode fazer upload de uma apresentação que acabou de criar para seu armazenamento em nuvem, ou importar um contrato para você revisar junto.⁠ Este artigo explica onde as transferências de arquivos funcionam, como usá-las e como seus arquivos são tratados.
+
+As transferências de arquivos com conectores estão em beta.⁠ Estão sendo lançadas gradualmente nos planos Pro, Max e Ultra, e desativadas nos planos Team e Enterprise até que um proprietário as ative.⁠ O plano Free virá em seguida.⁠ Funcionam no Claude na web, Claude Desktop, Claude para iOS, Claude para Android e Claude Code.
+
+## Onde as transferências de arquivos funcionam
+
+As transferências de arquivos funcionam em:
+
+- Chats na nova experiência Claude na web, Claude Desktop e Claude para iOS e Android
+
+- Claude Code no seu terminal, no VS Code e na web
+
+As transferências de arquivos não funcionam em:
+
+- Chats incógnito
+
+- Tarefas agendadas
+
+- Sessões do Claude Code iniciadas com Controle Remoto
+
+### Quais aplicativos você pode usar
+
+O aplicativo precisa estar no diretório de conectores <https://claude.ai/directory>, e seu desenvolvedor precisa ter adicionado suporte a arquivos.⁠ Conectores personalizados e servidores MCP que você adiciona não funcionam com transferências de arquivos.
+
+## Enviar um arquivo para um aplicativo
+
+Para enviar um arquivo:
+
+- Conecte o aplicativo no diretório de conectores <https://claude.ai/directory>.
+
+- Arraste ou anexe um arquivo, ou diga ao Claude qual arquivo enviar.⁠ Pode ser um arquivo que Claude criou.
+
+- Diga ao Claude para onde o arquivo vai.⁠ Por exemplo, “Coloque isso na minha pasta Recibos.”
+
+- Se Claude pedir aprovação, verifique o arquivo e o aplicativo antes de permitir.
+
+### Quando Claude pede antes de enviar
+
+Claude pede antes de enviar o primeiro arquivo para cada aplicativo, mesmo no modo Auto ou se a ferramenta do conector estiver definida como “Sempre permitir.” Depois disso, Claude pode enviar arquivos sem perguntar, dependendo das suas configurações de permissão.
+
+## Salvar um arquivo de um aplicativo
+
+Para salvar um arquivo, peça ao Claude.⁠ Por exemplo, “Obtenha o relatório Q3 da minha pasta Finanças.” O salvamento segue a permissão que você definiu para essa ferramenta de conector.
+
+### Arquivos que você salva em um chat
+
+O arquivo é salvo nesse chat, onde Claude pode abri-lo.⁠ Você pode abrir ou baixar do chat.
+
+### Arquivos que você salva no Claude Code no seu computador
+
+O arquivo é salvo em uma pasta connector-downloads em ~/.claude/projects, e Claude Code mostra o caminho.⁠ Para usar o arquivo no seu projeto, peça ao Claude para copiá-lo lá.
+
+Por padrão, Claude Code exclui arquivos salvos após 30 dias, então copie tudo que quiser manter.⁠ Nada é salvo no modo de plano.
+
+## Limites de arquivo
+
+### Arquivos que você envia
+
+- Claude Code no seu computador: Você pode enviar arquivos de até 500 MB cada e até oito arquivos por vez.
+
+- Chats e Claude Code na web: Você pode enviar até 10 arquivos por vez, até 500 MB no total.⁠ Os arquivos que você anexa podem ter até 400 MB cada.
+
+Se vários arquivos forem muito grandes juntos, peça ao Claude para enviá-los um de cada vez.⁠ Claude pode enviar arquivos, mas não pastas.⁠ Uma foto que você anexa pode ser enviada como uma cópia menor.
+
+### Arquivos que você salva
+
+Você pode salvar arquivos de até 500 MB cada e até 10 arquivos por vez.⁠ A maioria dos arquivos tem cinco minutos para baixar.
+
+Claude Code adiciona .bin ou .txt a alguns tipos de arquivo, como .html.⁠ Para abrir o arquivo, renomeie-o.
+
+### Limites definidos pelo aplicativo
+
+Um aplicativo pode definir um limite de tamanho menor ou aceitar apenas alguns tipos de arquivo.
+
+### Arquivos que Claude Code verifica antes de enviar
+
+- Arquivos nomeados como credenciais: Claude Code recusa a maioria desses arquivos, como .env ou .pem, a menos que você os tenha anexado.
+
+- Arquivos fora de suas pastas de trabalho: Claude Code pede antes de enviar um, mesmo no modo Auto ou se a ferramenta estiver definida como Sempre permitir, a menos que você ignore as permissões.⁠ Para enviar um arquivo de fora da sua pasta inicial ou temporária, adicione sua pasta com `/add-dir` primeiro.
+
+## Como seus arquivos são tratados
+
+Arquivos que você anexa ou salva em um chat ou sessão em nuvem ficam com esse chat ou sessão.⁠ Eles são retidos e excluídos de acordo com nossas práticas de retenção de dados para planos de consumidor <https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data> ou planos Team e Enterprise <https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data>.⁠ Arquivos que Claude Code salva no seu computador são armazenados no seu computador.
+
+Lembre-se, fotos e vídeos podem incluir outros metadados, como o local onde foram tirados.⁠ O aplicativo conectado trata o arquivo sob seus próprios termos e política de privacidade, ou sob o acordo da sua organização com o aplicativo.⁠ Excluir seu chat ou sessão do Claude não exclui o arquivo do aplicativo conectado.
+
+Os arquivos passam pelos servidores da Anthropic, e mantemos uma cópia temporária criptografada dos arquivos que você envia.⁠ Também podemos manter uma cópia temporária de algumas imagens e vídeos para verificação de segurança.⁠ Excluir seu chat ou sessão não exclui a cópia de verificação, que normalmente é excluída em duas semanas, a menos que precisemos mantê-la por mais tempo por motivos de segurança ou legais.
+
+Importante: Um arquivo de um aplicativo pode conter texto escrito para enganar Claude.⁠ Conecte apenas aplicativos em que você confia.
+
+## Solução de problemas de transferências de arquivos
+
+### Claude não consegue enviar ou salvar arquivos
+
+- Atualize Claude Code ou o aplicativo Claude para a versão mais recente, depois inicie uma nova sessão ou chat.⁠ Alguns chats, incluindo muitos antigos, não conseguem enviar ou salvar arquivos.
+
+- No Claude Code, faça login com sua conta Claude.⁠ As transferências de arquivos não funcionam com uma chave de API ou através de um provedor de nuvem.
+
+- No Claude Code, verifique se `DISABLE_TELEMETRY`, `DO_NOT_TRACK` e `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` não estão definidas.⁠ Cada uma desativa as transferências de arquivos no Claude Code.
+
+### Claude diz que o conector é personalizado ou não pode ser confirmado
+
+Remova o conector e adicione-o novamente no diretório de conectores <https://claude.ai/directory>, ou peça a um Proprietário ou Proprietário Principal da sua organização para fazer isso.
+
+### Um envio falha ou você o interrompe
+
+Verifique o aplicativo antes de tentar novamente.⁠ O arquivo pode ter chegado.
+
+### Um arquivo não termina de fazer upload do seu telefone
+
+Até que o arquivo termine de fazer upload, mantenha Claude aberto na tela e não deixe a tela desligar.
+
+## Gerenciar transferências de arquivos nos planos Team e Enterprise
+
+### Ativar transferências de arquivos
+
+Enviar e salvar arquivos estão desativados por padrão.⁠ Proprietários e Proprietários Principais podem ativar um ou ambos:
+
+- Navegue até Configurações da organização > Conectores.
+
+- Em Transferências de arquivos, ative Uploads de arquivos para conectores, Downloads de arquivos de conectores ou ambos.
+
+- Peça aos usuários para iniciar um novo chat ou sessão do Claude Code.
+
+Cada configuração se aplica a toda a organização.⁠ As ferramentas de conector que você bloqueou permanecem bloqueadas.⁠ Em chats, os membros também precisam de Chat e Cowork unificados, em Configurações da organização > Capacidades.
+
+## Registros de conformidade
+
+Nos planos Enterprise com a API de Conformidade ativada, os arquivos enviados geralmente são registrados no feed de atividades.⁠ Os arquivos salvos podem não ser registrados.⁠ Saiba mais sobre como acessar a API de Conformidade.
+
+### Organizações que não podem usar transferências de arquivos
+
+Algumas organizações não podem usar transferências de arquivos, incluindo:
+
+- Organizações que usam configurações HIPAA, retenção zero de dados, chaves de criptografia gerenciadas pelo cliente, Transparência de Acesso ou uma lista de permissões de IP
+
+- Organizações cujo espaço de trabalho padrão mantém dados fora dos EUA
+
+- Organizações configuradas para FERPA e contas Claude para Professores
+
+### O que acontece se um conector não conseguir receber arquivos
+
+Remova o conector e adicione-o novamente no diretório de conectores <https://claude.ai/directory>.⁠ Verifique quem tem acesso a ele depois, porque removê-lo pode redefinir isso.

@@ -1,0 +1,572 @@
+================================================================
+CONTEÚDO BRUTO — MCP com Claude
+Pesquisa realizada em: 8 de dezembro de 2026
+Ferramenta(s): Claude (claude.ai na web, Claude Desktop para Windows/macOS/Linux, apps iOS e Android, Cowork e "nova experiência Claude" que une chat e Cowork, Claude Code), com conectores do Diretório de Conectores (rótulos Verificado e Comunidade), conectores personalizados (servidor MCP remoto por URL), extensões de desktop (.mcpb, antes .dxt), plugins (pacotes de skills + conectores), controle "Acesso às ferramentas" (Automático / Sempre disponível / Sob demanda), permissões por ferramenta (Sempre permitir / Sempre perguntar / Bloqueado) e modos de aprovação (Manual / Auto / Skip). Protocolo MCP: documentação da revisão 2026-07-28. Servidor de referência Filesystem: pacote @modelcontextprotocol/server-filesystem@2.4.1.
+================================================================
+
+NOTA DE MÉTODO (leia antes): pesquisa feita direto nas fontes, sem o ChatGPT Work. Foram baixados como texto 40 artigos da central de ajuda da Anthropic em inglês e 12 em português (docs-oficiais-anthropic/, cada arquivo com URL, data de atualização e data de acesso), 22 páginas da documentação claude.com/docs em Markdown (docs-claude-com/), 4 páginas da documentação do Claude Code (docs-claude-code/, inclusive a página inteira de MCP, 190 KB) e 5 páginas de modelcontextprotocol.io (docs-oficiais-mcp/). Notícias oficiais e o anúncio do formato MCPB estão em artigos/; casos brasileiros em casos-brasil/; quatro materiais de segurança foram reaproveitados da pesquisa de Segurança em MCP (seguranca-reaproveitado/). Onze servidores MCP remotos públicos foram testados com um cliente próprio (initialize + tools/list + uma chamada) em 08/12/2026; o registro está em testes/servidores-publicos-teste-2026-12-08.txt e o script em testes/testa_mcp.py. Não houve acesso a uma conta do Claude: nenhum menu foi visto na tela; os caminhos vêm das centrais de ajuda e estão marcados (ajuda pt-BR) ou (ajuda en). As páginas da Kontrip (VOENEWS) e da GHacks recusaram leitura automática e entram só como [VERIFICAR].
+
+ATENÇÃO À DATA: a interface do Claude está em transição. Em 30/11/2026 "Personalizar" passou a se chamar "Plugins" na barra lateral para Free/Pro/Max/Ultra (Team e Enterprise em implantação gradual) [7], e a "nova experiência Claude" junta chat e Cowork numa mesma caixa de mensagens [16]. Os artigos ainda trazem os dois caminhos (Personalizar > Conectores e Plugins). Todo caminho de menu do curso precisa da alternativa.
+
+0. RESUMO EXECUTIVO
+
+[CONFIRMADO] No Claude, "conector" é o nome que o usuário vê para uma conexão com um servidor MCP: "Os conectores permitem que Claude acesse seus aplicativos e serviços, recupere seus dados e execute ações dentro dos serviços conectados." [1] Há dois tipos: conector remoto (servidor MCP na internet; funciona na web, no celular, no Desktop, no Cowork e no Claude Code) e extensão de desktop (servidor MCP local; só Claude Desktop e Claude Code). [2]
+[CONFIRMADO] Conectores personalizados (servidor MCP remoto por URL) estão disponíveis em todos os planos — Free, Pro, Max, Ultra, Team e Enterprise —; o Free é limitado a um. [4] (Diferença importante para o ChatGPT, onde o servidor MCP personalizado é só Business/Enterprise/Edu [45].)
+[CONFIRMADO] O Claude escolhe sozinho entre as ferramentas dos conectores ligados ("Claude pode trazê-lo para uma conversa por conta própria quando se adequa ao que você está pedindo") e, quando mais de um app serve, mostra as opções e deixa o usuário escolher. [1] [8]
+[CONFIRMADO] Com muitos conectores, o controle "Acesso às ferramentas" (Automático, Sempre disponível, Sob demanda) define como eles carregam na conversa; a recomendação oficial é considerar "Sob demanda" a partir de 10 conectores ativos. [3]
+[CONFIRMADO] Cada ferramenta de um conector pode ficar em Sempre permitir, Sempre perguntar (antes "Precisa de aprovação") ou Bloqueado [1] [13]; e o Cowork/nova experiência tem modos de aprovação Manual, Auto e Skip, que mudam o que roda sem perguntar [13].
+[CONFIRMADO] Conectores personalizados são acessados "a partir da infraestrutura de nuvem da Anthropic, não da sua máquina local" — inclusive no Desktop e no Cowork. Servidor em localhost ou atrás de VPN não funciona como conector personalizado; para isso existe a extensão de desktop ou o arquivo claude_desktop_config.json. [1] [4]
+[SUGESTÃO] Alerta 1 — sobreposição: o MCP - Hands On (Onda 1) já ensina Drive, Agenda e Gmail um a um; o Claude Desktop - Hands On já mostra o app. O que é novo e exclusivo deste curso: combinar conectores numa mesma tarefa, conector personalizado, extensão de desktop/servidor local, Acesso às ferramentas, permissões por ferramenta e modos de aprovação, tarefas agendadas e o mesmo fluxo no Claude Code (.mcp.json).
+[SUGESTÃO] Alerta 2 — interface instável: em 30/11/2026 mudaram o nome do menu (Personalizar → Plugins), a página unificada e o seletor de modos; "Sempre perguntar" e transferências de arquivos ainda estão em implantação gradual. Revalidar os caminhos na semana da gravação.
+[SUGESTÃO] Alerta 3 — plano Free: dá para fazer quase todo o curso no Free (conectores do diretório, um conector personalizado, extensões de desktop), mas tarefas agendadas, Pesquisa (Research) e Claude Code exigem plano pago [12] [20]. Exercícios-chave devem ter rota Free.
+
+1. IDENTIDADE E HISTÓRICO
+
+[CONFIRMADO] O MCP (Model Context Protocol) é "um padrão aberto, criado pela Anthropic, para aplicações de IA se conectarem a ferramentas e dados." [4] Lançado em novembro de 2024 ("Last November, we launched the Model Context Protocol") [35].
+[CONFIRMADO] Linha do tempo do MCP no Claude:
+- Nov/2024: MCP lançado; suporte só no Claude Desktop, com servidores locais. [35]
+- 01/05/2025: "Integrations" — Claude passa a usar servidores MCP remotos na web e no desktop; 10 serviços iniciais (Atlassian Jira e Confluence, Zapier, Cloudflare, Intercom, Asana, Square, Sentry, PayPal, Linear, Plaid); beta em Max, Team e Enterprise. [35]
+- 03/06/2025: Integrations e Research liberados também no Pro (nota de atualização no mesmo post). [35]
+- 18/06/2025: Claude Code ganha suporte a servidores MCP remotos. [58] [VERIFICAR: data vista só no resumo da busca]
+- 26/06/2025: "Desktop Extensions: One-click MCP installs" (formato .dxt). [37]
+- 14/07/2025: Diretório de conectores ("a new directory of tools that connect to Claude"), com conectores remotos (Notion, Canva, Stripe) e locais (Figma, Socket, Prisma). [36]
+- 11/09/2025: .dxt passa a se chamar .mcpb (MCP Bundle); arquivos .dxt continuam funcionando. [VERIFICAR: data vista só no resumo da busca, fonte anthropic.com/news/desktop-extensions]
+- 21/11/2025: o formato MCPB passa a fazer parte do projeto MCP ("Anthropic originally developed MCPB (previously called DXT)"). [38]
+- Dez/2025: a Anthropic doa o MCP à Agentic AI Foundation, ligada à Linux Foundation. [VERIFICAR: citado por [40], anúncio oficial não lido]
+- 23/09/2026: "Claude Marketplace" com mais de 2.000 conectores e plugins. [VERIFICAR: GHacks, página não lida, só resumo da busca [43]]
+- 06/10/2026: no Pro, Max e Ultra, novas tarefas iniciadas no desktop rodam na nuvem; tarefas anteriores a essa data continuam no computador. [14]
+- 30/11/2026: "Personalizar" vira "Plugins"; plugins, skills e conectores numa única página (Free, Pro, Max e Ultra: já disponível; Team: gradual a partir de 30/11; Enterprise: próximas semanas). [7]
+[CONFIRMADO] Vocabulário atual da Anthropic:
+- Conector (connector): conexão com um servidor MCP; remoto ou local. [22] [2]
+- Conector personalizado (custom connector): conector que o próprio usuário adiciona pela URL de um servidor MCP remoto; Anthropic não o revisou. [4] [24]
+- Extensão de desktop (desktop extension): servidor MCP local empacotado em .mcpb, instalado com um clique no Claude Desktop. [5] [27]
+- Plugin: "pacotes instaláveis. Um plugin pode conter skills, conectores MCP, comandos que você executa pelo nome e agentes". [22] (tradução da equipe; original: "Plugins are installable packages. One plugin can hold skills, MCP connectors, commands you run by name, and agents")
+- Skill: "instruções escritas, opcionalmente com scripts e arquivos de referência, que Claude carrega quando a tarefa pede" [22] (tradução da equipe).
+- Conector interativo / MCP App: conector que mostra uma interface ao vivo na conversa (cartão, painel lateral, tela cheia). [10]
+- "Integrações" (Integrations): nome usado em 2025 para os conectores remotos; ainda aparece em URLs antigas. [35]
+[CONFIRMADO] Rótulos do diretório: Verificado (marca de verificação; Anthropic testou as ferramentas), Comunidade (desenvolvedor terceiro, triagem automática, sem revisão a fundo) e Personalizado (adicionado pelo próprio usuário, sem revisão). "Verification isn't a security audit." [24]
+
+2. ACESSO, PLANOS E REQUISITOS
+
+[CONFIRMADO] Planos e preços (claude.com/pricing, acesso 08/12/2026) [20]:
+- Free: US$ 0. Inclui "Connect your apps and tools", conectores e extensões de desktop (tabela: Connectors = Yes; Desktop extensions = Yes), busca na web, até 5 projetos. Sem Research, sem Claude Code, sem "Hand off and schedule tasks".
+- Pro: US$ 17/mês no plano anual (US$ 200 cobrados de uma vez) ou US$ 20 no mensal. Inclui Claude Code, Research, projetos, "Hand off and schedule tasks", Claude in Chrome.
+- Max: US$ 100/mês; "5x Pro usage" a cada 5 horas e por semana.
+- Ultra: US$ 200/mês; "No 5-hour limit" (contas verificadas) e "10x Pro usage" por semana.
+- Team: assento Standard US$ 20/assento/mês no anual (US$ 25 no mensal); Premium US$ 100 no anual (US$ 125 no mensal).
+- "Prices shown don't include applicable tax."
+[CONFIRMADO] Preços em reais na App Store do Brasil (compras dentro do app, acesso 08/12/2026) [21]: Claude Pro - Monthly R$ 129,90; Claude Pro - Annual R$ 1.299,90; Claude Max - Monthly R$ 799,90; Claude Ultra - Monthly R$ 1.499,90. A ajuda avisa que o preço do Max "is for web subscriptions only. Mobile pricing may vary depending on your app platform." [18] O site oficial não mostra preço em reais (claude.com/pt-BR/pricing mostra dólar). [20]
+[CONFIRMADO] Disponibilidade por recurso:
+- Conectores da web: "disponíveis para todos os usuários no Claude, Cowork, Claude Desktop e Claude Mobile (iOS e Android)"; extensões de desktop: "para todos os usuários no Claude Desktop". [1]
+- Instalar conector pelo celular: "atualmente em beta — Claude Desktop e web permanecem o caminho principal para conectores personalizados". [1]
+- Conector personalizado: Free (1), Pro, Max, Ultra, Team, Enterprise. Em Team só Proprietários e Proprietários Primários adicionam; em Enterprise também quem tem função personalizada com "Gerenciar Bibliotecas". [4]
+- Tarefas agendadas: "todos os planos pagos (Pro, Max, Ultra, Team e Enterprise)". [12]
+- Cowork: no desktop em todos os planos pagos; na web e no celular em Pro, Max, Ultra e Team (beta) e Enterprise quando o proprietário ativa. [12]
+- Transferências de arquivos com conectores (beta): implantação gradual em Pro, Max e Ultra; desligadas em Team/Enterprise até o proprietário ativar; Free "virá em seguida". [9]
+- Modos de acesso às ferramentas: todos os usuários. [3]
+- "Sempre perguntar" por ferramenta: implantação gradual em Pro, Max, Ultra, Team e Enterprise. [13]
+- Claude Code: planos Pro, Max, Ultra (e Team/Enterprise). [20]
+[CONFIRMADO] Plataformas do Claude Desktop: macOS, Windows e Linux (guia do MCP: "Claude Desktop is available for macOS, Windows, and Linux") [30]. [VERIFICAR: a central de ajuda de instalação [help-en-10065433] deve ser conferida para Linux]
+[CONFIRMADO] Requisitos de máquina para servidores locais:
+- Extensões de desktop: "O Claude Desktop inclui um ambiente Node.js integrado, portanto a instalação do Node.js não é necessária." [5]
+- Servidor local configurado à mão (ex.: Filesystem via npx): exige Node.js; "The Filesystem Server requires Node.js 24 or later." [30]
+[CONFIRMADO] Requisitos de rede para conector personalizado: servidor acessível pela internet pública, na porta 443 (HTTPS padrão): "O Claude não pode se conectar a uma URL que especifique outra porta (por exemplo, https://example.com:8443/mcp)." [4]
+[CONFIRMADO] Idioma: a central de ajuda tem versão em português (support.claude.com/pt/...), com os nomes de botões traduzidos ("Personalizar", "Conectores", "Acesso às ferramentas", "Sob demanda"). [1] [3] [VERIFICAR na interface: se o app em pt-BR usa exatamente esses rótulos]
+
+3. PRIMEIROS PASSOS (passo a passo oficial)
+
+3.1 Procurar e ligar um conector do diretório (ajuda pt-BR) [1]
+De um chat:
+1. Clique no botão "+" no canto inferior esquerdo do chat ou digite "/" para abrir o menu.
+2. Passe o mouse sobre "Conectores".
+3. Selecione "Gerenciar conectores".
+4. Clique no botão "+" ao lado de Conectores.
+5. Veja os conectores por categoria ou role a lista.
+Das configurações: Personalizar > Conectores (claude.ai/customize/connectors) > "+" ao lado de Conectores. Com a nova página: "Plugins" na barra lateral (claude.ai/plugins), filtros rápidos para skills ou conectores. [7]
+Para conectar: clique no conector > revise descrição e recursos > "Conectar" ou "Instalar" > siga a autenticação > configure permissões. [1]
+3.2 Usar na conversa [1]
+"+" (ou "/") > passe o mouse sobre "Conectores" > ative os serviços que quer naquela conversa. "Claude agora poderá usar esses serviços quando relevante para suas solicitações."
+3.3 Adicionar conector personalizado (Pro/Max; também Free e Ultra) (ajuda pt-BR) [4]
+1. Personalizar > Conectores.
+2. "+ Adicionar" > "Adicionar conector personalizado".
+3. Digite a URL do servidor MCP remoto "exatamente como o provedor a documenta, incluindo qualquer caminho (por exemplo, https://example.com/mcp)" > "Continuar".
+4. Verifique o nome que o Claude preencheu.
+5. Em Método de login, confira a opção detectada: "OAuth", "Chave de API" ou "Sem login".
+6. Se OAuth: escolha "Cliente OAuth do Claude (CIMD)", "Registro automático (DCR)" ou "Seu próprio cliente OAuth".
+7. Se Chave de API: cole a chave e escolha em "Enviar como" (ex.: "Autorização: Bearer").
+8. "Adicionar".
+[CONFIRMADO] O artigo 11176164 descreve um diálogo diferente (Personalizar > Conectores > "Adicionar" > "Personalizado" > "Web" > nome > URL > Autenticação: "Fazer login agora", "Fazer login quando necessário" ou "Sem login" > Cliente OAuth: "Usar identidade publicada do Claude (Recomendado)", "Registrar automaticamente" ou "Usar seu próprio cliente OAuth" > Cabeçalhos de solicitação). [1] A documentação explica: "The Add custom connector dialog has more than one form, and the forms name some of these settings differently." [25]
+3.4 Instalar extensão de desktop (ajuda pt-BR) [5] [2]
+Claude Desktop > Configurações > Aplicativo de desktop > "Gerenciar" ao lado de Extensões (no layout antigo: Configurações > Extensões) > "Procurar extensões" > escolha > "Instalar" > preencha as configurações (ex.: pasta, chave de API). Extensão personalizada: mesma tela > "Configurações avançadas" > seção Desenvolvedor de Extensão > "Instalar Extensão…" > selecione o arquivo .mcpb.
+3.5 Servidor local à mão no claude_desktop_config.json (guia oficial do MCP, en) [30]
+1. Menu Claude do sistema (não as configurações dentro da janela) > "Settings…" > aba "Developer" > "Edit Config".
+2. Arquivo: macOS ~/Library/Application Support/Claude/claude_desktop_config.json; Windows %APPDATA%\Claude\claude_desktop_config.json; Linux ~/.config/Claude/claude_desktop_config.json.
+3. Conteúdo (Windows):
+   {"mcpServers": {"filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem@2.4.1", "C:\\Users\\username\\Desktop", "C:\\Users\\username\\Downloads"]}}}
+4. Feche o Claude Desktop por completo e abra de novo.
+5. Confira: "+" ("Add files, connectors, and more /") > "Connectors" > "Manage connectors" > "filesystem" mostra as ferramentas.
+[CONFIRMADO] Para conferir se servidores locais estão conectados: "+" > "Conectores"; ou seção Servidores MCP locais da página Extensões; ou, no layout antigo, Configurações > Desenvolvedor, em Este computador. [5]
+3.6 Claude Code [29]
+- Remoto: claude mcp add --transport http <nome> <url>   (ex.: claude mcp add --transport http notion https://mcp.notion.com/mcp)
+- Local (stdio): claude mcp add [opções] <nome> -- <comando> [args...]
+- Listar / ver / remover: claude mcp list; claude mcp get <nome>; claude mcp remove <nome>; dentro da sessão: /mcp
+- Importar do Claude Desktop: claude mcp add-from-claude-desktop ("only works on macOS and Windows Subsystem for Linux (WSL)")
+- Conectores do claude.ai aparecem sozinhos no Claude Code quando o login é pela conta claude.ai (lista em /mcp).
+- Adicionar ao claude.ai pelo terminal: claude mcp add --web <nome> <url https> (Claude Code v2.1.330+ em Pro/Max/Ultra).
+
+4. CONCEITOS E GLOSSÁRIO
+
+- MCP (Model Context Protocol): padrão aberto para aplicações de IA se conectarem a ferramentas e dados [4]. Analogia publicada: "uma espécie de 'USB-C' entre os seus dados e qualquer assistente inteligente" [39] (fonte de imprensa; a analogia do USB-C também é usada pela documentação do MCP [VERIFICAR página]).
+- Servidor MCP: programa que oferece ferramentas, recursos e prompts a um assistente. "MCP servers are programs that run on your computer and provide specific capabilities to Claude Desktop through a standardized protocol." [30]
+- Servidor remoto x local: o remoto fica na internet e funciona de qualquer cliente; o local roda no seu computador com as permissões da sua conta. [31] [30]
+- Conector: nome do Claude para a conexão com um servidor MCP. [22]
+- Conector do diretório x personalizado: "Connectors in the directory and custom connectors you add yourself use the same technology" [24]; a diferença é a revisão e a descoberta.
+- Extensão de desktop / MCPB: "MCP Bundles are ZIP archives containing a local MCP server and a manifest.json"; formato parecido com extensões do Chrome (.crx) e do VS Code (.vsix). [38]
+- Plugin: pacote que junta skills, conectores, comandos e agentes. [22]
+- Skill: instruções (e scripts) que ensinam como fazer uma tarefa; o conector dá o acesso, a skill dá o método. [22] [SUGESTÃO de analogia: conector = chave da sala; skill = procedimento escrito de como trabalhar nela]
+- Ferramenta (tool): cada ação que um conector oferece (ex.: "buscar e-mails", "criar evento"). As permissões são definidas por ferramenta. [1]
+- Ferramenta somente leitura x de escrita/exclusão: categorias usadas nas permissões. [1]
+- Acesso às ferramentas: controle por conversa de como os conectores carregam (Automático, Sempre disponível, Sob demanda). [3]
+- Janela de contexto / "espaço de conversa": "Cada conector ocupa espaço em uma conversa." [3]
+- Busca de ferramentas (tool search): no Claude Code, "Only tool names and server instructions load at session start" e as definições são carregadas quando necessárias. [29] Equivale ao modo Sob demanda do app. [SUGESTÃO: equivalência é leitura da equipe]
+- OAuth: login autorizado no serviço "sem que Claude veja sua senha real". [4]
+- Chave de API / cabeçalho de solicitação: credencial fixa enviada em toda requisição; em Team/Enterprise todos usam a mesma. [4] [25]
+- CIMD / DCR: dois jeitos de o Claude se identificar ao servidor OAuth (documento de metadados hospedado pela Anthropic / registro dinâmico). [25]
+- Modo de aprovação (Manual, Auto, Skip): quanto o Claude pergunta antes de agir. [13]
+- Injeção de prompt: "instruções maliciosas embutidas em conteúdo externo que o Claude lê como parte de uma tarefa legítima" (tradução da equipe de [14]; original em inglês: "A prompt injection attack occurs when malicious instructions are embedded in external content that Claude reads as part of a legitimate task").
+- Conector interativo / MCP App: conector que desenha uma interface (cartão inline, painel lateral, tela cheia). [10]
+- Tarefa agendada: prompt salvo que o Claude executa numa frequência (por hora, diariamente, semanalmente, dias úteis, manualmente). [12]
+- Escopo (Claude Code): local, projeto (.mcp.json, compartilhado no Git) e usuário. [29]
+- stdio / Streamable HTTP / SSE: transportes. stdio = processo local; HTTP = remoto recomendado; SSE = "deprecated". [29]
+
+5. FUNCIONALIDADES
+
+5.1 Diretório e página de Plugins
+[CONFIRMADO] Um catálogo para claude.ai, Desktop, celular, Claude Code e Cowork; ranking "usage-based, similar to other app stores"; todo conector do diretório pode ser sugerido no chat ("Suggested Connectors"). [23]
+[CONFIRMADO] Página Plugins (desde 30/11/2026): seus plugins primeiro, filtros para skills ou conectores, categorias, rótulos Verificado/Comunidade. "Remover um plugin que empacota skills e um conector não desconecta seu conector". [7]
+[CONFIRMADO] Para desligar sugestões: Settings > Capabilities > "Connector search" (padrão ligado). [23]
+5.2 Uso de vários conectores na mesma conversa
+[CONFIRMADO] Os conectores ativos ficam disponíveis e o Claude usa "quando relevante" [1]; com Google Workspace, "Claude detecta automaticamente quais ferramentas precisa e as usa para responder" e cita os e-mails/eventos/documentos usados, com links. [11]
+[CONFIRMADO] Quando mais de um app pode ajudar, "Claude mostra ambos e deixa você escolher. Claude não usa silenciosamente um em detrimento do outro". [8] O Claude pode pedir para escolher conector em categorias como música, reserva de restaurante e corridas, mesmo que você já tenha um conectado; pula essa etapa se você nomear o conector. [23]
+[CONFIRMADO] "Sem posicionamentos pagos": "Claude não recebe pagamento para recomendar nenhum aplicativo conectado." [8]
+5.3 Acesso às ferramentas [3]
+- Automático (padrão): "O Claude decide dinamicamente quais conectores carregar".
+- Sempre disponível: todos carregados no início; melhor para menos de 10 conectores; usa mais espaço.
+- Sob demanda: só carrega depois que o Claude procura o conector certo; melhor para 10+ conectores ou quando a conversa atinge limite; desvantagem: "uma etapa extra".
+- Tabela oficial: menos de 10 conectores usados sempre → Sempre disponível; 10–30 ferramentas → Automático; 30+ ferramentas → Sob demanda ou Automático; um conector que precisa funcionar sempre → Sempre disponível; conversas atingindo limite → Sob demanda.
+- Caminho: "+" ou "/" > "Conectores" > "Acesso às ferramentas". Vale só para a conversa.
+5.4 Permissões por ferramenta e modos de aprovação
+[CONFIRMADO] Usuário: Personalizar > Conectores > conector > aba Permissões > "Tool permissions" > na linha da ferramenta, "Always ask" (Sempre perguntar). [13] (en)
+[CONFIRMADO] Tabela de comportamento (en) [13]:
+- Modo Manual: Sempre permitir → aprovado; Precisa de aprovação → pede permissão; Sempre perguntar → pede; Bloqueado → negado.
+- Modo Auto: Sempre permitir → roda sem perguntar e sem checagem automática, exceto ferramenta marcada como destrutiva; Precisa de aprovação → roda "unless an automated check flags the action as risky"; Sempre perguntar → pede; Bloqueado → negado.
+- Modo Skip: Sempre permitir e Precisa de aprovação → aprovado; Sempre perguntar → pede; Bloqueado → negado.
+[CONFIRMADO] "'Always ask' applies only to the tool you choose. Claude may be able to get the same information with a different tool, in this connector or another one, without asking you." [13]
+[CONFIRMADO] Na nova experiência, o seletor oferece Auto (padrão em implantação no Pro, Max, Ultra e Team) e Manual (padrão no Enterprise). [13]
+[CONFIRMADO] Gmail/Drive: "Por padrão, fora do modo Auto, Claude solicita sua aprovação antes de cada uma dessas ações" (enviar, responder, encaminhar; compartilhar, mover, descartar). [11]
+[CONFIRMADO] Ao aprovar uma ferramenta de conector personalizado: "clique em 'Permitir sempre' apenas ao usar um servidor e ferramenta em que você confia para executar sem supervisão" e use o menu "Pesquisar e ferramentas" para desativar ferramentas irrelevantes. [4]
+5.5 Arquivos locais
+[CONFIRMADO] Via extensão de desktop ou servidor Filesystem configurado com as pastas permitidas; o servidor de referência oferece ler arquivos e pastas, criar arquivos e pastas, mover/renomear e buscar por nome ou conteúdo. [30]
+[CONFIRMADO] Cowork: pastas conectadas do computador; uma sessão na nuvem só alcança essas pastas "only while the desktop app is open on that computer". [15]
+[CONFIRMADO] Exclusão: "By default, Claude asks for your permission before permanently deleting files in folders you've connected from your computer." [14]
+5.6 Web
+[CONFIRMADO] Busca na web: todos os planos (inclusive Free). Research: Pro, Max e Ultra. [20] Research pode invocar ferramentas dos conectores "automaticamente sem aprovação adicional"; "Pesquisa avançada não é capaz de invocar ferramentas de servidores MCP locais no momento." [4]
+[CONFIRMADO] Servidor de referência Fetch (busca e converte conteúdo web) está na lista oficial de exemplos. [33]
+[CONFIRMADO] No Cowork, as permissões de saída de rede "don't apply to the web fetch or web search tools or MCPs". [14]
+5.7 Transferência de arquivos entre Claude e apps (beta) [9]
+- Enviar arquivo para um app ("Coloque isso na minha pasta Recibos") e salvar arquivo de um app ("Obtenha o relatório Q3 da minha pasta Finanças").
+- Só apps do diretório com suporte; "Conectores personalizados e servidores MCP que você adiciona não funcionam com transferências de arquivos."
+- Claude pede antes do primeiro envio para cada app, "mesmo no modo Auto".
+- Limites: chats até 10 arquivos por vez, 500 MB no total, anexos até 400 MB cada; Claude Code local até 500 MB por arquivo, oito por vez. Não envia pastas.
+- Não funciona em chats anônimos, tarefas agendadas e sessões do Claude Code com Controle Remoto.
+5.8 Conectores interativos (MCP Apps) [10]
+Cartões inline, painel lateral, tela cheia; dá para filtrar, marcar, confirmar ações dentro da interface; "O Claude só pode executar ações que o desenvolvedor do conector disponibilizou". Badge "Interativo" no diretório. [1]
+5.9 Tarefas agendadas (fluxos repetíveis) [12]
+- Nova experiência: descreva a tarefa e a frequência ("Toda segunda-feira às 9 da manhã, resuma...") > responda às perguntas > revise > "Agendar".
+- Cowork: "Agendado" na barra lateral (claude.ai/scheduled-task) > "Nova tarefa" > "Criar com Claude" ou "Configurar manualmente" (nome, prompt, modo de aprovação, frequência: por hora, diariamente, semanalmente, dias úteis ou manualmente; modelo; pasta).
+- "Tarefas agendadas são executadas remotamente", mesmo com o computador em repouso; se escolher uma pasta local, "Exigir este computador" é ativado.
+- Usam "qualquer conector e plugin que você tenha configurado no Cowork". Ferramenta em "Sempre perguntar" pode fazer a tarefa aguardar ou terminar sem ela; para liberar: abrir a tarefa > modo Manual > "Allow for all scheduled runs". [13]
+5.10 Projetos
+[CONFIRMADO] Arquivos do Google Drive podem ser adicionados ao conhecimento de projetos privados e sincronizam com o Drive. [11] Projetos existem em todas as superfícies e o Claude usa o conhecimento do projeto como contexto. [15]
+5.11 Google Workspace (o que cada um faz) [11]
+- Gmail: pesquisar e ler; redigir; enviar, responder, encaminhar (com aprovação fora do modo Auto); metadados; abrir anexos até ~12 MB; rótulos; listar rascunhos.
+- Google Calendar: ver eventos e agendas compartilhadas; criar, atualizar e excluir; disponibilidade mútua; participantes e respostas a convites; recorrentes.
+- Google Drive: pesquisar; compartilhar/mover/descartar só arquivos que o Claude criou; ler Sheets, Slides, PDFs, imagens, arquivos do Office; upload com conversão; criar pastas; salvar arquivos gerados. "Quando Claude lê um arquivo do Google Drive, ele extrai apenas conteúdo de texto."
+- Docs, Sheets e Slides: conectores separados; edição ao vivo num painel ao lado do chat.
+5.12 Limites técnicos que o aluno sente [26] [29]
+- claude.ai e Desktop: resultado de ferramenta até ~150.000 caracteres; tempo limite de 240 segundos por chamada.
+- Claude Code: 25.000 tokens por resultado (MAX_MCP_OUTPUT_TOKENS); aviso a partir de 10.000 tokens; tempo configurável (MCP_TOOL_TIMEOUT).
+5.13 Conectores no Claude Code [29]
+- Escopos: local (padrão, só você, neste projeto, em ~/.claude.json), projeto (.mcp.json na raiz, compartilhado pelo Git, pede aprovação antes do primeiro uso) e usuário (todos os seus projetos).
+- Precedência quando o mesmo servidor aparece em mais de um lugar: local > projeto > usuário > plugins > conectores do claude.ai.
+- Status em claude mcp list: "✔ Connected", "! Needs authentication", "✘ Failed to connect", "⏸ Pending approval".
+- Alguns conectores hospedados pela Anthropic (Microsoft 365, Gmail, Google Calendar) não aceitam OAuth local pelo Claude Code: conecte pelo claude.ai e eles aparecem no Claude Code.
+
+6. CASOS DE USO PARA O PÚBLICO DO CURSO
+
+Público: desenvolvedores e equipes de TI.
+[CONFIRMADO] Contraktor (CLM, Brasil) — 16/06/2026: lançou "o que classifica como o primeiro MCP para contratos do Brasil"; "No lançamento, a integração funciona com o Claude"; perguntas como "quais contratos vencem nos próximos 60 dias?". Empresa com "mais de 2.500 clientes ativos". Fonte: imprensa jurídica (Migalhas), com falas da própria empresa — não independente sobre resultado. [39]
+[CONFIRMADO] mLabs (gestão de redes sociais, Brasil) — 07/12/2026: conector personalizado https://mcp.mlabs.io/mcp; passo a passo "Customize → Connectors → Add → Custom → Web"; "Funciona do plano Free (com um conector personalizado) ao Enterprise. O MCP da mLabs está em beta". Fonte: blog da própria empresa. [40]
+[CONFIRMADO] PRAXIS (consultoria, Brasil) — 15/10/2026: relato de quem construiu "um conector MCP em português para organizar trabalho com clientes no Claude" (TabNews, comunidade). [41] [VERIFICAR: a afirmação de aprovação no diretório em 28/09/2026 veio do resumo da busca]
+[VERIFICAR] Kontrip (viagens corporativas, Brasil): integra o Claude via MCP para pesquisar e reservar voos em linguagem natural, aplicando a política de viagens. Página da VOENEWS recusou leitura automática; só resumo da busca. [42]
+[VERIFICAR] Servidores MCP de dados da B3 (brapi, bolsai) para cotações e análise no Claude: posts de fornecedores (TabNews, blog). Não lidos.
+[CONFIRMADO] Lançamento (2025): Zapier — "Claude can access these apps and your custom workflows through conversation—even automatically pulling sales data from HubSpot and preparing meeting briefs based on your calendar"; Intercom — Fin abre bugs no Linear a partir de relatos de usuários (exemplos de fluxo com vários serviços, fonte da fabricante). [35]
+Casos para desenvolvedores/TI com resultado mensurado e fonte independente: NÃO ENCONTRADO (busca em português e inglês por "empresa brasileira usa Claude conectores MCP", 08/12/2026; os casos achados são de fornecedores).
+[SUGESTÃO] Cenários hipotéticos para o curso (marcar como fictícios): (a) analista de TI que cruza chamados do Linear/Jira com a documentação da Microsoft Learn e gera um resumo semanal; (b) dev que usa no Claude Code o servidor GitHub + Context7 para corrigir uma dependência; (c) equipe de dados que combina planilha local (Filesystem) + IBGE (servidor MCP) + Drive para um relatório municipal.
+
+7. BOAS PRÁTICAS E EXEMPLOS DE PROMPTS
+
+Publicados pela fabricante:
+- "Criar um novo problema para o bug de login" (Linear). [1]
+- "Toda segunda-feira às 9 da manhã, resuma as mensagens da semana passada nos canais Slack da minha equipe." (tarefa agendada) [12]
+- "Find last quarter's board deck in my Drive and summarize what changed since." [16]
+- "Coloque isso na minha pasta Recibos." / "Obtenha o relatório Q3 da minha pasta Finanças." [9]
+- Filesystem: "Can you write a poem and save it to my desktop?"; "What work-related files are in my downloads folder?"; "Please organize all images on my desktop into a new folder called 'Images'". [30]
+- Usos de tarefas agendadas: briefings diários, relatórios semanais, pesquisa recorrente, organização de arquivos, atualizações de equipe. [12]
+Boas práticas oficiais:
+- "Conecte apenas serviços em que confia e que precisa para seus fluxos de trabalho." [1]
+- Desconectar serviços que não usa mais. [1]
+- Desativar ferramentas irrelevantes para a conversa; "Permitir sempre" só para servidor e ferramenta de confiança. [4]
+- Na Pesquisa com conectores personalizados: "Desative quaisquer ferramentas que possam executar ações de escrita". [4]
+- Para trabalho com consequências reais ("money, messages sent as you, important files"), acompanhar de perto ou voltar para Manual. [13]
+- Fixar a versão de servidores locais ("Always specify an exact version"). [30] [33]
+- "Organize your connectors by purpose or project" e remova os que não usa. [31]
+- Mais de 10 conectores: modo Sob demanda. [3]
+Escritos pela equipe:
+[SUGESTÃO] Prompt de fluxo com vários conectores: "Leia os arquivos .csv da pasta Vendas (Filesystem), compare os municípios com a população do IBGE (conector IBGE) e salve um resumo em Markdown na mesma pasta. Antes de gravar, me mostre o plano e quais ferramentas vai usar."
+[SUGESTÃO] Prompt de verificação: "Liste quais conectores e ferramentas você usou nesta resposta, na ordem."
+[SUGESTÃO] Prompt de segurança: "Leia os e-mails não lidos, mas não responda nem encaminhe nada; só me dê uma tabela com remetente, assunto e ação sugerida."
+[SUGESTÃO] Boa prática: nomear o conector no pedido quando houver dois que servem ("use o Drive, não o OneDrive").
+
+8. SEGURANÇA, PRIVACIDADE E DADOS
+
+[CONFIRMADO] Herança de permissões: "Claude herda as permissões de cada pessoa do serviço conectado"; "Os conectores personalizados que usam uma credencial compartilhada acessam tudo o que essa credencial pode acessar." [1]
+[CONFIRMADO] Treinamento: "We do not train our models on your Gmail, Drive, or Calendar connector data" [help-en Google Workspace, 11]; "Seus dados desse aplicativo não são usados para treinar os modelos do Claude, e o aplicativo conectado não pode ver suas outras conversas." [8] Ressalva oficial: em planos de consumidor com uso de chats para treino ativado, conteúdo que você copia/cola de Gmail, Drive ou Agenda para o chat segue a regra do chat. [11] (en)
+[CONFIRMADO] "Os serviços conectados processam dados em sua própria infraestrutura, sob seus próprios termos, que podem estar localizados fora dos Estados Unidos." [1]
+[CONFIRMADO] Conectores personalizados: "Conectores personalizados permitem que você conecte Claude a serviços arbitrários que não foram verificados pela Anthropic." Riscos listados: conectar só a servidores confiáveis; revisar permissões pedidas ("a lista pode ser mais ampla do que as ferramentas que você planeja usar"); injeção de prompt ("Servidores MCP maliciosos podem incluir instruções ocultas"); mudança de comportamento da ferramenta. [4]
+[CONFIRMADO] Servidor local: "The server runs with your user account permissions, so it can perform any file operations you can perform manually." [30] "Local MCP servers bundled with plugins and desktop extensions run on your computer with the same permissions as any other program you run." [14]
+[CONFIRMADO] Arquivos: "Um arquivo de um aplicativo pode conter texto escrito para enganar Claude." [9]
+[CONFIRMADO] Segredos em extensões: campos marcados "sensitive": true são criptografados no Keychain (macOS), Gerenciador de Credenciais (Windows) ou chaveiro (Linux). [5]
+[CONFIRMADO] Denúncia de servidor malicioso: programa de divulgação de vulnerabilidades da Anthropic (hackerone.com/anthropic-vdp), ativo github.com/modelcontextprotocol. [4]
+[CONFIRMADO] Modo Auto: checagem automática "can miss risky actions" [13]; proteções do uso do computador "aren't absolute. Don't rely on them as a substitute for blocking access to sensitive apps." [59]
+[CONFIRMADO] "Trifeta letal" (dados privados + conteúdo não confiável + comunicação externa) — conceito de Simon Willison, já trabalhado em Segurança em MCP. [49] Caso GitHub MCP (2025): issue maliciosa num repositório público levou o agente a vazar dados de repositório privado. [50]
+[CONFIRMADO] HIPAA: "seu BAA não cobre conectores, plugins ou skills". [7]
+[SUGESTÃO] LGPD: aplicar ao fluxo do curso a regra de "menor dado necessário" — usar dados públicos (IBGE, documentação) e pastas de teste, nunca pasta com dados pessoais de clientes. A profundidade jurídica fica em Segurança em MCP.
+
+9. LIMITAÇÕES, ERROS COMUNS E SOLUÇÃO DE PROBLEMAS
+
+Erro 1 — Conector personalizado não conecta / expira: o acesso vem da nuvem da Anthropic; servidor atrás de firewall, VPN ou rede privada falha; porta diferente de 443 não é aceita. [1] [4]
+Erro 2 — "Você já tem um conector com esta URL": a URL já foi adicionada. [4]
+Erro 3 — Editar conector personalizado: não há edição; "será necessário removê-lo primeiro e depois adicioná-lo novamente". [4]
+Erro 4 — Autenticação falha: desconectar e reconectar "em uma janela privada com outras abas do Claude fechadas"; se persistir, remover o acesso do Claude nas configurações do serviço; ao contatar o suporte, informar a referência ofid_. [1]
+Erro 5 — Ferramenta falha sem ID: enviar ao suporte conector, nome da ferramenta e hora. [1]
+Erro 6 — Servidor local não aparece: reiniciar o Claude Desktop por completo; checar a sintaxe do JSON; caminhos absolutos; ver os logs; rodar o comando npx manualmente no terminal. [30]
+Erro 7 — ENOENT e ${APPDATA} no Windows: adicionar "env": {"APPDATA": "C:\\Users\\username\\AppData\\Roaming"}. [30]
+Erro 8 — Extensão instalada mas ferramentas não aparecem: reiniciar; conferir campos obrigatórios e chaves; caminhos existentes. [5]
+Erro 9 — Logs: mcp.log (conexões) e mcp-server-NOME.log (erros/stderr de cada servidor). [5] [30] CONTRADIÇÃO: Windows em %LOCALAPPDATA%\Claude\logs (ajuda Anthropic [5]) x %APPDATA%\Claude\logs (guia do MCP [30]). [VERIFICAR na máquina]
+Erro 10 — Muitos conectores, conversa curta: trocar para Sob demanda. [3]
+Erro 11 — "Sempre perguntar" não protege tudo: outra ferramenta pode obter a mesma informação. [13]
+Erro 12 — Claude Code não mostra conector do claude.ai: o login ativo não é a assinatura claude.ai (ANTHROPIC_API_KEY etc.); rodar /status e /login. [29]
+Erro 13 — Claude Code: JSON com "url" e sem "type" é lido como stdio e ignorado ("add \"type\": \"http\""). [29]
+Erro 14 — claude mcp add-from-claude-desktop no Windows nativo: só macOS e WSL. [29]
+Erro 15 — Servidor de exemplo oficial pede login: https://example-server.modelcontextprotocol.io/mcp, sugerido no guia [31], respondeu 401 (exige OAuth) no teste de 08/12/2026. [47]
+Erro 16 — Pesquisa (Research) não usa servidores MCP locais. [4]
+Erro 17 — Transferência de arquivos não funciona com conector personalizado nem em tarefa agendada. [9]
+Limitação — remover plugin não desconecta o conector embutido. [7]
+Limitação — Drive: compartilhar/mover/descartar só arquivos que o Claude criou; imagens embutidas em documentos não são lidas. [11]
+
+10. COMPARAÇÃO COM ALTERNATIVAS
+
+Claude x ChatGPT (fatos de cada lado; ChatGPT a partir da pesquisa de MCP com ChatGPT, 28/11/2026, fontes OpenAI) [45]:
+- Nome na interface: Claude — Conectores, dentro de Plugins/Personalizar [1] [7]; ChatGPT — Plugins (apps dentro de plugins) [45].
+- Servidor MCP próprio: Claude — conector personalizado em todos os planos, Free limitado a 1 [4]; ChatGPT — "Add custom MCP server" só Business/Enterprise/Edu, por administradores [45].
+- Servidor local: Claude — extensões de desktop e claude_desktop_config.json [5]; ChatGPT — Secure MCP Tunnel para servidores atrás de firewall [45]. (Claude tem "MCP tunnels" para Enterprise [25].)
+- Permissões: Claude — por ferramenta (Sempre permitir / Sempre perguntar / Bloqueado) + modos Manual/Auto/Skip [13]; ChatGPT — quatro níveis por app (Perguntar sempre; Permitir ações de leitura; Permitir ações de baixo risco; Permitir todas as ações) [45].
+- Treinamento: Claude — dados de conectores do Google Workspace não treinam modelos [11]; ChatGPT — Free/Go/Plus/Pro podem treinar com informações de apps se "Melhorar o modelo para todos" estiver ativo [45].
+- Agendamento: Claude — tarefas agendadas com conectores (planos pagos) [12]; ChatGPT — não pesquisado neste curso.
+Claude x Gemini:
+- [VERIFICAR] O app Gemini aceita a URL de um servidor MCP de app personalizado em Connected Apps, e o Google avisa que não controla nem protege servidores MCP de terceiros; Workspace tem conectores de terceiros controlados pelo administrador (blog Workspace, 15/09/2026). Fonte: resumo de busca, páginas não lidas. [44]
+Claude x n8n/Zapier (para o mesmo fluxo):
+- [CONFIRMADO] Zapier é um dos conectores do lançamento e liga "thousands of apps through pre-built workflows". [35]
+- [SUGESTÃO] Critério: conversa e decisão no meio → Claude com conectores; fluxo fixo, alto volume, sem julgamento → n8n/Zapier; fluxo recorrente com julgamento → tarefa agendada no Claude (Pro+).
+Claude Desktop x Claude Code (mesma conta):
+- [CONFIRMADO] Conectores remotos do claude.ai aparecem no Claude Code; servidores do Desktop podem ser importados (macOS/WSL); o Claude Code tem escopos e .mcp.json para a equipe. [29]
+
+11. NOVIDADES RECENTES E RECURSOS INSTÁVEIS
+
+[CONFIRMADO] 30/11/2026: Personalizar → Plugins; página única; Team gradual; Enterprise nas próximas semanas. [7] INSTÁVEL.
+[CONFIRMADO] "Sempre perguntar" por ferramenta: "rolling out gradually". [13] INSTÁVEL.
+[CONFIRMADO] Seletor da nova experiência com Auto (padrão em implantação em Pro, Max, Ultra e Team) e Manual. [13] INSTÁVEL.
+[CONFIRMADO] Transferências de arquivos com conectores: beta, gradual. [9] INSTÁVEL.
+[CONFIRMADO] Instalação de conectores no celular: beta. [1]
+[CONFIRMADO] Conectores interativos: painel lateral, site completo e fixar na navegação "estão sendo implementados". [10] INSTÁVEL.
+[CONFIRMADO] Conexão automática (auto-connect) em Team/Enterprise. [1] [55]
+[CONFIRMADO] Plano Ultra (US$ 200) novo em 2026; os artigos de conectores já o listam. [19] [4]
+[CONFIRMADO] Claude Code: claude mcp add --web (v2.1.330+), troca automática de HTTP para SSE (v2.1.265+). [29]
+[CONFIRMADO] Projetos do Claude em beta em Team e Enterprise (30/11/2026). [35, rodapé de artigos relacionados]
+[VERIFICAR] Claude Marketplace (23/09/2026). [43]
+
+12. MATERIAL DIDÁTICO EXISTENTE
+
+[CONFIRMADO] Guias oficiais passo a passo: "Connect to local MCP servers" e "Connect to remote MCP Servers" (modelcontextprotocol.io). [30] [31]
+[CONFIRMADO] Documentação de usuário claude.com/docs: Connectors, Plugins, Skills; documentação para quem constrói (Build for Claude, MCPB). [22] [27]
+[CONFIRMADO] Lista de servidores de referência (Everything, Fetch, Filesystem, Git, Memory, Sequential Thinking, Time) e Registro MCP (registry.modelcontextprotocol.io). [33]
+[CONFIRMADO] Claude Academy (claude.com) aparece no menu do site (Courses, Tutorials). [20] [VERIFICAR: curso específico de conectores não localizado]
+[CONFIRMADO] Tutorial em português de fornecedor (mLabs) com passo a passo de conector personalizado. [40]
+Cursos da própria equipe que antecedem este: MCP - Essentials/Hands On; Construindo Servidores MCP (servidor "Indicadores Econômicos" publicado pelo aluno, que pode ser reusado como conector personalizado); Segurança em MCP.
+
+13. IDEIAS DE EXERCÍCIO
+
+Decomposição da tarefa observável "Combinar conectores (arquivos, web, serviços) para executar um fluxo real de trabalho":
+A1 Escolher e ligar os conectores certos (arquivos locais, web, serviço) — passo a passo em 3.1, 3.3, 3.4, 3.5.
+A2 Configurar como eles carregam e o que podem fazer (Acesso às ferramentas, permissões por ferramenta, modo de aprovação) — 5.3, 5.4.
+A3 Pedir uma tarefa de várias etapas que passa pelos conectores — 5.2, 7.
+A4 Conferir o resultado (quais ferramentas foram chamadas, citações, arquivo gerado) — 5.2, 11 da ajuda [11].
+A5 Tornar o fluxo repetível (projeto, tarefa agendada, .mcp.json no Claude Code) — 5.9, 5.13.
+13a Exercícios curtos de compreensão (Essentials) [SUGESTÃO]
+1. (A1) Classificar 8 ferramentas em "conector remoto" ou "extensão de desktop" usando o guia rápido oficial [2]: Notion; pasta Documentos; banco em localhost; GitHub; servidor próprio com URL pública; servidor próprio que roda no notebook; Slack; app de desktop sem nuvem. Gabarito na tabela de [2].
+2. (A2) Para cada situação, escolher o modo de Acesso às ferramentas (tabela de [3]): 4 conectores usados sempre; 35 ferramentas; conversa batendo no limite; um conector que não pode falhar.
+3. (A2) Preencher a tabela modo × permissão (Manual/Auto/Skip × Sempre permitir/Precisa de aprovação/Sempre perguntar/Bloqueado). Gabarito [13].
+4. (A1) Verdadeiro ou falso: "Meu servidor MCP em http://localhost:8000 funciona como conector personalizado no Claude Desktop porque o app roda no meu computador." Falso [4].
+5. (A4) Ler a resposta de um caso (texto fornecido) e identificar quais conectores foram usados pelas citações. [11]
+6. (A2) Por que "Sempre perguntar" na ferramenta "enviar e-mail" não impede que o Claude leia os e-mails por outra ferramenta? [13]
+7. (A5) Associar: Projeto / Tarefa agendada / .mcp.json / Plugin a "quero repetir toda segunda", "quero que a equipe de dev tenha os mesmos servidores", "quero o mesmo contexto em várias conversas", "quero instalar conectores + skills de uma vez". [12] [29] [22]
+13b Práticas longas com problema real (Hands On) [SUGESTÃO]
+Oficina 1 (A1, A2) — "Montar a bancada": ligar um conector remoto sem login e uma pasta local.
+- Rota Free/qualquer plano: conector personalizado https://learn.microsoft.com/api/mcp (sem login; 3 ferramentas somente leitura: microsoft_docs_search, microsoft_code_sample_search, microsoft_docs_fetch) [47]; extensão de desktop de sistema de arquivos ou Filesystem via claude_desktop_config.json apontando para uma pasta "curso-mcp" [30].
+- Resultado que comprova: em "+" > Conectores aparecem os dois; a lista de ferramentas do filesystem aparece em "Manage connectors". [30]
+Oficina 2 (A2, A3) — "Pesquisa + arquivo": "Pesquise na documentação da Microsoft como criar um fluxo agendado no Power Automate e salve um passo a passo em fluxo.md na pasta curso-mcp."
+- Material: servidor Microsoft Learn (testado: a busca "Power Automate fluxo agendado" devolveu "Create your first cloud flow") [47].
+- Resultado: arquivo fluxo.md criado; o Claude pediu aprovação para gravar (modo Manual) [30]; resposta cita URLs do learn.microsoft.com.
+Oficina 3 (A3, A4) — "Dados públicos brasileiros": conector personalizado do IBGE (comunitário, sem login) https://ibge.sidneybissoli.com/mcp — 23 ferramentas somente leitura (ibge_cidades, ibge_censo, ibge_comparar, search, fetch...) [47]. Tarefa: o aluno baixa uma planilha CSV fictícia de vendas por município (material a ser criado pela equipe) para a pasta curso-mcp; pede ao Claude para juntar população (IBGE) e vendas e calcular vendas por mil habitantes; salvar relatorio.md.
+- Resultado: relatório com fonte IBGE citada (o servidor devolve metadados de proveniência e licença "Dados abertos do Poder Executivo federal") [47].
+- Alternativa: o servidor "Indicadores Econômicos" que o aluno publicou em Construindo Servidores MCP.
+- Contraexemplo didático: https://mcp.kyrodata.com/ibge lista ferramentas sem login mas a chamada respondeu 401 — mostra o "Fazer login quando necessário" [47] [4].
+Oficina 4 (A2, A5) — "Serviço + aprovação + agenda" (Pro+): ligar Google Drive/Gmail (já vistos no MCP Hands On), pôr "enviar e-mail" em Sempre perguntar e transformar o relatório da Oficina 3 numa tarefa agendada semanal que grava no Drive e cria um rascunho de e-mail.
+- Resultado: tarefa listada em "Agendado"; execução manual ("Executar uma tarefa sob demanda") gera o arquivo; o envio para pedindo aprovação. [12] [13]
+- Rota Free: repetir o fluxo manualmente e salvar o prompt num Projeto (Free tem até 5 projetos [20]).
+Oficina extra para TI (A5) — mesmo fluxo no Claude Code: claude mcp add --transport http mslearn https://learn.microsoft.com/api/mcp --scope project; conferir .mcp.json e /mcp; outro colega clona o repositório e vê "⏸ Pending approval". [29]
+13c Ideias de projeto final [SUGESTÃO]
+Projeto 1 — "Painel municipal automático": pasta local com CSV + servidor IBGE + Microsoft Learn ou web + Drive; entrega um relatório por município e uma tarefa agendada. Critérios de "terminou": (1) três conectores de tipos diferentes ligados; (2) Acesso às ferramentas e permissões justificados por escrito; (3) relatório com fontes citadas; (4) nenhuma ação de escrita sem aprovação; (5) fluxo repetível (tarefa agendada ou prompt em projeto).
+Projeto 2 — "Assistente de onboarding de TI": repositório com .mcp.json (Microsoft Learn + DeepWiki https://mcp.deepwiki.com/mcp + Context7 https://mcp.context7.com/mcp, todos sem login [47]) que responde dúvidas do time e gera docs/onboarding.md. Critérios: .mcp.json versionado; claude mcp list mostra "✔ Connected"; resposta cita a fonte; documento salvo no repositório.
+
+14. RESPOSTAS AO FOCO ESPECÍFICO DESTE CURSO
+
+1. Nomes e mapa atual — ver seção 1 (vocabulário e linha do tempo). Onde funciona: conectores remotos em todas as superfícies (web, celular, Desktop, Cowork, Claude Code); extensões de desktop e servidores locais só no Desktop e no Claude Code; plugin com MCP local funciona no Cowork e no Claude Code, "não no chat" [2]. Claude no Chrome: modo Auto vale também para ele [13]; uso de conectores dentro do Chrome não pesquisado (fronteira de outro curso). Renomeações: Integrations (2025) → conectores; .dxt → .mcpb (2025); "Precisa de aprovação" → "Sempre perguntar" [1]; "Ask before acting" → Manual, "Act without asking" → Skip [13]; Personalizar → Plugins (30/11/2026) [7].
+2. Diretório — caminhos em 3.1; claude.ai/directory e claude.ai/customize/connectors [2] [1]. Conectores citados nas fontes: Google Drive, Gmail, Google Calendar, Google Docs/Sheets/Slides, Microsoft 365 (SharePoint, OneDrive, Outlook, Teams), GitHub, Slack, Notion, Linear, Asana, Atlassian Jira e Confluence, Zapier, Cloudflare, Intercom, Square, Sentry, PayPal, Plaid (Finanças Pessoais), Canva, Stripe, Figma, Socket, Prisma, 1Password, Spotify, Instacart, AllTrails, Booking.com, TripAdvisor [1] [8] [35] [36] [help-en coleção Pre-built connectors]. Leitura/escrita: cada conector tem página com "recursos de leitura/escrita" [1]; exemplos em 5.11. Remover: Personalizar > Conectores > conector > "Desconectar" (página ou menu de três pontos) [1]. Lista completa do diretório: NÃO ENCONTRADO como arquivo (é página dinâmica com login; claude.com/connectors é a vitrine pública [VERIFICAR]).
+3. Combinar conectores — 5.2 e 5.3. Limite de quantidade de conectores ativos: NÃO ENCONTRADO como número fixo; a orientação é por faixas (10, 30 ferramentas) [3]; no Claude Code, "doesn't impose a fixed per-server tool cap; the practical limit is your context window budget" [29]. Ligar/desligar ferramenta individual: aba Permissões/Ferramentas do conector [1] [13] e menu "Pesquisar e ferramentas" [4]. Boas práticas de pedido em várias etapas: NÃO ENCONTRADO como guia oficial dedicado (busca na central de ajuda e em claude.com/docs, 08/12/2026); só exemplos isolados (seção 7).
+4. Arquivos locais — 3.4, 3.5, 5.5. Dar acesso só a uma pasta: os argumentos do Filesystem são as pastas permitidas [30]. Ler e escrever: sim, com aprovação [30]. Diferença para anexos/Projetos: anexo vai para a conversa e precisa caber no contexto [11]; Projeto guarda conhecimento reutilizável [15]; Filesystem acessa a pasta viva no disco [30]. [VERIFICAR: nome exato da extensão oficial de sistema de arquivos no diretório de extensões]
+5. Web — 5.6. Busca na web nativa (todos os planos), Research (Pro+), servidor Fetch de referência, web fetch do Cowork. Quando usar cada um: [SUGESTÃO] busca nativa para pergunta pontual; Research para relatório amplo (com cuidado: chama conectores sem aprovação adicional [4]); servidor MCP de documentação (Microsoft Learn, Cloudflare, AWS) para fonte única e confiável.
+6. Conector personalizado — 3.3 e 2. Servidores públicos sem login testados (08/12/2026) [47]:
+   - https://learn.microsoft.com/api/mcp — Microsoft Learn; 3 ferramentas somente leitura; busca e leitura de documentação Microsoft. OK.
+   - https://mcp.deepwiki.com/mcp — DeepWiki; 3 ferramentas (ask_wiki_question, read_wiki_contents, read_wiki_structure) sobre repositórios GitHub. OK.
+   - https://docs.mcp.cloudflare.com/mcp — Cloudflare docs; 2 ferramentas. OK.
+   - https://mcp.context7.com/mcp — Context7; 2 ferramentas de documentação de bibliotecas. OK.
+   - https://huggingface.co/mcp — Hugging Face; 3 ferramentas anônimas. OK.
+   - https://knowledge-mcp.global.api.aws — AWS Knowledge; 5 ferramentas. OK.
+   - https://gitmcp.io/modelcontextprotocol/servers — GitMCP; 4 ferramentas (inclui fetch de URL genérica). OK.
+   - https://ibge.sidneybissoli.com/mcp — IBGE (comunitário, não oficial); 23 ferramentas somente leitura; chamada "search" devolveu dados com proveniência. OK.
+   - https://mcp.kyrodata.com/ibge — IBGE (comunitário, "Unofficial"); lista 14 ferramentas, mas a chamada exigiu login (401).
+   - https://example-server.modelcontextprotocol.io/mcp — exemplo do guia oficial [31]: 401 (exige OAuth).
+   - https://brazil-lookup.mcp.myagents.click/mcp — 401.
+   [VERIFICAR] O teste foi feito por cliente próprio, não pelo Claude; confirmar no Claude que cada um conecta com "Sem login". Servidores comunitários podem sair do ar: ter alternativa.
+7. Extensões e servidores locais — 3.4, 3.5, 9 (logs). Variáveis de ambiente: chave "env" no JSON [30]; segredos em extensões: "sensitive": true [5]. Ver se está ligado: "+" > Conectores; Extensões > Servidores MCP locais; Configurações > Desenvolvedor (layout antigo) [5].
+8. Claude Code — 3.6, 5.13, 9 (erros 12–14). Fluxo de ponta a ponta: Oficina extra em 13b.
+9. Ações de escrita e aprovação — 5.4. "Permitir uma vez" ("Allow once") e "Sempre permitir" [13]; revogar: trocar a permissão da ferramenta ou desconectar no Claude ou no serviço [4]. Desfazer: NÃO ENCONTRADO como recurso do Claude (desfazer é no serviço de destino; a mLabs registra tudo o que o Claude cria para revisar/cancelar [40]). Diferenças entre superfícies: chat/Cowork usam as permissões de conector e os modos [13]; Claude Code tem modos próprios e a marcação "anthropic/requiresUserInteraction" que força prompt em toda chamada [29].
+10. Fluxos repetíveis — 5.9, 5.10, 5.13; plugins [22]. Tarefas agendadas existem no Claude (Cowork e nova experiência), planos pagos [12]. Quando ir para n8n/Zapier — seção 10 [SUGESTÃO].
+11. Planos — seção 2.
+12. Administração Team/Enterprise — Proprietário ativa o conector para a organização (Configurações da organização > Conectores > "Procurar conectores" > "Adicionar à sua equipe"); cada pessoa autentica [1]; pedidos de conector (Team ligado por padrão; Enterprise desligado) [1]; restrições por ferramenta (Sempre permitir / Sempre perguntar / Bloqueado) que o usuário não pode sobrepor [1]; função personalizada no Enterprise: vale a mais restritiva [1]; lista de permitidos de extensões de desktop [52] [5]; restringir domínios verificados [54]; conexão automática [55]; plugins da organização [56]. O que o usuário vê quando bloqueado: em Team, botão "Request" no lugar de conectar [23]; modo Auto pode sumir do seletor [13]; mensagem de identidade corporativa [1].
+13. Segurança e privacidade — seção 8.
+14. Comparação — seção 10.
+15. Casos reais — seção 6.
+16. Materiais de prática — 13b e 13c; servidores em 14.6. Pasta de arquivos de exemplo (CSV) e planilha fictícia: NÃO ENCONTRADO material público pronto em português com essa finalidade [SUGESTÃO: a equipe cria um CSV fictício de vendas por município]. Dados abertos alternativos: API do IBGE (servicodados.ibge.gov.br, citada pelo servidor [47]).
+
+15. TRECHOS TRANSCRITOS DA DOCUMENTAÇÃO OFICIAL
+
+1. "Use conectores para estender os recursos do Claude" — https://support.claude.com/pt/articles/11176164 — atualizado em 07/12/2026:
+"Importante: Ao conectar a um serviço, você está concedendo ao Claude permissão para acessar e potencialmente modificar dados dentro desse serviço com base nas permissões da sua conta. Conecte apenas serviços em que confia e que precisa para seus fluxos de trabalho."
+"Os conectores personalizados se conectam ao seu servidor MCP a partir da nuvem da Anthropic, não do seu dispositivo local. Seu servidor deve estar acessível pela internet pública."
+2. "Quando usar conectores de desktop e web" — https://support.claude.com/pt/articles/11725091 — 23/10/2026:
+"Extensões de desktop são executadas localmente e estão disponíveis apenas no Claude Desktop e Claude Code—não na web ou mobile."
+"Um plugin pode agrupar servidores MCP remotos ou locais (ou ambos). Adicionar um plugin que referencia um MCP remoto o torna disponível em qualquer lugar. Um que referencia um MCP local funciona no Cowork e Claude Code, não no chat."
+3. "Gerenciar o acesso às ferramentas do Claude" — https://support.claude.com/pt/articles/13730515 — 30/11/2026:
+"Cada conector ocupa espaço em uma conversa. Com um pequeno número de serviços conectados, isso raramente é perceptível. Mas conforme sua biblioteca de conectores cresce, a sobrecarga combinada pode limitar quanto espaço sobra para seu trabalho real: documentos, código e histórico de conversa."
+"Sua seleção se aplica apenas a essa conversa."
+4. "Comece com conectores personalizados usando MCP remoto" — https://support.claude.com/pt/articles/11175166 — 06/12/2026:
+"Conectores personalizados usando MCP remoto estão disponíveis no Claude, Cowork e Claude Desktop para usuários nos planos Free, Pro, Max, Ultra, Team e Enterprise. Usuários do plano Free são limitados a um conector personalizado."
+"Servidores MCP locais configurados no Claude Desktop via claude_desktop_config.json são um mecanismo separado e usam sua rede local."
+"Se você deseja editar um conector personalizado, será necessário removê-lo primeiro e depois adicioná-lo novamente com os detalhes atualizados."
+"Durante o processo de pesquisa, Claude pode invocar ferramentas de seus conectores automaticamente sem aprovação adicional."
+5. "Primeiros passos com servidores MCP locais no Claude Desktop" — https://support.claude.com/pt/articles/10949351 — 06/12/2026:
+"Em vez de configurar manualmente arquivos JSON e gerenciar dependências, agora você pode instalar servidores MCP locais no seu computador tão facilmente quanto extensões de navegador."
+"Os arquivos de log estão em ~/Library/Logs/Claude no macOS e %LOCALAPPDATA%\Claude\logs no Windows. mcp.log cobre conexões, e mcp-server-NAME.log contém os erros de cada servidor."
+6. "Get started with Claude Cowork" — https://support.claude.com/en/articles/13345190 — 08/12/2026 (en):
+"Claude pauses until you choose "Allow once" or decline. Your answer replaces Auto mode's automated check for this tool, so review each request before you allow it."
+"Of course, no defense is perfect and no mode replaces your judgment. For work with real consequences—money, messages sent as you, important files—stay close and review what Claude does or consider switching back to "Manually approve.""
+7. "Agendar tarefas recorrentes no Claude Cowork" — https://support.claude.com/pt/articles/13854387 — 07/12/2026:
+"Tarefas agendadas são executadas remotamente, então são executadas conforme sua programação mesmo quando seu computador está em repouso ou o aplicativo Claude Desktop está fechado."
+8. "Connect to local MCP servers" — https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers — (revisão 2026-07-28):
+"Only grant access to directories you're comfortable with Claude reading and modifying. The server runs with your user account permissions, so it can perform any file operations you can perform manually."
+"After saving the configuration file, completely quit Claude Desktop and restart it."
+9. "Connector verification" — https://claude.com/docs/connectors/verification — (acesso 08/12/2026):
+"Verification means Anthropic has reviewed the connector more closely than a Community connector. It isn't a security audit or a guarantee of how the connector will perform."
+10. "Connect Claude Code to tools via MCP" — https://code.claude.com/docs/en/mcp — (acesso 08/12/2026):
+"For security reasons, Claude Code prompts for approval in interactive sessions before using project-scoped servers from .mcp.json files."
+11. "Build an MCP server for Claude" — https://claude.com/docs/connectors/building — limites: "Maximum tool result size | ~150,000 characters | 25,000 tokens" e "Tool call timeout | 240 seconds per tool call | Configurable with MCP_TOOL_TIMEOUT".
+
+16. MATERIAIS PARA BAIXAR
+
+[BAIXAR] Artigos da central de ajuda da Anthropic — 40 em inglês e 12 em português, salvos como .txt com URL e data — pasta docs-oficiais-anthropic/ — BAIXADO (texto extraído do HTML, conferido: cada arquivo abre e traz o corpo do artigo). Licença: termos do site da Anthropic. Nome: help-<idioma>-<id>-<slug>.txt.
+[BAIXAR] Documentação claude.com/docs (22 páginas .md: extend/overview, plugins, connectors/directory, verification, custom/add-unlisted, Google, GitHub, Slack, Microsoft 365, MCP tunnels, building/index, building/mcpb, testing, troubleshooting, MCP Apps, skills) — docs-claude-com/ — BAIXADO (Markdown oficial servido pelo site, text/markdown).
+[BAIXAR] Documentação do Claude Code: mcp.md, plugins.md, discover-plugins.md, desktop.md — docs-claude-code/ — BAIXADO.
+[BAIXAR] modelcontextprotocol.io: connect-local-servers.md, connect-remote-servers.md, client-best-practices.md, local-server-security.md, examples.md — docs-oficiais-mcp/ — BAIXADO.
+[BAIXAR] Especificação e CLI das extensões MCPB — https://github.com/modelcontextprotocol/mcpb — repositório (código; útil para mostrar o manifest.json) — NÃO BAIXADO (repositório inteiro; a doc resumida está em docs-claude-com/connectors_building_mcpb.md). Nome sugerido: mcpb-repo.zip.
+[BAIXAR] Página de preços — https://claude.com/pricing — HTML; salvar como PDF (ver 17). NÃO BAIXADO como PDF.
+[BAIXAR] Política de diretório (Anthropic Software Directory Policy) — https://support.claude.com/en/articles/13145358 — BAIXADO como texto (docs-oficiais-anthropic/).
+[BAIXAR] Termos do diretório (Anthropic Software Directory Terms) — https://support.claude.com/en/articles/13145338 — NÃO BAIXADO. Nome: anthropic-software-directory-terms.pdf.
+[BAIXAR] Política de privacidade / controles de dados (quanto tempo os dados ficam) — https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data — NÃO BAIXADO. Nome: claude-privacidade-retencao.pdf.
+[BAIXAR] Administração: lista de permitidos de extensões [52], funções no Enterprise [53], domínios verificados [54], conexão automática [55], plugins da organização [56] — BAIXADOS como texto (docs-oficiais-anthropic/).
+[BAIXAR] Lista do diretório de conectores e de extensões — https://claude.ai/directory — [ACESSO RESTRITO] exige login no Claude; não há arquivo exportável. NÃO ENCONTRADO como arquivo.
+[BAIXAR] Relatórios independentes de segurança de conectores (PDF) — reaproveitados de Segurança em MCP: owasp-cheatsheet-uso-seguro-servidores-mcp-terceiros.pdf (BAIXADO, conferido %PDF em 30/11/2026) e os 8 artigos acadêmicos em ../seguranca-em-mcp-essentials/artigos/ (já BAIXADOS).
+[BAIXAR] Notícias oficiais: anthropic-integrations-2025-05.txt, anthropic-connectors-directory-2025-07.txt, anthropic-desktop-extensions.txt, mcp-blog-adopting-mcpb-2025-11.txt — artigos/ — BAIXADOS.
+[BAIXAR] Vídeos oficiais de demonstração de conectores (canal Anthropic/Claude no YouTube) — NÃO ENCONTRADO nesta pesquisa (busca não feita no YouTube; [VERIFICAR] se há transcrição).
+[BAIXAR] Registro dos testes de servidores públicos — testes/servidores-publicos-teste-2026-12-08.txt e testes/testa_mcp.py — BAIXADO (gerado pela equipe).
+
+17. PÁGINAS PARA SALVAR
+
+1. Título: Use conectores para estender os recursos do Claude — URL: https://support.claude.com/pt/articles/11176164 — Trecho: procurar, conectar, usar, gerenciar, conectores personalizados, Team/Enterprise — Prioridade: alta — Arquivo: claude-ajuda-usar-conectores.pdf
+2. Título: Quando usar conectores de desktop e web — URL: https://support.claude.com/pt/articles/11725091 — Trecho: guia rápido remoto x extensão — Prioridade: alta — Arquivo: claude-ajuda-desktop-x-web.pdf
+3. Título: Gerenciar o acesso às ferramentas do Claude — URL: https://support.claude.com/pt/articles/13730515 — Trecho: três modos e tabela de recomendação — Prioridade: alta — Arquivo: claude-ajuda-acesso-ferramentas.pdf
+4. Título: Comece com conectores personalizados usando MCP remoto — URL: https://support.claude.com/pt/articles/11175166 — Trecho: planos (Free 1), rede/porta 443, passo a passo, segurança, Pesquisa — Prioridade: alta — Arquivo: claude-ajuda-conectores-personalizados.pdf
+5. Título: Primeiros passos com servidores MCP locais no Claude Desktop — URL: https://support.claude.com/pt/articles/10949351 — Trecho: extensões, instalação, logs, solução de problemas — Prioridade: alta — Arquivo: claude-ajuda-servidores-locais.pdf
+6. Título: Get started with Claude Cowork (seção de modos e "Always ask") — URL: https://support.claude.com/en/articles/13345190 — Trecho: tabela modo × permissão — Prioridade: alta — Arquivo: claude-ajuda-cowork-modos-aprovacao.pdf
+7. Título: Agendar tarefas recorrentes no Claude Cowork — URL: https://support.claude.com/pt/articles/13854387 — Trecho: disponibilidade, criar, gerenciar — Prioridade: alta — Arquivo: claude-ajuda-tarefas-agendadas.pdf
+8. Título: Gerencie plugins, skills e conectores em uma página de Plugins — URL: https://support.claude.com/pt/articles/17740565 — Trecho: mudança de 30/11/2026 — Prioridade: alta — Arquivo: claude-ajuda-pagina-plugins.pdf
+9. Título: Procure skills, conectores e plugins em um único diretório — URL: https://support.claude.com/pt/articles/14328846 — Trecho: acesso ao diretório — Prioridade: média — Arquivo: claude-ajuda-diretorio-unificado.pdf
+10. Título: Como Claude sugere aplicativos conectados — URL: https://support.claude.com/pt/articles/14730684 — Trecho: mais de um app; sem posicionamento pago; dados não treinam — Prioridade: média — Arquivo: claude-ajuda-sugestao-apps.pdf
+11. Título: Usar conectores do Google Workspace — URL: https://support.claude.com/pt/articles/10166901 — Trecho: o que cada conector lê/escreve; aprovação — Prioridade: média — Arquivo: claude-ajuda-google-workspace.pdf
+12. Título: Enviar arquivos para aplicativos conectados e salvar arquivos deles — URL: https://support.claude.com/pt/articles/18534325 — Trecho: beta, limites, segurança — Prioridade: média — Arquivo: claude-ajuda-transferencia-arquivos.pdf
+13. Título: Usar conectores interativos no Claude — URL: https://support.claude.com/pt/articles/13454812 — Trecho: formas de exibição — Prioridade: média — Arquivo: claude-ajuda-conectores-interativos.pdf
+14. Título: Use Claude Cowork safely — URL: https://support.claude.com/en/articles/13364135 — Trecho: MCPs e plugins desconhecidos; proteção contra exclusão — Prioridade: alta — Arquivo: claude-ajuda-cowork-seguranca.pdf
+15. Título: Plans & pricing — URL: https://claude.com/pricing — Trecho: preços e tabela de recursos por plano — Prioridade: alta — Arquivo: claude-precos-2026-12.pdf
+16. Título: Claude by Anthropic na App Store (Brasil) — URL: https://apps.apple.com/br/app/claude-by-anthropic/id6473753684 — Trecho: compras dentro do app em R$ — Prioridade: média — Arquivo: claude-appstore-br-precos.pdf
+17. Título: Connect to local MCP servers — URL: https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers — Trecho: claude_desktop_config.json, Filesystem, solução de problemas — Prioridade: alta (já salvo como .md) — Arquivo: mcp-connect-local-servers.pdf
+18. Título: Connect to remote MCP Servers — URL: https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-remote-servers — Trecho: conector personalizado passo a passo — Prioridade: média — Arquivo: mcp-connect-remote-servers.pdf
+19. Título: Add a connector that isn't in the directory — URL: https://claude.com/docs/connectors/custom/add-unlisted — Trecho: opções de autenticação, cabeçalhos, GitHub somente leitura — Prioridade: média — Arquivo: claude-docs-conector-fora-do-diretorio.pdf
+20. Título: Connector verification — URL: https://claude.com/docs/connectors/verification — Trecho: Verificado, Comunidade, Personalizado — Prioridade: média — Arquivo: claude-docs-verificacao-conectores.pdf
+21. Título: Connect Claude Code to tools via MCP — URL: https://code.claude.com/docs/en/mcp — Trecho: claude mcp add, escopos, /mcp, conectores do claude.ai — Prioridade: alta (já salvo como .md) — Arquivo: claude-code-mcp.pdf
+22. Título: Build an MCP server for Claude — URL: https://claude.com/docs/connectors/building — Trecho: limites de tamanho e tempo — Prioridade: média — Arquivo: claude-docs-limites-mcp.pdf
+23. Título: Claude privacy — retenção de dados — URL: https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data — Trecho: retenção para planos de consumidor — Prioridade: alta — Arquivo: claude-privacidade-retencao.pdf
+24. Título: Local Server Security (MCP) — URL: https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security — Trecho: fixar versão, conferir procedência — Prioridade: média (já salvo como .md) — Arquivo: mcp-local-server-security.pdf
+
+18. LACUNAS E PONTOS A VERIFICAR
+
+1. Nenhum menu foi visto na tela (sem conta). Conferir na interface pt-BR, depois de 30/11/2026: "Plugins" x "Personalizar"; "Acesso às ferramentas"; "Sempre perguntar"; seletor Manual/Auto; caminho do Desktop "Configurações > Aplicativo de desktop > Gerenciar" x "Configurações > Desenvolvedor > Edit Config".
+2. CONTRADIÇÃO — dois diálogos de conector personalizado: artigo 11176164 ("Adicionar > Personalizado > Web", "Fazer login agora/quando necessário/Sem login", "Usar identidade publicada do Claude") x artigo 11175166 ("+ Adicionar > Adicionar conector personalizado", "OAuth/Chave de API/Sem login", "Cliente OAuth do Claude (CIMD)"). A doc [25] confirma que há mais de uma forma do diálogo.
+3. CONTRADIÇÃO — logs no Windows: %LOCALAPPDATA%\Claude\logs [5] x %APPDATA%\Claude\logs [30].
+4. CONTRADIÇÃO — nomes do modo: "Precisa de aprovação" ainda aparece na tabela em inglês [13] ("Needs approval") ao lado de "Always ask"; o artigo pt-BR [1] diz "Sempre perguntar (anteriormente Precisa de aprovação)". Na tabela de [13] são duas colunas diferentes. Conferir na tela quantas opções existem por ferramenta.
+5. Nome exato da extensão oficial de arquivos no diretório de extensões do Desktop (e se é "verificada"). NÃO ENCONTRADO.
+6. Teste dos servidores públicos foi feito com cliente próprio; conferir no Claude (conector personalizado com "Sem login") os que serão usados: Microsoft Learn, IBGE (sidneybissoli), DeepWiki, Context7.
+7. Servidor IBGE é comunitário e "não oficial" (kyrodata se declara "Unofficial" na descrição do Registro MCP [46]); risco de sair do ar. Ter plano B (servidor do aluno de Construindo Servidores MCP).
+8. Datas não lidas na fonte primária: .dxt → .mcpb em 11/09/2025; Claude Code com MCP remoto em 18/06/2025; doação à Agentic AI Foundation em dez/2025; Claude Marketplace em 23/09/2026.
+9. Kontrip, brapi/bolsai e aprovação do PRAXIS no diretório: só resumo de busca.
+10. Gemini com servidor MCP personalizado: só resumo de busca.
+11. Preço em reais pelo site (web) não existe; só App Store. Preço do Team em reais: NÃO ENCONTRADO.
+12. Vídeos oficiais com transcrição: NÃO ENCONTRADO (YouTube não pesquisado).
+13. Linux no Claude Desktop: citado pelo guia do MCP [30]; conferir na ajuda de instalação.
+14. Pesquisa (Research) "não é capaz de invocar ferramentas de servidores MCP locais no momento" [4]: conferir se ainda vale.
+
+19. APÊNDICE TÉCNICO
+
+- Formato MCPB: ZIP com manifest.json + servidor (Node.js, Python ou binário) + dependências + ícone; empacotado com mcpb pack; campos "sensitive": true vão para o cofre do sistema. [38] [5] [27]
+- Transportes no Claude Code: http (recomendado; "streamable-http" é alias), sse (descontinuado), stdio, ws. JSON com "url" sem "type" é ignorado. [29]
+- Variáveis do Claude Code: MAX_MCP_OUTPUT_TOKENS (padrão 25.000), MCP_TOOL_TIMEOUT, MCP_TIMEOUT, CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT (5 min remoto, 30 min stdio), ENABLE_TOOL_SEARCH (unset/true/auto/auto:N/false). [29]
+- Precedência no Claude Code: local > projeto > usuário > plugins > conectores do claude.ai; servidor da organização (managedMcpServers) acima de todos. [29]
+- Marcação "_meta": {"anthropic/requiresUserInteraction": true} força aprovação em toda chamada no Claude Code. [29]
+- OAuth no conector personalizado: CIMD (documento de metadados hospedado pela Anthropic), DCR (registro dinâmico) ou cliente próprio com callback https://claude.ai/api/mcp/auth_callback; offline_access para tokens de atualização; até quatro cabeçalhos de solicitação; nomes de cabeçalho personalizados passam por aprovação da Anthropic. [4] [25]
+- MCP tunnels (Enterprise): conectar servidores em rede privada sem abrir portas de entrada (cloudflared, Helm ou Docker Compose). [25]
+- Política empresarial do Desktop: isDesktopExtensionEnabled e isDesktopExtensionDirectoryEnabled. [5]
+- Limites claude.ai/Desktop: ~150.000 caracteres por resultado; 240 s por chamada. [26]
+
+20. FONTES CONSULTADAS
+
+1. Use conectores para estender os recursos do Claude — https://support.claude.com/pt/articles/11176164 — central de ajuda (pt-BR) — atualizado 07/12/2026 — acesso 08/12/2026
+2. Quando usar conectores de desktop e web — https://support.claude.com/pt/articles/11725091 — ajuda (pt-BR) — 23/10/2026 — 08/12/2026
+3. Gerenciar o acesso às ferramentas do Claude — https://support.claude.com/pt/articles/13730515 — ajuda (pt-BR) — 30/11/2026 — 08/12/2026
+4. Comece com conectores personalizados usando MCP remoto — https://support.claude.com/pt/articles/11175166 — ajuda (pt-BR) — 06/12/2026 — 08/12/2026
+5. Primeiros passos com servidores MCP locais no Claude Desktop — https://support.claude.com/pt/articles/10949351 — ajuda (pt-BR) — 06/12/2026 — 08/12/2026
+6. Procure skills, conectores e plugins em um único diretório — https://support.claude.com/pt/articles/14328846 — ajuda (pt-BR) — 02/12/2026 — 08/12/2026
+7. Gerencie plugins, skills e conectores em uma página de Plugins — https://support.claude.com/pt/articles/17740565 — ajuda (pt-BR) — 02/12/2026 — 08/12/2026
+8. Como Claude sugere aplicativos conectados — https://support.claude.com/pt/articles/14730684 — ajuda (pt-BR) — 23/04/2026 — 08/12/2026
+9. Enviar arquivos para aplicativos conectados e salvar arquivos deles — https://support.claude.com/pt/articles/18534325 — ajuda (pt-BR) — 03/12/2026 — 08/12/2026
+10. Usar conectores interativos no Claude — https://support.claude.com/pt/articles/13454812 — ajuda (pt-BR) — 07/12/2026 — 08/12/2026
+11. Usar conectores do Google Workspace — https://support.claude.com/pt/articles/10166901 (e versão en) — ajuda — 06/12/2026 — 08/12/2026
+12. Agendar tarefas recorrentes no Claude Cowork — https://support.claude.com/pt/articles/13854387 — ajuda (pt-BR) — 07/12/2026 — 08/12/2026
+13. Get started with Claude Cowork — https://support.claude.com/en/articles/13345190 — ajuda (en) — 08/12/2026 — 08/12/2026
+14. Use Claude Cowork safely — https://support.claude.com/en/articles/13364135 — ajuda (en) — 08/12/2026 — 08/12/2026
+15. Use Claude Cowork on web, desktop, and mobile — https://support.claude.com/en/articles/15520349 — ajuda (en) — 07/12/2026 — 08/12/2026
+16. Claude Cowork and chat are one Claude — https://support.claude.com/en/articles/16761823 — ajuda (en) — 08/12/2026 — 08/12/2026
+17. What is the Pro plan? — https://support.claude.com/en/articles/8325606 — ajuda (en) — 30/10/2026 — 08/12/2026
+18. What is the Max plan? — https://support.claude.com/en/articles/11049741 — ajuda (en) — 30/10/2026 — 08/12/2026
+19. What is the Ultra plan? — https://support.claude.com/en/articles/17728952 — ajuda (en) — 09/11/2026 — 08/12/2026
+20. Plans & pricing — https://claude.com/pricing — página de preços — sem data — 08/12/2026
+21. Claude by Anthropic (App Store Brasil) — https://apps.apple.com/br/app/claude-by-anthropic/id6473753684 — loja — sem data — 08/12/2026
+22. Connectors, skills, and plugins — https://claude.com/docs/extend/overview — documentação — sem data — 08/12/2026
+23. Connectors directory — https://claude.com/docs/connectors/directory — documentação — sem data — 08/12/2026
+24. Connector verification — https://claude.com/docs/connectors/verification — documentação — sem data — 08/12/2026
+25. Add a connector that isn't in the directory — https://claude.com/docs/connectors/custom/add-unlisted — documentação — sem data — 08/12/2026
+26. Build an MCP server for Claude — https://claude.com/docs/connectors/building — documentação — sem data — 08/12/2026
+27. Build a desktop extension with MCPB — https://claude.com/docs/connectors/building/mcpb — documentação — sem data — 08/12/2026
+28. Plugin feature support across platforms — https://claude.com/docs/plugins/platform-support — documentação — sem data — 08/12/2026
+29. Connect Claude Code to tools via MCP — https://code.claude.com/docs/en/mcp — documentação — sem data — 08/12/2026
+30. Connect to local MCP servers — https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers — documentação do protocolo — revisão 2026-07-28 — 08/12/2026
+31. Connect to remote MCP Servers — https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-remote-servers — documentação do protocolo — revisão 2026-07-28 — 08/12/2026
+32. Local Server Security — https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security — documentação — revisão 2026-07-28 — 08/12/2026
+33. Example Servers — https://modelcontextprotocol.io/examples — documentação — sem data — 08/12/2026
+34. Client Best Practices — https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices — documentação — revisão 2026-07-28 — 08/12/2026
+35. Claude can now connect to your world (Integrations) — https://www.anthropic.com/news/integrations — blog oficial — 01/05/2025 (atualização 03/06/2025) — 08/12/2026
+36. Discover tools that work with Claude — https://www.anthropic.com/news/connectors-directory — blog oficial — 14/07/2025 — 08/12/2026
+37. Desktop Extensions: One-click MCP installs — https://www.anthropic.com/engineering/desktop-extensions — blog de engenharia — 26/06/2025 — 08/12/2026
+38. Adopting the MCP Bundle format (.mcpb) for portable local servers — https://blog.modelcontextprotocol.io/posts/2025-11-20-adopting-mcpb/ — blog do MCP — 21/11/2025 — 08/12/2026
+39. Contraktor lança MCP para contratos do Brasil — https://www.migalhas.com.br/quentes/458229/contraktor-lanca-mcp-para-contratos-do-brasil — imprensa — 16/06/2026 — 08/12/2026
+40. Claude MCP: como conectar a mLabs e o que pedir ao Claude — https://www.mlabs.com.br/blog/claude-mcp/ — blog de fornecedor — 07/12/2026 — 08/12/2026
+41. Fiz um conector MCP em português para organizar trabalho com clientes no Claude — https://www.tabnews.com.br/filterproconsultoria/fiz-um-conector-mcp-em-portugues-para-organizar-trabalho-com-clientes-no-claude-o-que-aprendi — comunidade — 15/10/2026 — 08/12/2026
+42. Kontrip integra Claude e lança pioneira reserva de viagens corporativas por IA no Brasil — https://voenews.com.br/kontrip-integra-claude-e-lanca-pioneira-reserva-de-viagens-corporativas-por-inteligencia-artificial-no-brasil/ — imprensa de turismo — data não lida — 08/12/2026 (bloqueou leitura)
+43. Anthropic Launches Claude Marketplace With More Than 2,000 Connectors and Plugins — https://www.ghacks.net/2026/09/27/anthropic-launches-claude-marketplace-with-more-than-2000-connectors-and-plugins/ — imprensa de tecnologia — 27/09/2026 — 08/12/2026 (bloqueou leitura)
+44. Gemini Apps — Connected Apps (custom MCP) — https://support.google.com/gemini/answer/17209137 ; Workspace Updates, 15/09/2026 — https://workspaceupdates.googleblog.com/2026/09/connect-to-more-tools-with-gemini-in-Google-Workspace.html — ajuda/blog Google — 08/12/2026 (só resumo da busca)
+45. ConteudoBruto_mcp-com-chatgpt-hands-on.txt (pesquisa da equipe, 28/11/2026, com fontes da OpenAI) — ../mcp-com-chatgpt-hands-on/ — documento interno — 28/11/2026
+46. MCP Registry API — https://registry.modelcontextprotocol.io/v0/servers?search=brasil (e brazil, ibge) — registro oficial — 08/12/2026
+47. Teste de servidores MCP remotos públicos — testes/servidores-publicos-teste-2026-12-08.txt — teste da equipe — 08/12/2026
+48. Anthropic — defesas contra injeção de prompt (reaproveitado) — seguranca-reaproveitado/anthropic-prompt-injection-defenses.txt — ajuda oficial — acesso 30/11/2026
+49. Simon Willison — The lethal trifecta (reaproveitado) — seguranca-reaproveitado/simonwillison-trifeta-letal-2025-06.txt — blog — 06/2025
+50. Invariant Labs — GitHub MCP exploited (reaproveitado) — seguranca-reaproveitado/invariant-github-mcp-2025-05.txt — pesquisa de segurança — 05/2025
+51. OWASP — Cheat sheet de uso seguro de servidores MCP de terceiros (reaproveitado) — seguranca-reaproveitado/owasp-cheatsheet-uso-seguro-servidores-mcp-terceiros.pdf — guia — acesso 30/11/2026
+52. Enabling and using the desktop extension allowlist — https://support.claude.com/en/articles/12592343 — ajuda (en) — 30/11/2026 — 08/12/2026
+53. Set up role-based permissions on Enterprise plans — https://support.claude.com/en/articles/13930458 — ajuda (en) — 07/12/2026 — 08/12/2026
+54. Restrict verified domain connectors to your Enterprise — https://support.claude.com/en/articles/15402193 — ajuda (en) — 20/11/2026 — 08/12/2026
+55. Auto-connect your organization's apps to Claude — https://support.claude.com/en/articles/15537633 — ajuda (en) — 07/12/2026 — 08/12/2026
+56. Manage plugins for your organization — https://support.claude.com/en/articles/13837433 — ajuda (en) — 04/12/2026 — 08/12/2026
+57. TechCrunch — Anthropic lets you connect apps to Claude — https://techcrunch.com/2025/05/01/anthropic-lets-you-connect-apps-to-claude/ — imprensa — 01/05/2025 — 08/12/2026 (só resumo da busca)
+58. Claude Code remote MCP — https://claude.com/blog/claude-code-remote-mcp — blog oficial — 18/06/2025 (resumo da busca) — 08/12/2026
+59. Let Claude use your computer in Cowork — https://support.claude.com/en/articles/14128542 — ajuda (en) — 07/12/2026 — 08/12/2026
+
+ANTES DE ENTREGAR, CONFIRA
+[SIM] O arquivo usa exatamente o cabeçalho, os títulos e a numeração pedidos.
+[SIM] O conteúdo cobre o assunto inteiro e serve aos três produtos: ementa completa, curso Essentials e curso Hands On.
+[SIM] A seção 13 tem exercícios curtos (13a), práticas longas (13b) e ideias de projeto final (13c).
+[SIM] Todos os pontos do FOCO ESPECÍFICO e todos os materiais de "procure especialmente" foram respondidos ou estão como NÃO ENCONTRADO.
+[SIM] Todo [CONFIRMADO] está dito literalmente na fonte citada.
+[SIM] Nenhum exercício depende de instrutor, e o curso não foi dividido em blocos de tempo.
+[SIM] A seção 17 tem um item por página, com URL, prioridade e nome de arquivo.
+[SIM] Cada ação da tarefa observável tem passo a passo e pelo menos um exercício.
+[SIM] Os casos de uso são reais, e cada público sem caso real está como NÃO ENCONTRADO.
+[SIM] As fontes estão em pt-BR ou inglês (outro idioma só quando era a única fonte), e as lojas e ofertas são as do Brasil.
+[SIM] Nenhum endereço é de ambiente de teste (dev., hml., staging., qa.).
+[SIM] Pelo menos dois terços do arquivo tratam do que o aluno vê e faz; o que é técnico demais está no APÊNDICE TÉCNICO.
+[SIM] Nenhuma elaboração sua (prompt, exercício, recomendação, comparação) está marcada [CONFIRMADO].
+[SIM] Todo material não-web citado nas seções 1 a 20 está na seção 16.
+[SIM] Cada arquivo declarado BAIXADO abre e é do tipo anunciado (nenhuma página HTML salva como .pdf).
+[SIM] Os links dos exercícios foram testados e levam direto ao conteúdo.
+[SIM] A seção 17 lista páginas dos quatro tipos pedidos na regra 6.
+[SIM] Cada número está atribuído à fonte que de fato o contém.
+[SIM] Nomes de menus e botões indicam a origem: (interface), (ajuda pt-BR) ou (ajuda en).

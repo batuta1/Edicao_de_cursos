@@ -1,0 +1,106 @@
+Teste de servidores MCP remotos públicos — 08/12/2026 — cliente de teste próprio (initialize + tools/list via Streamable HTTP, protocolo 2025-06-18), sem login
+====================================================================== 
+ https://example-server.modelcontextprotocol.io/mcp
+ ERRO: HTTPError HTTP Error 401: Unauthorized
+====================================================================== 
+ https://learn.microsoft.com/api/mcp
+ initialize OK: Microsoft Learn MCP Server 1.0.0 | protocolo: 2025-06-18
+ 3 ferramentas:
+  - microsoft_docs_search [readOnly]: Search official Microsoft/Azure documentation to find the most relevant and trustworthy content for a user's query. This tool returns up to 10 high-qu
+  - microsoft_code_sample_search [readOnly]: Search for code snippets and examples in official Microsoft Learn documentation. This tool retrieves relevant code samples from Microsoft documentatio
+  - microsoft_docs_fetch [readOnly]: Fetch and convert a Microsoft Learn documentation webpage to markdown format. This tool retrieves the latest complete content of Microsoft documentati
+ chamada microsoft_docs_search -> {"content": [{"type": "text", "text": "{\"results\":[{\"title\":\"Create your first cloud flow\",\"content\":\"# Create your first cloud flow\\nYou can choose from three cloud flow types depending on what you want to automate:\\n1. **Automated cloud flow**: Create an automation that\\u0027s triggered by an event such as the arrival of an email from a specific person, or a mention of your company in social media.\\n2. **Instant cloud flow**: Start an automation with the selection of a button.\\n3. **Scheduled cloud flow**: Start a scheduled automation such as daily data upload to SharePoint or a database.\\nLearn more about the types of cloud flows, when to use them, examples, and benefits in
+====================================================================== 
+ https://mcp.deepwiki.com/mcp
+ initialize OK: DeepWiki 4.0.2 | protocolo: 2025-06-18
+ 3 ferramentas:
+  - ask_wiki_question: Ask any question about a GitHub repository's codebase and get an AI-powered answer
+  - read_wiki_contents: View documentation about a GitHub repository.
+  - read_wiki_structure: Get a list of documentation topics for a GitHub repository.
+ chamada read_wiki_structure -> {"_meta": {"fastmcp": {"wrap_result": true}}, "content": [{"text": "Available pages for modelcontextprotocol/servers:\n\n- 1 Introduction to Model Context Protocol Servers\n  - 1.1 MCP Protocol and Architecture\n  - 1.2 Repository Structure and Package Management\n- 2 Reference Servers Overview\n  - 2.1 Everything Server\n    - 2.1.1 Architecture and Design Patterns\n    - 2.1.2 Tools and Features Reference\n    - 2.1.3 Transport Implementations\n    - 2.1.4 Advanced Features (Tasks, Sampling, Elicitation)\n  - 2.2 Filesystem Server\n    - 2.2.1 Security Model and Access Control\n    - 2.2.2 Filesystem Tools Reference\n  - 2.3 Git Server\n    - 2.3.1 Git Operations and Tools\n    - 2.3.2 Sec
+====================================================================== 
+ https://docs.mcp.cloudflare.com/mcp
+ initialize OK: docs-ai-search 0.5.0 | protocolo: 2025-06-18
+ 2 ferramentas:
+  - search_cloudflare_documentation [readOnly]: Search the Cloudflare documentation.
+  - migrate_pages_to_workers_guide [readOnly]: ALWAYS read this guide before migrating Pages projects to Workers.
+====================================================================== 
+ https://mcp.context7.com/mcp
+ initialize OK: Context7 4.9.7 | protocolo: 2025-06-18
+ 2 ferramentas:
+  - resolve-library-id [readOnly]: Call this first for a question about a library, SDK, API, or CLI tool, unless the user pasted its docs. Returns library IDs.
+  - query-docs [readOnly]: Use this whenever you write code that uses a library, framework, SDK, API, CLI tool, or cloud service, or answer a question about one, even when you a
+====================================================================== 
+ https://huggingface.co/mcp
+ initialize OK: co.huggingface/mcp 0.5.5 | protocolo: 2025-06-18
+ 3 ferramentas:
+  - hf_whoami [readOnly]: Inspect the current Hugging Face authentication context, including the account, visible organization memberships, and credential access details. Read-
+  - hub_repo_details [readOnly]: Get details for one or more Hugging Face repos (model, dataset, or space): card metadata, license, downloads, files, Space hardware/status, dataset co
+  - hf_fs [readOnly]: When to use: Hugging Face Hub models, datasets, Spaces, collections, papers, daily papers, today's trending models, current paper leaderboard, docs; l
+====================================================================== 
+ https://knowledge-mcp.global.api.aws
+ initialize OK: AWSKnowledgeMCP 1.0.0 | protocolo: 2025-03-26
+ 5 ferramentas:
+  - aws___read_documentation [readOnly]: Fetch full AWS doc pages as markdown. `search_documentation` already returns verbatim page chunks, so don't re-read a URL whose chunk you already have
+  - aws___search_documentation [readOnly]: AWS docs search. Each result's `context` is verbatim page text -- a real chunk of the actual page, not a short snippet -- and usually already contains
+  - aws___list_regions [readOnly]: Retrieve a list of all AWS regions.
+  - aws___get_regional_availability [readOnly]: AWS resource availability per region.
+  - aws___retrieve_skill [readOnly]: Retrieve an AWS skill (workflows, references). Returns SKILL.md, or `file` if given.
+====================================================================== 
+ https://gitmcp.io/modelcontextprotocol/servers
+ initialize OK: GitMCP 1.1.0 | protocolo: 2025-03-26
+ 4 ferramentas:
+  - fetch_servers_documentation: Fetch entire documentation file from GitHub repository: modelcontextprotocol/servers. Useful for general questions. Always call this tool first if ask
+  - search_servers_documentation: Semantically search within the fetched documentation from GitHub repository: modelcontextprotocol/servers. Useful for specific queries.
+  - search_servers_code: Search for code within the GitHub repository: "modelcontextprotocol/servers" using the GitHub Search API (exact match). Returns matching files for you
+  - fetch_generic_url_content: Generic tool to fetch content from any absolute URL, respecting robots.txt rules. Use this to retrieve referenced urls (absolute urls) that were menti
+====================================================================== 
+ https://ibge.sidneybissoli.com/mcp
+ initialize OK: ibge-br-mcp 6.2.0 | protocolo: 2025-06-18
+ 23 ferramentas:
+  - ibge_estados [readOnly]: Lists all Brazilian states from IBGE.
+  - ibge_municipios [readOnly]: Lists Brazilian municipalities from IBGE.
+  - ibge_localidade [readOnly]: Returns details of a specific locality by IBGE code.
+  - ibge_sidra [readOnly]: Queries SIDRA tables (IBGE's Automatic Recovery System).
+  - ibge_nomes [readOnly]: Queries name frequency and rankings in Brazil (IBGE).
+  - ibge_noticias [readOnly]: Searches and lists already-published IBGE news articles and press releases.
+  - ibge_sidra_tabelas [readOnly]: Lists and searches available SIDRA tables.
+  - ibge_sidra_metadados [readOnly]: Returns metadata for a specific SIDRA table.
+  - ibge_malhas [readOnly]: Gets geographic meshes (maps) from IBGE in GeoJSON, TopoJSON, or SVG format.
+  - ibge_pesquisas [readOnly]: Lists available IBGE surveys and their tables.
+  - ibge_censo [readOnly]: Queries IBGE Demographic Census data (1970-2022).
+  - ibge_indicadores [readOnly]: Queries IBGE economic and social indicators.
+  - ibge_cnae [readOnly]: Queries CNAE (National Classification of Economic Activities) from IBGE.
+  - ibge_geocodigo [readOnly]: Decodes IBGE codes or searches codes by locality name.
+  - ibge_calendario [readOnly]: Queries IBGE release and collection calendar.
+  - ibge_comparar [readOnly]: Compares data between localities (municipalities or states).
+  - ibge_malhas_tema [readOnly]: Lists what a THEMATIC territorial recorte of Brazil contains: how many features, with which codes and names, and the URL to download its geometry.
+  - ibge_vizinhos [readOnly]: Finds nearby/neighboring municipalities.
+  - ibge_datasaude [readOnly]: Queries Brazil health indicators, served through IBGE's SIDRA (some originally produced by DataSUS, e.g. mortality and births).
+  - ibge_paises [readOnly]: Queries international country data via IBGE.
+  - ibge_cidades [readOnly]: Queries municipal indicators from IBGE (similar to Cidades@ portal).
+  - search [readOnly]: Searches the IBGE (Brazilian official statistics: SIDRA tables, municipalities, known indicators) catalog and returns up to 10 matching documents as {
+  - fetch [readOnly]: Returns the full document for an id obtained from `search`, as { id, title, text, url, metadata }: `text` is the readable content (Markdown) and `url`
+ chamada search -> {"_meta": {"br.com.sidneybissoli.ibge/provenance": {"source": "IBGE — API de Agregados (SIDRA)", "source_url": "https://servicodados.ibge.gov.br/api/v3/agregados", "data_vintage": null, "retrieved_at": "2026-12-08T00:07:21-03:00", "citation": "Fonte: IBGE — índice de busca (tabelas SIDRA pela API de Agregados, municípios pela API de Localidades, indicadores conhecidos), https://servicodados.ibge.gov.br/api/v3/agregados, extraído em 08/12/2026.", "license": "Dados abertos do Poder Executivo federal (Lei 12.527/2011; Decreto 8.777/2016)", "field_sources": [{"fields": ["results[sidra:*]"], "source_url": "https://servicodados.ibge.gov.br/api/v3/agregados", "dataset_id": null, "data_vintage": nul
+====================================================================== 
+ https://mcp.kyrodata.com/ibge
+ initialize OK: kyrodata-ibge 1.0.3 | protocolo: 2025-06-18
+ 14 ferramentas:
+  - ibge_describe_table [readOnly]: Explains one SIDRA table before reading it: survey, subject, periodicity and the first and last period, the territorial levels it publishes (N1 Brazil
+  - ibge_find_places [readOnly]: Finds Brazilian places by name and returns their official IBGE codes: regions, states, mesoregions, microregions or municipalities (all 5,571). Accent
+  - ibge_get_boundary [readOnly]: Returns the official boundary of Brazil, a macro-region, a state or a municipality from IBGE's territorial mesh: name, area in km², centroid and bound
+  - ibge_get_city_profile [readOnly]: Reads a municipality's indicators from IBGE Cidades, the portal that gathers each city's census, economy, health, education, environment and public-ma
+  - ibge_get_country_indicators [readOnly]: Reads IBGE's international country profiles (the Países portal, compiled from UN agencies and other multilateral sources): indicators such as populati
+  - ibge_get_name_frequency [readOnly]: Reads the 2010 Census first-name statistics. With `names` it returns how many people with each name were born per decade, from before 1930 to the 2000
+  - ibge_get_release_calendar [readOnly]: Lists IBGE's scheduled releases between two dates: date and time (Brasília), survey or indicator, release type and the reference period it covers. `qu
+  - ibge_get_survey_metadata [readOnly]: Describes IBGE surveys from the official metadata registry: code, name, status (active or discontinued), category, collection and release frequency, a
+  - ibge_get_table_data [readOnly]: Reads values from one SIDRA table for chosen variables, periods, territorial level, localities and breakdowns. The query is validated against the tabl
+  - ibge_lookup_cnae [readOnly]: Looks up Brazil's official activity classification (CNAE 2.0, kept by IBGE). With `code` it returns that node (section, division, group, class or subc
+  - ibge_query_geodesy [readOnly]: Queries IBGE's geodetic services. `stations` lists control stations of a municipality or state from the Geodetic Database (code, type, status, coordin
+  - ibge_search_news [readOnly]: Searches the IBGE News Agency: editorial news and official release texts (press releases), newest first. Each item has the publication time, type, tit
+  - ibge_search_publications [readOnly]: Searches IBGE's catalogue of statistical and geoscience products (surveys, censuses, maps, territorial studies) by name or theme. Returns each product
+  - ibge_search_tables [readOnly]: Finds SIDRA tables (IBGE's statistical database, about 9,300 tables) by what they measure. Returns table ids, titles and the survey each belongs to, b
+ ERRO: HTTPError HTTP Error 401: Unauthorized
+====================================================================== 
+ https://brazil-lookup.mcp.myagents.click/mcp
+ ERRO: HTTPError HTTP Error 401: Unauthorized

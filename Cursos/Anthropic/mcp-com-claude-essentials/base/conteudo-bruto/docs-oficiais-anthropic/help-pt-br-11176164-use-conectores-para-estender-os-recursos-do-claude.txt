@@ -1,0 +1,250 @@
+Título: Use conectores para estender os recursos do Claude | Anthropic Help Center
+URL: https://support.claude.com/pt/articles/11176164-use-conectores-para-estender-os-recursos-do-claude
+Atualizado em: 2026-12-07
+Acesso: 08/12/2026
+
+Este guia explica como ativar e usar conectores com Claude para aprimorar seus recursos.
+
+Os conectores da web estão disponíveis para todos os usuários no Claude, Cowork, Claude Desktop e Claude Mobile (iOS e Android).⁠ As extensões de desktop estão disponíveis para todos os usuários no Claude Desktop.
+
+Observação: Plaid faz parte de Finanças Pessoais e tem seus próprios requisitos e limites.⁠ Saiba mais sobre como usar Finanças Pessoais no Claude.
+
+## O que são conectores?
+
+Os conectores permitem que Claude acesse seus aplicativos e serviços, recupere seus dados e execute ações dentro dos serviços conectados.⁠ Claude herda as permissões de cada pessoa do serviço conectado.⁠ Se alguém não conseguir acessar um arquivo, canal ou registro específico no sistema de origem, o conector também não conseguirá acessá-lo do Claude.⁠ Os conectores personalizados que usam uma credencial compartilhada acessam tudo o que essa credencial pode acessar.
+
+Por exemplo, você pode conectar Claude ao Linear para criar problemas, ao Slack para enviar mensagens ou ao Google Drive para pesquisar seus arquivos.⁠ Os conectores funcionam no Claude, Claude Desktop, Claude Code e na API (via MCP Connector <https://platform.claude.com/docs/en/agents-and-tools/mcp-connector>).⁠ Os detalhes de configuração para conectores pré-construídos individuais estão em Claude Docs: Connectors <https://claude.com/docs/connectors/overview>.
+
+Você pode encontrar conectores disponíveis no Diretório de Conectores <https://claude.ai/connectors>, onde cada conector tem uma página detalhando seus casos de uso, recursos de leitura/escrita e disponibilidade.⁠ Você também pode adicionar conectores personalizados ou conectar-se a qualquer serviço que suporte MCP.
+
+## Como Claude sugere aplicativos conectados
+
+Depois de conectar um aplicativo, Claude pode trazê-lo para uma conversa por conta própria quando se adequa ao que você está pedindo — você não precisa nomeá-lo toda vez.⁠ Para detalhes sobre como isso funciona, incluindo o que acontece quando mais de um aplicativo pode ajudar, consulte Como Claude sugere aplicativos conectados.
+
+## Procurar conectores disponíveis
+
+Você pode procurar no Diretório de Conectores no Claude, Claude Desktop e Claude para iOS/Android.
+
+Você pode procurar no diretório em duas áreas:
+
+De um chat
+
+- Clique no botão “+” no canto inferior esquerdo do seu chat ou digite “/” para abrir o menu.
+
+- Passe o mouse sobre “Conectores.”
+
+- Selecione “Gerenciar conectores.”
+
+- Clique no botão “+” ao lado de Conectores.
+
+- Isso abre uma modal de Conectores onde você pode ver conectores disponíveis por categoria ou rolar pela lista completa.
+
+Das configurações
+
+- Navegue até Personalizar > Conectores <https://claude.ai/customize/connectors>.
+
+- Clique no botão “+” ao lado de Conectores.
+
+- Procure conectores disponíveis por categoria ou role pela lista completa.
+
+## Conectar um serviço ao Claude
+
+Você pode conectar Claude a um novo serviço no Claude, Claude Desktop e Claude para iOS e Android.⁠ A instalação de conectores em dispositivos móveis está atualmente em beta — Claude Desktop e web permanecem o caminho principal para conectores personalizados.
+
+Para conectar um serviço do diretório:
+
+- Clique no conector que deseja adicionar.
+
+- Revise a descrição e os recursos do conector.
+
+- Clique em “Conectar” ou “Instalar” para iniciar o processo de configuração.
+
+- Siga os prompts de autenticação para conceder ao Claude acesso à sua conta.
+
+- Configure as configurações ou permissões específicas conforme necessário.
+
+Importante: Ao conectar a um serviço, você está concedendo ao Claude permissão para acessar e potencialmente modificar dados dentro desse serviço com base nas permissões da sua conta.⁠ Conecte apenas serviços em que confia e que precisa para seus fluxos de trabalho.
+
+## Conectar um serviço em planos Team e Enterprise
+
+Antes que os membros dos planos Team e Enterprise possam usar conectores, um Proprietário ou Proprietário Principal precisa ativá-los para a organização.⁠ Ativar um conector o torna disponível para sua equipe, mas não concede automaticamente acesso a ninguém.⁠ Cada pessoa ainda precisa se autenticar individualmente antes de poder usá-lo.
+
+Observação: Com a conexão automática, você autoriza um conector uma vez para toda a sua organização, e sua equipe herda acesso automaticamente no primeiro login.⁠ A conexão automática está disponível para planos Team e Enterprise no Claude.⁠ Saiba mais sobre autorizar conectores MCP para toda a sua organização.
+
+- Navegue até Configurações da organização > Conectores <https://claude.ai/admin-settings/connectors>.
+
+- Clique em “Procurar conectores” na parte inferior da página.
+
+- Selecione o conector da lista e clique em “Adicionar à sua equipe.”
+
+- Os usuários individuais podem então se autenticar com o conector para começar a usá-lo com Claude.
+
+Uma vez ativado no nível da organização, os usuários individuais seguem as mesmas etapas descritas acima para conectar e autenticar.
+
+Observação: Nos planos Enterprise, Proprietários e Proprietários Principais podem impedir que serviços em seus domínios verificados sejam conectados a contas Claude fora da organização.⁠ Saiba mais sobre restringir conectores de domínio verificado à sua empresa.
+
+### Permitir que usuários solicitem conectores
+
+Usuários que não conseguem adicionar conectores por conta própria podem pedir a um proprietário que adicione um.⁠ Eles selecionam “Solicitar” na página do conector no Diretório de Conectores.
+
+Nos planos Team, as solicitações de conectores estão ativadas por padrão.⁠ Nos planos Enterprise, estão desativadas por padrão, e nada muda até que um Proprietário as ative:
+
+- Navegue até Configurações da organização > Conectores <https://claude.ai/admin-settings/connectors>.
+
+- Ative Permitir que membros solicitem conectores.
+
+Apenas Proprietários e Proprietários Principais podem alterar essa configuração.⁠ Outros administradores podem vê-la, mas não podem alterá-la.
+
+As solicitações aparecem na aba Solicitações de Notificações <https://claude.ai/admin-settings/notifications?tab=requests> nas configurações da organização.⁠ Se houver um sino na parte superior da página, selecione-o e depois Solicitações.⁠ Se sua organização tiver uma página Inicial, elas aparecerão em sua aba Solicitações.⁠ Para cada solicitação, um Proprietário ou Proprietário Principal pode:
+
+- Aprová-la, o que adiciona o conector para sua organização
+
+- Recusá-la
+
+- Recuse-o e bloqueie o conector, para que ninguém mais possa solicitá-lo até que um proprietário o adicione
+
+Um membro geralmente não pode solicitar um conector que sua organização já adicionou.⁠ Ele vê uma mensagem dizendo que foi adicionado e que pode conectá-lo por conta própria.⁠ Se tal solicitação chegar até você, recuse-a: aprovar falha com “Esse conector já está instalado.”
+
+### Restrinja ações em serviços conectados
+
+Proprietários em planos Team e Enterprise podem limitar quais ações um serviço conectado pode executar em toda sua organização.⁠ Por exemplo, você pode permitir que um conector leia dados de um serviço enquanto impede que ele escreva alterações.⁠ Isso se aplica em toda a organização para todos que usam o conector—usuários individuais não podem substituir isso.
+
+Casos de uso comuns:
+
+- Permitir que Claude pesquise e resuma e-mails, mas impedir que envie mensagens.
+
+- Permitir que Claude leia arquivos no Google Drive, mas impedir que crie ou edite documentos.
+
+- Permitir que Claude visualize problemas no Linear, mas impedir que crie novos ou altere o status.
+
+Para configurar restrições de ações:
+
+- Navegue até Configurações da organização > Conectores <https://claude.ai/admin-settings/connectors>.
+
+- Selecione o conector e abra sua aba Ferramentas.⁠ Se você não vir nenhuma ferramenta para configurar, conecte o serviço à sua própria conta primeiro.
+
+- As permissões serão categorizadas por tipo (por exemplo, ferramentas somente leitura, ferramentas de escrita/exclusão).
+
+- Para cada categoria de permissão ou permissão individual, selecione Sempre permitir, Sempre perguntar (anteriormente Precisa de aprovação) ou Bloqueado.
+
+Observação: As restrições de ações funcionam junto com as permissões do sistema de origem.⁠ Mesmo quando você permite uma ação de escrita no Claude, uma pessoa ainda precisa da permissão subjacente no sistema de origem para fazer essa alteração.⁠ Restringir ações no Claude nunca concede mais acesso do que o sistema de origem permite—apenas o reduz.
+
+Observação: Em planos Enterprise, a função personalizada de um membro também pode limitar permissões de conector.⁠ Claude aplica a mais restritiva entre a permissão da função e a configuração que você escolhe aqui, portanto Sempre permitir não eleva membros acima de uma função definida como Sempre perguntar.⁠ Os limites de função se aplicam apenas a membros cuja função está definida como “Personalizada,” portanto um Proprietário ou Admin testando com sua própria conta pode não ver o que esses membros veem.⁠ Saiba mais sobre permissões de conector em funções personalizadas.
+
+### Ativar transferências de arquivo
+
+Em planos Team e Enterprise, as transferências de arquivo com conectores (beta) estão desativadas até que um Proprietário ou Proprietário Principal as ative:
+
+- Navegue até Configurações da organização > Conectores <https://claude.ai/admin-settings/connectors>.
+
+- Em Transferências de arquivo, ative Uploads de arquivo para conectores, Downloads de arquivo de conectores ou ambos.
+
+Saiba mais sobre gerenciar transferências de arquivo em planos Team e Enterprise.
+
+## Usar serviços conectados
+
+Depois de conectar a um serviço no Claude ou Claude Desktop, ele estará disponível para usar na próxima vez que você fizer login em sua conta no Claude para iOS ou Android.
+
+Depois de conectado, os serviços ficam disponíveis em suas conversas:
+
+- Clique no botão “+” no canto inferior esquerdo da interface de chat (você também pode digitar “/” para abrir este menu).
+
+- Passe o mouse sobre “Conectores” para abrir o menu.
+
+- Ative os serviços específicos que você deseja que Claude use para essa conversa, alternando-os.
+
+- Claude agora poderá usar esses serviços quando relevante para suas solicitações.
+
+Por exemplo, depois de conectar o Linear, você pode pedir ao Claude para “Criar um novo problema para o bug de login” e Claude usará o Linear para criar o problema em seu workspace.
+
+Alguns conectores são interativos e podem renderizar interfaces ao vivo—como painéis, quadros de tarefas e ferramentas de design—diretamente em sua conversa.⁠ Procure pelo badge Interativo no Diretório de Conectores para encontrar conectores com essa capacidade.
+
+## Escolha como os conectores carregam em sua conversa
+
+Quando você adiciona muitos conectores, Claude oferece controle sobre como eles carregam.⁠ Você pode encontrar a configuração Acesso a ferramentas clicando no botão “+” no canto inferior esquerdo do seu chat ou digitando “/” para abrir o menu.⁠ Passe o mouse sobre “Conectores,” depois “Acesso a ferramentas” para escolher seu modo preferido.⁠ Para a maioria dos usuários, Automático (o padrão) funciona bem.⁠ Se você tiver 10 ou mais conectores ativos, considere mudar para Sob demanda para dar mais espaço às suas conversas.
+
+Saiba mais sobre modos de acesso a ferramentas: Gerenciar acesso a ferramentas do Claude.
+
+## Gerenciar seus conectores
+
+Para gerenciar seus serviços conectados:
+
+- Navegue até Personalizar > Conectores <https://claude.ai/customize/connectors>.
+
+- Visualize todos os seus serviços conectados na seção Conectores.
+
+- Selecione um serviço para revisar suas permissões ou desconectá-lo.⁠ “Desconectar” está na página do conector ou em seu menu de três pontos.
+
+Para que Claude pergunte antes de cada uso de uma ferramenta de conector específica no chat e Cowork, consulte Fazer Claude sempre perguntar antes de usar uma ferramenta de conector.
+
+## Conectores personalizados
+
+Conectores personalizados usando MCP remoto estão disponíveis no Claude, Cowork e Claude Desktop para usuários em planos Free, Pro, Max, Ultra, Team e Enterprise.⁠ Usuários gratuitos estão limitados a um conector personalizado.
+
+Além dos conectores do diretório, você pode adicionar conectores personalizados:
+
+- Navegue até Personalizar > Conectores <https://claude.ai/customize/connectors>.
+
+- Clique em “Adicionar.”
+
+- Passe o mouse sobre “Personalizado,” depois selecione “Web.”
+
+- Digite um nome para o conector.⁠ Este é o nome que os usuários veem na lista de conectores.
+
+- Adicione a URL do servidor MCP remoto do seu conector.⁠ Clique em “Continuar.”
+
+- Revise as configurações de autenticação que Claude detectou e altere-as se seu servidor precisar de algo diferente.⁠ Clique em “Continuar.”
+
+- Em Autenticação, escolha como as pessoas se conectam ao servidor: “Fazer login agora,” “Fazer login quando necessário,” ou “Sem login.”
+
+- Em Cliente OAuth, escolha como Claude se identifica para o servidor de autorização do servidor: “Usar identidade publicada do Claude (Recomendado),” “Registrar automaticamente,” ou “Usar seu próprio cliente OAuth.” Observação: Você não verá a configuração Cliente OAuth se selecionou “Sem login” em Autenticação.
+
+- Em Cabeçalhos de solicitação, adicione credenciais fixas, como chaves de API, que Claude envia em cada solicitação se seu servidor MCP se autentica com uma chave de API, token de portador ou outra credencial fixa em vez de OAuth.⁠ Saiba como autenticar com cabeçalhos de solicitação <https://claude.com/docs/connectors/custom/add-unlisted#authenticate-with-request-headers>.
+
+- Clique em “Adicionar,” depois siga o mesmo processo de conexão dos conectores de diretório.
+
+Os conectores personalizados se conectam ao seu servidor MCP a partir da nuvem da Anthropic, não do seu dispositivo local.⁠ Seu servidor deve estar acessível pela internet pública.⁠ Se estiver atrás de um firewall ou em uma rede privada, consulte Comece com conectores personalizados usando MCP remoto para requisitos de rede e opções de rede privada.
+
+Importante: Os conectores personalizados permitem que você conecte Claude a serviços que não foram verificados pela Anthropic.⁠ Conecte-se apenas a servidores de organizações confiáveis e revise cuidadosamente as permissões de autenticação.
+
+## Segurança e privacidade
+
+Todas as transferências de dados são criptografadas.⁠ Ao usar conectores, você só pode sincronizar com Claude o conteúdo que tem permissão para visualizar na fonte original.
+
+Os serviços conectados processam dados em sua própria infraestrutura, sob seus próprios termos, que podem estar localizados fora dos Estados Unidos.⁠ As configurações que controlam onde a inferência do Claude é executada, como a configuração de inferência apenas nos EUA em planos Enterprise, não alteram onde os serviços de terceiros operam.
+
+Ao conectar-se a serviços do diretório, revise qual acesso o serviço está solicitando durante o processo de conexão.⁠ Desconecte os serviços que não precisa mais ou não usa.
+
+Para planos Team e Enterprise:
+
+- As permissões de acesso são aplicadas no nível do usuário.⁠ Os usuários precisam se autenticar com o serviço de terceiros ao usar o conector pela primeira vez, mesmo após um Proprietário ou Proprietário Principal habilitá-lo, a menos que o conector use uma credencial compartilhada.
+
+- Se sua organização desativar Compartilhar chats que usam conectores, os usuários não poderão compartilhar chats que usam conectores ou conteúdo sincronizado.⁠ Isso inclui todos os chats em um projeto que tem conteúdo sincronizado.
+
+## Solucionar problemas de conexão
+
+Se você está tendo dificuldade em se conectar a um serviço, tente estas etapas:
+
+- Verifique se você tem uma conexão de internet estável.
+
+- Verifique se você tem uma conta ativa com o serviço.
+
+- Revise quaisquer requisitos de permissões ou tipo de conta para o serviço.
+
+- Se um conector está conectado mas uma de suas ferramentas falha, não há ID de referência.⁠ Envie ao Suporte o conector, o nome da ferramenta e a hora em que falhou.
+
+- Se a autenticação falhar, desconecte o conector e conecte-o novamente, em uma janela privada com outras abas do Claude fechadas.⁠ Se ainda assim falhar, remova o acesso do Claude nas configurações do próprio serviço e conecte novamente.⁠ O administrador do serviço também pode precisar ativar o acesso.⁠ Se você entrar em contato com o Suporte, inclua a referência `ofid_` mais recente do erro, o nome do conector e a hora e fuso horário.
+
+- Para requisitos específicos do conector e problemas conhecidos (Slack, GitHub, Google Drive, Gmail, Google Calendar, Microsoft 365), consulte a página do conector em Claude Docs: Conectores <https://claude.com/docs/connectors/overview>.
+
+### Vê uma mensagem que diz “Esta identidade corporativa pertence a uma Enterprise que gerencia o acesso através de sua própria conta Claude”?
+
+O serviço que você está tentando conectar usa um endereço de e-mail em um domínio que uma organização Enterprise verificou, e essa organização restringe conexões apenas às suas próprias contas Claude.⁠ Para usar essa conexão, faça login na conta Claude da sua organização e conecte o serviço lá.⁠ Se você não tiver uma conta Claude nessa organização, entre em contato com seu administrador para obter acesso.
+
+Os administradores podem saber mais sobre restringir conectores de domínio verificado à sua Enterprise.
+
+### Conector personalizado não está se conectando ou expirando?
+
+Os conectores personalizados (servidores MCP remotos) são acessados a partir da infraestrutura de nuvem da Anthropic, não da sua máquina local.⁠ Isso é verdade mesmo se você estiver usando Cowork ou Claude Desktop, que são executados localmente no seu computador.⁠ Se seu servidor MCP estiver atrás de um firewall corporativo, em uma rede privada ou não estiver acessível pela internet pública, a conexão falhará.
+
+Para resolver isso, você pode adicionar os intervalos de IP da Anthropic à lista de permissões do seu firewall para criar uma conexão segura apenas de saída a partir de sua rede.⁠ Para orientações detalhadas, consulte a seção de requisitos de rede em Comece com conectores personalizados usando MCP remoto.
