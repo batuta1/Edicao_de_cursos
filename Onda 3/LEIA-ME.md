@@ -16,6 +16,12 @@ Mesma organização da `Onda 1/` e da `Onda 2/`: **primeiro por etapa, depois po
 |---|---|---|
 | `chatgpt-codex` | ChatGPT CODEX - Hands On (R8) | ✅ Publicado — `01_FINALIZADO_subir-na-LMS/chatgpt-codex/chatgpt-codex-hands-on-scorm12-wsKICsUG-REVISADO.zip` (revisão de texto, sem blocos novos) |
 | `chatgpt-word` | ChatGPT Word - Hands On (R8) | ✅ Publicado — `01_FINALIZADO_subir-na-LMS/chatgpt-word/chatgpt-word-hands-on-scorm12-jqAulfnT-REVISADO.zip` (revisão de texto, sem blocos novos) |
+| `chatgpt-no-navegador` | ChatGPT no navegador, Essentials e Hands On (R8; registro `chatgpt-atlas-essentials`, refocado porque o Atlas foi descontinuado) | ⏳ Pesquisa — prompt `Pesquisa Conteudo Onda 3/01-chatgpt-atlas-essentials.md` (13/12/2026) |
+| `google-antigravity` | Google Antigravity, Essentials e Hands On (R8; registro `gemini-code-assist-essentials`, refocado porque o Gemini Code Assist saiu das contas pessoais) | ⏳ Pesquisa — prompt `Pesquisa Conteudo Onda 3/02-gemini-code-assist-essentials.md` (13/12/2026) |
+| `integridade-academica` | Integridade Acadêmica e Uso Responsável, Essentials e Hands On (R9) | ⏳ Pesquisa — prompt `Pesquisa Conteudo Onda 3/03-integridade-academica-e-uso-responsavel-essentials.md` (13/12/2026) |
+| `claude-chrome` | Claude Chrome, Essentials e Hands On (R9) | ⏳ Pesquisa — prompt `Pesquisa Conteudo Onda 3/04-claude-chrome-essentials.md` (13/12/2026) |
+
+Os quatro cursos novos (13/12/2026) seguem o fluxo da Onda 2. Primeiro passam por `Pesquisa Conteudo Onda 3/`: o conteúdo bruto vai para `conteudo-bruto/<id>/`, e a ementa e os roteiros para `Ementa Completa/<id>/`. Depois o `.zip` do Articulate entra aqui, em `04_NAO_REVISADO/<tema>/`. As subpastas de tema já existem em todas as etapas, com `.gitkeep`.
 
 Os dois cursos foram feitos em outubro de 2026, antes de existir esta estrutura. Em 11/11/2026 eles foram reunidos aqui, vindos de `OpenAI/OPENAI (ChatGPT)/ChatGPT …/hands-on/` e de `Criacao de Cursos/GPT/…`.
 

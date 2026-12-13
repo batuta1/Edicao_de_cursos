@@ -38,7 +38,7 @@ Com o MCP concluído e o 12 dispensado, os últimos cursos do João na Onda 2 fo
 - **14 — DeepL (R8).** Entra em T7, J3, R3 e S3; o Hands On fecha T7, R3 e S3. Revisado + blocos v1 em 11/12.
 - **15 — Educação com IA: Planejamento e Avaliação (R8).** Entra em T12, E2 e S5. No Articulate se chama "Planejamento e Avaliação com IA para Educadores". Revisado + blocos v1 em 10/12.
 
-Os três foram publicados. Com eles, **a parte do João da Onda 2 está fechada**. Os próximos cursos do João (Onda 3, ainda não iniciados) são Gemini Code Assist (R8; T4 e TE2) e ChatGPT Atlas (R8; T13). Depois, os cursos da R9: Integridade Acadêmica, Claude Chrome, Governança de IA, Avaliação de IA e Autoria de Cursos com IA.
+Os três foram publicados. Com eles, **a parte do João da Onda 2 está fechada**. Os prompts da Onda 3 ficam em `Pesquisa Conteudo Onda 3/` (os quatro primeiros saíram em 13/12/2026). Os próximos cursos do João (Onda 3, ainda não iniciados) são Gemini Code Assist (R8; T4 e TE2) e ChatGPT Atlas (R8; T13). Depois, os cursos da R9: Integridade Acadêmica, Claude Chrome, Governança de IA, Avaliação de IA e Autoria de Cursos com IA.
 
 ## Por que a T8 foi a anterior
 
