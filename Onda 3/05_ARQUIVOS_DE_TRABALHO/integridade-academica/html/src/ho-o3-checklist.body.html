@@ -1,0 +1,23 @@
+<!--titulo: Critérios de êxito do redesenho-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Oficina 3</span>
+  <h1 id="t">Critérios de êxito do redesenho</h1>
+  <p class="sub">Compare o seu redesenho com o gabarito e marque cada critério atendido. O conteúdo seguinte é liberado com os sete.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  checklist([
+    'Os seis pontos fracos (ou pelo menos cinco) identificados.',
+    'Nível de uso declarado no novo enunciado.',
+    'Pelo menos duas evidências de processo.',
+    'Pelo menos um momento em ambiente seguro.',
+    'Ameaça de "nota zero por IA" removida.',
+    'Teste estrutural × discursivo respondido.',
+    'Parágrafo de limite escrito.'
+  ], 'lista', 'placar', 'barra', 'critérios atendidos', function () {
+    concluir('final', 'Redesenho aprovado nos sete critérios. Os desafios opcionais estão logo abaixo.');
+  });
+</script>

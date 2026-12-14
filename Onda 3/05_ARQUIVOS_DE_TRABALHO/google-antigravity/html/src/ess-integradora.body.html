@@ -1,0 +1,23 @@
+<!--titulo: Avaliação da atividade integradora-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Autoavaliação</span>
+  <h1 id="t">A atividade integradora atende aos critérios?</h1>
+  <p class="sub">Confira cada critério no Git e no terminal antes de marcar. Se algum faltar, refaça a etapa: o conteúdo seguinte é liberado com os sete.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  checklist([
+    'Havia commit antes do primeiro pedido.',
+    'A explicação descreve as três faixas de UF e o multiplicador 1,5 do expresso.',
+    'O plano foi aprovado pelo "Proceed" depois de lido.',
+    'O diff contém só docstrings e comentários.',
+    'O resumo dos testes é o mesmo do início (Ran 16 tests, errors=10).',
+    'Nenhum pedido de aprovação foi aceito sem leitura.',
+    'O commit final foi feito.'
+  ], 'lista', 'placar', 'barra', 'critérios atendidos', function () {
+    concluir('final', 'Sete de sete. Confira o ponto de controle logo abaixo com git log --oneline.');
+  });
+</script>

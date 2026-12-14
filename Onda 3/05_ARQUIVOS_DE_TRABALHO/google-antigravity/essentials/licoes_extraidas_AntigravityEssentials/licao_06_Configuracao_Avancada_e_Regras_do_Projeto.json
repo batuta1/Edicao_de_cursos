@@ -1,0 +1,626 @@
+{
+  "numero_da_licao": 6,
+  "position_original": 5,
+  "title": "Configuração Avançada e Regras do Projeto",
+  "lesson": {
+    "description": "",
+    "id": "9125266a-0be8-4bfc-a447-9207cb59b453",
+    "items": [
+      {
+        "id": "mytmuxsl1zfqsroiwbvdgnex",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "e16j7fxrfduylelsokplfihk",
+            "heading": "Do pedido isolado à configuração permanente",
+            "paragraph": "<p>Repetir as mesmas instruções em todo pedido é ineficiente e sujeito a esquecimento. O Antigravity lê <strong>regras</strong>: instruções permanentes gravadas em <code>AGENTS.md</code> ou <code>GEMINI.md</code>, na raiz do projeto, tratadas como Markdown simples e sempre ativas, ou em arquivos dentro de <code>.agents/rules/</code>.</p><p>Esta lição mostra como escrever e conferir essas regras, como levar o mesmo agente ao terminal com a CLI <code>agy</code>, onde acompanhar modelo e cota e o que são os servidores MCP.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "746f9a22-19d5-4875-948c-b49c07d8e73e"
+      },
+      {
+        "id": "c17eh3im4h4qir53jq3grfpg",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "kykx11rm5bral3iirqbt03xx",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "9ea16ca8-2786-4462-bbe5-282789d4cce3"
+      },
+      {
+        "id": "ljp86gk2sjyw2nmbx255ampt",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "wan8sy3kpm53ws4wshno3jap",
+            "number": "1",
+            "paragraph": "<p>Redigir um AGENTS.md com as regras do projeto e conferir que foi carregado.</p>"
+          },
+          {
+            "id": "z8k0zquj6iqz0l8stpbqxzpr",
+            "number": "2",
+            "paragraph": "<p>Instalar a CLI agy e usar o modo não interativo.</p>"
+          },
+          {
+            "id": "qdzx53zm1yeswvdudp96s04w",
+            "number": "3",
+            "paragraph": "<p>Localizar o seletor de modelo e o consumo de cota.</p>"
+          },
+          {
+            "id": "aasmyhok5ljuavj162pezyp0",
+            "number": "4",
+            "paragraph": "<p>Situar os servidores MCP prontos como forma de ligar o agente a ferramentas externas.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "64156702-0e01-461e-aa61-7f669b43df74"
+      },
+      {
+        "id": "x9rcupshhd0cxnjh25p9dg60",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "z4tkomxbn4qbit4qdfn8hqup",
+            "heading": "Quatro peças da configuração",
+            "paragraph": "<p>Vire cada cartão:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "89a37dec-dd9f-41a6-a08a-d523d0b5909a"
+      },
+      {
+        "id": "vwxl2h3xdcmu2jqjmuflfkcj",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "zyymlt6eaxzd9apvw54dhmr5",
+            "back": {
+              "type": "description",
+              "description": "<p>Arquivo Markdown na raiz do projeto com as regras permanentes do agente. Também é lido por outras ferramentas, como GitHub Copilot e Codex.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>AGENTS.md</strong>"
+            }
+          },
+          {
+            "id": "vpygnkn855hzxsb9vvivtcde",
+            "back": {
+              "type": "description",
+              "description": "<p>O mesmo agente no terminal. <code>agy -p \"pergunta\"</code> responde uma vez e encerra (modo não interativo).</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>CLI agy</strong>"
+            }
+          },
+          {
+            "id": "djk2xk9iui9c8t6gtuuldtty",
+            "back": {
+              "type": "description",
+              "description": "<p>Seletor abaixo da caixa de mensagem (Ctrl+/ ou Cmd+/); consumo em Settings &gt; Models ou com <code>/usage</code> na CLI.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Gerenciamento de cotas/modelos</strong>"
+            }
+          },
+          {
+            "id": "lburti7cucjyses49vurehr3",
+            "back": {
+              "type": "description",
+              "description": "<p>Model Context Protocol: conexões padronizadas, como uma tomada universal, que ligam o agente a ferramentas e dados externos.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Servidores MCP</strong>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "2167f330-7f96-4feb-92ef-91eea39bf58b"
+      },
+      {
+        "id": "tttv866cni7r6ym3m6yzvvt6",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "itkpjyxpunpmlvfbecriec5v",
+            "heading": "Cada peça em detalhe",
+            "paragraph": "<p>Abra cada item:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "e21b7379-eef5-41f0-8609-1f97fa6b4591"
+      },
+      {
+        "id": "44d12626-197c-4bca-8dc0-3eec91d2f0e4",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "292f017a-bd73-4b6a-bdbb-3cff67d24c5a",
+            "title": "AGENTS.md: Estrutura e Verificação",
+            "description": "<p>Dois limites justificam conferir sempre: cada arquivo aceita até 24.000 bytes, e uma regra com cabeçalho inválido é \"silently discarded\", descartada sem aviso.</p><p></p><p>Onde conferir: no App, <code>Antigravity &gt; Customizations &gt; Installed &gt; Skills &amp; Rules &gt; Rules</code>; no VS Code, menu \"…\" do painel do Antigravity &gt; <code>Customizations &gt; Rules</code>.</p>"
+          },
+          {
+            "id": "daeef5d1-82be-45f1-81bc-f2e134475823",
+            "title": "CLI agy: Instalação e Uso",
+            "description": "<p>Instalação: <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code> no macOS e no Linux, ou <code>irm https://antigravity.google/cli/install.ps1 | iex</code> no PowerShell. Conferência: <code>agy --version</code>.</p><p></p><p>Os modos de execução alternam com Shift+Tab (default, accept-edits, auto, plan); <code>agy -p \"pergunta\"</code> responde uma vez e encerra; <code>/usage</code> mostra a cota; <code>/rewind</code> desfaz. Quem vem do Gemini CLI converte as extensões antigas com <code>agy plugin import gemini</code>.</p>"
+          },
+          {
+            "id": "2f3cc0b5-0cb7-4493-86ad-b9c47c43afa2",
+            "title": "Gerenciamento de Modelos e Cotas",
+            "description": "<p>O seletor de modelo fica abaixo da caixa de mensagem (Ctrl+/ ou Cmd+/). No plano gratuito, só o Gemini 4 Hydrogen está disponível.</p><p></p><p>O consumo aparece em <code>Antigravity &gt; Settings &gt; Models</code> e, na CLI, com <code>/usage</code>.</p>"
+          },
+          {
+            "id": "934ec456-3291-42a1-b68a-58c09e74d4e2",
+            "title": "Servidores MCP: Integração Externa",
+            "description": "<p>Os servidores MCP prontos entram por <code>Antigravity &gt; Customizations &gt; Installed &gt; MCP Servers</code> e começam no nível Ask: o agente pergunta antes de usá-los.</p><p></p><p>Construir um servidor MCP é assunto de outro curso.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "6c0cab70-5b48-451d-938e-716cc5c5f503"
+      },
+      {
+        "id": "8538677a-39a7-4e97-8a76-112b87810f21",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "3c2f4003-a46e-4302-baa3-7b93af2a16d7",
+            "type": "intro",
+            "title": "Regras da casa (6 min)",
+            "isHidden": false,
+            "description": "<p>Quatro passos para criar o <code>AGENTS.md</code>, registrá-lo no Git e conferir que o agente o carregou.</p>"
+          },
+          {
+            "id": "1eb605b0-e188-4ffa-9d67-807f9ce7da17",
+            "type": "summary",
+            "title": "Regras ativas",
+            "isHidden": false,
+            "description": "<p>O <code>AGENTS.md</code> está versionado e carregado: a partir daqui, o agente responde em português, roda os testes depois de cada mudança e não afrouxa testes sem que você precise repetir isso.</p>"
+          },
+          {
+            "id": "a911b9bb-010f-4185-af88-520551de28b5",
+            "type": "step",
+            "title": "Copiar o conteúdo do modelo",
+            "isHidden": false,
+            "description": "<p>Copie o modelo do bloco logo abaixo do ponto de controle para um arquivo <code>AGENTS.md</code> na raiz de <code>pratica-antigravity</code>.</p>"
+          },
+          {
+            "id": "f961efa2-3008-4504-955f-bcce810d9d41",
+            "type": "step",
+            "title": "Adicionar e commitar com Git",
+            "isHidden": false,
+            "description": "<p>No terminal: <code>git add AGENTS.md</code> e <code>git commit -m \"Regras do projeto\"</code>.</p>"
+          },
+          {
+            "id": "7ad3b658-5b8f-4935-bdd0-2bcfa7225427",
+            "type": "step",
+            "title": "Conferir no Antigravity",
+            "isHidden": false,
+            "description": "<p><code>Antigravity &gt; Customizations &gt; Installed &gt; Skills &amp; Rules &gt; Rules</code> &gt; conferir o <code>AGENTS.md</code>.</p>"
+          },
+          {
+            "id": "d522f685-03a7-4fd6-9010-edb6292ec513",
+            "type": "step",
+            "title": "Perguntar ao agente",
+            "isHidden": false,
+            "description": "<p>Pergunte ao agente: \"Quais regras você deve seguir neste projeto?\"</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "0c454097-145a-441e-9822-a1df8409de11"
+      },
+      {
+        "id": "bfbf6268-4a05-43fb-889a-670a2114b9fd",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ff9660c1-af0a-433f-95c6-d79c63c1772a",
+            "paragraph": "<p>🏁 <strong>Ponto de controle:</strong> o <code>AGENTS.md</code> aparece em Rules, e a resposta, em português, cita o comando de teste e a proibição de afrouxar testes.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "923f0861-bffe-4baf-b2c6-d55aba1b2302"
+      },
+      {
+        "id": "b33e785f-3d16-40c5-8425-651879b3f5fe",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "cc1374d6-afef-4885-9850-c776c2a8163d",
+            "paragraph": "<p><strong>Mão na massa:</strong> conteúdo do <code>AGENTS.md</code>, para copiar.</p><p>\"\"\"<br># Regras do projeto<br><br>- Responda sempre em português do Brasil.<br>- Projeto em Python 3, estilo PEP 8. Os testes usam unittest e ficam na pasta tests/.<br>- Depois de qualquer mudança de código, rode `python -m unittest -v` (no macOS e no Linux, `python3 -m unittest -v`) e mostre o resumo.<br>- Nunca apague, desative nem afrouxe um teste que já existe. Se um teste parecer errado, pare e pergunte.<br>- Não leia, não mostre e não crie arquivos .env.<br>- Não instale pacotes nem rode comandos fora desta pasta sem pedir antes.<br>\"\"\"</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "2b6b0e49-1b90-477a-a0c1-3b3c6c98d591"
+      },
+      {
+        "id": "24c9d139-1114-4d22-88b9-a6977f8da1d1",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "74aba251-700d-49bd-9229-165f8dbb9658",
+            "type": "intro",
+            "title": "A CLI agy (opcional)",
+            "isHidden": false,
+            "description": "<p>O mesmo agente, no terminal. Não é necessária para os exercícios deste curso, mas é útil para pedidos rápidos.</p>"
+          },
+          {
+            "id": "ccfb6c39-3513-4d16-870a-cf49640191e0",
+            "type": "summary",
+            "title": "CLI pronta",
+            "isHidden": false,
+            "description": "<p>Com <code>agy --version</code> respondendo, a CLI usa a mesma conta, as mesmas regras e a mesma cota do App.</p>"
+          },
+          {
+            "id": "0e4a4168-3cdb-4837-8b27-a0d71241e5b3",
+            "type": "step",
+            "title": "Instalação no macOS/Linux",
+            "isHidden": false,
+            "description": "<p>Execute <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code> no terminal para instalar a CLI no macOS ou Linux.</p>"
+          },
+          {
+            "id": "a753239b-8d84-4f43-8683-7c9551a08f76",
+            "type": "step",
+            "title": "Instalação no Windows",
+            "isHidden": false,
+            "description": "<p>No PowerShell, use <code>irm https://antigravity.google/cli/install.ps1 | iex</code> para instalar no Windows.</p>"
+          },
+          {
+            "id": "7e7c7b45-3b45-48c4-aafc-34651d3bce8a",
+            "type": "step",
+            "title": "Verificação da instalação",
+            "isHidden": false,
+            "description": "<p>Confirme com <code>agy --version</code>. Se o terminal responder \"agy: command not found\", a pasta de instalação não está no PATH.</p>"
+          },
+          {
+            "id": "55940fa4-282b-43b9-8d4a-68bca9d0d9e5",
+            "type": "step",
+            "title": "Uso básico e comandos",
+            "isHidden": false,
+            "description": "<p>Shift+Tab alterna os modos (default, accept-edits, auto, plan). <code>agy -p \"pergunta\"</code> responde uma vez e encerra; <code>/usage</code> mostra a cota; <code>/rewind</code> desfaz. Quem vem do Gemini CLI usa <code>agy plugin import gemini</code>.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "a1ed055e-499a-4fae-932d-fcf363937913"
+      },
+      {
+        "id": "m10uzbe2b0u14x8eip6qn2vi",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "yomc8z3e8nhbf7h74j9fhzs1",
+            "heading": "Modelos, cota e MCP",
+            "paragraph": "<p>Onde acompanhar o consumo e por onde entram as integrações. Abra cada aba:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "8def3256-506a-4521-b0da-ad3797854392"
+      },
+      {
+        "id": "5f0d5682-a109-42b7-b02d-cf8c631d15b0",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "608026de-4925-45dd-bc49-bea2163dd36e",
+            "title": "Seleção de Modelos e Cotas",
+            "description": "<p>Seletor de modelo abaixo da caixa de mensagem (Ctrl+/ ou Cmd+/). No plano gratuito, só o Gemini 4 Hydrogen. Consumo em <code>Antigravity &gt; Settings &gt; Models</code> ou com <code>/usage</code> na CLI.</p><p></p><p>A cota mede trabalho do agente, não número de mensagens: pedidos pequenos e focados rendem mais.</p>"
+          },
+          {
+            "id": "a9c218c4-8a27-422f-9d0f-99e33e924255",
+            "title": "Integração de Servidores MCP",
+            "description": "<p>Servidores MCP prontos entram por <code>Antigravity &gt; Customizations &gt; Installed &gt; MCP Servers</code> e começam no nível Ask.</p><p></p><p>Cada servidor é uma porta a mais para o agente: instale só os de fonte confiável e que a tarefa realmente exige.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "tabs",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "f29ab50a-f1e0-4572-a84c-4c9d31b7d6b2"
+      },
+      {
+        "id": "l28yqezrt0nq0xsoxp2r6jno",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "sw40znj5xfp5x92fwcizmrmt",
+            "heading": "Se travar",
+            "paragraph": "<p>Problemas comuns e o que fazer:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "25721e14-dd73-450c-a372-91d280ba8f6a"
+      },
+      {
+        "id": "1c125c6e-a83f-4a20-a03b-becfbba0cc3b",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "35a2596d-3414-4e1d-991d-e4fc198b1341",
+            "title": "Erros comuns no AGENTS.md",
+            "description": "<p>Arquivo acima de 24.000 bytes ou regra com cabeçalho inválido é descartado sem aviso. Depois de qualquer alteração, confira se ele continua em Rules.</p><p></p><p>Confira também o nome exato (<code>AGENTS.md</code>, em maiúsculas) e se está na raiz da pasta.</p>"
+          },
+          {
+            "id": "2a4e38be-748a-4cc0-8b8e-626c7b04a35c",
+            "title": "Problemas com a CLI agy",
+            "description": "<p>\"agy: command not found\": a pasta de instalação não está no PATH. Abra um terminal novo ou acrescente a pasta ao PATH.</p><p></p><p>Quem migra do Gemini CLI converte as extensões antigas com <code>agy plugin import gemini</code>.</p>"
+          },
+          {
+            "id": "f9d7ebb6-2952-465b-9c83-ec13332955d5",
+            "title": "Disponibilidade de modelos e cotas",
+            "description": "<p>No plano gratuito, só o Gemini 4 Hydrogen e uma cota semanal. Se ela acabar, aguarde a renovação ou retome com pedidos menores.</p><p></p><p>Use <code>/usage</code> na CLI ou <code>Settings &gt; Models</code> no App para acompanhar o consumo.</p>"
+          },
+          {
+            "id": "86c8b77b-bf92-48c5-9af8-4f9e259f00b8",
+            "title": "Segurança com servidores MCP",
+            "description": "<p>Instale só servidores MCP de fonte confiável e que a tarefa exige; deixe-os no nível Ask.</p><p></p><p>Revise de tempos em tempos a lista em MCP Servers e remova o que não usa mais.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "ab06232d-6867-4c6a-a33e-63feff5a56cd"
+      },
+      {
+        "id": "1dd62710-71f2-4470-8b15-86306cd6309d",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "6a04885e-2dce-4b01-bcac-080fcdfd7951",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Qual passo confirma, no próprio Antigravity, que o AGENTS.md foi carregado?",
+            "answers": [
+              {
+                "id": "7f0f3367-9337-43aa-a2c6-b860437938e7",
+                "title": "Salvar o arquivo na raiz do projeto",
+                "correct": false,
+                "feedback": "Não. Salvar é necessário, mas um arquivo com cabeçalho inválido ou acima de 24.000 bytes é descartado sem aviso."
+              },
+              {
+                "id": "286084a4-c33d-4323-9f9c-bb6d5498a4c9",
+                "title": "Verificar se ele aparece em Customizations > Installed > Skills & Rules > Rules",
+                "correct": true,
+                "feedback": "Correto. A lista Rules mostra o que foi carregado. Perguntar ao agente quais regras ele segue é a conferência complementar."
+              },
+              {
+                "id": "c1edd9ba-fd59-4db0-944c-e238a0b655a5",
+                "title": "Rodar python -m unittest -v",
+                "correct": false,
+                "feedback": "Não. Esse comando roda os testes; não diz nada sobre as regras carregadas."
+              },
+              {
+                "id": "e26f72ee-6fbe-49c5-abcc-d16be509cbdb",
+                "title": "Perguntar ao agente sobre as regras",
+                "correct": false,
+                "feedback": "Não sozinho. A pergunta é a conferência complementar; a prova está na lista Rules."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "69385c8f-7547-4b1f-8c5e-fea1ebfe1913"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Configuração Avançada e Regras do Projeto",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "_S_pLZ5sx7fyJ9BN4dMycPeImq64Do-9",
+    "createdAt": "2026-12-14T20:53:00.300Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 5,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-14T20:54:21.667Z"
+  }
+}

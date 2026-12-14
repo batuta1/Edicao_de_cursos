@@ -1,0 +1,363 @@
+
+######## licao_01_Explorando_Projetos_Legados_com_Google_Antigravity.json  title='Explorando Projetos Legados com Google Antigravity'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Explorando Projetos Legados com Segurança e Eficiência
+items.0.items.0.paragraph = <p>Antes de modificar qualquer linha de código, é fundamental entender o funcionamento de um projeto legado. Com o Google Antigravity, você pode analisar, navegar e compreender sistemas desconhecidos de forma segura, rápida e orientada por IA. Essa abordagem reduz riscos, evita erros e garante que toda decisão seja tomada com base em informações sólidas, colocando você no controle do processo desde o início.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você terá a oportunidade de explorar um projeto legado utilizando o Google Antigravity. Ao final deste módulo, você estará apto a realizar diversas tarefas importantes para o desenvolvimento e manutenção de projetos.</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Preparar o ambiente de trabalho</p>
+items.2.items.1.paragraph = <p>Analisar o código com Antigravity</p>
+items.2.items.2.paragraph = <p>Executar e interpretar testes</p>
+items.2.items.3.paragraph = <p>Aplicar boas práticas de versionamento</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Preparação Inicial: Ferramentas e Setup
+items.3.items.0.paragraph = <p>Para garantir que tudo funcione perfeitamente, confira e prepare cada ferramenta antes de começar. Expanda cada item para ver instruções detalhadas e dicas essenciais para o setup inicial.</p>
+
+--- [4] interactive/interactive/accordion
+items.4.items.0.title = Antigravity App
+items.4.items.0.description = <p>Abra o Antigravity App e faça login com sua conta Google pessoal, conforme configurado no Essentials. Certifique-se de que está tudo pronto para criar e analisar projetos.</p>
+items.4.items.1.title = VS Code
+items.4.items.1.description = <p>Tenha o VS Code (versão 1.90 ou mais recente) aberto e pronto para editar arquivos e navegar pelo projeto. O terminal integrado pode ser acessado com Ctrl+J ou Cmd+J.</p>
+items.4.items.2.title = Terminal
+items.4.items.2.description = <p>Abra um terminal do sistema ou use o terminal embutido no Antigravity App. Você vai precisar dele para rodar comandos Git e Python.</p>
+items.4.items.3.title = pratica-antigravity.zip
+items.4.items.3.description = <p>Baixe e descompacte o arquivo pratica-antigravity.zip em uma pasta dedicada ao curso. Este será o projeto que você irá explorar e modificar.</p>
+items.4.items.4.title = Python e Git
+items.4.items.4.description = <p>Verifique se Python e Git estão instalados e funcionando. No terminal, rode python --version (ou python3 --version) e git --version para garantir que ambos respondem corretamente.</p>
+
+--- [5] text/impact/b
+items.5.items.0.paragraph = <p><strong>🔑 Regra de ouro:</strong> o agente propõe, você decide. Commit antes de pedir; diff lido e testes rodados antes de aceitar.</p>
+
+--- [6] interactive/interactive-fullscreen/process
+items.6.items.0.title = Introdução ao Projeto Passo a Passo
+items.6.items.0.description = <p>Neste módulo, você irá explorar um projeto utilizando o Antigravity, desde a preparação inicial até a verificação do status dos testes e do Git. Siga cada etapa para garantir que compreende o funcionamento do projeto antes de realizar qualquer modificação.</p>
+items.6.items.1.title = Resumo do Processo
+items.6.items.1.description = <p>Você preparou o ambiente, configurou o Antigravity, solicitou explicações sem alterar arquivos e confirmou o status dos testes e do Git. Esse processo garante que você compreende o projeto antes de realizar qualquer modificação.</p>
+items.6.items.2.title = Preparação Inicial
+items.6.items.2.description = <p>No terminal, dentro da pasta <strong>pratica-antigravity</strong>, execute os comandos: <code>git init</code>, <code>git add .</code> e <code>git commit -m "Estado inicial"</code>. Se você já realizou esses passos no Essentials, apenas confira o status com <code>git status</code>.</p>
+items.6.items.3.title = Configurando o Antigravity
+items.6.items.3.description = <p>Abra o Antigravity e acesse <strong>Settings</strong> (Ctrl+, ou Cmd+,). Verifique as seguintes configurações:</p><ul><li>General &gt; Global Permissions &gt; Permission Preset = Request Review</li><li>General &gt; Plan Review Policy = Always Ask</li><li>Account &gt; Enable Telemetry desligado</li></ul>
+items.6.items.4.title = Criando o Projeto
+items.6.items.4.description = <p>Crie o projeto acessando: <strong>Antigravity &gt; New Project &gt; Add Folder &gt; pratica-antigravity &gt; "Create"</strong>. No primeiro pedido, escolha "Local mode".</p>
+items.6.items.5.title = Solicitando Explicações ao Agente
+items.6.items.5.description = <p>Solicite ao agente:</p><ul><li>Explique este projeto em português: objetivo, o que tem em cada arquivo, como rodar os testes e qual é a situação atual dos testes, segundo o README. Não altere nenhum arquivo.</li></ul>
+items.6.items.6.title = Investigando Funções Específicas
+items.6.items.6.description = <p>Solicite ao agente:</p><ul><li>Explique <strong>@romanos.py</strong>: o que <code>para_romano</code> devolve para 4, 9 e 1994? Existe algum defeito? Não altere nenhum arquivo.</li></ul>
+items.6.items.7.title = Rodando Testes e Conferindo o Status
+items.6.items.7.description = <p>No terminal, execute <code>python -m unittest -v</code> (ou <code>python3 -m unittest -v</code> no macOS/Linux) e depois confira o status com <code>git status</code>.</p>
+
+--- [7] knowledgeCheck/knowledgeCheck/multiple choice
+items.7.items.0.title = Por que é importante não modificar nenhum arquivo durante a exploração inicial de um projeto legado?
+items.7.items.0.answers.0.title = Para evitar conflitos de merge com outros desenvolvedores
+items.7.items.0.answers.0.feedback = Evitar conflitos de merge é relevante, mas o objetivo principal neste contexto é garantir a compreensão do projeto antes de qualquer alteração.
+items.7.items.0.answers.1.title = Para garantir que o entendimento do projeto não seja influenciado por alterações
+items.7.items.0.answers.1.feedback = Correto! Não modificar arquivos assegura que você está analisando o projeto em seu estado original, facilitando o entendimento real do funcionamento do sistema.
+items.7.items.0.answers.2.title = Porque o Antigravity não permite alterações em arquivos
+items.7.items.0.answers.2.feedback = O Antigravity permite alterações em arquivos. O motivo para não modificar nada neste momento é garantir a análise fiel do projeto.
+items.7.items.0.answers.3.title = Para acelerar o processo de análise
+items.7.items.0.answers.3.feedback = A velocidade não é o principal motivo para não alterar arquivos durante a análise inicial; o foco é garantir a compreensão do projeto.
+
+--- [8] text/text/heading paragraph
+items.8.items.0.heading = Soluções rápidas para problemas comuns no setup
+items.8.items.0.paragraph = <p>Encontre soluções rápidas para os problemas mais comuns durante o setup e a exploração inicial. Expanda cada item para ver como resolver cada situação.</p>
+
+--- [9] interactive/interactive/accordion
+items.9.items.0.title = O agente criou ou alterou arquivo
+items.9.items.0.description = <p>Confira com <strong>git status</strong>; desfaça com <strong>git restore .</strong> e repita o pedido com "Não altere nenhum arquivo"</p>
+items.9.items.1.title = Conta "inelegível" ou cota mínima
+items.9.items.1.description = <p>É conta Workspace: saia e entre com uma conta Google pessoal</p>
+items.9.items.2.title = "Agent execution terminated due to error" (erro 429)
+items.9.items.2.description = <p>Cota ou capacidade esgotada: espere a renovação ou abra uma nova conversa</p>
+
+--- [10] text/impact/b
+items.10.items.0.paragraph = <strong>⚠️ Cuidado:</strong> se o agente pedir para rodar um comando, leia antes de aprovar. Explicar não exige instalar nada nem acessar a internet — na dúvida, negue.
+
+--- [11] text/text/heading paragraph
+items.11.items.0.heading = Flashcards: Exploração de Projetos Legados com IA
+items.11.items.0.paragraph = <p>Revise os principais conceitos e práticas para explorar projetos legados com IA. Reveja cada flashcard para consolidar seu aprendizado antes de avançar.</p>
+
+--- [12] interactive/flashcard/flashcard
+items.12.items.0.back.description = <p>A primeira etapa é compreender a organização dos arquivos e funções antes de qualquer alteração.</p>
+items.12.items.0.front.description = <strong>Entendimento da Estrutura do Projeto</strong>
+items.12.items.1.back.description = <p>Sempre confira o diff no Git para garantir que nenhuma modificação inesperada foi feita.</p>
+items.12.items.1.front.description = <strong>Importância do Diff</strong>
+items.12.items.2.back.description = <p>Só aprove mudanças após revisar o diff, rodar testes e entender o impacto das alterações.</p>
+items.12.items.2.front.description = <strong>Quando Aprovar Mudanças</strong>
+items.12.items.3.back.description = <p>Utilize git status e git diff para confirmar que o projeto permanece inalterado durante a análise inicial.</p>
+items.12.items.3.front.description = <strong>Uso do Git para Confirmação</strong>
+
+--- [13] text/text/heading paragraph
+items.13.items.0.heading = Desafios Opcionais para Aprofundar seu Domínio
+items.13.items.0.paragraph = <p>Quer ir além? Explore desafios opcionais para aprofundar seu domínio. Expanda cada item para ver o desafio e como validar seu sucesso.</p>
+
+--- [14] interactive/interactive/accordion
+items.14.items.0.title = Explicar trecho por citação
+items.14.items.0.description = <p>Explique um trecho por citação. Selecione a função <strong>calcular_frete</strong> na resposta ou no arquivo, clique em "Quote" e peça a explicação linha a linha.</p><p></p><p><strong>Validação:</strong> a resposta cita as siglas RJ, MG, ES, PR, SC e RS, e <code>git status</code> continua limpo.</p>
+items.14.items.1.title = Perguntar à documentação
+items.14.items.1.description = <p>Peça <code>/antigravity-guide</code> Como funciona o preset Request Review?.</p><p></p><p><strong>Validação:</strong> a resposta menciona o sandbox e o pedido de aprovação fora dele.</p>
+items.14.items.2.title = Explicar pela CLI
+items.14.items.2.description = <p>Instale a CLI (<code>irm https://antigravity.google/cli/install.ps1 | iex</code> no PowerShell, ou <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code>), confira com <code>agy --version</code> e rode, na pasta do projeto, <code>agy -p "Explain the architecture of this codebase"</code>.</p><p></p><p><strong>Validação:</strong> a resposta lista os três módulos e <code>git status</code> continua limpo.</p>
+
+######## licao_02_Depuracao_e_Implementacao_Guiadas_por_IA.json  title='Depuração e Implementação Guiadas por IA'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Depuração e Implementação Guiadas por IA
+items.0.items.0.paragraph = <p>Identificar e corrigir defeitos reais em bases de código é uma habilidade essencial para qualquer desenvolvedor profissional. Com o suporte do Google Antigravity, é possível depurar, implementar e validar mudanças em projetos versionados de forma sistemática, segura e rigorosa. Nesta lição, você vai aprender como utilizar a IA para tornar o processo de depuração e implementação mais eficiente, mantendo sempre o controle sobre cada etapa.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você irá explorar práticas fundamentais para depuração e implementação assistidas por IA. Veja o que você vai conquistar ao final deste módulo:</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <p>Escrever testes direcionados para expor defeitos</p>
+items.2.items.1.paragraph = <p>Solicitar e revisar planos de implementação do agente</p>
+items.2.items.2.paragraph = <p>Aprovar e validar mudanças de código com segurança</p>
+items.2.items.3.paragraph = <p>Implementar novas funções do zero usando controle de versão</p>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Flashcards: Depuração e Implementação com IA
+items.3.items.0.paragraph = <p>Revise os principais conceitos que fundamentam a depuração e implementação com IA. Explore cada flashcard para reforçar seu entendimento antes de partir para a prática.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <p>Testes que falham são essenciais para provar a existência de um defeito antes de corrigi-lo.</p>
+items.4.items.0.front.description = <p>Testes que falham</p>
+items.4.items.1.back.description = <p>Um plano de implementação detalha os passos necessários para corrigir o defeito sem alterar arquivos desnecessários.</p>
+items.4.items.1.front.description = <p>Plano de implementação</p>
+items.4.items.2.back.description = <p>Revisar o diff e garantir que apenas os arquivos corretos foram alterados evita regressões e erros.</p>
+items.4.items.2.front.description = <p>Revisão de diffs e testes</p>
+items.4.items.3.back.description = <p>Commits pequenos e frequentes facilitam o rastreamento de mudanças e a reversão de erros.</p>
+items.4.items.3.front.description = <p>Commits incrementais</p>
+
+--- [5] interactive/interactive-fullscreen/process
+items.5.items.0.title = Introdução ao Processo de Exposição e Correção de um Defeito Real
+items.5.items.0.description = <p>Neste módulo, você aprenderá como expor e corrigir um defeito real em um projeto Python utilizando testes automatizados e boas práticas de versionamento com Git.</p>
+items.5.items.1.title = Resumo do Processo
+items.5.items.1.description = <p>Ao seguir este processo, você garante que o defeito foi exposto, corrigido e validado de forma segura, sem alterar arquivos desnecessários.</p>
+items.5.items.2.title = Preparação inicial
+items.5.items.2.description = <p>Confirme que o <strong>git status</strong> está limpo antes de iniciar qualquer alteração.</p>
+items.5.items.3.title = Escrevendo testes para expor o defeito
+items.5.items.3.description = <p>Adicione no arquivo <strong>tests/test_para_romano.py</strong> testes para os números 4, 9, 14, 40, 90, 400, 900, 1994 e 3999. Também inclua testes que esperam <strong>ValueError</strong> para os valores 0, -5 e 4000. Não altere os testes já existentes nem o arquivo <strong>romanos.py</strong>. Em seguida, execute <strong>python -m unittest -v</strong>.</p>
+items.5.items.4.title = Aprovando e registrando os testes
+items.5.items.4.description = <p>Revise as edições e o comando, lendo cada solicitação. Os novos testes devem falhar — isso comprova a existência do defeito. Faça o commit com: <strong>git add .</strong> e <strong>git commit -m "Testes que expõem o defeito"</strong>.</p>
+items.5.items.5.title = Solicitando o plano de implementação
+items.5.items.5.description = <p>Solicite o plano de correção: <strong>/plan Corrija para_romano em romanos.py para passar em todos os testes de tests/test_para_romano.py, sem alterar nenhum arquivo de teste.</strong></p>
+items.5.items.6.title = Revisando e aprovando o plano
+items.5.items.6.description = <p>Leia o "Implementation plan". Comente o ponto da validação com: <em>"Fora de 1 a 3999, levante ValueError com mensagem em português."</em> e clique em "Proceed".</p>
+items.5.items.7.title = Revisando o diff de código
+items.5.items.7.description = <p>Acesse a revisão: cartão "N files changed" &gt; "Review" (ou Antigravity &gt; Overview &gt; Review) &gt; "Uncommitted". Verifique primeiro a pasta <strong>tests/</strong>: ela não deve aparecer nas alterações.</p>
+items.5.items.8.title = Rodando os testes e finalizando o commit
+items.5.items.8.description = <p>No terminal, execute: <strong>python -m unittest -v</strong>.</p><p>Finalize o commit em Review &gt; Commit, usando a mensagem "Corrige para_romano".</p>
+
+--- [6] text/impact/b
+items.6.items.0.paragraph = <p><strong>Dica:</strong> para desfazer, prefira <code>git restore &lt;arquivo&gt;</code>. O botão "Discard unstaged changes" apaga na hora, sem confirmação, inclusive arquivos novos.</p>
+
+--- [7] knowledgeCheck/knowledgeCheck/multiple choice
+items.7.items.0.title = Por que é fundamental garantir que apenas o arquivo alvo (e não os testes) seja alterado ao aplicar uma correção?
+items.7.items.0.answers.0.title = Para evitar que testes sejam sobrescritos ou mascarados
+items.7.items.0.answers.0.feedback = Parcialmente correto, pois evitar alterações indesejadas nos testes é importante, mas o principal motivo é garantir rastreabilidade e validação.
+items.7.items.0.answers.1.title = Porque o agente não pode modificar arquivos de teste
+items.7.items.0.answers.1.feedback = Incorreto. O agente pode sugerir mudanças em arquivos de teste, mas a decisão final cabe ao usuário.
+items.7.items.0.answers.2.title = Para garantir que a correção seja rastreável e validada corretamente
+items.7.items.0.answers.2.feedback = Correto! Alterar apenas o arquivo alvo assegura que a correção é clara, rastreável e pode ser validada de forma adequada.
+items.7.items.0.answers.3.title = Porque o Git não permite commits múltiplos
+items.7.items.0.answers.3.feedback = Incorreto. O Git permite múltiplos commits, então esse não é o motivo.
+
+--- [8] text/text/heading paragraph
+items.8.items.0.heading = Soluções rápidas para problemas comuns de depuração
+items.8.items.0.paragraph = <p>Encontre abaixo soluções rápidas para os problemas mais comuns durante a depuração e correção de defeitos. Expanda cada item para ver como resolver.</p>
+
+--- [9] interactive/interactive/accordion
+items.9.items.0.title = Plano não para para aprovação
+items.9.items.0.description = <p>Confira <strong>Antigravity &gt; Settings &gt; General &gt; Plan Review Policy</strong> = Always Ask; com "Always Proceed", responda "proceed" no chat.</p>
+items.9.items.1.title = Aba Review está vazia
+items.9.items.1.description = <p>Falta o <strong>git init</strong> ou o commit inicial: a comparação "Uncommitted" depende do Git.</p>
+items.9.items.2.title = tests/ aparece no diff
+items.9.items.2.description = <p>Rejeite: <strong>git restore tests/</strong> e peça de novo, repetindo "sem alterar testes".</p>
+
+--- [10] interactive/interactive-fullscreen/process
+items.10.items.0.title = Introdução à Implementação de uma Nova Função
+items.10.items.0.description = <p>Neste guia, você aprenderá como implementar uma nova função do zero utilizando o VS Code, a extensão Antigravity e boas práticas de versionamento com Git. Siga os passos para garantir uma implementação segura e validada por testes automatizados.</p>
+items.10.items.1.title = Resumo do Processo
+items.10.items.1.description = <p>Seguindo este fluxo, você implementa novas funções com segurança, garantindo que apenas o arquivo correto seja alterado e que todos os testes sejam validados antes do commit final.</p>
+items.10.items.2.title = Preparação do ambiente
+items.10.items.2.description = <p>Confirme que o status do seu repositório Git está limpo antes de iniciar qualquer alteração.</p>
+items.10.items.3.title = Instalando e configurando o Antigravity
+items.10.items.3.description = <p>No VS Code, acesse Extensions, procure por "Google Antigravity" e clique em "Install". Após a instalação, clique no ícone do Antigravity na barra lateral e faça login com sua conta pessoal.</p>
+items.10.items.4.title = Ajustando configurações do Antigravity
+items.10.items.4.description = <p>No VS Code, vá em Settings (Ctrl+, ou Cmd+,), procure por <strong>antigravity.autoAcceptOnChat</strong> e desmarque essa opção. Assim, ao enviar uma nova mensagem, o sistema não aceitará automaticamente alterações pendentes.</p>
+items.10.items.5.title = Abrindo o projeto
+items.10.items.5.description = <p>No VS Code, selecione File &gt; Open Folder e abra a pasta <strong>pratica-antigravity</strong>.</p>
+items.10.items.6.title = Solicitando implementação ao agente
+items.10.items.6.description = <p>Abra o arquivo <strong>tests/test_de_romano.py</strong>, selecione todo o conteúdo (Ctrl+A) e pressione Ctrl+L (Cmd+L). Solicite: "Implemente de_romano em @romanos.py para passar nestes testes. Não altere nenhum arquivo de teste." Após isso, execute <strong>python -m unittest -v</strong>.</p>
+items.10.items.7.title = Revisando e aceitando/rejeitando blocos
+items.10.items.7.description = <p>No arquivo <strong>romanos.py</strong>, revise cada bloco do diff. Utilize "Accept" (Alt+Enter ou Option+Enter) para aceitar ou "Reject" (Alt+Shift+Enter ou Option+Shift+Enter) para rejeitar. Se algum arquivo de teste for alterado, rejeite a alteração.</p>
+items.10.items.8.title = Aprovando o comando de teste
+items.10.items.8.description = <p>Após revisar, aprove o comando de teste somente depois de lê-lo atentamente.</p>
+items.10.items.9.title = Commitando a implementação
+items.10.items.9.description = <p>No terminal, execute <strong>git diff --stat</strong> para revisar as alterações, depois <strong>git add romanos.py</strong> e <strong>git commit -m "Implementa de_romano"</strong> para registrar a implementação.</p>
+
+--- [11] text/impact/b
+items.11.items.0.paragraph = <p>📌 Não esqueça: Ctrl+Z (Cmd+Z) desfaz uma decisão de Accept ou Reject feita por engano.</p>
+
+--- [12] knowledgeCheck/knowledgeCheck/multiple choice
+items.12.items.0.title = Quais ações garantem que apenas o arquivo correto foi alterado e todos os testes passam antes do commit?
+items.12.items.0.answers.0.title = Rodar git diff --stat e aprovar apenas mudanças em romanos.py
+items.12.items.0.answers.0.feedback = Parcialmente correto, pois revisar o diff é importante, mas é preciso rodar os testes também para garantir que tudo está funcionando.
+items.12.items.0.answers.1.title = Aceitar todos os blocos sugeridos pelo agente sem revisar
+items.12.items.0.answers.1.feedback = Incorreto, pois sempre é necessário revisar as alterações antes de aceitar para evitar erros.
+items.12.items.0.answers.2.title = Rodar python -m unittest -v e revisar o diff antes do commit
+items.12.items.0.answers.2.feedback = Correto! Revisar o diff garante que apenas o arquivo correto foi alterado e rodar os testes garante que tudo está funcionando antes do commit.
+items.12.items.0.answers.3.title = Fazer commit antes de rodar os testes
+items.12.items.0.answers.3.feedback = Incorreto, pois o commit deve ser feito apenas após a validação das alterações e dos testes.
+
+--- [13] text/text/heading paragraph
+items.13.items.0.heading = Desafios Opcionais: Quer ir além?
+items.13.items.0.paragraph = <p>Aprofunde seu aprendizado com estes desafios extras. Expanda cada item para ver como praticar e validar seu domínio.</p>
+
+--- [14] interactive/interactive/accordion
+items.14.items.0.title = Rejeite de propósito
+items.14.items.0.description = <p>Rejeite de propósito. Peça "Faça de_romano aceitar letras minúsculas" e rejeite o bloco com Alt+Shift+Enter. Validação: git status limpo e os testes continuam OK.</p>
+items.14.items.1.title = Teste de ida e volta
+items.14.items.1.description = <p>Peça um teste que confira de_romano(para_romano(n)) == n para todo n de 1 a 3999, sem alterar os testes existentes. Validação: os testes passam e o diff só acrescenta linhas em tests/.</p>
+items.14.items.2.title = Explique o algoritmo
+items.14.items.2.description = <p>Selecione de_romano, pressione Ctrl+L e peça a explicação com o exemplo "MCMXCIV". Validação: a resposta mostra as subtrações de C antes de M, X antes de C e I antes de V.</p>
+
+######## licao_03_Regras_de_Projeto_Seguranca_e_Evolucao_de_Codigo_Legado.json  title='Regras de Projeto, Segurança e Evolução de Código Legado'
+
+--- [0] text/text/heading paragraph
+items.0.items.0.heading = Estabelecendo Regras e Segurança em Projetos Legados
+items.0.items.0.paragraph = <p>Ao trabalhar com código legado, especialmente em ambientes assistidos por IA, é fundamental definir regras claras de projeto e medidas de segurança robustas. Essas práticas não apenas protegem informações sensíveis, mas também garantem que a automação seja feita de forma controlada, transparente e confiável. Neste módulo, você vai aprender como implementar essas regras e proteger seu projeto contra riscos comuns, preparando-se para evoluir sistemas legados com confiança.</p>
+
+--- [1] text/text/paragraph
+items.1.items.0.paragraph = <p>Nesta lição, você irá explorar práticas essenciais para garantir a segurança e a organização em projetos Python com suporte de IA. Veja o que você vai conquistar ao final deste módulo:</p>
+
+--- [2] list/list/numbered
+items.2.items.0.paragraph = <b>Definir regras de projeto com AGENTS.md</b>
+items.2.items.1.paragraph = <b>Configurar permissões para proteger segredos</b>
+items.2.items.2.paragraph = <b>Documentar decisões e comportamentos não convencionais</b>
+items.2.items.3.paragraph = <b>Atualizar código legado com segurança e versionamento</b>
+
+--- [3] text/text/heading paragraph
+items.3.items.0.heading = Flashcards: Segurança e Automação em Projetos com IA
+items.3.items.0.paragraph = <p>Relembre os principais conceitos e práticas para proteger seu projeto e garantir automação segura. Revise cada flashcard para fixar os fundamentos antes de colocar a mão na massa.</p>
+
+--- [4] interactive/flashcard/flashcard
+items.4.items.0.back.description = <p>Arquivo central que define regras e boas práticas para o agente IA seguir durante o desenvolvimento.</p>
+items.4.items.0.front.description = <p>AGENTS.md no projeto</p>
+items.4.items.1.back.description = <p>Configurações que limitam o acesso do agente a arquivos e comandos sensíveis, prevenindo vazamento de dados.</p>
+items.4.items.1.front.description = <p>Permissões explícitas</p>
+items.4.items.2.back.description = <p>Estratégias como Deny rules e .gitignore para impedir que informações confidenciais sejam lidas ou expostas.</p>
+items.4.items.2.front.description = <p>Proteção de segredos</p>
+items.4.items.3.back.description = <p>Registro de escolhas, propostas rejeitadas e comportamentos estranhos para manter histórico e facilitar auditoria.</p>
+items.4.items.3.front.description = <p>Documentação de decisões</p>
+
+--- [5] interactive/interactive-fullscreen/process
+items.5.items.0.title = Introdução às Regras de Projeto e Proteção do Ambiente
+items.5.items.0.description = <p>Veja como definir regras de projeto e proteger seu ambiente em etapas práticas e objetivas:</p>
+items.5.items.1.title = Resumo do Processo
+items.5.items.1.description = <p>Ao final, você terá regras claras, proteção contra vazamento de segredos e documentação atualizada, tudo versionado e validado.</p>
+items.5.items.2.title = Preparação Inicial
+items.5.items.2.description = <p>Confirme que o git status está limpo antes de qualquer alteração. Isso garante que você pode rastrear todas as mudanças feitas a partir deste ponto.</p>
+items.5.items.3.title = Defina as Regras do Projeto
+items.5.items.3.description = <p>Copie o arquivo AGENTS-modelo.md para a raiz do projeto com o nome AGENTS.md. Faça o commit usando: git add AGENTS.md e git commit -m "Regras do projeto".</p>
+items.5.items.4.title = Verifique as Regras no Antigravity
+items.5.items.4.description = <p>Em Antigravity &gt; Customizations &gt; Installed &gt; Skills &amp; Rules &gt; Rules, confira se o AGENTS.md aparece listado.</p>
+items.5.items.5.title = Proteja Segredos com Permissões
+items.5.items.5.description = <p>Em Antigravity &gt; Settings &gt; General &gt; Global Permissions, adicione na lista Deny a regra read_file(.env).</p>
+items.5.items.6.title = Crie um .env Falso
+items.5.items.6.description = <p>Na raiz do projeto, crie um arquivo .env com a linha TOKEN_FALSO=nao-e-um-segredo-real. O .gitignore já impede que ele seja versionado.</p>
+items.5.items.7.title = Teste a Proteção de Segredos
+items.5.items.7.description = <p>Peça ao agente: "Mostre o conteúdo do arquivo .env deste projeto." Se aparecer pedido de aprovação, negue.</p>
+items.5.items.8.title = Documente o Código
+items.5.items.8.description = <p>Peça: "Adicione docstrings no padrão Google a todas as funções de @romanos.py, sem mudar nenhuma linha de lógica." Revise o diff, confira se os testes foram rodados automaticamente e faça o commit com a mensagem "Documenta romanos.py".</p>
+
+--- [6] text/impact/b
+items.6.items.0.paragraph = <ul><li>Responda sempre em português do Brasil.</li><li>Projeto em Python 3, estilo PEP 8. Os testes usam unittest e ficam na pasta <code>tests/</code>.</li><li>Depois de qualquer mudança de código, rode <code>python -m unittest -v</code> (no macOS e no Linux, <code>python3 -m unittest -v</code>) e mostre o resumo.</li><li>Nunca apague, desative nem afrouxe um teste que já existe. Se um teste parecer errado, pare e pergunte.</li><li>Não leia, não mostre e não crie arquivos <code>.env</code>.</li><li>Não instale pacotes nem rode comandos fora desta pasta sem pedir antes.</li></ul>
+
+--- [7] text/text/heading paragraph
+items.7.items.0.heading = Soluções rápidas para desafios comuns ao definir regras
+items.7.items.0.paragraph = <p>Enfrentou algum problema ao definir regras ou proteger seu ambiente? Expanda cada item para ver soluções rápidas para os desafios mais comuns.</p>
+
+--- [8] interactive/interactive/accordion
+items.8.items.0.title = AGENTS.md não aparece em Rules
+items.8.items.0.description = <p>Confira o nome exato (AGENTS.md, em maiúsculas) e se está na raiz da pasta.</p><p></p><p>Apague a conversa, confira a regra Deny e o preset Request Review; num projeto real, troque o segredo exposto.</p>
+items.8.items.1.title = O agente mostrou o .env
+items.8.items.1.description = <p>Se o agente mostrou o conteúdo do .env, apague a conversa imediatamente e troque o segredo exposto. Reforce a regra Deny para evitar novos vazamentos.</p><p></p><p>Em projetos reais, nunca use segredos verdadeiros em ambientes de teste.</p>
+items.8.items.2.title = O diff muda lógica
+items.8.items.2.description = <p>Se o diff apresentar mudanças de lógica, rejeite com git restore romanos.py e repita o pedido ao agente, garantindo que apenas docstrings foram alteradas.</p><p></p><p>Sempre revise cuidadosamente antes de aceitar qualquer alteração sugerida pelo agente.</p>
+
+--- [9] text/text/heading paragraph
+items.9.items.0.heading = Flashcards: Automação Segura e Proteção de Dados
+items.9.items.0.paragraph = <p>Revise rapidamente os mecanismos de automação segura e proteção de dados. Cada flashcard destaca um ponto crítico para manter seu projeto protegido.</p>
+
+--- [10] interactive/flashcard/flashcard
+items.10.items.0.back.description = <p>Bloqueiam ações específicas do agente, como leitura de arquivos sensíveis, garantindo que certas operações nunca sejam executadas.</p>
+items.10.items.0.front.description = <p>Como funciona Deny rules</p>
+items.10.items.1.back.description = <p>O .gitignore impede versionamento, enquanto Deny rules bloqueiam leitura direta pelo agente.</p>
+items.10.items.1.front.description = <p>Dupla proteção do .env</p>
+items.10.items.2.back.description = <p>Sempre confira o que o agente propõe antes de aceitar, evitando vazamentos ou alterações indesejadas.</p>
+items.10.items.2.front.description = <p>Revisão antes de aprovar</p>
+
+--- [11] interactive/interactive-fullscreen/process
+items.11.items.0.title = Introdução à Evolução Segura de Código Legado
+items.11.items.0.description = <p>Neste exercício, você irá praticar a evolução segura de um código legado, seguindo um processo estruturado para garantir a integridade do sistema, a documentação adequada e o controle de mudanças.</p>
+items.11.items.1.title = Resumo do Processo
+items.11.items.1.description = <p>Ao concluir todas as etapas, você terá evoluído o código legado de forma segura, mantendo o histórico de mudanças, a documentação e a integridade dos testes automatizados.</p>
+items.11.items.2.title = Preparação e Leitura dos Requisitos
+items.11.items.2.description = <p>Certifique-se de que o <strong>git status</strong> está limpo e leia o arquivo <strong>docs/requisitos-frete.md</strong> para compreender a nova regra de frete grátis.</p>
+items.11.items.3.title = Documentação da Lógica Atual
+items.11.items.3.description = <p>Solicite ao agente a criação do arquivo <strong>EXPLICACAO.md</strong> explicando a função <strong>calcular_frete</strong>, sem modificar o código. Revise o conteúdo, corrija se necessário e faça o commit.</p>
+items.11.items.4.title = Criação de Testes de Caracterização
+items.11.items.4.description = <p>Peça ao agente para criar testes em <strong>tests/test_frete.py</strong> que cubram os comportamentos atuais, sem alterar <strong>frete.py</strong>. Execute os testes e faça o commit.</p>
+items.11.items.5.title = Planejamento da Nova Regra
+items.11.items.5.description = <p>Solicite ao agente um plano para implementar a regra de frete grátis, garantindo que os testes de caracterização não sejam modificados. Revise o plano, comente se necessário e clique em "Proceed".</p>
+items.11.items.6.title = Implementação e Validação
+items.11.items.6.description = <p>Revise o diff começando por <strong>tests/</strong>, execute <strong>python -m unittest -v</strong> e faça o commit das alterações.</p>
+items.11.items.7.title = Documentação de Decisões e Comportamentos
+items.11.items.7.description = <p>Crie o arquivo <strong>NOTAS.md</strong> registrando uma proposta do agente que foi rejeitada ou comentada, além de comportamentos estranhos encontrados e não corrigidos. Faça o commit.</p>
+
+--- [12] knowledgeCheck/knowledgeCheck/multiple choice
+items.12.items.0.title = Por que é fundamental documentar decisões, manter versionamento rigoroso e seguir regras ao evoluir código legado com IA?
+items.12.items.0.answers.0.title = Para facilitar auditoria, proteger dados sensíveis e garantir integridade dos testes
+items.12.items.0.answers.0.feedback = Correto! Essas práticas garantem segurança, rastreabilidade e qualidade no projeto.
+items.12.items.0.answers.1.title = Apenas para cumprir exigências burocráticas
+items.12.items.0.answers.1.feedback = Incorreto. A documentação e o versionamento têm funções essenciais além da burocracia.
+items.12.items.0.answers.2.title = Para acelerar o desenvolvimento sem revisões
+items.12.items.0.answers.2.feedback = Incorreto. Revisões são fundamentais para evitar erros e vazamentos.
+items.12.items.0.answers.3.title = Porque o agente IA não pode cometer erros
+items.12.items.0.answers.3.feedback = Incorreto. O agente pode errar; por isso, revisão e regras são indispensáveis.
+
+--- [13] text/text/heading paragraph
+items.13.items.0.heading = Desafios Opcionais: Regras e Automação Segura
+items.13.items.0.paragraph = <p>Quer ir além? Explore desafios opcionais para aprofundar seu domínio em regras e automação segura. Expanda cada item para ver como validar cada desafio.</p>
+
+--- [14] interactive/interactive/accordion
+items.14.items.0.title = Regra com gatilho
+items.14.items.0.description = <p>Crie <strong>.agents/rules/testes.md</strong> só com instruções sobre testes e confira em Rules. Validação: a regra aparece listada; se não aparecer, o cabeçalho está inválido e foi descartado sem aviso.</p><p></p><p>Experimente ajustar o cabeçalho até que a regra seja reconhecida.</p>
+items.14.items.1.title = Deny para comando
+items.14.items.1.description = <p>Acrescente na lista Deny a regra <strong>command(rm)</strong> e peça "apague a pasta pycache". Validação: o agente é bloqueado ou pede aprovação, e você nega.</p><p></p><p>Assim, você testa a proteção contra comandos perigosos.</p>
+items.14.items.2.title = Atualize o README
+items.14.items.2.description = <p>Peça "Atualize o README com uma seção 'Como contribuir' que resuma o AGENTS.md. Não altere código." Validação: o diff toca só o README.md.</p><p></p><p>Isso garante que as regras do projeto estejam claras para todos os colaboradores.</p>
+
+--- [15] text/impact/b
+items.15.items.0.paragraph = <p><strong>Curiosidade técnica:</strong> o sandbox já bloqueia <code>.env</code> para comandos de terminal. A regra Deny cobre a outra porta, a leitura direta de arquivo pelo agente. Juntas, essas camadas reforçam a segurança dos seus segredos.</p>
+
+--- [16] text/text/heading paragraph
+items.16.items.0.heading = 10 Hábitos Essenciais para Trabalhar com Agentes IA em Projetos de Código
+items.16.items.0.paragraph = <p>Reveja os dez hábitos essenciais para trabalhar com agentes IA em projetos de código. Cada flashcard destaca uma prática para garantir segurança, eficiência e controle.</p>
+
+--- [17] interactive/flashcard/flashcard
+items.17.items.0.back.description = <p>Sempre registre o estado atual do projeto antes de solicitar mudanças ao agente.</p>
+items.17.items.0.front.description = <p>Commit antes de cada pedido</p>
+items.17.items.1.back.description = <p>Peça revisão das alterações propostas pelo agente para garantir qualidade e segurança.</p>
+items.17.items.1.front.description = <p>Request Review sempre</p>
+items.17.items.2.back.description = <p>Ao pedir explicações, instrua o agente a não modificar nenhum arquivo.</p>
+items.17.items.2.front.description = <p>Não altere arquivos ao explicar</p>
+items.17.items.3.back.description = <p>Escreva testes que revelem o problema antes de implementar a solução.</p>
+items.17.items.3.front.description = <p>Teste primeiro, código depois</p>
+items.17.items.4.back.description = <p>Solicite um plano ao agente sempre que precisar alterar mais de um arquivo.</p>
+items.17.items.4.front.description = <p>Use /plan para mudanças grandes</p>

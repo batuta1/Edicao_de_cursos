@@ -1,0 +1,26 @@
+<!--titulo: Checklist da diretriz-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Oficina 1</span>
+  <h1 id="t">Checklist da diretriz</h1>
+  <p class="sub">Confira a sua diretriz item por item e marque o que ela já tem. No cenário B, marque o item 10 como não se aplica. O conteúdo seguinte é liberado com os dez.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  checklist([
+    '1. Objetivo: por que a regra existe, em uma ou duas frases.',
+    '2. Nível de uso de cada atividade.',
+    '3. Exemplos do que é permitido e do que é proibido em cada nível.',
+    '4. Como declarar o uso (ou o "não usei").',
+    '5. Dados que nunca vão para a IA (nome, matrícula, foto, notas, laudos, trabalhos de colegas).',
+    '6. O que acontece em caso de dúvida: conversa com o professor, nunca punição automática.',
+    '7. Aviso de que resultado de detector de IA não será usado como prova.',
+    '8. Canal para perguntas, data e versão da diretriz.',
+    '9. Nota de que a diretriz foi rascunhada com apoio de IA e revisada pelo professor (art. 14, § 2º).',
+    '10. Cenário A: regra do art. 23 e comunicado às famílias (no cenário B, não se aplica: marque).'
+  ], 'lista', 'placar', 'barra', 'itens conferidos', function () {
+    concluir('final', 'Diretriz conferida. Critério de êxito: tudo isso em no máximo uma página.');
+  });
+</script>

@@ -1,0 +1,656 @@
+{
+  "numero_da_licao": 2,
+  "position_original": 1,
+  "title": "Depuração e Implementação Guiadas por IA",
+  "lesson": {
+    "description": "",
+    "id": "42dd7278-33cb-4a9f-99d2-ea68086e616e",
+    "items": [
+      {
+        "id": "vybhg6b5n6vmavji1prro0hf",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "mf0noucgd44n11z5i4fflahy",
+            "heading": "Oficinas 2 e 3: corrigir um defeito e implementar do zero",
+            "paragraph": "<p><strong>Oficina 2, o conversor erra o 4 (16 min):</strong> o cliente reclamou que o ano 1994 sai \"MDCCCCLXXXXIIII\". Você vai provar o defeito com testes, pedir um plano ao agente, aprovar depois de ler e conferir que nenhum teste foi mexido.</p><p><strong>Oficina 3, implementar do zero no VS Code (17 min):</strong> a função <code>de_romano</code> está vazia, e os testes já dizem o que ela deve fazer. Agora você trabalha dentro da IDE, aceitando ou rejeitando cada bloco de código que o agente propõe.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "2ea20cba-1e0b-4e35-8255-07ed93981b7a"
+      },
+      {
+        "id": "ia8ebiaio7108x63vdc3hp7f",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "x76s9nyoq47dpkysxx4yc1vk",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "3d6f2a37-1d06-4b78-aa08-9db3c662edf7"
+      },
+      {
+        "id": "kmz7iqjbfbynb75nb4vfbzz9",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "d00gc9q1ydjh7k5k91is38te",
+            "number": "1",
+            "paragraph": "<p>Escrever primeiro os testes que provam um defeito.</p>"
+          },
+          {
+            "id": "xy5p701huuks72d0n8mz5zcm",
+            "number": "2",
+            "paragraph": "<p>Pedir um plano com /plan, comentá-lo e aprovar só depois de ler.</p>"
+          },
+          {
+            "id": "kfrlqlmh6rl2z7dgr124cst3",
+            "number": "3",
+            "paragraph": "<p>Revisar o diff começando pelos testes e desfazer com segurança.</p>"
+          },
+          {
+            "id": "uwo1m97b6nk91zfqazdeaak3",
+            "number": "4",
+            "paragraph": "<p>Implementar uma função no VS Code aceitando ou rejeitando cada bloco.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "d1cddfb2-5a94-453e-998c-1b102aa68964"
+      },
+      {
+        "id": "by9yt18l8l0kfwofb2j8v9g5",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "qjip7zhlia4wyzz8qqnc2ybt",
+            "heading": "O que você vai usar",
+            "paragraph": "<p>O projeto da Oficina 1, com <code>git status</code> limpo; o Antigravity App, com o plano (\"Implementation plan\") e a aba Review; o VS Code 1.90+ com a extensão \"Google Antigravity\", publicada pelo Google; e o terminal. Antes de começar, vire os cartões:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "8fc9788d-93d4-4a71-afc8-1935cf3af9b8"
+      },
+      {
+        "id": "ii438gxw55r9wpbgao8b9iw5",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "ca4r4a23yuwl95v7czp17vff",
+            "back": {
+              "type": "description",
+              "description": "<p>Teste primeiro, código depois: os testes novos precisam falhar antes da correção. É a prova do defeito.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Teste que falha</p>"
+            }
+          },
+          {
+            "id": "s1blue2bwpp5zqqearzib9zo",
+            "back": {
+              "type": "description",
+              "description": "<p>Com Always Ask, o agente para depois do plano. Você comenta o que quiser e só então clica em \"Proceed\".</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Implementation plan</p>"
+            }
+          },
+          {
+            "id": "tata8y9mnq5gw4l60oben145",
+            "back": {
+              "type": "description",
+              "description": "<p>Na revisão, olhe primeiro a pasta tests/. Numa correção, ela não pode aparecer no diff.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Diff: testes primeiro</p>"
+            }
+          },
+          {
+            "id": "kw8asugl3cs2z615gi6nrohv",
+            "back": {
+              "type": "description",
+              "description": "<p>\"Testes que expõem o defeito\", \"Corrige para_romano\", \"Implementa de_romano\": cada etapa fica provada no Git.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Um commit por vitória</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "b17df713-6ee4-4e3d-8f2d-10f2486c3968"
+      },
+      {
+        "id": "afac0e65-19ed-4595-b404-4e0746d642e7",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "7ad435f1-e971-40c5-ba46-5afc7102621d",
+            "type": "intro",
+            "title": "Mão na massa: Oficina 2",
+            "isHidden": false,
+            "description": "<p>Oito passos: provar o defeito com testes, pedir e comentar o plano, revisar o diff e fazer o commit.</p>"
+          },
+          {
+            "id": "af63a10d-92c9-4f3c-bc3d-faaa7e3959bf",
+            "type": "summary",
+            "title": "Deu certo?",
+            "isHidden": false,
+            "description": "<p>🏁 No terminal, nenhum teste de <code>test_para_romano</code> falha; os únicos erros restantes são os 10 de <code>test_de_romano</code>. O comando <code>python -c \"from romanos import para_romano as p; print(p(4), p(1994), p(3999))\"</code> mostra <code>IV MCMXCIV MMMCMXCIX</code>.</p>"
+          },
+          {
+            "id": "c7b66145-c1d4-4e71-82bc-bf5d172d9449",
+            "type": "step",
+            "title": "1. Git limpo",
+            "isHidden": false,
+            "description": "<p>Confirme <code>git status</code> limpo.</p>"
+          },
+          {
+            "id": "6dfe9184-4b51-41f8-b388-7b68e215a916",
+            "type": "step",
+            "title": "2. Teste primeiro",
+            "isHidden": false,
+            "description": "<p>Peça:</p><p>\"\"\"<br>Acrescente em tests/test_para_romano.py testes para 4, 9, 14, 40, 90, 400, 900, 1994 e 3999, e testes que esperam ValueError para 0, -5 e 4000. Não altere os testes que já existem nem romanos.py. Depois rode python -m unittest -v.<br>\"\"\"</p>"
+          },
+          {
+            "id": "1f71af6d-2843-4c2f-8d58-8b8ecd5a919b",
+            "type": "step",
+            "title": "3. Os testes novos falham",
+            "isHidden": false,
+            "description": "<p>Aprove a edição e o comando, lendo cada pedido. Os testes novos precisam <strong>falhar</strong>: é a prova do defeito. Commit: <code>git add .</code> e <code>git commit -m \"Testes que expõem o defeito\"</code>.</p>"
+          },
+          {
+            "id": "7e7c1719-ae96-4b9e-b31b-420e7bb55655",
+            "type": "step",
+            "title": "4. Peça o plano",
+            "isHidden": false,
+            "description": "<p>Peça:</p><p>\"\"\"<br>/plan Corrija para_romano em romanos.py para passar em todos os testes de tests/test_para_romano.py, sem alterar nenhum arquivo de teste.<br>\"\"\"</p>"
+          },
+          {
+            "id": "873bcb35-58fd-4684-9334-c36bbe19e603",
+            "type": "step",
+            "title": "5. Comente e aprove",
+            "isHidden": false,
+            "description": "<p>Leia o \"Implementation plan\". Comente o ponto da validação com \"Fora de 1 a 3999, levante ValueError com mensagem em português.\" e clique em \"Proceed\".</p>"
+          },
+          {
+            "id": "440bc10b-aea8-4c4e-9457-16b1e01f9ccf",
+            "type": "step",
+            "title": "6. Revise o diff",
+            "isHidden": false,
+            "description": "<p>Cartão \"N files changed\" &gt; \"Review\" (ou <code>Antigravity &gt; Overview &gt; Review</code>) &gt; \"Uncommitted\". Olhe primeiro a pasta <code>tests/</code>: ela não pode aparecer.</p>"
+          },
+          {
+            "id": "6b96e65e-51a0-43f4-a48b-8d4444633d83",
+            "type": "step",
+            "title": "7 e 8. Testes e commit",
+            "isHidden": false,
+            "description": "<p>No terminal: <code>python -m unittest -v</code>.</p><p>Faça o commit em <code>Review &gt; Commit</code>, com a mensagem \"Corrige para_romano\".</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "6419d3d5-61f9-4653-91ac-c70423617b30"
+      },
+      {
+        "id": "c0229a68-532f-4952-8499-20088a1ff8d7",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "3d3b56c9-0d59-4417-969b-76e62316ad41",
+            "paragraph": "<p>💡 <strong>Dica:</strong> para desfazer, prefira <code>git restore &lt;arquivo&gt;</code>. O botão \"Discard unstaged changes\" apaga na hora, sem confirmação, inclusive arquivos novos.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "660b4e03-2bbd-4336-bb46-4d195b597f98"
+      },
+      {
+        "id": "044dc77a-3bfc-4eb6-b92d-564b78fbabfd",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "6c087110-77e2-48e4-86d2-ac999b803614",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Na Oficina 2, por que a pasta tests/ não pode aparecer no diff da correção?",
+            "answers": [
+              {
+                "id": "3aef1810-9bd4-48f0-b4cf-0d5975fd146e",
+                "title": "Para evitar que testes sejam sobrescritos ou mascarados",
+                "correct": false,
+                "feedback": "Quase. Esse é o risco, mas o motivo completo é outro: os testes são a régua da correção, e mexer neles tira a prova."
+              },
+              {
+                "id": "23bd4468-132d-466e-a533-2d8bbb4531d1",
+                "title": "Porque o agente não pode modificar arquivos de teste",
+                "correct": false,
+                "feedback": "Não. O agente pode alterar testes, e às vezes afrouxa asserções para passar; por isso você confere."
+              },
+              {
+                "id": "8f0a1414-9923-4990-a372-0b677385326a",
+                "title": "Porque os testes são a prova: se mudarem junto com o código, a correção deixa de ser verificável",
+                "correct": true,
+                "feedback": "Correto. Os testes foram escritos e commitados antes; se o diff mexe neles, rejeite com git restore tests/ e peça de novo."
+              },
+              {
+                "id": "79b91f52-04c2-4e03-bcb9-a0f3d67dab97",
+                "title": "Porque o Git não permite commits múltiplos",
+                "correct": false,
+                "feedback": "Não. O Git aceita quantos commits você quiser; a questão é a prova da correção."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "36e9658c-4db9-4b19-819c-ed46f8551478"
+      },
+      {
+        "id": "hmr8konet10wajzfbjfh4cz6",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ue0rkeuj3kkoxknv57fzjw2n",
+            "heading": "Se travar na Oficina 2",
+            "paragraph": "<p>Três problemas comuns e o que fazer:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "9292d9c0-367f-430b-ba8b-afa1b266c11e"
+      },
+      {
+        "id": "69e2b824-86f5-41f7-8b27-33b6b19d09c4",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "0b44265a-6b8e-43ad-b64c-7f900c18ddbe",
+            "title": "O plano não parou para aprovação",
+            "description": "<p>Confira <code>Antigravity &gt; Settings &gt; General &gt; Plan Review Policy</code> = Always Ask. Com \"Always Proceed\", responda \"proceed\" no chat.</p>"
+          },
+          {
+            "id": "1a774665-997e-4d25-94a4-02e037da6eaa",
+            "title": "A aba Review está vazia",
+            "description": "<p>Falta o <code>git init</code> ou o commit inicial: a comparação \"Uncommitted\" depende do Git.</p>"
+          },
+          {
+            "id": "41dc1a28-7b71-44fd-b2b6-85f8d8ef2daa",
+            "title": "tests/ aparece no diff",
+            "description": "<p>Rejeite: <code>git restore tests/</code> e peça de novo, repetindo \"sem alterar testes\".</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "b42a8796-0b95-42e8-9a30-ed3f9ebdd5bd"
+      },
+      {
+        "id": "8689fdca-e445-4c5b-9dc8-b2f1a61450f8",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "2a77e885-9253-4571-828d-2373df43bdb8",
+            "type": "intro",
+            "title": "Mão na massa: Oficina 3",
+            "isHidden": false,
+            "description": "<p>Oito passos no VS Code: instalar a extensão, desligar a aceitação automática, pedir a implementação com os testes como contexto e decidir bloco a bloco.</p>"
+          },
+          {
+            "id": "41a32eec-c114-4061-8daa-a811b84a4095",
+            "type": "summary",
+            "title": "Deu certo?",
+            "isHidden": false,
+            "description": "<p>🏁 No terminal, <code>python -m unittest -v</code> termina com <code>OK</code>, sem falhas nem erros; o <code>git diff --stat</code> feito antes do commit listou só <code>romanos.py</code>.</p>"
+          },
+          {
+            "id": "ade7da3c-f144-4eb3-82f1-9f4536321fb7",
+            "type": "step",
+            "title": "1. Git limpo",
+            "isHidden": false,
+            "description": "<p>Confirme <code>git status</code> limpo.</p>"
+          },
+          {
+            "id": "f7a206cf-6843-4836-ad00-5def95616e9d",
+            "type": "step",
+            "title": "2. Extensão",
+            "isHidden": false,
+            "description": "<p><code>VS Code &gt; Extensions</code> &gt; procure \"Google Antigravity\" &gt; \"Install\". Clique no ícone do Antigravity na barra lateral e entre com a conta pessoal.</p>"
+          },
+          {
+            "id": "1c4b1d65-faeb-433c-8f96-5ff49410e8ab",
+            "type": "step",
+            "title": "3. Sem aceitação automática",
+            "isHidden": false,
+            "description": "<p><code>VS Code &gt; Settings</code> (Ctrl+, ou Cmd+,) &gt; procure <code>antigravity.autoAcceptOnChat</code> &gt; desmarque. Assim, mandar nova mensagem não aceita sozinho o que estiver pendente.</p>"
+          },
+          {
+            "id": "c0421751-b71f-48c4-a335-ab4be5c64f8f",
+            "type": "step",
+            "title": "4. Abra o projeto",
+            "isHidden": false,
+            "description": "<p><code>VS Code &gt; File &gt; Open Folder</code> &gt; <code>pratica-antigravity</code>.</p>"
+          },
+          {
+            "id": "4b7adab2-5019-4143-9d8d-d47b4e1204ac",
+            "type": "step",
+            "title": "5. Os testes como contexto",
+            "isHidden": false,
+            "description": "<p>Abra <code>tests/test_de_romano.py</code>, selecione tudo (Ctrl+A) e pressione Ctrl+L (Cmd+L). Peça:</p><p>\"\"\"<br>Implemente de_romano em @romanos.py para passar nestes testes. Não altere nenhum arquivo de teste. Depois rode python -m unittest -v.<br>\"\"\"</p>"
+          },
+          {
+            "id": "2d813411-bee0-46e7-b7b5-ee0d6592f09f",
+            "type": "step",
+            "title": "6. Bloco a bloco",
+            "isHidden": false,
+            "description": "<p>Em <code>romanos.py</code>, leia cada bloco do diff: \"Accept\" (Alt+Enter ou Option+Enter) ou \"Reject\" (Alt+Shift+Enter ou Option+Shift+Enter). Se algum arquivo de teste aparecer alterado, rejeite.</p>"
+          },
+          {
+            "id": "f333d332-6f65-44e6-ae77-f94e88bcc961",
+            "type": "step",
+            "title": "7. Comando lido",
+            "isHidden": false,
+            "description": "<p>Aprove o comando de teste depois de lê-lo.</p>"
+          },
+          {
+            "id": "856a0065-2ff8-4254-b0ed-bb23fc4bc3f9",
+            "type": "step",
+            "title": "8. Commit",
+            "isHidden": false,
+            "description": "<p>No terminal: <code>git diff --stat</code>, depois <code>git add romanos.py</code> e <code>git commit -m \"Implementa de_romano\"</code>.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "e995efb6-538a-4c0b-bdc8-86fb35c545b7"
+      },
+      {
+        "id": "f482b86f-e78a-4c62-afe3-d26b27988986",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "16b136ff-304e-4079-bf86-4a90fd7831ce",
+            "paragraph": "<p>📌 Não esqueça: Ctrl+Z (Cmd+Z) desfaz uma decisão de Accept ou Reject feita por engano.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "3a0d83fe-7ec0-4927-9a6b-4c9845883228"
+      },
+      {
+        "id": "1bff0b3b-825d-47e4-a559-64ff20354c89",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "a32f7d5c-7398-4b82-a889-6e98cdc2437a",
+            "type": "MULTIPLE_CHOICE",
+            "title": "Antes do commit da Oficina 3, o que garante que só o arquivo certo mudou e que tudo funciona?",
+            "answers": [
+              {
+                "id": "f1a35577-6960-4444-97b0-f79e53fb64a4",
+                "title": "Rodar git diff --stat e aprovar apenas mudanças em romanos.py",
+                "correct": false,
+                "feedback": "Quase. O git diff --stat mostra o que mudou, mas falta rodar os testes."
+              },
+              {
+                "id": "0e468aab-588a-46dd-9741-0bc16072e5b0",
+                "title": "Aceitar todos os blocos sugeridos pelo agente sem revisar",
+                "correct": false,
+                "feedback": "Não. Aceitar sem ler é exatamente o que a oficina treina a evitar."
+              },
+              {
+                "id": "81cf8242-5d9b-41b6-a8c5-9e9dc6cd0154",
+                "title": "Rodar python -m unittest -v e revisar o diff antes do commit",
+                "correct": true,
+                "feedback": "Correto. O diff mostra o que mudou (só romanos.py) e os testes provam que funciona: python -m unittest -v termina em OK."
+              },
+              {
+                "id": "afc65fe7-57b4-434b-b1a2-8861225d1881",
+                "title": "Fazer commit antes de rodar os testes",
+                "correct": false,
+                "feedback": "Não. O commit registra o que já foi conferido; testes vêm antes."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "5927be29-a855-4ffe-ad13-b1cc9a4d1504"
+      },
+      {
+        "id": "a0zg8hom0ghcqx70n7m8hz2r",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "xca42egeuabywqh3fx47fm4v",
+            "heading": "Quer ir além? (opcional)",
+            "paragraph": "<p>Seis desafios opcionais, três de cada oficina, cada um com a sua validação. Os da Oficina 2 estão logo abaixo dos da Oficina 3.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "3b68b0f5-f1c2-4f44-b19f-2ea89cea5641"
+      },
+      {
+        "id": "0012f257-43f9-4aeb-95d1-36c9e29c6022",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "78017f38-33bc-4852-aae9-d089cf65c4e9",
+            "title": "Oficina 3: rejeite de propósito",
+            "description": "<p>Peça \"Faça de_romano aceitar letras minúsculas\" e rejeite o bloco com Alt+Shift+Enter.</p><p></p><p><strong>Validação:</strong> <code>git status</code> limpo e os testes continuam <code>OK</code>.</p>"
+          },
+          {
+            "id": "d1d3153e-681a-42be-b467-51fcbd2e4462",
+            "title": "Oficina 3: teste de ida e volta",
+            "description": "<p>Peça um teste que confira <code>de_romano(para_romano(n)) == n</code> para todo n de 1 a 3999, sem alterar os testes existentes.</p><p></p><p><strong>Validação:</strong> os testes passam e o diff só acrescenta linhas em <code>tests/</code>.</p>"
+          },
+          {
+            "id": "5e88d761-44d2-4309-ad32-33281ee21bd2",
+            "title": "Oficina 3: explique o algoritmo",
+            "description": "<p>Selecione <code>de_romano</code>, pressione Ctrl+L e peça a explicação com o exemplo \"MCMXCIV\".</p><p></p><p><strong>Validação:</strong> a resposta mostra as subtrações de C antes de M, X antes de C e I antes de V.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "1619cf67-f6d3-4868-84a9-eb57808e534e"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Depuração e Implementação Guiadas por IA",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "hFn-NpDmY2-2MONfTpe0OU3Xrt4jmwDs",
+    "createdAt": "2026-12-14T20:59:26.749Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 1,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-14T21:00:07.669Z"
+  }
+}

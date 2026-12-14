@@ -1,0 +1,24 @@
+<!--titulo: Como saber que terminou-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Projeto Final</span>
+  <h1 id="t">Como saber que terminou</h1>
+  <p class="sub">Marque cada item quando ele estiver feito e conferido no kit-integridade. O conteúdo seguinte é liberado com os oito.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  checklist([
+    'Etapa e faixa etária conferidas.',
+    'Diretriz de uma página com nível por atividade e os oito itens.',
+    'Modelo de declaração com "não usei".',
+    'Uma atividade com mudança estrutural e o parágrafo de limite.',
+    'Procedimento em seis passos, sem detector como prova.',
+    'Comunicado pronto (e às famílias, na educação básica).',
+    'Nenhum dado pessoal de estudante no kit nem nos prompts.',
+    'Nota de uso de IA no kit e versão "Kit v1" nomeada.'
+  ], 'lista', 'placar', 'barra', 'itens concluídos', function () {
+    concluir('final', 'Kit v1 pronto para comunicar. Confira a Parte dos Dez logo abaixo.');
+  });
+</script>

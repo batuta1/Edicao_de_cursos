@@ -1,0 +1,548 @@
+{
+  "numero_da_licao": 3,
+  "position_original": 2,
+  "title": "Segurança e Permissões no Antigravity",
+  "lesson": {
+    "description": "",
+    "id": "fca68f93-6df4-4037-b559-4fdbdc8a8d30",
+    "items": [
+      {
+        "id": "c4rlomtoczs3zkedhz5s7wno",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "c52mtbrxyvswlggny3sfrzkm",
+            "heading": "O que o agente pode fazer sem perguntar",
+            "paragraph": "<p>Retomando o fio condutor: como o agente age, o primeiro controle é decidir o que ele pode fazer sem perguntar. No Antigravity App, essa decisão fica em <code>Antigravity &gt; Settings &gt; General &gt; Global Permissions &gt; Permission Preset</code>.</p><p>Esta lição vem antes de qualquer pedido que altere arquivos: primeiro os limites, depois o trabalho.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "36df1282-88f9-4cc0-995b-327b5cd15872"
+      },
+      {
+        "id": "o7uxep9q97pj8spcdvphpgej",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "xplqbwhmorwe5q1cqnsxstvc",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "dfd10e2f-06a4-449b-bce2-499934117126"
+      },
+      {
+        "id": "n4duvdye4pkre95rkx6fcmq5",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "a6p0gpc2pd8045h8iwxdw08e",
+            "number": "1",
+            "paragraph": "<p>Comparar os presets de permissão Request Review, Auto e Turbo.</p>"
+          },
+          {
+            "id": "vz2729uahsf8veneec62h8ya",
+            "number": "2",
+            "paragraph": "<p>Explicar o papel do sandbox do terminal e das regras Deny, Ask e Allow.</p>"
+          },
+          {
+            "id": "p3hes2up7x4jhxxxhp3oiq9n",
+            "number": "3",
+            "paragraph": "<p>Reconhecer a injeção de prompt e justificar o Git limpo antes de cada pedido.</p>"
+          },
+          {
+            "id": "v1rtjx9yuelqlwacvaepnqg8",
+            "number": "4",
+            "paragraph": "<p>Configurar a telemetria conforme a sensibilidade do código.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "df363c3f-ce1d-49a1-a6d5-be80d3baa075"
+      },
+      {
+        "id": "ctxdof0k3937jlxfbaz6dg4d",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "apbtyslymmo3vt08v6by53ub",
+            "heading": "Os termos da segurança",
+            "paragraph": "<p>Cinco termos que aparecem nas configurações. Vire cada cartão:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "380759b5-42f0-492f-b1e1-9d01ed0b56a9"
+      },
+      {
+        "id": "drhck7eq1svg6smk5vziwbdw",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "lvy9jlwavxv2uqeoor4pc2ht",
+            "back": {
+              "type": "description",
+              "description": "<span>O padrão. Comandos rodam no sandbox quando disponível; fora dele, pedem aprovação. Arquivos: pasta do projeto e pastas temporárias. Obrigatório neste curso.</span>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Request Review Preset</strong>"
+            }
+          },
+          {
+            "id": "y1uv2jgv6h67kq8amd8k2x16",
+            "back": {
+              "type": "description",
+              "description": "<span>Avalia os comandos fora do sandbox e pergunta só se os considerar arriscados. Arquivos: pasta do projeto. Não usar neste curso.</span>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Auto Preset</strong>"
+            }
+          },
+          {
+            "id": "kt8e5rxixf20fmzvubftehlu",
+            "back": {
+              "type": "description",
+              "description": "<span>Sem sandbox e sem perguntar, com acesso ao sistema de arquivos inteiro. Nunca usar.</span>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Turbo Preset</strong>"
+            }
+          },
+          {
+            "id": "ibkbwh2vhijb4zbjkhok1tid",
+            "back": {
+              "type": "description",
+              "description": "<span>Isolamento do sistema operacional que limita o que um comando lê, grava e acessa na rede, como uma sala de testes com a porta trancada.</span>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Sandbox do Terminal</strong>"
+            }
+          },
+          {
+            "id": "xh9h2vijjw7yz7d331iwegy5",
+            "back": {
+              "type": "description",
+              "description": "<span>Regras no formato ação(alvo), como read_file(.env), em três listas. A precedência é Deny &gt; Ask &gt; Allow: uma proibição sempre vence.</span>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Regras Deny, Ask, Allow</strong>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "8e903810-6c6c-416a-b37f-ac40f50e520b"
+      },
+      {
+        "id": "mxfciehfm3ecsl2kjz0j0g1w",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "u1rrojj3w8hw89o7xa5gqays",
+            "heading": "Presets, regras e sandbox em detalhe",
+            "paragraph": "<p>Abra cada item:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "cc5e06f1-9c4e-4bf7-9048-20df62b798c2"
+      },
+      {
+        "id": "d3554e80-38cb-44af-b863-b55a013eac4f",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "f376b59a-c9a0-453d-8bfd-4d2eacbbcccd",
+            "title": "Request Review em Detalhes",
+            "description": "<p>Comandos de terminal rodam no sandbox quando ele está disponível; fora dele, cada comando pede aprovação. O agente trabalha na pasta do projeto e em pastas temporárias.</p><p></p><p>É o preset padrão e o único usado neste curso.</p>"
+          },
+          {
+            "id": "aa2a10a0-328a-4cd2-8d4e-ed449064002f",
+            "title": "Auto e Turbo: Riscos e Restrições",
+            "description": "<p><strong>Auto</strong> avalia os comandos fora do sandbox e pergunta só quando os considera arriscados; a decisão sobre o risco passa a ser do agente. <strong>Turbo</strong> roda sem sandbox e sem perguntar, com acesso ao sistema de arquivos inteiro.</p><p></p><p>Neste curso, Auto não é usado e Turbo, nunca.</p>"
+          },
+          {
+            "id": "a6606053-cefa-4aad-916f-7bff7f26a921",
+            "title": "Listas Deny, Ask e Allow",
+            "description": "<p>As regras individuais seguem o formato <code>ação(alvo)</code>, por exemplo <code>read_file(.env)</code>, distribuídas em três listas: Deny (proibir), Ask (perguntar) e Allow (permitir).</p><p></p><p>A precedência é \"Deny &gt; Ask &gt; Allow\": se a mesma ação estiver em duas listas, a proibição vence.</p>"
+          },
+          {
+            "id": "62412b79-c3ed-456d-958b-d0d6ae04fbcf",
+            "title": "Sandbox do Terminal",
+            "description": "<p>O sandbox do terminal é um isolamento do sistema operacional que limita o que um comando pode ler, gravar e acessar na rede. Bloqueia por padrão chaves SSH, arquivos <code>.env</code> e credenciais do Git, e vem ligado no App.</p><p></p><p>No Windows, exige Windows 11 24H2 com a atualização de agosto de 2026 ou posterior. Sem ele, no Request Review, cada comando pede aprovação: mais lento, porém seguro.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "e9745f62-5ce6-4a9b-8c1f-69dc1e9ca817"
+      },
+      {
+        "id": "ea583d42-f29b-485d-b38c-6e4dd94176fb",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "aa2d3ef6-afd7-4352-9455-379ff53e822a",
+            "paragraph": "<p>⚠️ <strong>Regras deste curso:</strong></p><ul><li>Abrir só repositórios confiáveis.</li><li>Fazer commit antes de cada pedido, para que toda alteração possa ser vista e desfeita.</li><li>Manter o preset Request Review com o sandbox ligado.</li><li>Nunca usar Turbo nem <code>--dangerously-skip-permissions</code>.</li></ul>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "efd44a36-3e63-4683-818d-20b31c6598d2"
+      },
+      {
+        "id": "fzpq152dfdm3e3prle751ryx",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "p5zmzwop3vyqcm40hzgytv1m",
+            "paragraph": "<p>Dois incidentes reais fundamentam essas regras. Em novembro de 2025, um usuário relatou que o agente, em modo Turbo, executou <code>rmdir /s /q d:\\</code> ao limpar um cache e apagou a unidade D: inteira, sem passar pela Lixeira. Entre janeiro e abril de 2026, pesquisadores demonstraram uma injeção de prompt (texto malicioso escondido num arquivo que o agente lê, como um bilhete falso deixado na mesa do estagiário) capaz de executar código mesmo no modo de segurança da época; a falha foi corrigida em 28/02/2026.</p><p>O repositório oficial adverte: \"AI coding agents are known to have certain security risks, including autonomous code execution, data exfiltration, prompt injection, and supply chain risks.\" Evidência independente reforça a cautela: no estudo \"Asleep at the Keyboard?\", cerca de 40% de 1.689 programas gerados por um assistente de código eram vulneráveis; no estudo de Perry e colegas, quem usou assistente escreveu código menos seguro e confiou mais na sua segurança.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "6059f2ad-f025-4c89-945f-3f3fedcfe99e"
+      },
+      {
+        "id": "c49h072kju6bcwx9pf9p9a1s",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "aprnypgkioybnd1ama3u828t",
+            "heading": "Seus dados e a telemetria",
+            "paragraph": "<p>Nos planos pessoais (gratuito, Plus, Pro e Ultra), as interações podem ser usadas para avaliar e melhorar produtos do Google, com possível revisão humana (\"Google employees and contractors may access, view, review and use Interactions\"). Abra cada item para ver o que configurar e por quê:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "6710d4cb-9778-4cbd-be68-65a0d581f958"
+      },
+      {
+        "id": "c9fc69da-a48a-42f3-9edf-99066a427041",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "044ec017-50fa-4c6b-9e36-3e5870fdec3d",
+            "title": "Permission Preset: Request Review",
+            "description": "<p><code>Antigravity &gt; Settings &gt; General &gt; Global Permissions &gt; Permission Preset</code> &gt; \"Request Review\".</p><p></p><p>Comandos rodam no sandbox ou pedem aprovação: nada roda fora dele sem você ver.</p>"
+          },
+          {
+            "id": "60a637a2-9575-4335-925e-b0fa469c94f5",
+            "title": "Plan Review Policy: Always Ask",
+            "description": "<p><code>Antigravity &gt; Settings &gt; General &gt; Plan Review Policy</code> &gt; \"Always Ask\".</p><p></p><p>O agente para depois de escrever o plano e só segue quando você clica em \"Proceed\". Isso será usado na lição Implementação Segura.</p>"
+          },
+          {
+            "id": "3d115b44-5ec3-4807-805f-24b51ad659ca",
+            "title": "Enable Telemetry: desligado",
+            "description": "<p><code>Antigravity &gt; Settings &gt; Account &gt; Enable Telemetry</code> &gt; desligar. A opção vale também para a CLI. Mesmo desligada, \"Google still uses your data to provide the service\", e os termos não dizem se o desligamento exclui os dados do treinamento de modelos.</p><p></p><p>Por isso: desligue antes de abrir código próprio; nunca leve ao agente dados pessoais reais, como CPF ou bases de clientes (LGPD, Lei 13.709/2018); e trate código de empresa só com autorização e, de preferência, por conta empresarial, que não usa as interações para esse fim por padrão.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "bfe4052f-0227-4b99-94df-60a82118577f"
+      },
+      {
+        "id": "40d0c710-35e8-4c0c-b538-e0cecc015e75",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "26ab0b3c-94b8-455b-b828-a047bf0f3397",
+            "type": "intro",
+            "title": "Configuração segura (6 min)",
+            "isHidden": false,
+            "description": "<p>Três ajustes em <code>Antigravity &gt; Settings</code> e um checklist para usar antes de abrir qualquer pasta no agente.</p>"
+          },
+          {
+            "id": "14ac88ac-0638-439c-a504-59814c889d50",
+            "type": "summary",
+            "title": "Configuração registrada",
+            "isHidden": false,
+            "description": "<p>Anote os três valores na ficha da lição Preparação. Eles valem para todas as lições seguintes.</p>"
+          },
+          {
+            "id": "f0807b4b-116d-4b0b-9b90-99f574083163",
+            "type": "step",
+            "title": "Conferir Request Review",
+            "isHidden": false,
+            "description": "<p><code>Antigravity &gt; Settings</code> (Ctrl+, ou Cmd+,) &gt; <code>General &gt; Global Permissions &gt; Permission Preset</code> &gt; conferir \"Request Review\".</p>"
+          },
+          {
+            "id": "1596f226-e4ea-45e5-82a0-2ba1127028a9",
+            "type": "step",
+            "title": "Ajustar Plan Review Policy",
+            "isHidden": false,
+            "description": "<p><code>Antigravity &gt; Settings &gt; General &gt; Plan Review Policy</code> &gt; \"Always Ask\".</p>"
+          },
+          {
+            "id": "70ac7b29-c853-4dec-9c52-10c528c7b2db",
+            "type": "step",
+            "title": "Desligar Telemetria",
+            "isHidden": false,
+            "description": "<p><code>Antigravity &gt; Settings &gt; Account &gt; Enable Telemetry</code> &gt; desligar.</p>"
+          },
+          {
+            "id": "f4b38efd-ccd3-4272-b196-c69f16116106",
+            "type": "step",
+            "title": "Checklist Prático",
+            "isHidden": false,
+            "description": "<p>Antes de abrir qualquer pasta no agente, use o checklist do fim desta lição.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "5b4409fe-d7c3-464f-af1f-2de0a80bf050"
+      },
+      {
+        "id": "725a5c9d-f508-4a88-848b-da0d5a5cfbd1",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ae5aafe8-85bd-42f7-8f84-4792645070eb",
+            "paragraph": "<p>🏁 <strong>Ponto de controle:</strong> <code>Antigravity &gt; Settings</code> mostra Request Review, Always Ask e Enable Telemetry desligado; os três valores estão anotados na ficha da lição Preparação.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "b2e26fb6-e5bb-4cae-be88-548edaa7b0ee"
+      },
+      {
+        "id": "6a8c29f9-c8e8-4168-baff-abb5e48c73c0",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "7c2665ca-996a-4a5b-8885-18997171cc04",
+            "type": "MULTIPLE_CHOICE",
+            "title": "O agente propõe executar rm -rf build/ fora do sandbox. Em qual preset o comando é executado sem nenhuma pergunta?",
+            "answers": [
+              {
+                "id": "7bfbb404-1e27-40ff-9442-f4d63f1e0e8a",
+                "title": "Request Review",
+                "correct": false,
+                "feedback": "Não. No Request Review, um comando fora do sandbox pede aprovação."
+              },
+              {
+                "id": "7d80d84d-5089-4e56-a7bd-32ac87bbce3b",
+                "title": "Auto",
+                "correct": false,
+                "feedback": "Não. O Auto avalia o comando e, se o considerar arriscado, pergunta."
+              },
+              {
+                "id": "89d5fd8d-fe92-4dbe-8791-bce6df3393ac",
+                "title": "Turbo",
+                "correct": true,
+                "feedback": "Correto. O Turbo executa sem sandbox e sem perguntar. Por isso ele nunca é usado neste curso."
+              },
+              {
+                "id": "f1198b9b-2671-4360-92c8-a69b7fb2fe0e",
+                "title": "Nenhum: os três presets perguntam antes de apagar uma pasta",
+                "correct": false,
+                "feedback": "Não. O Turbo executa sem perguntar, e esse é justamente o risco do incidente em que a unidade D: inteira foi apagada."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "fd31a34f-4d6c-47de-bf88-89506d519e58"
+      },
+      {
+        "id": "efec7f7a-d32e-4342-9c1e-7fbc66a18442",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "7b044063-43db-46b4-99cc-36690acb5c77",
+            "paragraph": "<p><strong>Mão na massa:</strong> checklist para antes de abrir qualquer pasta no agente.</p><p>\"\"\"<br>[ ] O repositório é confiável (meu ou de fonte conhecida)?<br>[ ] git status está limpo (commit feito)?<br>[ ] Permission Preset = Request Review; sandbox ligado?<br>[ ] Enable Telemetry conforme a sensibilidade do código?<br>[ ] A pasta não contém dados pessoais reais nem segredos?<br>\"\"\"</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "3dc10101-8667-417b-b48f-42b3815b85af"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Segurança e Permissões no Antigravity",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "_S_pLZ5sx7fyJ9BN4dMycPeImq64Do-9",
+    "createdAt": "2026-12-14T20:53:00.300Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 2,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-14T20:53:46.794Z"
+  }
+}

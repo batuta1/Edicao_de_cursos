@@ -1,0 +1,25 @@
+<!--titulo: Qual é o nível?-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Exercício · 6 min</span>
+  <h1 id="t">Qual é o nível?</h1>
+  <p class="sub">Classifique cada atividade num dos cinco níveis da AI Assessment Scale. Corrija as que errar: o conteúdo seguinte é liberado com as cinco certas.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  classificador({
+    casos: [
+      { t: '(a) Prova de cálculo em sala, sem consulta.', r: 'n1', p: 'Nível 1, Sem IA: nenhum uso de inteligência artificial na atividade.' },
+      { t: '(b) Mapa mental do projeto feito com IA; relatório final escrito pelo estudante.', r: 'n2', p: 'Nível 2, Planejamento assistido por IA: a IA é usada só para planejar; nenhum texto de IA na entrega.' },
+      { t: '(c) Ensaio redigido com apoio de IA, com comentário do estudante sobre o que aceitou.', r: 'n3', p: 'Nível 3, Execução assistida por IA: a IA ajuda a executar a tarefa, com avaliação crítica do estudante.' },
+      { t: '(d) Campanha publicitária produzida com IA do começo ao fim, avaliada pelas escolhas.', r: 'n4', p: 'Nível 4, IA plena: a IA é usada em todas as etapas, e a avaliação recai sobre as escolhas do estudante.' },
+      { t: '(e) Projeto que cria um uso novo de IA para simular um fenômeno social.', r: 'n5', p: 'Nível 5, Exploração com IA: o estudante cria um uso novo da IA.' }
+    ],
+    opcoes: { n1: '1 · Sem IA', n2: '2 · Planejamento assistido por IA', n3: '3 · Execução assistida por IA', n4: '4 · IA plena', n5: '5 · Exploração com IA' },
+    dicaErro: 'Pergunte em que etapa do trabalho a IA entra e quem produz o resultado avaliado.',
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'atividades certas',
+    aoConcluir: function () { concluir('final', 'Cinco de cinco. Confira o gabarito na questão logo abaixo.'); }
+  });
+</script>

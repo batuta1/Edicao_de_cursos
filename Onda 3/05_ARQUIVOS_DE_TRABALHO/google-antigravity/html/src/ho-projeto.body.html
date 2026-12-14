@@ -1,0 +1,23 @@
+<!--titulo: Projeto Final: como saber que terminou-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Projeto Final</span>
+  <h1 id="t">Como saber que terminou</h1>
+  <p class="sub">Marque cada item quando ele estiver feito e conferido no Git ou no terminal. O gabarito é liberado com os sete.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  checklist([
+    'Cada etapa tem o seu commit (pelo menos quatro commits novos).',
+    'EXPLICACAO.md descreve as três faixas de UF e o multiplicador 1,5 do expresso.',
+    'tests/test_frete.py tem os 9 casos de caracterização, e eles passaram antes da regra nova.',
+    'Os 4 exemplos de docs/requisitos-frete.md estão cobertos por testes e passam.',
+    'Nenhum teste de caracterização foi alterado depois de criado (git log -p tests/test_frete.py).',
+    'python -m unittest -v termina em OK.',
+    'NOTAS.md registra uma decisão sua sobre proposta do agente e um comportamento não corrigido.'
+  ], 'lista', 'placar', 'barra', 'itens concluídos', function () {
+    concluir('final', 'Projeto concluído. Confira os resultados do gabarito logo abaixo.');
+  });
+</script>

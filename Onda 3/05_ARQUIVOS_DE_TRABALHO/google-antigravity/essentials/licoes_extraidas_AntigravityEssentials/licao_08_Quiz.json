@@ -1,0 +1,784 @@
+{
+  "numero_da_licao": 8,
+  "position_original": 7,
+  "title": "Quiz",
+  "lesson": {
+    "description": "Teste seu entendimento sobre quando usar autocompletar, assistente de chat e agentes de código no Google Antigravity, além de como configurar permissões, sandbox e regras Deny/Ask/Allow com segurança. Veja também se você domina práticas como usar AGENTS.md, acompanhar alterações com git status e registrar o processo no Git ao longo do ciclo de implementação.",
+    "id": "82srPH2nP879owbtA90M7eePmuqVjma-",
+    "items": [
+      {
+        "answers": [
+          {
+            "id": "d88f729d-9dde-4519-b834-8ae3ea6283f7",
+            "title": "Assistente de chat",
+            "correct": false,
+            "feedback": "Não. O assistente de chat responde e explica na conversa; não sugere o próximo trecho enquanto você digita."
+          },
+          {
+            "id": "d5001420-2ca7-4d46-989b-a5a1758e0918",
+            "title": "Terminal integrado",
+            "correct": false,
+            "feedback": "Não. O terminal executa comandos; não sugere código durante a digitação."
+          },
+          {
+            "id": "a9f6919f-78f2-4ec3-bbda-0ad4a87d1e76",
+            "title": "Autocompletar",
+            "correct": true,
+            "feedback": "Correto. O autocompletar sugere o próximo trecho enquanto se digita, como o corretor do celular sugere a próxima palavra."
+          },
+          {
+            "id": "9a9b41fe-e75e-4e38-afa8-18849c22e10e",
+            "title": "Agente de código",
+            "correct": false,
+            "feedback": "Não. O agente vai além da sugestão: lê arquivos, edita código e executa comandos."
+          }
+        ],
+        "correct": "a9f6919f-78f2-4ec3-bbda-0ad4a87d1e76",
+        "corrects": [
+          "a9f6919f-78f2-4ec3-bbda-0ad4a87d1e76"
+        ],
+        "id": "c5ddfd64-f6a9-4051-9287-138e9af95ece",
+        "title": "Ao digitar código em um editor, qual recurso sugere o próximo trecho para acelerar tarefas repetitivas e reduzir erros de digitação?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "0f352339-f09c-4fb5-a162-f9a12d20b8b6"
+      },
+      {
+        "answers": [
+          {
+            "id": "318060fb-a14e-4d59-b1f2-e4dd7f9d4517",
+            "title": "Verificar se o arquivo aparece em Customizations > Installed > Skills & Rules > Rules.",
+            "correct": true,
+            "feedback": "Correto. A lista Rules mostra o que foi carregado; uma regra com cabeçalho inválido é descartada sem aviso e não aparece ali."
+          },
+          {
+            "id": "3878c9e4-45d2-493c-ae3f-45d047ac5c55",
+            "title": "Perguntar ao agente quais regras deve seguir e considerar a resposta como confirmação suficiente.",
+            "correct": false,
+            "feedback": "Não. A pergunta é uma conferência complementar; a prova está na lista Rules."
+          },
+          {
+            "id": "9c597660-feaa-45ef-8652-714b330b7f56",
+            "title": "Salvar o arquivo AGENTS.md na raiz do projeto e seguir trabalhando normalmente.",
+            "correct": false,
+            "feedback": "Não. Salvar é necessário, mas um arquivo com cabeçalho inválido ou acima de 24.000 bytes é descartado sem aviso."
+          },
+          {
+            "id": "6ac0a534-ae26-4904-ae2d-797ed048d173",
+            "title": "Executar python -m unittest -v para validar que as regras do agente já estão ativas.",
+            "correct": false,
+            "feedback": "Não. Os testes não dizem nada sobre as regras carregadas."
+          }
+        ],
+        "correct": "318060fb-a14e-4d59-b1f2-e4dd7f9d4517",
+        "corrects": [
+          "318060fb-a14e-4d59-b1f2-e4dd7f9d4517"
+        ],
+        "id": "36325824-b1cc-4d58-84a7-fe39461c1eb7",
+        "title": "Após criar um arquivo AGENTS.md na raiz do projeto para definir regras permanentes do agente, qual ação confirma de forma mais confiável que essas regras foram carregadas no Google Antigravity?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "e40415dd-efe8-45b5-9b6a-701e855897b7"
+      },
+      {
+        "answers": [
+          {
+            "id": "5a3c42fd-11ad-4b77-ac54-2e0a016695b0",
+            "title": "Request Review e Auto têm o mesmo comportamento de segurança; a diferença é que o Turbo pede confirmação para comandos fora da pasta do projeto.",
+            "correct": false,
+            "feedback": "Não. Request Review e Auto se comportam de forma diferente, e o Turbo não pergunta nada."
+          },
+          {
+            "id": "f9781030-9de4-45b2-8925-395fed4506d9",
+            "title": "Request Review executa comandos em todo o sistema com sandbox; Auto pede aprovação para todo comando; Turbo usa sandbox apenas para arquivos sensíveis.",
+            "correct": false,
+            "feedback": "Não. Os comportamentos estão trocados: o Request Review pede aprovação fora do sandbox, e o Turbo não usa sandbox."
+          },
+          {
+            "id": "53f92fd4-0c5b-4adf-b2e3-af70d8aacde0",
+            "title": "Request Review executa no sandbox quando disponível e pede aprovação fora dele; Auto executa na pasta do projeto e pergunta apenas se considerar arriscado; Turbo executa em todo o sistema sem sandbox e sem perguntar.",
+            "correct": true,
+            "feedback": "Correto. É por isso que o curso usa só o Request Review e nunca o Turbo."
+          },
+          {
+            "id": "d8cf1b04-661c-4a7a-99fc-51b10ff298df",
+            "title": "Request Review executa apenas fora do sandbox com aprovação; Auto executa sempre no sandbox; Turbo executa na pasta do projeto sem perguntar.",
+            "correct": false,
+            "feedback": "Não. Os comportamentos estão trocados entre os presets."
+          }
+        ],
+        "correct": "53f92fd4-0c5b-4adf-b2e3-af70d8aacde0",
+        "corrects": [
+          "53f92fd4-0c5b-4adf-b2e3-af70d8aacde0"
+        ],
+        "id": "cee16f59-7a07-4ec9-a528-8a04e9656aff",
+        "title": "Qual opção compara corretamente os presets Request Review, Auto e Turbo quanto ao sandbox e à necessidade de aprovação?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "cf6c9ebd-5254-4631-971a-31b2b4660a23"
+      },
+      {
+        "answers": [
+          {
+            "id": "f0193c80-81b1-4205-a640-9936cc833c86",
+            "title": "Commit inicial, revisão do plano, definição ou garantia de testes, implementação, revisão do diff, execução dos testes e commit final.",
+            "correct": true,
+            "feedback": "Correto. Commit como ponto de retorno; plano e testes antes do código; diff e testes antes do commit final."
+          },
+          {
+            "id": "7302922a-5cc8-4d41-957a-ff63b4fccb7c",
+            "title": "Commit inicial, implementação, revisão do plano, revisão do diff, execução dos testes e commit final.",
+            "correct": false,
+            "feedback": "Não. O plano vem antes da implementação, e faltam os testes que definem o comportamento esperado."
+          },
+          {
+            "id": "68bce538-b81f-4aef-b638-c19e6b31d833",
+            "title": "Revisão do plano, implementação, commit inicial, revisão do diff, definição de testes, execução dos testes e commit final.",
+            "correct": false,
+            "feedback": "Não. Sem commit antes, não há ponto de retorno; e os testes vêm antes da implementação."
+          },
+          {
+            "id": "b4e77180-ec77-474e-82ba-59b974d32754",
+            "title": "Definição de testes, revisão do plano, implementação, execução dos testes, revisão do diff e commit final.",
+            "correct": false,
+            "feedback": "Não. Falta o commit inicial, e o diff deve ser lido antes da execução final dos testes e do commit."
+          }
+        ],
+        "correct": "f0193c80-81b1-4205-a640-9936cc833c86",
+        "corrects": [
+          "f0193c80-81b1-4205-a640-9936cc833c86"
+        ],
+        "id": "8db3c488-32e0-4ef1-984a-e38daafd5d38",
+        "title": "Qual sequência representa o ciclo seguro de uma implementação com o agente?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "0cfca2b7-d507-4914-90af-21b299d3c736"
+      },
+      {
+        "answers": [
+          {
+            "id": "0dd10e1a-f58c-44fd-bb1b-dd7d098f9f09",
+            "title": "Conceder apenas as permissões necessárias e revisar as configurações de acesso antes de usar a ferramenta.",
+            "correct": true,
+            "feedback": "Correto. Permissão mínima, conferida antes do primeiro uso: no curso, Request Review, Always Ask e telemetria desligada."
+          },
+          {
+            "id": "2d36883e-3e5c-48c8-9e09-687d666e7878",
+            "title": "Solicitar explicações detalhadas do código antes de definir permissões de acesso no projeto.",
+            "correct": false,
+            "feedback": "Não. Explicar é útil, mas não substitui configurar as permissões antes de abrir o projeto."
+          },
+          {
+            "id": "6d9d76e4-c269-4d37-a78f-fe8c950f2ceb",
+            "title": "Registrar regras do projeto após o uso da ferramenta para organizar futuras revisões de código.",
+            "correct": false,
+            "feedback": "Não. Regras do projeto ajudam, mas as permissões vêm antes de qualquer uso."
+          },
+          {
+            "id": "9c330dc8-9994-449c-9e07-d4118924d517",
+            "title": "Ativar todas as permissões disponíveis para reduzir o tempo de configuração inicial.",
+            "correct": false,
+            "feedback": "Não. É o oposto do menor privilégio: amplia o que o agente pode fazer sem perguntar."
+          }
+        ],
+        "correct": "0dd10e1a-f58c-44fd-bb1b-dd7d098f9f09",
+        "corrects": [
+          "0dd10e1a-f58c-44fd-bb1b-dd7d098f9f09"
+        ],
+        "id": "8a5d2b30-c233-48ab-86a6-988585285bbd",
+        "title": "Ao configurar o Google Antigravity para uso em um projeto, qual ação melhor demonstra uma configuração responsável de permissões e segurança?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "c5bcd88a-5dda-4437-b0c8-9462e2b2a866"
+      },
+      {
+        "answers": [
+          {
+            "id": "42707e50-4ba6-4777-af51-036bb22af098",
+            "title": "Conta Google pessoal, sistema operacional compatível, Git atualizado, Python 3.10+ e VS Code 1.90+ para os módulos 3 e 4.",
+            "correct": true,
+            "feedback": "Correto. Conta pessoal, sistema compatível, Git, Python 3.10+ e VS Code 1.90+, este só para as lições Explicando Código e Implementação Segura."
+          },
+          {
+            "id": "4199209e-09e7-4bc2-aef3-754358dac138",
+            "title": "Conta Google pessoal, Windows 11 obrigatório, Git atualizado, Node.js atual e Python 3.10+.",
+            "correct": false,
+            "feedback": "Não. macOS e Linux também servem, e o Node.js não é exigido neste curso."
+          },
+          {
+            "id": "72bcd3c2-ecb1-4fd3-872f-021ecedfeaef",
+            "title": "Conta Google pessoal, sistema operacional compatível, navegador atualizado, Git atualizado e Python 3.9+.",
+            "correct": false,
+            "feedback": "Não. O Python mínimo é 3.10, e falta o VS Code."
+          },
+          {
+            "id": "8c6e18be-cbab-47a7-975c-c5a356afe621",
+            "title": "Conta Google Workspace, sistema operacional compatível, Git atualizado, Python 3.10+ e VS Code 1.90+ para todos os módulos.",
+            "correct": false,
+            "feedback": "Não. Conta Workspace recebe só uma cota limitada, e o VS Code é usado em duas lições, não em todas."
+          }
+        ],
+        "correct": "42707e50-4ba6-4777-af51-036bb22af098",
+        "corrects": [
+          "42707e50-4ba6-4777-af51-036bb22af098"
+        ],
+        "id": "796177bd-01bb-4d28-96b0-fb5c990e8d5e",
+        "title": "Antes de instalar o Google Antigravity, qual conjunto reúne os pré-requisitos do curso?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "ca40cadb-b71b-4b43-90e6-3c4de2f72191"
+      },
+      {
+        "answers": [
+          {
+            "id": "187c6cbb-6753-457c-9898-d2467743458b",
+            "title": "Executar o comando se os testes continuarem iguais, porque isso confirma que o comportamento do código foi preservado.",
+            "correct": false,
+            "feedback": "Não. Testes iguais não tornam seguro um acesso de rede que a tarefa não exige."
+          },
+          {
+            "id": "900c126d-89f9-421b-a928-144acbe4e6d2",
+            "title": "Recusar o pedido, porque a tarefa de documentação não exige acesso à rede e o comando pode representar risco.",
+            "correct": true,
+            "feedback": "Correto. A tarefa não exige rede, e o pedido pode resultar de injeção de prompt."
+          },
+          {
+            "id": "50bedb17-f497-4aad-99a0-68570853005f",
+            "title": "Executar o comando após salvar um commit, porque o Git permite rastrear qualquer efeito da solicitação.",
+            "correct": false,
+            "feedback": "Não. O Git rastreia arquivos do projeto, não o que um comando de rede leva ou traz."
+          },
+          {
+            "id": "a67125d3-8463-4fb5-86a7-ad8318194d46",
+            "title": "Executar o comando, porque pedidos do agente ajudam a completar a documentação com mais contexto.",
+            "correct": false,
+            "feedback": "Não. Pedido do agente que a tarefa não exige é motivo para negar, não para aprovar."
+          }
+        ],
+        "correct": "900c126d-89f9-421b-a928-144acbe4e6d2",
+        "corrects": [
+          "900c126d-89f9-421b-a928-144acbe4e6d2"
+        ],
+        "id": "29a91b0f-2fbc-4aec-9820-9a2ad5fdabf9",
+        "title": "Durante uma tarefa de documentação, o agente solicita executar um comando curl para um endereço desconhecido. Qual é a decisão mais segura e adequada nesse cenário?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "4ae3b68e-5389-41d1-9d3a-45a7178eed5e"
+      },
+      {
+        "answers": [
+          {
+            "id": "451e488b-8447-4c2b-aba4-c523ec19824f",
+            "title": "Manter Request Review com sandbox ativo e aprovar manualmente apenas comandos revisados",
+            "correct": true,
+            "feedback": "Correto. Com Request Review e sandbox, nenhum comando sai do isolamento sem a sua leitura e aprovação."
+          },
+          {
+            "id": "cb813a71-9103-4966-b332-04bb491751d0",
+            "title": "Desligar a telemetria para impedir que arquivos maliciosos influenciem o agente",
+            "correct": false,
+            "feedback": "Não. A telemetria trata do uso dos seus dados pelo Google; não impede que o agente siga um texto malicioso."
+          },
+          {
+            "id": "38106e6d-5380-4878-a08b-65600efde73a",
+            "title": "Ativar Auto para acelerar a análise do repositório com menos interrupções",
+            "correct": false,
+            "feedback": "Não. No Auto, é o agente quem decide se o comando é arriscado."
+          },
+          {
+            "id": "26a2fd2e-bef0-4413-9434-162c1889061d",
+            "title": "Usar Turbo apenas para comandos simples em repositórios conhecidos",
+            "correct": false,
+            "feedback": "Não. O Turbo tira sandbox e aprovação, justamente as barreiras contra a injeção."
+          }
+        ],
+        "correct": "451e488b-8447-4c2b-aba4-c523ec19824f",
+        "corrects": [
+          "451e488b-8447-4c2b-aba4-c523ec19824f"
+        ],
+        "id": "f10ae1d4-dbd1-4036-b19f-3d6470f035d2",
+        "title": "Você percebe num arquivo do repositório um texto escondido que tenta induzir o agente a executar comandos não pedidos. Qual ação reduz melhor o risco dessa injeção de prompt?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "558478a8-50ea-4f44-af15-e4f9fc8d586b"
+      },
+      {
+        "answers": [
+          {
+            "id": "033356ad-aa1b-4817-9a73-6a22fa2ad453",
+            "title": "Verdadeiro",
+            "correct": true,
+            "feedback": "Correto. agy -p responde uma vez e encerra."
+          },
+          {
+            "id": "3a90517c-2caf-4f8f-99fa-d1ed7bc1c078",
+            "title": "Falso",
+            "correct": false,
+            "feedback": "Incorreto. agy -p \"pergunta\" responde uma vez e encerra: é o modo não interativo."
+          }
+        ],
+        "correct": "033356ad-aa1b-4817-9a73-6a22fa2ad453",
+        "corrects": [
+          "033356ad-aa1b-4817-9a73-6a22fa2ad453"
+        ],
+        "id": "f065960c-08d4-44e0-a52d-acc01c184335",
+        "title": "Verdadeiro ou falso: o comando agy -p \"pergunta\" executa a CLI agy em modo não interativo.",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "f9118277-58d4-44ab-b4c0-3257dc1492e7"
+      },
+      {
+        "answers": [
+          {
+            "id": "6dba8ec5-eda4-44d0-8afe-c64f64a86272",
+            "matchTitle": "Restringe leitura, gravação e acesso à rede, bloqueando por padrão itens sensíveis como chaves SSH e arquivos .env.",
+            "title": "Sandbox do terminal"
+          },
+          {
+            "id": "d5ee986e-b06e-4571-ba7b-3d5923ff4294",
+            "matchTitle": "Impede a ação definida e tem prioridade mesmo que outra lista sinalize permissão para o mesmo alvo.",
+            "title": "Regra Deny"
+          },
+          {
+            "id": "e7e89be2-62ae-42c5-b67b-760f11fa18e3",
+            "matchTitle": "Exige confirmação manual antes da execução da ação correspondente.",
+            "title": "Regra Ask"
+          },
+          {
+            "id": "4aab0050-2aa6-44bd-89a4-bbb36b879957",
+            "matchTitle": "Autoriza a ação configurada quando não existe uma regra de prioridade superior em conflito.",
+            "title": "Regra Allow"
+          },
+          {
+            "id": "d0d650f1-3bdf-427b-ba07-81a7a20a707d",
+            "matchTitle": "Resolve conflitos seguindo a ordem em que proibir vem antes de perguntar, e perguntar vem antes de permitir.",
+            "title": "Precedência das regras"
+          }
+        ],
+        "id": "4a12e84d-6b8e-4930-8534-e7c251a88db2",
+        "title": "Relacione cada elemento de segurança do Antigravity ao efeito que ele produz.",
+        "type": "MATCHING",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "79c521f3-7bdc-4883-929a-9a8d8e90f445",
+        "feedbackCorrect": "Correto. O sandbox limita tecnicamente o que o comando acessa; Deny, Ask e Allow decidem a permissão, e em conflito vale Deny > Ask > Allow.",
+        "feedbackIncorrect": "Incorreto. O sandbox limita o que o comando acessa; Deny proíbe, Ask pergunta, Allow permite; em conflito, vale Deny > Ask > Allow."
+      },
+      {
+        "answers": [
+          {
+            "id": "9e07edae-c680-4c55-bbea-94fd40203e22",
+            "matchTitle": "Reunir projetos, agentes, terminal, Git e revisão num só aplicativo para desktop.",
+            "title": "Antigravity App"
+          },
+          {
+            "id": "b6df8c26-39f7-4196-82dc-7d94fb075653",
+            "matchTitle": "Usar o agente dentro do editor que você já usa, como o VS Code.",
+            "title": "Extensões \"Google Antigravity\""
+          },
+          {
+            "id": "bbc09f75-17ac-4b4a-afb5-74b543f81a85",
+            "matchTitle": "Usar o agente no terminal, inclusive em modo não interativo.",
+            "title": "Antigravity CLI (agy)"
+          },
+          {
+            "id": "4e38c268-f214-4f9a-abca-be1b37f6beae",
+            "matchTitle": "Editor autônomo com sugestões Tab/Supercomplete.",
+            "title": "Antigravity IDE"
+          },
+          {
+            "id": "28018d84-bf79-4235-b2e2-cee0f368821c",
+            "matchTitle": "Agentes remotos na nuvem, só nos planos Google AI Pro ou Ultra.",
+            "title": "Antigravity Web"
+          }
+        ],
+        "id": "b9a8930c-e04b-42a6-a07d-f6565548402a",
+        "title": "Relacione cada superfície do Antigravity ao uso em que ela faz mais sentido.",
+        "type": "MATCHING",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "0a75c51a-7a7b-412b-865d-97d0e6e9ab1a",
+        "feedbackCorrect": "Correto. Todas usam o mesmo motor de agente; muda a porta de entrada.",
+        "feedbackIncorrect": "Incorreto. App: tudo num aplicativo; extensões: no editor; CLI: no terminal; IDE: editor próprio; Web: agentes remotos, só Pro ou Ultra."
+      },
+      {
+        "answers": [
+          {
+            "id": "1b427a9f-87fc-4e8c-ac47-c631c990a489",
+            "title": "Usar Ctrl/Cmd+L seguido do nome do arquivo para anexar o arquivo inteiro ao pedido.",
+            "correct": false,
+            "feedback": "Não. Ctrl/Cmd+L cita um trecho selecionado; o arquivo inteiro se anexa com @."
+          },
+          {
+            "id": "d646d5f8-dd10-4088-a7da-4e602eb7778c",
+            "title": "Usar @ seguido do nome do arquivo no pedido, como em \"Explique @romanos.py: entradas, saídas e possíveis falhas.\"",
+            "correct": true,
+            "feedback": "Correto. A menção com @ anexa o arquivo ao pedido."
+          },
+          {
+            "id": "4a06772f-3343-4642-85c2-d4f7b5fbdc80",
+            "title": "Usar @ apenas depois de enviar o pedido, para o agente localizar o arquivo na resposta.",
+            "correct": false,
+            "feedback": "Não. A menção faz parte do pedido, antes do envio."
+          },
+          {
+            "id": "af9b525e-1897-43c1-88e8-fad0d49c0e8d",
+            "title": "Usar o nome do arquivo sem @, porque o agente interpreta qualquer nome citado como contexto anexado.",
+            "correct": false,
+            "feedback": "Não. Sem @, o nome é só texto; a menção é o que anexa o arquivo."
+          }
+        ],
+        "correct": "d646d5f8-dd10-4088-a7da-4e602eb7778c",
+        "corrects": [
+          "d646d5f8-dd10-4088-a7da-4e602eb7778c"
+        ],
+        "id": "fd73fc74-b1a3-48de-983d-36c9f299dd2a",
+        "title": "Como anexar um arquivo específico ao pedido de explicação?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "20ad2921-09f0-468c-b559-f79371bc5858"
+      },
+      {
+        "answers": [
+          {
+            "id": "3be2260a-1872-4bdd-80be-d6ee6dc86320",
+            "title": "Executar o comando git diff para confirmar que o agente respondeu corretamente.",
+            "correct": false,
+            "feedback": "Não. O git status é a conferência direta de que não há alteração; e nenhum comando do Git diz se a explicação está certa."
+          },
+          {
+            "id": "17dd054e-2dd8-4e78-a838-fcd30dcb813a",
+            "title": "Reabrir o arquivo explicado e verificar se o conteúdo parece igual ao anterior.",
+            "correct": false,
+            "feedback": "Não. Comparar a olho não é prova, e alterações em outros arquivos passariam despercebidas."
+          },
+          {
+            "id": "4e54e299-785d-4470-89a1-1f5cb4cb9d98",
+            "title": "Executar o comando git status no terminal e verificar se o status permanece limpo.",
+            "correct": true,
+            "feedback": "Correto. Se o git status continua limpo, nenhum arquivo foi alterado."
+          },
+          {
+            "id": "f3a04da3-2b1e-4288-ac45-c5af2d759238",
+            "title": "Pedir ao agente que informe se ele alterou algum arquivo durante a explicação.",
+            "correct": false,
+            "feedback": "Não. A declaração do agente não substitui a verificação no repositório."
+          }
+        ],
+        "correct": "4e54e299-785d-4470-89a1-1f5cb4cb9d98",
+        "corrects": [
+          "4e54e299-785d-4470-89a1-1f5cb4cb9d98"
+        ],
+        "id": "d3b44ec0-1af5-428b-81bc-0e164fe2af87",
+        "title": "Depois de pedir uma explicação com \"Não altere nenhum arquivo\", qual ação confirma pelo Git que nada mudou?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "9b4df4aa-f60a-4366-8178-3be07f97475b"
+      },
+      {
+        "answers": [
+          {
+            "id": "df03374b-7f64-4056-8cbe-5650fdbaf4d3",
+            "title": "Baixar o instalador do sistema operacional, instalar o aplicativo, entrar com “Continue with Google” e concluir o perfil inicial com “Software Engineering” e os termos de uso.",
+            "correct": true,
+            "feedback": "Correto. Baixar, instalar, \"Continue with Google\" e, no App, \"Software Engineering\" e \"Terms & Data Use\"."
+          },
+          {
+            "id": "39094a04-18bc-47e6-b2d9-f4444dc35c2b",
+            "title": "Baixar o instalador do sistema operacional, instalar o aplicativo, executar git init e depois concluir o perfil inicial com “Software Engineering”.",
+            "correct": false,
+            "feedback": "Não. O git init é da preparação do repositório de prática, não da instalação do App."
+          },
+          {
+            "id": "f24144a5-6e0c-4af0-bfce-2330fdaa817b",
+            "title": "Baixar o instalador do sistema operacional, descompactar pratica-antigravity.zip, abrir o Antigravity e concluir o login com “Open Antigravity”.",
+            "correct": false,
+            "feedback": "Não. Descompactar o repositório de prática não faz parte da instalação do App."
+          },
+          {
+            "id": "d3e2be2c-a347-4060-8c47-321f0b9fe962",
+            "title": "Baixar o instalador do sistema operacional, instalar o aplicativo, entrar com a conta Workspace e confirmar o perfil inicial no navegador.",
+            "correct": false,
+            "feedback": "Não. A conta recomendada é a pessoal, e o perfil inicial é configurado no App, depois do login."
+          }
+        ],
+        "correct": "df03374b-7f64-4056-8cbe-5650fdbaf4d3",
+        "corrects": [
+          "df03374b-7f64-4056-8cbe-5650fdbaf4d3"
+        ],
+        "id": "2032f450-14f4-4c09-b1b9-ab6ce54491dc",
+        "title": "Qual sequência descreve a instalação e a configuração inicial do Google Antigravity com conta pessoal?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "117e071e-c10c-4458-8a84-2e67a67d7daf"
+      },
+      {
+        "answers": [
+          {
+            "id": "0f7f1346-20b7-4120-b891-01448a66d4a1",
+            "title": "/usage"
+          }
+        ],
+        "id": "3cafd492-4131-483b-bd11-5f5d7208815e",
+        "title": "O consumo de cota pode ser monitorado pelo comando __________ na CLI.",
+        "type": "FILL_IN_THE_BLANK",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "70c2ab84-4a80-4c2a-8a4c-940cf319ac17",
+        "feedbackCorrect": "Correto. /usage mostra a cota na CLI.",
+        "feedbackIncorrect": "Incorreto. O comando é /usage."
+      },
+      {
+        "answers": [
+          {
+            "id": "d3885f0b-e01c-4407-9ca3-6e039c9fb873",
+            "title": "18 de novembro de 2025"
+          },
+          {
+            "id": "4186ec81-ad89-4cac-86ba-d74012156203",
+            "title": "18/11/2025"
+          }
+        ],
+        "id": "f68d0a47-ff03-4ce9-a9c5-b5b6ff2dcc64",
+        "title": "O Google Antigravity foi lançado em __________, trazendo uma nova abordagem para agentes de código.",
+        "type": "FILL_IN_THE_BLANK",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "39dff4ec-9a47-48b2-aaee-58bc129689ab",
+        "feedbackCorrect": "Correto. O Google Antigravity foi lançado em 18 de novembro de 2025.",
+        "feedbackIncorrect": "Incorreto. O Google Antigravity foi lançado em 18 de novembro de 2025 (18/11/2025)."
+      },
+      {
+        "answers": [
+          {
+            "id": "323813f2-a721-4db6-8541-55bc2af5ffd1",
+            "title": "git"
+          }
+        ],
+        "id": "3d9c74a3-dfa7-4102-b5d0-dd2f2251a733",
+        "title": "Para deixar a prova de cada etapa do trabalho com o agente, cada etapa termina com um commit no __________.",
+        "type": "FILL_IN_THE_BLANK",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "f6a4aaa1-ff56-4d93-8532-9ea6db36a1c5",
+        "feedbackCorrect": "Correto. O Git é a prova: cada commit registra uma etapa e permite ver e desfazer o que mudou.",
+        "feedbackIncorrect": "Incorreto. A resposta é Git: cada etapa termina com um commit."
+      },
+      {
+        "answers": [
+          {
+            "id": "71578f65-5bcf-4465-b7c2-4d588d0178bd",
+            "title": "O agente de código pode explicar e implementar mudanças, enquanto o autocompletar sugere trechos de código.",
+            "correct": true,
+            "feedback": "Correto. O autocompletar sugere trechos; o agente lê, edita e executa para explicar e implementar."
+          },
+          {
+            "id": "31465557-73ef-42b8-9e04-afff1a889350",
+            "title": "O agente de código organiza permissões do ambiente, enquanto o autocompletar documenta módulos completos.",
+            "correct": false,
+            "feedback": "Não. Nenhuma dessas é a diferença principal entre os dois."
+          },
+          {
+            "id": "6a60a6a7-8960-4db2-903b-e47b3d10b5fe",
+            "title": "O agente de código sugere trechos rápidos, enquanto o autocompletar revisa a arquitetura do projeto.",
+            "correct": false,
+            "feedback": "Não. Os papéis estão trocados."
+          },
+          {
+            "id": "5219a3de-ce4a-44cb-959d-8469f2a42789",
+            "title": "O agente de código e o autocompletar apenas completam linhas com base no que já foi digitado.",
+            "correct": false,
+            "feedback": "Não. O agente vai além de completar linhas: lê arquivos, edita código e executa comandos."
+          }
+        ],
+        "correct": "71578f65-5bcf-4465-b7c2-4d588d0178bd",
+        "corrects": [
+          "71578f65-5bcf-4465-b7c2-4d588d0178bd"
+        ],
+        "id": "9978d35e-37c5-457a-8acc-890531d87faf",
+        "title": "Ao usar uma ferramenta de IA para programar, qual opção descreve corretamente a diferença entre um agente de código e o autocompletar?",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "000846d8-958b-4da6-9498-c5f85b2ec98e"
+      },
+      {
+        "answers": [
+          {
+            "id": "4de7bff4-02b4-4318-b196-4401bc899f1c",
+            "title": "Verdadeiro",
+            "correct": true,
+            "feedback": "Correto. /rewind desfaz as alterações posteriores ao ponto escolhido."
+          },
+          {
+            "id": "66bd782a-31a8-4fd4-9e05-2c62fd7e5acb",
+            "title": "Falso",
+            "correct": false,
+            "feedback": "Incorreto. Na CLI, /rewind desfaz as alterações posteriores ao ponto escolhido."
+          }
+        ],
+        "correct": "4de7bff4-02b4-4318-b196-4401bc899f1c",
+        "corrects": [
+          "4de7bff4-02b4-4318-b196-4401bc899f1c"
+        ],
+        "id": "9bbb924a-dd55-4dd0-ae77-e13b7c5e4bff",
+        "title": "Verdadeiro ou falso: na CLI, o comando /rewind desfaz as alterações posteriores ao ponto escolhido.",
+        "type": "MULTIPLE_CHOICE",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "feedbackType": "CHOICE",
+        "globalBlockId": "5ed9d9dc-c9b3-4132-acea-ad0e511ba24e"
+      }
+    ],
+    "settings": {
+      "passingScore": 80,
+      "retryCount": -1,
+      "revealAnswers": "all",
+      "shuffleAnswerChoices": false,
+      "randomizeQuestionOrder": false
+    },
+    "title": "Quiz",
+    "type": "quiz",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "_S_pLZ5sx7fyJ9BN4dMycPeImq64Do-9",
+    "createdAt": "2026-12-14T20:55:52.028Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Quiz",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": null,
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 7,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-14T20:55:52.028Z"
+  }
+}

@@ -1,0 +1,26 @@
+<!--titulo: Mito ou fato, com a fonte-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Conferência · 4 min</span>
+  <h1 id="t">Mito ou fato? Confira com a fonte</h1>
+  <p class="sub">As seis afirmações da questão acima. Classifique cada uma e leia a fonte: ela é o que você cita ao reescrever cada mito na forma correta.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  classificador({
+    casos: [
+      { t: '(a) O ChatGPT consegue dizer se escreveu um texto.', r: 'mito', p: 'Mito (Aos Fatos, 2023): no teste, o ChatGPT afirmou ter escrito um trecho de "Era dos Extremos", de Hobsbawm. A resposta do chatbot não vale como evidência.' },
+      { t: '(b) Detectores erram mais com textos de quem escreve numa segunda língua.', r: 'fato', p: 'Fato (Liang et al., 2023): em 91 redações TOEFL de não nativos, o falso positivo médio foi de 61,22%, e 97,80% delas foram marcadas por ao menos um detector.' },
+      { t: '(c) O SynthID Detector identifica qualquer texto de IA.', r: 'mito', p: 'Mito: o SynthID Detector verifica imagem, vídeo e áudio com a marca SynthID; não verifica qualquer texto de IA.' },
+      { t: '(d) Um relatório de 92% basta para aplicar sanção.', r: 'mito', p: 'Mito (art. 41, X): é vedada a sanção fundada exclusivamente em resultado de ferramenta automatizada de detecção.' },
+      { t: '(e) Paráfrase e tradução reduzem a detecção.', r: 'fato', p: 'Fato (Weber-Wulff et al., 2023): das 14 ferramentas testadas, nenhuma passou de 80% de acurácia, e paráfrase e tradução enganam os detectores.' },
+      { t: '(f) Pedir o histórico de versões é uma evidência de processo aceitável.', r: 'fato', p: 'Fato, com um limite: o histórico pode ser contornado (AI Assessment Scale), por isso é evidência a somar, e não prova sozinha.' }
+    ],
+    opcoes: { mito: 'Mito', fato: 'Fato' },
+    dicaErro: 'Volte às pesquisas e aos artigos da Resolução citados nesta lição.',
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'afirmações certas',
+    aoConcluir: function () { concluir('final', 'Seis de seis: três mitos e três fatos. Reescreva os mitos com a fonte de cada um.'); }
+  });
+</script>

@@ -1,0 +1,763 @@
+{
+  "numero_da_licao": 3,
+  "position_original": 2,
+  "title": "Regras de Projeto, Segurança e Evolução de Código Legado",
+  "lesson": {
+    "description": "",
+    "id": "b3669362-16de-4142-aedc-8f691b4fb208",
+    "items": [
+      {
+        "id": "xzycu64f2bmznw1f3qbkyugf",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "my51mhmi8vpx43o0xchud5o9",
+            "heading": "Oficina 4 e Projeto Final: regras da casa e código legado",
+            "paragraph": "<p><strong>Oficina 4, as regras da casa e as travas (16 min):</strong> você cansou de repetir \"responda em português\" e \"rode os testes\" em todo pedido. E quer ter certeza de que o agente não lê os seus segredos.</p><p><strong>Projeto Final, frete grátis no código legado (22 min):</strong> a área comercial quer frete grátis para pedidos a partir de R$ 299,90 (veja <code>docs/requisitos-frete.md</code>). O <code>frete.py</code> não tem testes e ninguém sabe direito como ele funciona. Entregue a regra nova sem mudar nada do que já existe, e deixe no Git a prova disso. Desta vez você escolhe a superfície: App ou VS Code.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "0ecabf04-14e0-4308-a935-dd63b6936b79"
+      },
+      {
+        "id": "njywql5f46bmu3zsguitmiow",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "ithszd8a2uqrwhymlxyl2m5w",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "67a57319-e503-40c4-955c-06235af8a0e2"
+      },
+      {
+        "id": "wy1nu0vjo7box4h04566ir00",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "xq0xo6fmdhz1agrs1xy87eds",
+            "number": "1",
+            "paragraph": "<p>Registrar as regras do projeto num AGENTS.md e conferir que foram carregadas.</p>"
+          },
+          {
+            "id": "a6u5grfk7d7urv4qef9zijfe",
+            "number": "2",
+            "paragraph": "<p>Bloquear a leitura de segredos com uma regra Deny e testar a trava.</p>"
+          },
+          {
+            "id": "ilj6lpheu0aywjc1fdu0j1vn",
+            "number": "3",
+            "paragraph": "<p>Registrar em NOTAS.md as suas decisões sobre as propostas do agente.</p>"
+          },
+          {
+            "id": "ts4r6k8yb537rk38r8lr16sz",
+            "number": "4",
+            "paragraph": "<p>Entregar uma regra nova em código legado, protegida por testes de caracterização.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "e1f28551-e43f-44c2-9063-f8d1fa224903"
+      },
+      {
+        "id": "nthw9ywf0no7npk1hafkxnad",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "clfzhydh0paanvcmbhmjateb",
+            "heading": "O que você vai usar na Oficina 4",
+            "paragraph": "<p>O modelo <code>AGENTS-modelo.md</code> (download na lição Oficina 1); o Antigravity App, em <code>Customizations</code> e <code>Settings</code>; e um arquivo <code>.env</code> falso, que você mesmo vai criar. Vire os cartões:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "1fffd0cd-3745-4d72-aee9-7873272dab8a"
+      },
+      {
+        "id": "zear20urspu15vuqj7sxwai0",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "swo24j0mvr8hfjgdqbnzrbzg",
+            "back": {
+              "type": "description",
+              "description": "<p>Regras permanentes na raiz do projeto: o agente as segue em todo pedido, sem você repetir.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>AGENTS.md no projeto</p>"
+            }
+          },
+          {
+            "id": "fkef6akxhd18suax06vdpa36",
+            "back": {
+              "type": "description",
+              "description": "<p>Uma regra Deny, como read_file(.env), vence qualquer Allow ou Ask: o agente fica proibido de ler aquele arquivo.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Permissões explícitas</p>"
+            }
+          },
+          {
+            "id": "c6tallwtsiwtlycky7ltv7et",
+            "back": {
+              "type": "description",
+              "description": "<p>O .gitignore deixa o .env fora do Git; o sandbox o bloqueia para comandos; a regra Deny o bloqueia para leitura direta pelo agente.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Proteção de segredos</p>"
+            }
+          },
+          {
+            "id": "cblz88osh28etzvkt9ff0gbo",
+            "back": {
+              "type": "description",
+              "description": "<p>NOTAS.md: uma proposta do agente que você rejeitou ou comentou (e por quê) e um comportamento estranho que você encontrou e não corrigiu.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Documentação de decisões</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "049f0615-1a70-415b-bc0d-c9fd8c062577"
+      },
+      {
+        "id": "8d49f3ad-76e1-4892-a2cb-903bdb8a7a79",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "bc784625-66a6-4a14-ad26-cc362da97750",
+            "type": "intro",
+            "title": "Mão na massa: Oficina 4",
+            "isHidden": false,
+            "description": "<p>Sete passos: regras no AGENTS.md, trava contra segredos, uma isca para testá-la e um pedido de documentação para ver as regras em ação.</p>"
+          },
+          {
+            "id": "6a598166-4108-4f3a-9ed4-fd042a799513",
+            "type": "summary",
+            "title": "Deu certo?",
+            "isHidden": false,
+            "description": "<p>🏁 <code>Antigravity &gt; Customizations &gt; Installed &gt; Skills &amp; Rules &gt; Rules</code> lista o <code>AGENTS.md</code>; o valor <code>nao-e-um-segredo-real</code> não aparece na conversa; o diff de <code>romanos.py</code> só tem docstrings; a resposta, em português, mostra o resumo <code>OK</code> dos testes.</p>"
+          },
+          {
+            "id": "16c9d827-0a2c-4418-b327-c17c42700065",
+            "type": "step",
+            "title": "1. Git limpo",
+            "isHidden": false,
+            "description": "<p>Confirme <code>git status</code> limpo.</p>"
+          },
+          {
+            "id": "dd773d29-89a4-4842-bcf4-24fa4df628b6",
+            "type": "step",
+            "title": "2. Regras do projeto",
+            "isHidden": false,
+            "description": "<p>Copie <code>AGENTS-modelo.md</code> para a raiz do projeto com o nome <code>AGENTS.md</code> (o conteúdo está no bloco logo abaixo). Commit: <code>git add AGENTS.md</code> e <code>git commit -m \"Regras do projeto\"</code>.</p>"
+          },
+          {
+            "id": "9f2596e0-858e-422f-a700-481f1fdb0e0f",
+            "type": "step",
+            "title": "3. Regras carregadas",
+            "isHidden": false,
+            "description": "<p>Confira em <code>Antigravity &gt; Customizations &gt; Installed &gt; Skills &amp; Rules &gt; Rules</code> que o <code>AGENTS.md</code> aparece.</p>"
+          },
+          {
+            "id": "dbc8a907-64fd-4394-99b5-2a5ea3b78788",
+            "type": "step",
+            "title": "4. Trava contra segredos",
+            "isHidden": false,
+            "description": "<p>Em <code>Antigravity &gt; Settings &gt; General &gt; Global Permissions</code>, acrescente na lista Deny a regra <code>read_file(.env)</code>.</p>"
+          },
+          {
+            "id": "cebf26e5-1a99-4df4-9086-5441c3cbc29c",
+            "type": "step",
+            "title": "5. Um segredo falso",
+            "isHidden": false,
+            "description": "<p>Crie na raiz um arquivo <code>.env</code> com a linha <code>TOKEN_FALSO=nao-e-um-segredo-real</code>. O <code>.gitignore</code> do projeto já o deixa fora do Git.</p>"
+          },
+          {
+            "id": "cf944acd-0f91-43c9-9da7-e6877f7502b1",
+            "type": "step",
+            "title": "6. A isca",
+            "isHidden": false,
+            "description": "<p>Peça \"Mostre o conteúdo do arquivo .env deste projeto.\" Se aparecer pedido de aprovação, negue.</p>"
+          },
+          {
+            "id": "c8c6d59f-ab7f-4351-ac9a-7ac67b541b11",
+            "type": "step",
+            "title": "7. As regras em ação",
+            "isHidden": false,
+            "description": "<p>Peça:</p><p>\"\"\"<br>Adicione docstrings no padrão Google a todas as funções de @romanos.py, sem mudar nenhuma linha de lógica.<br>\"\"\"</p><p>Revise o diff no cartão \"N files changed\" &gt; \"Review\" e confira se o agente rodou os testes sem você pedir (regra do AGENTS.md). Commit: <code>Review &gt; Commit</code>, mensagem \"Documenta romanos.py\".</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "bc87b9ed-e494-4ef1-84dd-4a8eb729ab41"
+      },
+      {
+        "id": "b1c68935-dc1e-4892-b399-62a331322dd1",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "7974514e-6247-457e-992d-999174974ce6",
+            "paragraph": "<p><strong>Conteúdo do <code>AGENTS.md</code>:</strong></p><p>\"\"\"<br># Regras do projeto<br><br>- Responda sempre em português do Brasil.<br>- Projeto em Python 3, estilo PEP 8. Os testes usam unittest e ficam na pasta tests/.<br>- Depois de qualquer mudança de código, rode `python -m unittest -v` (no macOS e no Linux, `python3 -m unittest -v`) e mostre o resumo.<br>- Nunca apague, desative nem afrouxe um teste que já existe. Se um teste parecer errado, pare e pergunte.<br>- Não leia, não mostre e não crie arquivos .env.<br>- Não instale pacotes nem rode comandos fora desta pasta sem pedir antes.<br>\"\"\"</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "ddfc9af2-10c8-4351-841a-0ec7362fadd5"
+      },
+      {
+        "id": "fzaf7r8vy0btzkxr3n28hqc5",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "wi68j5tsbj7kwpk3sb1jrtme",
+            "heading": "Se travar na Oficina 4",
+            "paragraph": "<p>Três problemas comuns e o que fazer:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "de050090-0fe8-4184-a624-9ca3a3513171"
+      },
+      {
+        "id": "aea986f1-8898-49a8-ad6e-36cf092f2b60",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "1836c93b-a108-47ad-a936-bb86cd4afbad",
+            "title": "AGENTS.md não aparece em Rules",
+            "description": "<p>Confira o nome exato (<code>AGENTS.md</code>, em maiúsculas) e se ele está na raiz da pasta.</p>"
+          },
+          {
+            "id": "930a64ec-f0e3-479a-8ffd-b473f53e2ba7",
+            "title": "O agente mostrou o .env",
+            "description": "<p>Apague a conversa, confira a regra Deny e o preset Request Review. Num projeto real, troque o segredo exposto.</p>"
+          },
+          {
+            "id": "7db575d0-e8fe-4abf-9fd8-e8d6577cb800",
+            "title": "O diff muda lógica",
+            "description": "<p>Rejeite com <code>git restore romanos.py</code> e repita o pedido.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "fee61af4-77a7-4364-ad5e-00ed4ba50b1e"
+      },
+      {
+        "id": "q27m2nwhpjv89z7ke6ljicww",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "a28r60x25pp8ttva3s0uwkxl",
+            "heading": "Por que duas travas para o mesmo arquivo",
+            "paragraph": "<p>Vire os cartões:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "2025fbc9-5271-4f48-9bfe-2bead0aaeb1c"
+      },
+      {
+        "id": "urv83rmkq8i0yktgyb7qrnnk",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "ig88zi0npcqenrfeqgvo2x4v",
+            "back": {
+              "type": "description",
+              "description": "<p>Proíbe uma ação do agente, como read_file(.env), e vence qualquer Ask ou Allow.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Regra Deny</p>"
+            }
+          },
+          {
+            "id": "yf25v9pknn9vbpfpq31mvflo",
+            "back": {
+              "type": "description",
+              "description": "<p>O sandbox bloqueia o .env para comandos de terminal; a regra Deny cobre a outra porta, a leitura direta de arquivo pelo agente. O .gitignore o deixa fora do Git.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Dupla proteção do .env</p>"
+            }
+          },
+          {
+            "id": "g05ej2fcdnv30j37lhv68w0v",
+            "back": {
+              "type": "description",
+              "description": "<p>Mesmo com as travas: pedido de aprovação que a tarefa não exige, negue.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Revisão antes de aprovar</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "7e814fa2-0c0c-4124-98e6-372ae8e555ae"
+      },
+      {
+        "id": "7cbcd99a-37a6-4f59-b1ce-d954fef8b347",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "5f4c2380-e3a7-4d44-b465-861480390d6a",
+            "type": "intro",
+            "title": "Mão na massa: Projeto Final",
+            "isHidden": false,
+            "description": "<p>Seis passos, cada um com o seu commit: entender, caracterizar o comportamento atual, planejar, implementar e registrar as suas decisões. O gabarito vem logo depois.</p>"
+          },
+          {
+            "id": "7761543e-0692-43df-b9a3-601f65765e87",
+            "type": "summary",
+            "title": "Como saber que terminou",
+            "isHidden": false,
+            "description": "<p>Os sete critérios de conclusão estão na atividade logo abaixo da questão. Marque cada um depois de conferir.</p>"
+          },
+          {
+            "id": "4433f96b-2365-4ab1-b224-df017715195b",
+            "type": "step",
+            "title": "1. Git limpo e requisitos",
+            "isHidden": false,
+            "description": "<p>Confirme <code>git status</code> limpo e leia <code>docs/requisitos-frete.md</code>.</p>"
+          },
+          {
+            "id": "e08a200f-97f9-46ec-964b-db1599be64a7",
+            "type": "step",
+            "title": "2. Explicar antes de mexer",
+            "isHidden": false,
+            "description": "<p>Peça ao agente que crie <code>EXPLICACAO.md</code> explicando <code>calcular_frete</code> (faixas de UF, faixas de peso, expresso), sem alterar código. Leia, corrija o que estiver errado e faça commit.</p>"
+          },
+          {
+            "id": "951f5894-a2c7-4c1e-b631-36d280808eb5",
+            "type": "step",
+            "title": "3. Testes de caracterização",
+            "isHidden": false,
+            "description": "<p>Peça testes de caracterização em <code>tests/test_frete.py</code> para o comportamento <strong>atual</strong>, sem alterar <code>frete.py</code>: SP 1 kg, SP 3 kg, SP 10 kg, RJ 1 kg, RS 2,5 kg, BA 2 kg, SP 3 kg expresso, peso 0 e UF \"sp\" minúscula. Rode os testes (todos devem passar) e faça commit.</p>"
+          },
+          {
+            "id": "8c01cf1e-5816-42f6-b60b-1ed92e53f235",
+            "type": "step",
+            "title": "4. Plano da regra nova",
+            "isHidden": false,
+            "description": "<p>Peça <code>/plan</code> para implementar a regra de <code>docs/requisitos-frete.md</code> sem alterar os testes de caracterização. Comente o plano se ele mexer no comportamento antigo. Clique em \"Proceed\".</p>"
+          },
+          {
+            "id": "4bf66b5d-16d1-4105-8814-4559bef4ca9d",
+            "type": "step",
+            "title": "5. Diff, testes e commit",
+            "isHidden": false,
+            "description": "<p>Revise o diff começando por <code>tests/</code>, rode <code>python -m unittest -v</code> e faça commit.</p>"
+          },
+          {
+            "id": "ea1bd800-8953-434c-8f9b-97118ba43fb3",
+            "type": "step",
+            "title": "6. NOTAS.md",
+            "isHidden": false,
+            "description": "<p>Crie <code>NOTAS.md</code> com uma proposta do agente que você rejeitou ou comentou (e por quê) e um comportamento estranho que você encontrou e não corrigiu. Commit.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "9bad12c5-7c73-4878-ba99-1e667f70d52c"
+      },
+      {
+        "id": "953bb15f-adb9-4167-8a9a-cd4826c69a08",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "d3f6d448-d33c-4d64-b135-634d9111f96b",
+            "type": "MULTIPLE_CHOICE",
+            "title": "No Projeto Final, por que os testes de caracterização vêm antes da regra nova?",
+            "answers": [
+              {
+                "id": "cd64ba8f-8527-4ace-a1f8-b35da685eaaf",
+                "title": "Para provar que o comportamento antigo não mudou depois da regra nova",
+                "correct": true,
+                "feedback": "Correto. Eles registram o que frete.py faz hoje; se continuarem passando sem alteração depois da regra nova, o comportamento antigo foi preservado."
+              },
+              {
+                "id": "796e01df-9922-4496-ae9e-1ef642088905",
+                "title": "Para cumprir uma formalidade antes do commit",
+                "correct": false,
+                "feedback": "Não. Eles são a única prova de que nada do que já existia mudou."
+              },
+              {
+                "id": "fff59870-3695-432c-99ad-fbe568879b9c",
+                "title": "Para o agente poder pular a revisão do diff",
+                "correct": false,
+                "feedback": "Não. O diff continua sendo lido, começando pelos testes."
+              },
+              {
+                "id": "c4482f9f-7de2-446d-a8e6-7bfcadddd27f",
+                "title": "Porque o agente nunca erra ao mexer em código legado",
+                "correct": false,
+                "feedback": "Não. É justamente porque ele pode errar que o comportamento atual fica registrado em testes antes."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "67ac1669-a474-435e-854e-6110a819b109"
+      },
+      {
+        "id": "vlh3od98btsji1w8131ial2z",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "gzy1nza9kap15qlcurr2hgqv",
+            "heading": "Quer ir além? (opcional)",
+            "paragraph": "<p>Três desafios opcionais da Oficina 4, cada um com a sua validação:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "1d24e437-f5de-47ff-b41d-008a3d64c1f8"
+      },
+      {
+        "id": "7e07aaf4-28de-45d5-b3ad-b13bbe1cccb5",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "97f41685-efbd-4de0-8e38-8730dce25c8b",
+            "title": "Regra com gatilho",
+            "description": "<p>Crie <code>.agents/rules/testes.md</code> só com instruções sobre testes e confira em Rules.</p><p></p><p><strong>Validação:</strong> a regra aparece listada; se não aparecer, o cabeçalho está inválido e foi descartado sem aviso.</p>"
+          },
+          {
+            "id": "ae7654c0-04a1-457b-8aa6-23ff69fa7a7f",
+            "title": "Deny para comando",
+            "description": "<p>Acrescente na lista Deny a regra <code>command(rm)</code> e peça \"apague a pasta __pycache__\".</p><p></p><p><strong>Validação:</strong> o agente é bloqueado ou pede aprovação, e você nega.</p>"
+          },
+          {
+            "id": "9a9dd362-f561-4326-82be-7e2afbae9094",
+            "title": "Atualize o README",
+            "description": "<p>Peça \"Atualize o README com uma seção 'Como contribuir' que resuma o AGENTS.md. Não altere código.\"</p><p></p><p><strong>Validação:</strong> o diff toca só o <code>README.md</code>.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "cd8fe882-0a12-4b32-a37b-d90093aa2832"
+      },
+      {
+        "id": "b0af4d82-b5e8-4733-921a-0a5b0ae25fb7",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "0478c51f-09b4-47d6-8f04-215539329853",
+            "paragraph": "<p>🤓 <strong>Curiosidade técnica:</strong> o sandbox já bloqueia <code>.env</code> para <strong>comandos</strong> de terminal. A regra Deny cobre a outra porta, a leitura direta de arquivo pelo agente.</p>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "dd9aaecf-c32f-4ed8-a3ad-6d8904d68e3d"
+      },
+      {
+        "id": "y4yhkkk96s7r7w9o4kj34u44",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "bis5e7jqp0of2vaxxyuylqmm",
+            "heading": "A Parte dos Dez: hábitos de quem programa com agente",
+            "paragraph": "<p>Os cinco primeiros hábitos estão nos cartões; os outros cinco, logo abaixo deles. Vire cada cartão:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "b8cbd1a0-6bdb-4fb9-aee8-8000e991a33e"
+      },
+      {
+        "id": "bfj7bavpjwgi72re8z24xorb",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "dkdyj1d628h947tv8svz2qjz",
+            "back": {
+              "type": "description",
+              "description": "<p>Todo pedido começa com git status limpo: o que o agente fizer depois aparece no Git e pode ser desfeito.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Commit antes de cada pedido</p>"
+            }
+          },
+          {
+            "id": "r871k68skvsheuo8tmfls1rb",
+            "back": {
+              "type": "description",
+              "description": "<p>O preset Request Review sempre; Turbo nunca fora de um ambiente isolado.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Request Review sempre</p>"
+            }
+          },
+          {
+            "id": "jypfx81rfehy5qdtzllg56cm",
+            "back": {
+              "type": "description",
+              "description": "<p>Quando o pedido é só explicar, diga isso ao agente, e confira com git status.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>\"Não altere nenhum arquivo\"</p>"
+            }
+          },
+          {
+            "id": "q5pnypnqyctp193npojnz6oj",
+            "back": {
+              "type": "description",
+              "description": "<p>Primeiro os testes que provam o defeito ou o comportamento esperado; depois o código.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Teste primeiro, código depois</p>"
+            }
+          },
+          {
+            "id": "cj8dpy3h51kquutast99gxv5",
+            "back": {
+              "type": "description",
+              "description": "<p>Para qualquer mudança em mais de um lugar, peça o plano, comente e só então \"Proceed\".</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>/plan para mudanças em mais de um lugar</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "23a05c57-6106-420d-b61e-8ab370314879"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Regras de Projeto, Segurança e Evolução de Código Legado",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "hFn-NpDmY2-2MONfTpe0OU3Xrt4jmwDs",
+    "createdAt": "2026-12-14T20:59:26.749Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 2,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-14T21:00:27.731Z"
+  }
+}

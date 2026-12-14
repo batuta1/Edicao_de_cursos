@@ -1,0 +1,21 @@
+<!--titulo: Projeto de prática-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Download</span>
+  <h1 id="t">Projeto de prática: pratica-antigravity.zip</h1>
+  <p class="sub">Projeto fictício e descartável em Python, com um conversor de números romanos e uma calculadora de frete. Baixe e descompacte numa pasta usada só para o curso.</p>
+  <div class="opcoes"><button type="button" class="btn principal" id="b1">Baixar pratica-antigravity.zip</button></div>
+  <div class="feedback" id="m1" aria-live="polite"></div>
+  <details>
+    <summary>O download não começou? Use o script de reserva</summary>
+    <p class="nota">Algumas plataformas bloqueiam downloads dentro do curso. Copie o script, salve-o como <code>criar_pratica.py</code> numa pasta só para o curso e rode <code>python criar_pratica.py</code> (macOS e Linux: <code>python3 criar_pratica.py</code>). Ele cria a mesma pasta <code>pratica-antigravity</code> do .zip e não sobrescreve nada.</p>
+    <div class="barra-codigo"><span class="arquivo">criar_pratica.py</span><button type="button" class="btn" id="c1">Copiar script</button></div>
+    <pre class="code" id="s1">{{codigo:criar_pratica.py}}</pre>
+    <div class="feedback" id="mc1" aria-live="polite"></div>
+  </details>
+</section>
+<script>
+  document.getElementById('b1').addEventListener('click', function () {
+    baixar('pratica-antigravity.zip', '{{base64:pratica-antigravity.zip}}', 'application/zip', 'm1');
+  });
+  ligarCopia('c1', 's1', 'mc1', 'Script');
+</script>

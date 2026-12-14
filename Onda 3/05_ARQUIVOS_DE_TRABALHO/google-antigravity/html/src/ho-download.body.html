@@ -1,0 +1,32 @@
+<!--titulo: Projeto de prática e modelo de regras-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Download</span>
+  <h1 id="t">Projeto de prática e modelo de regras</h1>
+  <p class="sub">O mesmo projeto fictício do Essentials, para começar do zero, e o modelo de AGENTS.md usado na Oficina 4. Descompacte o projeto numa pasta usada só para o curso.</p>
+  <div class="opcoes">
+    <button type="button" class="btn principal" id="b1">Baixar pratica-antigravity.zip</button>
+    <button type="button" class="btn principal" id="b2">Baixar AGENTS-modelo.md</button>
+  </div>
+  <div class="feedback" id="m1" aria-live="polite"></div>
+  <details>
+    <summary>O download não começou? Use a reserva</summary>
+    <p class="nota">Algumas plataformas bloqueiam downloads dentro do curso. Copie o script, salve-o como <code>criar_pratica.py</code> numa pasta só para o curso e rode <code>python criar_pratica.py</code> (macOS e Linux: <code>python3 criar_pratica.py</code>). Ele cria a mesma pasta <code>pratica-antigravity</code> do .zip e não sobrescreve nada.</p>
+    <div class="barra-codigo"><span class="arquivo">criar_pratica.py</span><button type="button" class="btn" id="c1">Copiar script</button></div>
+    <pre class="code" id="s1">{{codigo:criar_pratica.py}}</pre>
+    <div class="feedback" id="mc1" aria-live="polite"></div>
+    <p class="nota">O modelo de regras é curto: copie e salve como <code>AGENTS-modelo.md</code>.</p>
+    <div class="barra-codigo"><span class="arquivo">AGENTS-modelo.md</span><button type="button" class="btn" id="c2">Copiar modelo</button></div>
+    <pre class="code" id="s2">{{codigo:AGENTS-modelo.md}}</pre>
+    <div class="feedback" id="mc2" aria-live="polite"></div>
+  </details>
+</section>
+<script>
+  document.getElementById('b1').addEventListener('click', function () {
+    baixar('pratica-antigravity.zip', '{{base64:pratica-antigravity.zip}}', 'application/zip', 'm1');
+  });
+  document.getElementById('b2').addEventListener('click', function () {
+    baixar('AGENTS-modelo.md', '{{base64:AGENTS-modelo.md}}', 'text/markdown', 'm1');
+  });
+  ligarCopia('c1', 's1', 'mc1', 'Script');
+  ligarCopia('c2', 's2', 'mc2', 'Modelo');
+</script>

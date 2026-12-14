@@ -1,0 +1,30 @@
+<!--titulo: Permitido ou vedado, com o artigo-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Exercício · 6 min</span>
+  <h1 id="t">Permitido ou vedado? Agora com o artigo</h1>
+  <p class="sub">As mesmas cinco situações da questão acima. Para cada uma, escolha a resposta e o artigo da Resolução CNE/CP nº 1/2026 que a fundamenta.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  classificador({
+    casos: [
+      { t: '(a) Criança de 5 anos conversa com assistente de voz em sala, com a professora.', r: 'v21', o: ['v21', 'p23', 'v41'],
+        p: 'Vedado (art. 21, § 1º): na Educação Infantil, a criança não interage diretamente com a IA, mesmo com a professora presente.' },
+      { t: '(b) Turma do 3º ano usa chatbot com a professora ao lado.', r: 'v22', o: ['v22', 'p23', 'v23'],
+        p: 'Vedado (art. 22, § 2º): nos Anos Iniciais, o estudante não usa IA generativa diretamente.' },
+      { t: '(c) Turma do 8º ano usa IA generativa numa atividade conduzida pelo professor.', r: 'p23', o: ['v22', 'p23', 'v23'],
+        p: 'Permitido (art. 23): nos Anos Finais, a IA generativa entra em atividade pedagógica mediada por profissional da educação.' },
+      { t: '(d) Estudante do 8º ano usa chatbot sozinho para a tarefa de casa pedida pela escola.', r: 'v23', o: ['p23', 'v23', 'v41'],
+        p: 'Vedado (art. 23, parágrafo único): é vedado o uso direto, autônomo, individual ou não supervisionado.' },
+      { t: '(e) Coordenação dá nota zero com base apenas em relatório de detector.', r: 'v41', o: ['p23', 'v23', 'v41'],
+        p: 'Vedado (art. 41, X): nenhuma sanção pode se fundar exclusivamente em resultado de ferramenta automatizada de detecção.' }
+    ],
+    opcoes: { v21: 'Vedado, art. 21, § 1º', v22: 'Vedado, art. 22, § 2º', p23: 'Permitido, art. 23', v23: 'Vedado, art. 23, parágrafo único', v41: 'Vedado, art. 41, X' },
+    dicaErro: 'Comece pela etapa (Infantil, Anos Iniciais, Anos Finais) e veja se há mediação de um profissional.',
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'situações certas',
+    aoConcluir: function () { concluir('final', 'Cinco de cinco: quatro vedadas e uma permitida, cada uma com o seu artigo.'); }
+  });
+</script>

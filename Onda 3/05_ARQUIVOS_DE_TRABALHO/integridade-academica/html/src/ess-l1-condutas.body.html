@@ -1,0 +1,30 @@
+<!--titulo: Classificação de situações-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Exercício · 6 min</span>
+  <h1 id="t">Classificação de situações</h1>
+  <p class="sub">Classifique cada situação como plágio, autoplágio, fabricação, uso autorizado ou uso não autorizado e oculto. Corrija as que errar: o conteúdo seguinte é liberado com as cinco certas.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  classificador({
+    casos: [
+      { t: '(a) Resenha com parágrafos de um blog, sem citação.', r: 'plagio',
+        p: 'Apresentar como próprio o texto de outra pessoa, sem citação, é plágio.' },
+      { t: '(b) Revisão gramatical com IA numa atividade que a permite com citação, devidamente declarada.', r: 'autorizado',
+        p: 'A atividade permite e o uso foi declarado: é uso autorizado. Usar IA não é, por si, falta de integridade.' },
+      { t: '(c) Texto redigido por IA numa atividade "sem IA", sem informar.', r: 'oculto',
+        p: 'Contraria a regra da atividade e não foi declarado: uso não autorizado e oculto.' },
+      { t: '(d) Artigo que repete trechos de artigo anterior do mesmo autor, sem referência.', r: 'autoplagio',
+        p: 'Reaproveitar o próprio texto publicado sem referenciá-lo é autoplágio.' },
+      { t: '(e) Relatório com entrevistas que não ocorreram.', r: 'fabricacao',
+        p: 'Inventar dados ou fontes é fabricação.' }
+    ],
+    opcoes: { plagio: 'Plágio', autoplagio: 'Autoplágio', fabricacao: 'Fabricação', autorizado: 'Uso autorizado', oculto: 'Uso não autorizado e oculto' },
+    dicaErro: 'Pergunte: de quem é o texto, os dados existem e o uso combinava com a regra da atividade?',
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'situações certas',
+    aoConcluir: function () { concluir('final', 'Cinco de cinco. Confira o gabarito na questão logo abaixo.'); }
+  });
+</script>

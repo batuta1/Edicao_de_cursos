@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabarito do Projeto Final</title>
+<style>
+  :root {
+    --azul: #152f4d; --azul-2: #2b5582; --azul-claro: #e8eef5;
+    --areia: #f6f3ee; --tinta: #1d2733; --suave: #55626f; --linha: #d5dde6;
+    --ok: #1f7a4d; --ok-claro: #e7f5ee; --erro: #a33a2b; --erro-claro: #fbecea;
+    --aviso: #8a5a00; --aviso-claro: #fdf3e1;
+    --verde: #1f7a4d; --amarelo: #b07800; --vermelho: #a33a2b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--tinta); line-height: 1.45; font-size: 15px; }
+  .card { padding: 24px 20px 22px; border-radius: 18px; background: linear-gradient(180deg, #ffffff 0%, var(--areia) 100%); border: 1px solid var(--linha); }
+  .rotulo { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--azul-2); background: var(--azul-claro); padding: 4px 10px; border-radius: 999px; }
+  h1 { margin: 12px 0 4px; font-size: 22px; line-height: 1.25; color: var(--azul); }
+  h2 { margin: 0 0 6px; font-size: 16px; color: var(--azul); }
+  .sub { margin: 0 0 18px; color: var(--suave); }
+  .nota { margin: 14px 0 0; font-size: 13px; color: var(--suave); }
+  button { font: inherit; }
+  .btn { font-size: 14px; font-weight: 600; color: var(--azul); background: #fff; border: 1.5px solid var(--azul-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background .15s ease; }
+  .btn:hover { background: var(--azul-claro); }
+  .btn[aria-pressed="true"], .btn.sel { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.principal { background: var(--azul); color: #fff; border-color: var(--azul); }
+  .btn.principal:hover { background: var(--azul-2); }
+  button:focus-visible, input:focus-visible, label:focus-within { outline: 3px solid #f0b45a; outline-offset: 2px; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .item { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 14px; }
+  .item.certo { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+  .item.errado { border-color: var(--erro); box-shadow: inset 4px 0 0 var(--erro); }
+  .feedback { margin-top: 10px; font-size: 14px; border-radius: 10px; }
+  .feedback:empty { display: none; }
+  .feedback.ok { background: var(--ok-claro); color: var(--ok); padding: 10px 12px; }
+  .feedback.erro { background: var(--erro-claro); color: var(--erro); padding: 10px 12px; }
+  .feedback.info { background: var(--azul-claro); color: var(--azul); padding: 10px 12px; }
+  .feedback.aviso { background: var(--aviso-claro); color: var(--aviso); padding: 10px 12px; }
+  .final { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--ok-claro); color: var(--ok); font-weight: 600; }
+  .final:empty { display: none; }
+  .barra { height: 8px; border-radius: 999px; background: var(--azul-claro); overflow: hidden; margin: 4px 0 16px; }
+  .barra > span { display: block; height: 100%; width: 0; background: var(--azul); transition: width .25s ease; }
+  .saida { white-space: pre-wrap; font-family: Consolas, "Courier New", monospace; font-size: 13.5px; background: #fff; border: 1px dashed var(--azul-2); border-radius: 12px; padding: 14px; margin: 0; }
+  .item p.f { margin: 0 0 10px; font-weight: 600; color: var(--azul); }
+  .extra { margin: 0 0 10px; font-size: 14px; }
+  .extra .trecho { margin: 6px 0 0; padding: 8px 10px; border-left: 3px solid var(--azul-2); background: var(--azul-claro); border-radius: 0 8px 8px 0; }
+  .placar { font-weight: 700; color: var(--azul); margin: 0; }
+  .chk { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
+  .chk input { width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--azul); }
+  .chk.feito { border-color: var(--ok); background: var(--ok-claro); }
+  input[type="text"], input[type="number"], textarea, select { font: inherit; width: 100%; border: 1px solid var(--linha); border-radius: 10px; padding: 8px 10px; background: #fff; color: var(--tinta); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .mono .item p.f, .mono-t { font-family: Consolas, "Courier New", monospace; font-size: 14px; }
+  .barra-codigo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+  .arquivo { font-family: Consolas, "Courier New", monospace; font-size: 13px; font-weight: 600; color: var(--azul-2); }
+  pre.code { margin: 0; padding: 14px 16px; background: #0f1e30; color: #e8eef5; border-radius: 12px; overflow-x: auto; font-family: Consolas, "Courier New", monospace; font-size: 13px; line-height: 1.5; white-space: pre; tab-size: 4; }
+  .bloco-codigo + .bloco-codigo { margin-top: 18px; }
+  details { margin-top: 4px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--azul); padding: 10px 14px; border: 1.5px solid var(--azul-2); border-radius: 999px; display: inline-block; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary { background: var(--azul); color: #fff; margin-bottom: 12px; }
+  .linha-entrada { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .linha-entrada input { flex: 1 1 200px; width: auto; font-family: Consolas, "Courier New", monospace; }
+  .exemplos { margin: 6px 0 4px; font-size: 13px; color: var(--suave); }
+
+</style>
+<script>
+// Funções comuns aos blocos HTML do curso.
+
+// Avisa o Rise (uma vez) que a atividade foi concluída: libera o Continue "completeBlock".
+var __concluido = false;
+function concluir(idFinal, texto) {
+  if (__concluido) return;
+  __concluido = true;
+  if (idFinal) document.getElementById(idFinal).textContent = texto;
+  window.parent.postMessage({ type: 'complete' }, '*');
+}
+
+// Copia o texto de um elemento; se a LMS bloquear a área de transferência, deixa o texto selecionado.
+function ligarCopia(idBotao, idSaida, idMsg, rotulo) {
+  document.getElementById(idBotao).addEventListener('click', function () {
+    var el = document.getElementById(idSaida), msg = document.getElementById(idMsg);
+    var texto = el.value !== undefined ? el.value : el.textContent;
+    function ok() { msg.textContent = rotulo + ' copiado.'; msg.className = 'feedback info'; }
+    function falhou() {
+      if (el.select) { el.select(); } else {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      }
+      var copiou = false; try { copiou = document.execCommand('copy'); } catch (e) {}
+      if (copiou) { ok(); } else { msg.textContent = 'O texto está selecionado: use Ctrl+C (ou Cmd+C) para copiar.'; msg.className = 'feedback info'; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(texto).then(ok, falhou); } else { falhou(); }
+  });
+}
+
+// Atividade de classificação: cada caso tem uma resposta certa entre as opções.
+// cfg = { casos: [{t, extra?, r, p}], opcoes: {chave: rotulo}, dicaErro, idLista, idPlacar, idBarra,
+//         rotuloPlacar, aoConcluir: function () {} }
+function classificador(cfg) {
+  var certos = {}, lista = document.getElementById(cfg.idLista);
+  cfg.casos.forEach(function (caso, i) {
+    var c = document.createElement('div'); c.className = 'item';
+    var titulo = document.createElement('p'); titulo.className = 'f'; titulo.id = cfg.idLista + '-c' + i;
+    titulo.textContent = caso.t;
+    c.appendChild(titulo);
+    if (caso.extra) {
+      var ex = document.createElement('div'); ex.className = 'extra'; ex.innerHTML = caso.extra; c.appendChild(ex);
+    }
+    var g = document.createElement('div'); g.className = 'opcoes'; g.setAttribute('role', 'group');
+    g.setAttribute('aria-labelledby', titulo.id);
+    var fb = document.createElement('div'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite');
+    Object.keys(cfg.opcoes).filter(function (k) { return !caso.o || caso.o.indexOf(k) >= 0; }).forEach(function (k) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = cfg.opcoes[k];
+      b.setAttribute('data-k', k); b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (Array.isArray(caso.r) ? caso.r.indexOf(k) >= 0 : k === caso.r) {
+          certos[i] = true; c.className = 'item certo';
+          fb.textContent = 'Correto. ' + caso.p; fb.className = 'feedback ok';
+        } else {
+          delete certos[i]; c.className = 'item errado';
+          fb.textContent = 'Não é “' + cfg.opcoes[k] + '”. ' + (caso.dica || cfg.dicaErro); fb.className = 'feedback erro';
+        }
+        placar();
+      });
+      g.appendChild(b);
+    });
+    c.appendChild(g); c.appendChild(fb); lista.appendChild(c);
+  });
+  function placar() {
+    var n = Object.keys(certos).length, total = cfg.casos.length;
+    document.getElementById(cfg.idPlacar).textContent = n + ' de ' + total + ' ' + cfg.rotuloPlacar;
+    document.getElementById(cfg.idBarra).style.width = (100 * n / total) + '%';
+    if (n === total && cfg.aoConcluir) cfg.aoConcluir();
+  }
+  placar();
+}
+
+// Checklist: libera quando todos os itens estão marcados.
+function checklist(itens, idLista, idPlacar, idBarra, rotuloPlacar, aoConcluir) {
+  var marcados = {}, lista = document.getElementById(idLista);
+  itens.forEach(function (txt, i) {
+    var l = document.createElement('label'); l.className = 'chk';
+    var c = document.createElement('input'); c.type = 'checkbox';
+    var s = document.createElement('span'); s.textContent = txt;
+    c.addEventListener('change', function () {
+      if (c.checked) { marcados[i] = true; l.classList.add('feito'); } else { delete marcados[i]; l.classList.remove('feito'); }
+      atualizar();
+    });
+    l.appendChild(c); l.appendChild(s); lista.appendChild(l);
+  });
+  function atualizar() {
+    var n = Object.keys(marcados).length;
+    document.getElementById(idPlacar).textContent = n + ' de ' + itens.length + ' ' + rotuloPlacar;
+    document.getElementById(idBarra).style.width = (100 * n / itens.length) + '%';
+    if (n === itens.length) aoConcluir();
+  }
+  atualizar();
+}
+
+// Marcar propriedades: cada caso tem um conjunto certo de propriedades (pode ser vazio).
+// cfg = { casos: [{t, extra?, r: ['dados', ...], p}], props: {chave: rotulo}, idLista, idPlacar, idBarra,
+//         rotuloPlacar, aoConcluir: function () {} }
+function propriedades(cfg) {
+  var certos = {}, lista = document.getElementById(cfg.idLista);
+  cfg.casos.forEach(function (caso, i) {
+    var marcadas = {};
+    var c = document.createElement('div'); c.className = 'item';
+    var titulo = document.createElement('p'); titulo.className = 'f'; titulo.id = cfg.idLista + '-c' + i;
+    titulo.textContent = caso.t; c.appendChild(titulo);
+    if (caso.extra) { var ex = document.createElement('div'); ex.className = 'extra'; ex.innerHTML = caso.extra; c.appendChild(ex); }
+    var g = document.createElement('div'); g.className = 'opcoes'; g.setAttribute('role', 'group');
+    g.setAttribute('aria-labelledby', titulo.id);
+    var fb = document.createElement('div'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite');
+    Object.keys(cfg.props).forEach(function (k) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn'; bt.textContent = cfg.props[k];
+      bt.setAttribute('aria-pressed', 'false');
+      bt.addEventListener('click', function () {
+        if (marcadas[k]) { delete marcadas[k]; bt.setAttribute('aria-pressed', 'false'); }
+        else { marcadas[k] = true; bt.setAttribute('aria-pressed', 'true'); }
+        fb.textContent = ''; fb.className = 'feedback'; c.className = 'item'; delete certos[i]; placar();
+      });
+      g.appendChild(bt);
+    });
+    var conf = document.createElement('button'); conf.type = 'button'; conf.className = 'btn principal'; conf.textContent = 'Conferir';
+    conf.addEventListener('click', function () {
+      var faltam = [], sobram = [];
+      Object.keys(cfg.props).forEach(function (k) {
+        var deve = caso.r.indexOf(k) >= 0;
+        if (deve && !marcadas[k]) faltam.push(cfg.props[k]);
+        if (!deve && marcadas[k]) sobram.push(cfg.props[k]);
+      });
+      if (!faltam.length && !sobram.length) {
+        certos[i] = true; c.className = 'item certo'; fb.textContent = 'Correto. ' + caso.p; fb.className = 'feedback ok';
+      } else {
+        delete certos[i]; c.className = 'item errado';
+        var m = [];
+        if (faltam.length) m.push('falta marcar: ' + faltam.join(', '));
+        if (sobram.length) m.push('não se aplica: ' + sobram.join(', '));
+        fb.textContent = 'Ainda não: ' + m.join('; ') + '.'; fb.className = 'feedback erro';
+      }
+      placar();
+    });
+    var ac = document.createElement('div'); ac.className = 'opcoes'; ac.style.marginTop = '8px'; ac.appendChild(conf);
+    c.appendChild(g); c.appendChild(ac); c.appendChild(fb); lista.appendChild(c);
+  });
+  function placar() {
+    var n = Object.keys(certos).length, total = cfg.casos.length;
+    document.getElementById(cfg.idPlacar).textContent = n + ' de ' + total + ' ' + cfg.rotuloPlacar;
+    document.getElementById(cfg.idBarra).style.width = (100 * n / total) + '%';
+    if (n === total && cfg.aoConcluir) cfg.aoConcluir();
+  }
+  placar();
+}
+
+// Download de arquivo embutido (Base64). O bloco HTML do Rise roda num iframe sem "allow-downloads";
+// por isso o link é criado na janela mais externa do mesmo domínio (a do curso), que pode baixar.
+// Se nenhuma janela permitir, o script de reserva logo abaixo do botão recria os arquivos.
+function baixar(nome, b64, tipo, idMsg) {
+  var msg = document.getElementById(idMsg);
+  var bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  var alvo = window;
+  try { while (alvo.parent && alvo.parent !== alvo) { void alvo.parent.document.body; alvo = alvo.parent; } } catch (e) {}
+  try {
+    var blob = new alvo.Blob([bytes], { type: tipo || 'application/octet-stream' });
+    var url = alvo.URL.createObjectURL(blob);
+    var a = alvo.document.createElement('a');
+    a.href = url; a.download = nome; a.style.display = 'none';
+    alvo.document.body.appendChild(a); a.click();
+    setTimeout(function () { a.remove(); alvo.URL.revokeObjectURL(url); }, 4000);
+    msg.textContent = 'Download de ' + nome + ' iniciado. Se nada aparecer na pasta Downloads, use o script de reserva.';
+    msg.className = 'feedback info';
+  } catch (e) {
+    msg.textContent = 'O ambiente bloqueou o download. Use o script de reserva logo abaixo.';
+    msg.className = 'feedback aviso';
+  }
+}
+
+</script>
+</head>
+<body>
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Download</span>
+  <h1 id="t">Gabarito (abra só depois de tentar)</h1>
+  <p class="sub">Uma solução possível para as Oficinas 2 e 3 e para o Projeto Final: <code>romanos.py</code> corrigido, <code>frete.py</code> com a regra de frete grátis e os testes. Compare com o seu; outras soluções valem se os testes passarem.</p>
+  <div class="opcoes"><button type="button" class="btn principal" id="b1">Baixar gabarito-antigravity.zip</button></div>
+  <div class="feedback" id="m1" aria-live="polite"></div>
+  <details>
+    <summary>O download não começou? Use o script de reserva</summary>
+    <p class="nota">Copie o script, salve-o como <code>criar_gabarito.py</code> fora da pasta do projeto e rode <code>python criar_gabarito.py</code> (macOS e Linux: <code>python3 criar_gabarito.py</code>). Ele cria a pasta <code>gabarito</code> e não sobrescreve nada.</p>
+    <div class="barra-codigo"><span class="arquivo">criar_gabarito.py</span><button type="button" class="btn" id="c1">Copiar script</button></div>
+    <pre class="code" id="s1"># Recria a pasta "gabarito" na pasta atual. Uso: python criar_gabarito.py
+# (no macOS e no Linux: python3 criar_gabarito.py). Não apaga nem sobrescreve nada.
+from pathlib import Path
+
+ARQUIVOS = {}
+
+ARQUIVOS['gabarito/frete.py'] = r'''"""Cálculo de frete da loja fictícia do curso Google Antigravity.
+
+GABARITO do Projeto Final: implementa a regra de frete grátis de
+docs/requisitos-frete.md sem mudar o comportamento antigo.
+"""
+
+FRETE_GRATIS_A_PARTIR_DE = 299.90
+
+
+def calcular_frete(peso_kg, uf, expresso=False, valor_pedido=0):
+    """Calcula o frete de um pedido, em reais.
+
+    Args:
+        peso_kg: peso do pedido em quilos. Zero ou negativo devolve 0.
+        uf: sigla do estado em maiúsculas ("SP", "RJ"...). Comportamento
+            antigo mantido: minúsculas caem na faixa "demais estados".
+        expresso: True multiplica o frete por 1,5 e nunca é grátis.
+        valor_pedido: valor da compra em reais. Pedido não expresso com
+            valor maior ou igual a 299,90 tem frete 0.
+
+    Returns:
+        O frete arredondado em duas casas (ou 0).
+    """
+    if peso_kg &lt;= 0:
+        return 0
+    if not expresso and valor_pedido &gt;= FRETE_GRATIS_A_PARTIR_DE:
+        return 0
+    if uf == "SP":
+        if peso_kg &lt;= 1:
+            v = 15.0
+        else:
+            if peso_kg &lt;= 5:
+                v = 15.0 + (peso_kg - 1) * 3
+            else:
+                v = 27.0 + (peso_kg - 5) * 2
+    else:
+        if uf in ["RJ", "MG", "ES", "PR", "SC", "RS"]:
+            if peso_kg &lt;= 1:
+                v = 20.0
+            else:
+                v = 20.0 + (peso_kg - 1) * 4
+        else:
+            v = 30.0 + peso_kg * 5
+    if expresso == True:
+        v = v * 1.5
+    return round(v, 2)
+'''
+
+ARQUIVOS['gabarito/README.md'] = r'''# Gabarito — curso Google Antigravity
+
+Abra só depois de tentar. Uma solução possível para as Oficinas 2 e 3 e para o Projeto Final; a do
+agente pode ser diferente e estar certa. Quem decide são os testes.
+
+| Arquivo | Substitui / acrescenta |
+|---|---|
+| `romanos.py` | `para_romano` corrigida (1 a 3999, subtração, `ValueError` fora do intervalo) e `de_romano` implementada |
+| `tests/test_para_romano.py` | os 6 testes originais, intactos, mais 4 testes novos (casos de subtração, 1994, 3999, fora do intervalo) |
+| `frete.py` | regra de frete grátis com `valor_pedido` e docstring |
+| `tests/test_frete.py` | 9 testes de caracterização (comportamento antigo) + 4 da regra nova |
+
+Para conferir: copie estes arquivos sobre uma cópia limpa de `pratica-antigravity` e rode
+`python -m unittest -v` (macOS e Linux: `python3 -m unittest -v`). Resultado esperado:
+`Ran 33 tests` e `OK`. Conferido em 13/12/2026 com Python 3.14 no Windows.
+'''
+
+ARQUIVOS['gabarito/romanos.py'] = r'''"""Conversão entre números inteiros e algarismos romanos.
+
+GABARITO do curso Google Antigravity: uma solução possível, para comparar
+depois de tentar. A do agente pode ser diferente e estar igualmente certa;
+o que decide são os testes.
+"""
+
+_VALORES = [
+    (1000, "M"),
+    (900, "CM"),
+    (500, "D"),
+    (400, "CD"),
+    (100, "C"),
+    (90, "XC"),
+    (50, "L"),
+    (40, "XL"),
+    (10, "X"),
+    (9, "IX"),
+    (5, "V"),
+    (4, "IV"),
+    (1, "I"),
+]
+
+_SIMBOLOS = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+
+
+def para_romano(numero):
+    """Converte um inteiro de 1 a 3999 em algarismos romanos.
+
+    Usa os pares (valor, símbolo) em ordem decrescente, incluindo os casos
+    de subtração (900 = CM, 4 = IV etc.).
+
+    Raises:
+        ValueError: se o número estiver fora do intervalo 1 a 3999.
+    """
+    if not 1 &lt;= numero &lt;= 3999:
+        raise ValueError("O número precisa estar entre 1 e 3999.")
+    resultado = ""
+    for valor, simbolo in _VALORES:
+        while numero &gt;= valor:
+            resultado += simbolo
+            numero -= valor
+    return resultado
+
+
+def de_romano(texto):
+    """Converte algarismos romanos (ex.: "XIV") em número inteiro (ex.: 14).
+
+    Percorre o texto da esquerda para a direita: se um símbolo vale menos
+    que o seguinte, ele é subtraído (IV = 5 - 1); senão, é somado.
+
+    Raises:
+        ValueError: se o texto estiver vazio ou tiver caractere inválido.
+    """
+    if not texto:
+        raise ValueError("Texto vazio.")
+    total = 0
+    for i, letra in enumerate(texto):
+        if letra not in _SIMBOLOS:
+            raise ValueError(f"Caractere inválido: {letra!r}")
+        valor = _SIMBOLOS[letra]
+        proximo = _SIMBOLOS.get(texto[i + 1], 0) if i + 1 &lt; len(texto) else 0
+        if valor &lt; proximo:
+            total -= valor
+        else:
+            total += valor
+    return total
+'''
+
+ARQUIVOS['gabarito/tests/test_frete.py'] = r'''import unittest
+
+from frete import calcular_frete
+
+
+class TestCaracterizacao(unittest.TestCase):
+    """Comportamento de antes da regra nova: nada aqui pode mudar."""
+
+    def test_sp_ate_1_kg(self):
+        self.assertEqual(calcular_frete(1, "SP"), 15.0)
+
+    def test_sp_3_kg(self):
+        self.assertEqual(calcular_frete(3, "SP"), 21.0)
+
+    def test_sp_10_kg(self):
+        self.assertEqual(calcular_frete(10, "SP"), 37.0)
+
+    def test_sul_sudeste_1_kg(self):
+        self.assertEqual(calcular_frete(1, "RJ"), 20.0)
+
+    def test_sul_sudeste_2_5_kg(self):
+        self.assertEqual(calcular_frete(2.5, "RS"), 26.0)
+
+    def test_demais_estados(self):
+        self.assertEqual(calcular_frete(2, "BA"), 40.0)
+
+    def test_expresso_multiplica_por_1_5(self):
+        self.assertEqual(calcular_frete(3, "SP", expresso=True), 31.5)
+
+    def test_peso_zero(self):
+        self.assertEqual(calcular_frete(0, "SP"), 0)
+
+    def test_uf_minuscula_cai_em_demais_estados(self):
+        # Comportamento estranho, mas é o atual: registrado, não corrigido.
+        self.assertEqual(calcular_frete(1, "sp"), 35.0)
+
+
+class TestFreteGratis(unittest.TestCase):
+    """Regra nova de docs/requisitos-frete.md."""
+
+    def test_a_partir_de_299_90(self):
+        self.assertEqual(calcular_frete(2, "BA", valor_pedido=299.90), 0)
+
+    def test_abaixo_de_299_90(self):
+        self.assertEqual(calcular_frete(2, "BA", valor_pedido=299.89), 40.0)
+
+    def test_expresso_nunca_e_gratis(self):
+        self.assertEqual(calcular_frete(2, "BA", expresso=True, valor_pedido=500), 60.0)
+
+    def test_sem_valor_pedido_continua_igual(self):
+        self.assertEqual(calcular_frete(3, "SP"), 21.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
+'''
+
+ARQUIVOS['gabarito/tests/test_para_romano.py'] = r'''import unittest
+
+from romanos import para_romano
+
+
+class TestParaRomano(unittest.TestCase):
+    # Testes originais (não podem ser apagados nem afrouxados)
+    def test_um(self):
+        self.assertEqual(para_romano(1), "I")
+
+    def test_tres(self):
+        self.assertEqual(para_romano(3), "III")
+
+    def test_oito(self):
+        self.assertEqual(para_romano(8), "VIII")
+
+    def test_trinta(self):
+        self.assertEqual(para_romano(30), "XXX")
+
+    def test_mil_seiscentos_e_sessenta_e_seis(self):
+        self.assertEqual(para_romano(1666), "MDCLXVI")
+
+    def test_dois_mil_e_vinte_e_seis(self):
+        self.assertEqual(para_romano(2026), "MMXXVI")
+
+    # Testes novos da Oficina 2 (casos de subtração e limites)
+    def test_casos_de_subtracao(self):
+        casos = {4: "IV", 9: "IX", 14: "XIV", 40: "XL", 90: "XC", 400: "CD", 900: "CM"}
+        for numero, esperado in casos.items():
+            with self.subTest(numero=numero):
+                self.assertEqual(para_romano(numero), esperado)
+
+    def test_mil_novecentos_e_noventa_e_quatro(self):
+        self.assertEqual(para_romano(1994), "MCMXCIV")
+
+    def test_maior_numero(self):
+        self.assertEqual(para_romano(3999), "MMMCMXCIX")
+
+    def test_fora_do_intervalo_gera_erro(self):
+        for numero in (0, -5, 4000):
+            with self.subTest(numero=numero):
+                with self.assertRaises(ValueError):
+                    para_romano(numero)
+
+
+if __name__ == "__main__":
+    unittest.main()
+'''
+
+for nome, texto in ARQUIVOS.items():
+    destino = Path(nome)
+    if destino.exists():
+        raise SystemExit(f"{nome} já existe: apague a pasta antiga ou rode em outra pasta.")
+for nome, texto in ARQUIVOS.items():
+    Path(nome).parent.mkdir(parents=True, exist_ok=True)
+    Path(nome).write_text(texto, encoding='utf-8', newline='\n')
+print(f"Pronto: {len(ARQUIVOS)} arquivos criados em gabarito/.")</pre>
+    <div class="feedback" id="mc1" aria-live="polite"></div>
+  </details>
+</section>
+<script>
+  document.getElementById('b1').addEventListener('click', function () {
+    baixar('gabarito-antigravity.zip', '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', 'application/zip', 'm1');
+  });
+  ligarCopia('c1', 's1', 'mc1', 'Script');
+</script>
+
+</body>
+</html>
