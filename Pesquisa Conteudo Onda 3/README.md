@@ -8,10 +8,10 @@ Em 13/12/2026 entraram os **quatro cursos do João de maior pontuação** entre 
 
 | # | Prompt | Curso (par) | Pontos | Rodada | Trilhas | Situação |
 |---|---|---|---|---|---|---|
-| 1 | [01-chatgpt-atlas-essentials.md](01-chatgpt-atlas-essentials.md) | ChatGPT no navegador (registro `chatgpt-atlas-essentials`; refocado: o Atlas foi descontinuado) | 81 | R8 | T13 | ✅ pesquisa feita (13/12) |
-| 2 | [02-gemini-code-assist-essentials.md](02-gemini-code-assist-essentials.md) | Google Antigravity (registro `gemini-code-assist-essentials`; refocado: o Gemini Code Assist saiu das contas pessoais) | 76 | R8 | T4 e TE2 (último curso de cada) | ✅ pesquisa feita (13/12) |
-| 3 | [03-integridade-academica-e-uso-responsavel-essentials.md](03-integridade-academica-e-uso-responsavel-essentials.md) | Integridade Acadêmica e Uso Responsável | 75 | R9 | T12 e E1 | ✅ pesquisa feita (13/12) |
-| 4 | [04-claude-chrome-essentials.md](04-claude-chrome-essentials.md) | Claude Chrome | 73 | R9 | T13 e C6 (último curso de cada) | ✅ pesquisa feita (13/12) |
+| 1 | [01-chatgpt-atlas-essentials.md](01-chatgpt-atlas-essentials.md) | ChatGPT no navegador (registro `chatgpt-atlas-essentials`; refocado: o Atlas foi descontinuado) | 81 | R8 | T13 | ✅ pesquisa (13/12) e ementa (14/12) feitas |
+| 2 | [02-gemini-code-assist-essentials.md](02-gemini-code-assist-essentials.md) | Google Antigravity (registro `gemini-code-assist-essentials`; refocado: o Gemini Code Assist saiu das contas pessoais) | 76 | R8 | T4 e TE2 (último curso de cada) | ✅ pesquisa (13/12) e ementa (14/12) feitas |
+| 3 | [03-integridade-academica-e-uso-responsavel-essentials.md](03-integridade-academica-e-uso-responsavel-essentials.md) | Integridade Acadêmica e Uso Responsável | 75 | R9 | T12 e E1 | ✅ pesquisa (13/12) e ementa (14/12) feitas |
+| 4 | [04-claude-chrome-essentials.md](04-claude-chrome-essentials.md) | Claude Chrome | 73 | R9 | T13 e C6 (último curso de cada) | ✅ pesquisa (13/12) e ementa (14/12) feitas |
 
 Os próximos cursos do João, pela pontuação, são Governança de IA (68), Avaliação de IA: Comparando Modelos (67) e Autoria de Cursos com IA (67). O JSON diz que Autoria de Cursos com IA só deve começar depois que CourseBox e Articulate 360 entrarem no catálogo.
 
@@ -36,6 +36,19 @@ Os quatro prompts foram executados pelo Claude Code em 13/12, e não pelo ChatGP
 | Claude in Chrome | 136 KB | 6 | 42 | Sem plano gratuito; nenhum menu conferido com conta paga (item da checklist em NÃO) |
 
 Achado fora da Onda 3: segundo a pesquisa do Antigravity, o Cursor foi renomeado Grok Build em 30/11/2026 [VERIFICAR], o que afeta o curso Cursor.
+
+## Ementas geradas (14/12)
+
+As quatro ementas foram geradas com a skill `criar-ementa-curso` (fases 0 a 7) em `Ementa Completa/<id>/`: README, ementa, roteiros finais e para o Articulate, carga horária com a MET, `materiais/` e `_processo/`. Os PDFs dos roteiros ainda não foram gerados. Nenhum fluxo foi executado nas ferramentas, e as pendências de validação humana estão no README de cada pasta.
+
+| Registro | Nome do curso | Essentials | Hands-on | Auditoria v1 (E / H) | Pendências |
+|---|---|---|---|---|---|
+| `chatgpt-atlas-essentials` | ChatGPT no Navegador: Resumir, Comparar e Delegar Tarefas na Web | 115 min | 86 min | 3/10 / 2/10 | 12 |
+| `gemini-code-assist-essentials` | Google Antigravity: Programar com o Agente de IA do Google | 129 min | 88 min | 3/10 / 2/10 | 15 |
+| `integridade-academica-e-uso-responsavel-essentials` | Integridade Acadêmica e Uso Responsável de IA | 129 min | 87 min | 2/10 / 1/10 | 12 |
+| `claude-chrome-essentials` | Claude in Chrome: Delegar Tarefas de Navegação com Permissões Controladas | 128 min | 83 min | 2/10 / 1/10 | ver README |
+
+O ponto comum das pendências: nenhum nome de menu foi visto na tela, todos vêm da ajuda oficial. Uma passada pelos exercícios com a conta do plano indicado resolve a maior parte delas.
 
 ## Fluxo
 
