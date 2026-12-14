@@ -1,0 +1,40 @@
+<!--titulo: Autoavaliação do plano de pesquisa e delegação-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Autoavaliação</span>
+  <h1 id="t">O seu plano atende aos critérios?</h1>
+  <p class="sub">Releia o plano dos notebooks e marque cada critério atendido. Critério de êxito: sete dos oito (oito, se você executou o plano). O gabarito dos preços é liberado quando você atingir o mínimo.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  var ITENS = [
+    'Superfície compatível com o plano registrado na ficha do ambiente.',
+    '"Permitir uma vez", ou justificativa escrita para outra permissão.',
+    'Prompt de resumo com objetivo, tamanho e formato.',
+    'Prompt de comparação com o link de cada dado e "não informado".',
+    'Prompt de verificação por trecho exato.',
+    'Brief com as quatro partes e "só leia".',
+    'Nenhum dado pessoal ou senha no plano.',
+    'Se executado: três preços conferidos à mão.'
+  ];
+  var marcados = {}, lista = document.getElementById('lista');
+  ITENS.forEach(function (txt, i) {
+    var l = document.createElement('label'); l.className = 'chk';
+    var c = document.createElement('input'); c.type = 'checkbox';
+    var s = document.createElement('span'); s.textContent = txt;
+    c.addEventListener('change', function () {
+      if (c.checked) { marcados[i] = true; l.classList.add('feito'); } else { delete marcados[i]; l.classList.remove('feito'); }
+      atualizar();
+    });
+    l.appendChild(c); l.appendChild(s); lista.appendChild(l);
+  });
+  function atualizar() {
+    var n = Object.keys(marcados).length;
+    document.getElementById('placar').textContent = n + ' de 8 critérios atendidos';
+    document.getElementById('barra').style.width = (100 * n / 8) + '%';
+    if (n >= 7) concluir('final', 'Plano aprovado pelos critérios. Confira o gabarito dos preços logo abaixo.');
+  }
+  atualizar();
+</script>

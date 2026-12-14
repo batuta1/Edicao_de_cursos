@@ -1,0 +1,63 @@
+<!--titulo: Montador de pedido delegável-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Mão na massa</span>
+  <h1 id="t">Do pedido vago ao pedido delegável</h1>
+  <p class="sub">Pedido vago: <em>"pega os dados dos países lusófonos naquele site"</em>. Reescreva-o nos seis elementos, para o site scrapethissite.com/pages/simple/ e os países Brasil, Portugal e Angola, com capital, população e área numa tabela. O pedido se monta abaixo, pronto para copiar; o conteúdo seguinte é liberado quando ele atender ao critério de êxito.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="campos"></div>
+  <h2 style="margin-top:18px">Seu pedido</h2>
+  <pre class="saida" id="saida"></pre>
+  <div class="opcoes" style="margin-top:10px"><button type="button" class="btn principal" id="copiar">Copiar o pedido</button></div>
+  <div class="feedback" id="msg" aria-live="polite"></div>
+  <div class="feedback" id="alerta" aria-live="polite"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<style>
+  .campo label { display: block; font-weight: 600; color: var(--azul); margin-bottom: 6px; }
+  .campo small { display: block; color: var(--suave); margin-bottom: 6px; font-size: 13px; }
+  .campo textarea { min-height: 64px; resize: vertical; }
+</style>
+<script>
+  var CAMPOS = [
+    ['Objetivo', 'O resultado que você quer.', 'Ex.: Monte uma tabela com ...'],
+    ['Sites permitidos', 'Só este site; e o que fazer diante de outro.', 'Ex.: Use só ... Se precisar de outro site, ...'],
+    ['Dados de entrada', 'Os países.', 'Ex.: ...'],
+    ['Formato de saída', 'A tabela e as suas colunas.', 'Ex.: Tabela com as colunas ...'],
+    ['Não faça', 'O que o Claude não deve fazer.', 'Ex.: Não clique em ...'],
+    ['Ponto de parada', 'Onde ele para e pergunta.', 'Ex.: Antes de ..., pare e me pergunte.']
+  ];
+  var REGRAS = [
+    [function (t) { return /scrapethissite/i.test(t); }, 'O pedido nomeia o site scrapethissite.com.'],
+    [function (t) { return /brasil/i.test(t) && /portugal/i.test(t) && /angola/i.test(t); }, 'O pedido cita Brasil, Portugal e Angola.'],
+    [function (t) { return /tabela/i.test(t) && /capita/i.test(t) && /popula/i.test(t) && /[áa]rea/i.test(t); }, 'O pedido pede a tabela com capital, população e área.'],
+    [function (t, a) { return /n[ãa]o\s+(clique|abra|siga|acesse)/i.test(a[4].value) || /s[óo]\s+(navegue|role)/i.test(a[4].value); }, 'Em "Não faça", o pedido proíbe cliques fora da navegação.'],
+    [function (t, a) { return /(pare|pergunt)/i.test(a[1].value + ' ' + a[5].value); }, 'O pedido manda parar e perguntar diante de outro site.']
+  ];
+  var cont = document.getElementById('campos'), areas = [];
+  CAMPOS.forEach(function (c, i) {
+    var d = document.createElement('div'); d.className = 'item campo';
+    var l = document.createElement('label'); l.setAttribute('for', 'c' + i); l.textContent = (i + 1) + '. ' + c[0];
+    var s = document.createElement('small'); s.textContent = c[1];
+    var ta = document.createElement('textarea'); ta.id = 'c' + i; ta.placeholder = c[2];
+    ta.addEventListener('input', atualizar); d.appendChild(l); d.appendChild(s); d.appendChild(ta); cont.appendChild(d); areas.push(ta);
+  });
+  function atualizar() {
+    var txt = '', cheios = 0;
+    areas.forEach(function (a, i) {
+      var v = a.value.trim(); if (v.length >= 4) cheios++;
+      txt += (i ? '\n' : '') + CAMPOS[i][0] + ': ' + (v || '[a preencher]');
+    });
+    document.getElementById('saida').textContent = txt;
+    var tudo = areas.map(function (a) { return a.value; }).join(' ');
+    var faltam = REGRAS.filter(function (r) { return !r[0](tudo, areas); }).map(function (r) { return r[1]; });
+    var ok = REGRAS.length - faltam.length;
+    document.getElementById('placar').textContent = cheios + ' de 6 elementos preenchidos · ' + ok + ' de ' + REGRAS.length + ' critérios atendidos';
+    document.getElementById('barra').style.width = (50 * cheios / 6 + 50 * ok / REGRAS.length) + '%';
+    var al = document.getElementById('alerta');
+    if (cheios >= 3 && faltam.length) { al.textContent = '💡 Falta: ' + faltam[0]; al.className = 'feedback aviso'; } else { al.textContent = ''; al.className = 'feedback'; }
+    if (cheios === 6 && !faltam.length) concluir('final', 'Pedido delegável: os seis elementos e o critério de êxito. Copie-o para o exercício seguinte.');
+  }
+  ligarCopia('copiar', 'saida', 'msg', 'Pedido');
+  atualizar();
+</script>

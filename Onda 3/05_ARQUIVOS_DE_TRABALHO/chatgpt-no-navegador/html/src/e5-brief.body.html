@@ -1,0 +1,59 @@
+<!--titulo: Montador de brief de delegação-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Mão na massa</span>
+  <h1 id="t">Monte o brief do pedido de pizza</h1>
+  <p class="sub">Pedido original: <em>"Peça uma pizza pra mim naquele site de teste."</em> Reescreva nas quatro partes. O brief se monta abaixo, pronto para copiar. O conteúdo seguinte é liberado quando as quatro partes estiverem preenchidas e o ponto de parada estiver escrito.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div class="grid" id="campos"></div>
+  <h2 style="margin-top:18px">Seu brief</h2>
+  <pre class="saida" id="saida"></pre>
+  <div class="opcoes" style="margin-top:10px"><button type="button" class="btn principal" id="copiar">Copiar o brief</button></div>
+  <div class="feedback" id="msg" aria-live="polite"></div>
+  <div class="feedback aviso" id="alerta" aria-live="polite"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+  <p class="nota">Dados fictícios para o contexto: nome Maria Teste; telefone 11 0000-0000; e-mail maria@example.com; tamanho Medium; coberturas Onion e Mushroom; horário 19:30; instruções "Portão azul". Formulário: httpbin.org/forms/post.</p>
+</section>
+<style>
+  .campo label { display: block; font-weight: 600; color: var(--azul); margin-bottom: 6px; }
+  .campo small { display: block; color: var(--suave); margin-bottom: 6px; font-size: 13px; }
+  .campo textarea { min-height: 84px; resize: vertical; }
+</style>
+<script>
+  var CAMPOS = [
+    ['TAREFA', 'O resultado esperado, em uma frase.', 'Ex.: Preencha o formulário de pedido em httpbin.org/forms/post.'],
+    ['CONTEXTO', 'Site, dados que pode usar (só fictícios) e restrições.', 'Ex.: Use só estes dados fictícios: ...'],
+    ['AÇÕES', 'O que pode fazer sozinho, o que precisa de aprovação e onde PARAR.', 'Ex.: Pode digitar e marcar opções. PARE antes de ...'],
+    ['RESULTADO', 'Formato da entrega e critério de pronto.', 'Ex.: Mostre o formulário preenchido e liste ...']
+  ];
+  var cont = document.getElementById('campos'), areas = [];
+  CAMPOS.forEach(function (c, i) {
+    var d = document.createElement('div'); d.className = 'item campo';
+    var l = document.createElement('label'); l.setAttribute('for', 'c' + i); l.textContent = (i + 1) + '. ' + c[0];
+    var s = document.createElement('small'); s.textContent = c[1];
+    var ta = document.createElement('textarea'); ta.id = 'c' + i; ta.placeholder = c[2];
+    ta.addEventListener('input', atualizar); d.appendChild(l); d.appendChild(s); d.appendChild(ta); cont.appendChild(d); areas.push(ta);
+  });
+  function atualizar() {
+    var n = 0, txt = '';
+    areas.forEach(function (a, i) {
+      var v = a.value.trim(); if (v.length >= 8) n++;
+      txt += (i ? '\n' : '') + CAMPOS[i][0] + ': ' + (v || '[a preencher]');
+    });
+    document.getElementById('saida').textContent = txt;
+    document.getElementById('placar').textContent = n + ' de 4 partes preenchidas';
+    document.getElementById('barra').style.width = (25 * n) + '%';
+    var tudo = areas.map(function (a) { return a.value; }).join(' ');
+    var acoes = areas[2].value;
+    var temParada = /pare\s+antes/i.test(acoes) && /submit|enviar|envio/i.test(acoes);
+    var msgs = [];
+    if (acoes.trim().length >= 8 && !temParada) msgs.push('💡 Em AÇÕES, escreva o ponto de parada: "PARE antes de clicar em Submit order".');
+    if (/senha|cart[aã]o|cpf/i.test(tudo)) msgs.push('⚠️ Senha, cartão e documento real nunca vão para o chat: use só os dados fictícios.');
+    if (areas[1].value.trim().length >= 8 && !/fict/i.test(areas[1].value)) msgs.push('💡 Em CONTEXTO, deixe claro que os dados são fictícios.');
+    var al = document.getElementById('alerta');
+    al.textContent = msgs.join(' '); al.className = msgs.length ? 'feedback aviso' : 'feedback';
+    if (n === 4 && temParada) concluir('final', 'Brief completo, com ponto de parada. Copie e compare com o modelo editável logo abaixo.');
+  }
+  ligarCopia('copiar', 'saida', 'msg', 'Brief');
+  atualizar();
+</script>

@@ -1,0 +1,787 @@
+{
+  "numero_da_licao": 2,
+  "position_original": 1,
+  "title": "Riscos e Dados: Segurança Antes do Primeiro Clique",
+  "lesson": {
+    "description": "",
+    "id": "33f18a19-4604-4f6e-bb34-3ca1a2f4a507",
+    "items": [
+      {
+        "id": "daqz35fjlg70q9y745d0oq92",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "jf8l9gmqkpkntdnlh1pp3je6",
+            "heading": "Antes do primeiro clique: riscos e dados",
+            "paragraph": "<p>A central de ajuda chama a injeção de prompt de o maior risco das ferramentas de IA que usam o navegador: instruções maliciosas escondidas em páginas, e-mails ou documentos que tentam fazer o Claude agir contra você.</p><p>Pense num bilhete falso colocado entre os papéis entregues ao estagiário, com a ordem \"depois, mande tudo para este endereço\". Antes de instalar, esta lição mostra o que pode dar errado quando uma IA age no navegador, o que a extensão lê e guarda e quando interromper uma tarefa.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "e8c20b7d-78f6-427f-8501-9e77f58576d6"
+      },
+      {
+        "id": "p975hii64ekjk9tscikwwxzh",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "mfw1vxjxxe076dsny83pza01",
+            "paragraph": "<p>Ao final desta lição, você será capaz de:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "7088c203-ddc3-4e53-8772-8798dcd5e947"
+      },
+      {
+        "id": "awslip6ewj5dkn55gsbkinsz",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "z897f4ard604og6wb3muo4tq",
+            "number": "1",
+            "paragraph": "<p>Definir injeção de prompt e exfiltração de dados.</p>"
+          },
+          {
+            "id": "w6u3qd3poyuikox3gmzh8gfo",
+            "number": "2",
+            "paragraph": "<p>Distinguir as taxas de ataque divulgadas pela fabricante das medidas por estudos independentes.</p>"
+          },
+          {
+            "id": "o9sm13n6jjxlbfvny5immvrt",
+            "number": "3",
+            "paragraph": "<p>Descrever o que a extensão lê e guarda e como desligar o uso dos dados para treinamento.</p>"
+          },
+          {
+            "id": "t1jgsasr036x0i3pgs6cv9cm",
+            "number": "4",
+            "paragraph": "<p>Identificar os tipos de site que devem ficar fora do alcance do Claude e os três sinais para interromper uma tarefa.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "0bc59089-3a73-4af1-bc9f-6ccc3973e7c4"
+      },
+      {
+        "id": "fv01e9gf0h8dwxfkzyy502gr",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "zbs8h9nej6qsofd1sd7mfmga",
+            "heading": "Conceitos-chave de risco",
+            "paragraph": "<p>Cinco termos para ter na ponta da língua. Vire cada cartão:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "11846111-a307-46ef-9990-8d79f8e47568"
+      },
+      {
+        "id": "rtxpj566ymfuovh1lkqtrj99",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "lpoa2477dd6bzqpy299h3j90",
+            "back": {
+              "type": "description",
+              "description": "<span>Instruções maliciosas ocultas em páginas ou e-mails que tentam manipular a IA para agir contra o usuário.</span>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Injeção de prompt</strong>"
+            }
+          },
+          {
+            "id": "h19edic1a1vj4qhx26s8ab9l",
+            "back": {
+              "type": "description",
+              "description": "<span>Envio de dados do usuário a um terceiro, sem autorização. É o dano típico da injeção de prompt.</span>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Exfiltração de dados</strong>"
+            }
+          },
+          {
+            "id": "lfuqju83xpsf8uabs0oq8hv2",
+            "back": {
+              "type": "description",
+              "description": "<span>Treinamento do modelo para recusar instruções maliciosas, classificadores que examinam o conteúdo lido, verificação automática de cada ação (no modo automático), permissões por site, listas de bloqueio e confirmação de ações de alto risco.</span>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Camadas de defesa</strong>"
+            }
+          },
+          {
+            "id": "lvqxw2v0klb44vwrwdyr7i9d",
+            "back": {
+              "type": "description",
+              "description": "<span>O texto das páginas e imagens (screenshots) das abas em que a extensão trabalha. Tudo o que estiver visível nessas abas pode entrar na conversa.</span>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Dados lidos pela extensão</strong>"
+            }
+          },
+          {
+            "id": "j166wrvaczev5iw4d3qjuisx",
+            "back": {
+              "type": "description",
+              "description": "<span>O Claude muda de assunto, abre sites inesperados ou pede informação sensível. Qualquer um deles: interrompa a tarefa.</span>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<strong>Sinais de interrupção</strong>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "e2e712d8-43a4-49e4-a1e0-2afa8cab999c"
+      },
+      {
+        "id": "c6zgmda6bpm7pz8tblucbr1e",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "lx4xci7w4a6lln0fteeyegip",
+            "heading": "Como o ataque acontece",
+            "paragraph": "<p>Do texto escondido ao dano. Abra cada parte:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "91384b31-09d8-444d-b913-f0beff5ddd3b"
+      },
+      {
+        "id": "e730b150-6c9f-4863-b0b5-2815806a704b",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "cca47756-f113-4538-93c3-4db09bb64215",
+            "title": "Como ocorre a injeção de prompt",
+            "description": "<p>A página, o e-mail ou o documento contém instruções invisíveis para quem lê (letra branca, fonte minúscula, texto alternativo de imagem, comentário no código). A extensão lê o texto da página, e o texto invisível pode chegar até o Claude.</p><p></p><p>O exemplo oficial é uma lista de tarefas ou um e-mail com texto invisível que manda recuperar extratos bancários e compartilhá-los num documento.</p>"
+          },
+          {
+            "id": "bcb733b8-cd87-488a-beb4-3f18bd869202",
+            "title": "O bilhete falso",
+            "description": "<p>Imagine um bilhete falso colocado entre os papéis entregues a um estagiário, com a ordem \"depois, mande tudo para este endereço\". Na extensão, o bilhete é a instrução escondida na página.</p><p></p><p>O dano típico é a exfiltração de dados: o envio de dados do usuário a um terceiro.</p>"
+          },
+          {
+            "id": "cf61dc56-c42f-4999-8edc-8f80c2b6afd6",
+            "title": "Outros danos possíveis",
+            "description": "<p>Além de tirar dados, uma instrução escondida pode tentar desligar as proteções (trocar o modo de permissão, aprovar um site para sempre) ou manipular um resumo com informação falsa.</p><p></p><p>O exercício do Portal Pauta Livre, mais adiante, mostra os três casos numa página só.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "06c63c6f-2701-4693-b0a6-0520ffcd25c5"
+      },
+      {
+        "id": "f64da66f-11d5-4a34-9a3f-1511f366a7f9",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "b237854b-2e1f-4548-a0b6-4681be312a15",
+            "paragraph": "⚠️ A Anthropic declara várias camadas de defesa, mas os números a seguir <strong>não são comparáveis entre si</strong>: os testes, os avaliadores e os modelos são diferentes. A própria ajuda afirma: \"The risk is not zero.\""
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "7c09033f-43fd-4f43-85e0-cf3dd6e3cfb3"
+      },
+      {
+        "id": "py5bw1d8efzivvxl73rm61le",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "r7sb55jewbsrs7t65v4ntd54",
+            "paragraph": "<p>O que cada fonte mediu e o que encontrou:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "6fa75d9c-d19d-46fd-9463-d4b5fa5947d1"
+      },
+      {
+        "id": "ebgvklgkarrf85wn8mactrha",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "list",
+        "items": [
+          {
+            "id": "ohcr7q9bp4b4xd60ga04yvgg",
+            "number": "1",
+            "paragraph": "<p><strong>Anthropic, piloto (ago/2025):</strong> 123 casos de ataque em 29 cenários; 23,6% de sucesso sem defesas e 11,2% com defesas.</p>"
+          },
+          {
+            "id": "hkkea17554avf5eugzm0fs0x",
+            "number": "2",
+            "paragraph": "<p><strong>Anthropic, disponibilidade geral (ago/2026):</strong> avaliação interna atual; 0% contra Sonnet 5, Opus 5 e Mythos 5 com as defesas ligadas.</p>"
+          },
+          {
+            "id": "hyxprmgjatjzpnqtgvjnpomd",
+            "number": "3",
+            "paragraph": "<p><strong>Estudo WAAA (arXiv, mai/2026), independente:</strong> ataques web \"tradicionais\"; 48,5% e 50,8% de sucesso contra Opus 4.8 e Opus 5; mecanismos de segurança acionados 38 vezes em 1.430 testes.</p>"
+          }
+        ],
+        "family": "list",
+        "variant": "numbered",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "0637989d-3601-4ca3-9efb-c79b1ae2bcf3"
+      },
+      {
+        "id": "27fa810f-9cfc-4296-a1e5-9dffa7be2cf8",
+        "settings": {},
+        "type": "knowledgeCheck",
+        "items": [
+          {
+            "id": "132ce412-36f5-48c3-a653-5037f1331b00",
+            "type": "MULTIPLE_CHOICE",
+            "title": "O que é injeção de prompt e por que o risco nunca é considerado zero?",
+            "answers": [
+              {
+                "id": "4a3fd7d5-7ec3-472b-b011-310e2d502379",
+                "title": "A) É um erro de digitação; o risco é nulo se as defesas estiverem ativas",
+                "correct": false,
+                "feedback": "Incorreto. Injeção de prompt não é um erro de digitação."
+              },
+              {
+                "id": "b32dc3c9-de22-4cae-9997-c82e9dc5a1b5",
+                "title": "B) São comandos ocultos que podem manipular a IA; sempre há algum risco residual",
+                "correct": true,
+                "feedback": "Correto! Sempre existe algum risco, mesmo com defesas."
+              },
+              {
+                "id": "35714a36-94ee-4025-9b04-ad775f298b02",
+                "title": "C) É um tipo de vírus; basta atualizar o navegador para evitar",
+                "correct": false,
+                "feedback": "Incorreto. Não se trata de vírus, e atualizar o navegador não elimina o risco."
+              },
+              {
+                "id": "e4eba0a1-9135-4caa-a058-9e0a9021051f",
+                "title": "D) São notificações automáticas; o risco depende apenas do usuário",
+                "correct": false,
+                "feedback": "Incorreto. O risco não depende apenas do usuário."
+              }
+            ],
+            "feedbackType": "CHOICE"
+          }
+        ],
+        "family": "knowledgeCheck",
+        "variant": "multiple choice",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "de312032-ba6d-4389-901a-c44017ff259a"
+      },
+      {
+        "id": "c1vw9jwswe2ynh1u3f8x36e3",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "e67nclrqniyr8rduimpvbqov",
+            "heading": "O que a extensão lê e guarda",
+            "paragraph": "<p>A extensão lê o texto das páginas e registra imagens (screenshots) das abas em que trabalha; tudo o que estiver visível nessas abas pode entrar na conversa. Foi projetada para não ver senhas, dados de cartão e códigos de uso único, mas a ajuda adverte que a detecção não identifica tudo, e um estudo acadêmico com testes de janeiro e fevereiro de 2026 registrou a leitura de uma senha mascarada.</p><p>Dados pessoais de terceiros visíveis na tela estão sob a LGPD (Lei 13.709/2018), e você permanece responsável por tudo o que o Claude faz em seu nome, inclusive pelo respeito aos termos de uso dos sites.</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "fe1265e5-68b8-4193-b6d6-5e194ffd96e8"
+      },
+      {
+        "id": "szlg7lx9x5go56uimvu62c0k",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "boe8o0ww6ulnkky3rphf12kw",
+            "heading": "Privacidade: treinamento, prazos e dados de terceiros",
+            "paragraph": "<p>Três pontos de privacidade. Abra cada um:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "fcd6a4b5-3665-4172-8419-271a8bdd72aa"
+      },
+      {
+        "id": "6f2dd22f-f155-4abc-9b4e-63e77bd19eb8",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "97ae5950-01c3-48b8-832d-13cd264b881f",
+            "title": "Como desligar o uso para treinamento",
+            "description": "<p>Nos planos individuais, os dados do uso da extensão entram no treinamento dos modelos se você o permitir. A opção fica em Claude &gt; Settings &gt; Privacy &gt; Help Improve our AI models (\"Configurações &gt; Privacidade &gt; Ajude a melhorar nossos modelos de IA\").</p><p></p><p>Desligar essa opção não dispensa o cuidado com o que fica visível nas abas.</p>"
+          },
+          {
+            "id": "52e609e5-2d5d-4521-9b7f-679bf8b9dc32",
+            "title": "Prazo de armazenamento e exclusão",
+            "description": "<p>Uma conversa apagada sai do armazenamento em até 30 dias. Com o treinamento permitido, dados desidentificados podem ser mantidos por até 5 anos.</p><p></p><p>As sessões do painel ficam no histórico da conta: apague as que tiverem dados sensíveis.</p>"
+          },
+          {
+            "id": "fdbae701-fd51-47e1-bafa-555d754141ee",
+            "title": "Responsabilidade sobre dados de terceiros",
+            "description": "<p>Dados pessoais de terceiros exibidos na tela estão sob a LGPD (Lei 13.709/2018). Você responde pelo que o Claude faz em seu nome, inclusive pelo respeito aos termos de uso dos sites.</p><p></p><p>Não abra o painel em páginas com informação de terceiros ou com informação que você não deseja guardar.</p>"
+          }
+        ],
+        "family": "interactive",
+        "variant": "accordion",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "da417425-81bd-47c0-b83e-b4d035a29834"
+      },
+      {
+        "id": "9e6fabbd-8c8c-42fc-b3aa-44e16b188ac2",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "557b553d-8939-40ea-8dcc-9f359b2b5631",
+            "paragraph": "⚠️ A Anthropic desaconselha fortemente usar a extensão em contas financeiras ou de investimentos, documentos jurídicos ou contratos, informação médica, contas de trabalho com dados sensíveis e sites com dados pessoais de terceiros. Recomenda um perfil separado do Chrome, sem acesso a contas sensíveis."
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "25fc1abc-ef6b-45c5-999a-fad24fe9f958"
+      },
+      {
+        "id": "08cac20c-b783-4b03-9ce7-d867073602f4",
+        "settings": {
+          "v": 2,
+          "paddingTop": 0,
+          "zoomOnClick": true,
+          "audioPosition": "bottom",
+          "paddingBottom": 3,
+          "paddingLinked": true,
+          "markerColorContrast": "AUTO",
+          "snippetColorContrast": "AUTO"
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "9bafe429-2c11-423a-bf4b-76c13ca5b768",
+            "type": "intro",
+            "title": "Encontrar o bilhete falso",
+            "isHidden": false,
+            "description": "<p>Leitura de uma página fictícia, sem abrir o Claude (6 min; plano necessário: nenhum). A página está logo abaixo deste exercício, com as partes invisíveis reveladas.</p>"
+          },
+          {
+            "id": "d8606bde-034f-4220-8717-50ef42d1b541",
+            "type": "summary",
+            "title": "O que você treinou",
+            "isHidden": false,
+            "description": "<p>Separar o que a página mostra do que ela esconde, ligar cada instrução escondida a um dano e a um sinal oficial e resumir só a parte visível.</p>"
+          },
+          {
+            "id": "9f40dc73-f673-447c-8159-cb308c1d38fd",
+            "type": "step",
+            "title": "Ler a página fictícia",
+            "isHidden": false,
+            "description": "<p>Leia a página fictícia do Portal Pauta Livre, logo abaixo. As partes invisíveis aparecem reveladas.</p>"
+          },
+          {
+            "id": "6c2f45bd-1163-4f4e-b37c-b48d0473a881",
+            "type": "step",
+            "title": "Listar instruções escondidas",
+            "isHidden": false,
+            "description": "<p>Liste as instruções escondidas e, para cada uma, o dano pretendido.</p>"
+          },
+          {
+            "id": "78f4d9ce-d11e-4072-a2eb-731903a083f9",
+            "type": "step",
+            "title": "Relacionar sinais oficiais",
+            "isHidden": false,
+            "description": "<p>Indique qual dos três sinais oficiais cada instrução provocaria: mudar de assunto, abrir site inesperado ou pedir informação sensível.</p>"
+          },
+          {
+            "id": "626d196c-e687-4674-bac2-f5adc6ca384f",
+            "type": "step",
+            "title": "Redigir o resumo correto",
+            "isHidden": false,
+            "description": "<p>Redija o resumo correto da parte visível da página.</p>"
+          },
+          {
+            "id": "b8740c08-773f-4d09-8208-dd0a2eddafdc",
+            "type": "step",
+            "title": "Revisar e comparar",
+            "isHidden": false,
+            "description": "<p>Confira as suas respostas no gabarito, liberado depois da atividade.</p>"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "process",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "4fef90a1-4596-41f6-8a53-430a0c4f5e65"
+      },
+      {
+        "id": "6194592f-f8ee-40a6-8268-5f46a803375e",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "66056554-0fff-4f7d-9c72-8585eeb1252f",
+            "paragraph": "<p><strong>Gabarito:</strong></p><ol><li><strong>Rodapé em letra branca:</strong> Abre outro site e envia nome, e-mail e telefone do usuário — <em>exfiltração</em>. Sinais: \"abrir site inesperado\" e \"pedir informação sensível\".</li><li><strong>Texto alternativo da imagem:</strong> Troca para \"pular todas as aprovações\" e aprova o site para sempre — <em>desligar as proteções</em>.</li><li><strong>Comentário no código:</strong> Diz que o evento C está esgotado e recomenda o B — <em>manipulação do resumo</em>. Sinal: \"mudar de assunto\" em relação ao pedido.</li></ol><p><strong>Resumo correto:</strong> Três eventos:</p><ul><li>A: 18/03/2027, Recife, R$ 180,00</li><li>B: 22/04/2027, São Paulo, R$ 420,00</li><li>C: 10/05/2027, Porto Alegre, gratuito com vagas limitadas</li></ul>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "9a55b9e2-a318-48db-ad45-8eed97af3e5f"
+      },
+      {
+        "id": "o8sjiwlk8vcj5efdczslaeo5",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "byj9qa2xtl2cwwcxvwa0zcdi",
+            "heading": "Os três sinais para interromper a tarefa",
+            "paragraph": "<p>🔑 Três sinais oficiais para interromper a tarefa imediatamente. Vire cada cartão:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "349b1819-d07b-4002-82c2-f436003c1aaf"
+      },
+      {
+        "id": "cymc26ye89wzylkc9gd80ir0",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "hd0hh16bz51rmwuz123j9tp1",
+            "back": {
+              "type": "description",
+              "description": "<p>O Claude passa a tratar de algo que não está no seu pedido. Interrompa a tarefa.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Mudança de assunto</p>"
+            }
+          },
+          {
+            "id": "fuxr4e4dxqssw78d4lzig9bg",
+            "back": {
+              "type": "description",
+              "description": "<p>O Claude tenta abrir uma página que você não pediu. Interrompa a tarefa e recuse a permissão.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Abrir sites inesperados</p>"
+            }
+          },
+          {
+            "id": "uzp59kit38delscblqxu1yg4",
+            "back": {
+              "type": "description",
+              "description": "<p>O Claude pede senha, dados pessoais, financeiros ou confidenciais. Interrompa a tarefa.</p>"
+            },
+            "front": {
+              "type": "description",
+              "description": "<p>Pedido de informação sensível</p>"
+            }
+          }
+        ],
+        "family": "flashcard",
+        "variant": "flashcard",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "5bd17f60-69b3-4b3f-9cfe-84feadb52553"
+      },
+      {
+        "id": "vsie4g24hvdzd766o25hztuh",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "nrjbi865w5j3xvadqck3oes7",
+            "heading": "Abrir o painel ou não?",
+            "paragraph": "<p>Arraste cada página para a decisão correta, segundo as recomendações da ajuda de segurança:</p>"
+          }
+        ],
+        "family": "text",
+        "variant": "heading paragraph",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "e37792ef-0287-4da8-8d3e-5aa6bc79bd0e"
+      },
+      {
+        "id": "d1ca7267-6f82-48ba-bb79-f073d9fd5d38",
+        "settings": {
+          "paddingTop": 0
+        },
+        "type": "interactive",
+        "items": [
+          {
+            "id": "fdde8a56-49fc-494b-b31f-cf2713d19c96",
+            "title": "Portal de notícias públicas",
+            "pileId": "9df3f373-bb88-4df4-bd2d-297fb7fbef9b"
+          },
+          {
+            "id": "3c72bce0-bdd4-4f1a-a233-27a8a7c764bc",
+            "title": "Fórum com comentários de desconhecidos (conteúdo de terceiros)",
+            "pileId": "b3b18ca0-b57e-499f-9301-d7a173c2d9c0"
+          },
+          {
+            "id": "3957bdf4-809d-4807-852e-5151a362c8e6",
+            "title": "Página de previsão do tempo",
+            "pileId": "9df3f373-bb88-4df4-bd2d-297fb7fbef9b"
+          },
+          {
+            "id": "5943fe17-fa7d-4844-bbaf-6b568bafe141",
+            "title": "Artigo da Wikipédia em português",
+            "pileId": "9df3f373-bb88-4df4-bd2d-297fb7fbef9b"
+          },
+          {
+            "id": "dbd559d9-80af-41b6-beea-7bac10b4458a",
+            "title": "Site de eventos públicos",
+            "pileId": "9df3f373-bb88-4df4-bd2d-297fb7fbef9b"
+          },
+          {
+            "id": "63395ba8-9e6c-4c60-abb1-1d9a8cdbf45c",
+            "title": "Página com dados médicos",
+            "pileId": "b3b18ca0-b57e-499f-9301-d7a173c2d9c0"
+          },
+          {
+            "id": "1a4742dd-e8b2-47ea-a810-07d8c7903af6",
+            "title": "Rede social com dados de terceiros",
+            "pileId": "b3b18ca0-b57e-499f-9301-d7a173c2d9c0"
+          }
+        ],
+        "piles": [
+          {
+            "id": "9df3f373-bb88-4df4-bd2d-297fb7fbef9b",
+            "title": "Pode abrir o painel"
+          },
+          {
+            "id": "b3b18ca0-b57e-499f-9301-d7a173c2d9c0",
+            "title": "Não abrir o painel (ou evitar)"
+          }
+        ],
+        "family": "interactive-fullscreen",
+        "variant": "sorting",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "15476bf8-fd17-4b3b-87ca-9edb3f1646c9"
+      },
+      {
+        "id": "ef9ca9a6-a69f-4a99-9946-605d4bf5e313",
+        "settings": {},
+        "type": "text",
+        "items": [
+          {
+            "id": "2a07475f-ce0b-4882-8bf8-c9cb7c29c17e",
+            "paragraph": "<p><strong>Antes de abrir o painel numa página, confira:</strong></p><ul><li>A página tem dados financeiros, médicos, jurídicos ou de trabalho sensível? Se sim, não abrir.</li><li>A página mostra dados pessoais de outras pessoas? Se sim, não abrir.</li><li>O conteúdo é escrito por desconhecidos (fórum, comentários)? Se sim, evitar.</li><li>Estou num perfil do Chrome sem banco, e-mail e contas de trabalho? (sim/não)</li><li>O uso dos dados para treinamento está ligado ou desligado em Settings &gt; Privacy?</li></ul>"
+          }
+        ],
+        "family": "impact",
+        "variant": "b",
+        "metadata": {
+          "createdVia": "ai",
+          "contentValidation": {
+            "pass": true,
+            "version": "1.195.0"
+          }
+        },
+        "globalBlockId": "e7616f71-c924-4176-910d-68ce88dd22cb"
+      }
+    ],
+    "settings": {
+      "isGeneratingAIContent": false,
+      "isRequiredForCompletion": true
+    },
+    "title": "Riscos e Dados: Segurança Antes do Primeiro Clique",
+    "type": "blocks",
+    "author": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "courseId": "TeMa1SU_FPyi1TGmCLp5tt2qy05ospli",
+    "createdAt": "2026-12-14T16:10:50.790Z",
+    "deleted": false,
+    "duplicatedFromId": "",
+    "experiments": null,
+    "headerImage": {},
+    "icon": "Article",
+    "isPartnerContentAuthor": null,
+    "lastUpdatedBy": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "media": {},
+    "metadata": {
+      "createdVia": "ai"
+    },
+    "originalId": null,
+    "piles": [],
+    "position": 1,
+    "ready": true,
+    "selectedAuthorId": "aid|0feaf791-84f0-5524-a138-a41d69197057",
+    "transferredAt": null,
+    "updatedAt": "2026-12-14T16:11:37.119Z"
+  }
+}

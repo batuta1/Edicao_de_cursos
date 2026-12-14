@@ -1,0 +1,23 @@
+<!--titulo: Projeto Final: como saber que terminou-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Projeto Final</span>
+  <h1 id="t">Como saber que terminou</h1>
+  <p class="sub">Marque cada entrega só depois de conferi-la. A Parte dos Dez é liberada quando os sete itens estiverem marcados.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  checklist([
+    'Brief de pesquisa com as quatro partes e "só ler".',
+    'Tabela com "The Road to Little Dribbling" (£23.21), "1,000 Places to See Before You Die" (£26.08) e "The Great Railway Bazaar" (£30.54), com links.',
+    'Dois preços conferidos à mão e marcados na coluna "conferido?" da planilha.',
+    'Resumo de 3 linhas do livro escolhido.',
+    'Formulário preenchido com "Clube de leitura: The Road to Little Dribbling" nas instruções, sem envio.',
+    'Relatório de 5 linhas: o que o agente fez, o que você conferiu, o que não deu certo.',
+    'Nenhum dado pessoal real usado e dados do navegador integrado limpos.'
+  ], 'lista', 'placar', 'barra', 'de 7 entregas conferidas', function () {
+    concluir('final', 'Projeto Final concluído. Guarde a planilha e o relatório: eles provam cada número.');
+  });
+</script>

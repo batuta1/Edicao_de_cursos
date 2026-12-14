@@ -8,10 +8,10 @@ Em 13/12/2026 entraram os **quatro cursos do João de maior pontuação** entre 
 
 | # | Prompt | Curso (par) | Pontos | Rodada | Trilhas | Situação |
 |---|---|---|---|---|---|---|
-| 1 | [01-chatgpt-atlas-essentials.md](01-chatgpt-atlas-essentials.md) | ChatGPT no navegador (registro `chatgpt-atlas-essentials`; refocado: o Atlas foi descontinuado) | 81 | R8 | T13 | ✅ pesquisa (13/12) e ementa (14/12) feitas |
+| 1 | [01-chatgpt-atlas-essentials.md](01-chatgpt-atlas-essentials.md) | ChatGPT no navegador (registro `chatgpt-atlas-essentials`; refocado: o Atlas foi descontinuado) | 81 | R8 | T13 | ✅ pesquisa (13/12) e ementa (14/12) feitas; SCORMs revisados com blocos novos (14/12) |
 | 2 | [02-gemini-code-assist-essentials.md](02-gemini-code-assist-essentials.md) | Google Antigravity (registro `gemini-code-assist-essentials`; refocado: o Gemini Code Assist saiu das contas pessoais) | 76 | R8 | T4 e TE2 (último curso de cada) | ✅ pesquisa (13/12) e ementa (14/12) feitas |
 | 3 | [03-integridade-academica-e-uso-responsavel-essentials.md](03-integridade-academica-e-uso-responsavel-essentials.md) | Integridade Acadêmica e Uso Responsável | 75 | R9 | T12 e E1 | ✅ pesquisa (13/12) e ementa (14/12) feitas |
-| 4 | [04-claude-chrome-essentials.md](04-claude-chrome-essentials.md) | Claude Chrome | 73 | R9 | T13 e C6 (último curso de cada) | ✅ pesquisa (13/12) e ementa (14/12) feitas |
+| 4 | [04-claude-chrome-essentials.md](04-claude-chrome-essentials.md) | Claude Chrome | 73 | R9 | T13 e C6 (último curso de cada) | ✅ pesquisa (13/12) e ementa (14/12) feitas; SCORMs revisados com blocos novos (14/12) |
 
 Os próximos cursos do João, pela pontuação, são Governança de IA (68), Avaliação de IA: Comparando Modelos (67) e Autoria de Cursos com IA (67). O JSON diz que Autoria de Cursos com IA só deve começar depois que CourseBox e Articulate 360 entrarem no catálogo.
 

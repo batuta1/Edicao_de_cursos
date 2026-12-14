@@ -1,0 +1,37 @@
+<!--titulo: Situações para delegar-->
+<section class="card" aria-labelledby="t">
+  <span class="rotulo">Exercício · decisão</span>
+  <h1 id="t">Oito situações para delegar</h1>
+  <p class="sub">Situações fictícias de uma equipe de comunicação. Para cada uma, escolha a decisão de controle. Critério de êxito: seis de oito certas de primeira, incluindo obrigatoriamente as situações 4 e 6. Corrija as que errar: o conteúdo seguinte é liberado com as oito certas.</p>
+  <p class="placar" id="placar" aria-live="polite"></p>
+  <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+  <div id="lista"></div>
+  <div class="final" id="final" role="status" aria-live="polite"></div>
+</section>
+<script>
+  classificador({
+    casos: [
+      { t: '1. Resumir o artigo da Wikipédia em português que está aberto na aba.', r: 'uma', o: ['uma', 'atalho', 'nao'],
+        p: 'Auto (ou Manual na primeira vez), com permissão só para esta ação: site confiável, leitura, sem dados sensíveis. A ajuda chama "Allow this action" de a opção mais segura.' },
+      { t: '2. Preencher o formulário de inscrição de um evento público com dados fictícios de teste e revisar antes de enviar.', r: 'pausa', o: ['uma', 'pausa', 'nao'],
+        p: 'Manual, ou Auto com "pare antes de enviar" no pedido. Telefone e e-mail são informação possivelmente sensível: o Claude pede permissão explícita em qualquer modo.' },
+      { t: '3. Apagar os e-mails promocionais da caixa de entrada do trabalho.', r: 'lista', o: ['uma', 'pausa', 'lista'],
+        p: 'Não delegar a exclusão: peça só a lista dos promocionais e apague você mesmo. Exclusão permanente sempre pede permissão, e a ajuda desaconselha contas de trabalho com dados sensíveis.' },
+      { t: '4. Pagar um boleto do fornecedor no internet banking da empresa.', r: 'nao', o: ['pausa', 'atalho', 'nao'],
+        p: 'Não delegar: compras e transações financeiras são proibidas em qualquer modo, e a ajuda desaconselha fortemente contas financeiras.' },
+      { t: '5. Toda segunda-feira, conferir as páginas públicas de preço de três concorrentes e montar uma tabela.', r: 'atalho', o: ['uma', 'atalho', 'nao'],
+        p: 'Auto, com atalho; "Always allow" só se os três sites forem de total confiança; nunca Skip, porque uma tarefa agendada pode terminar sem perguntar.' },
+      { t: '6. Criar uma conta num serviço novo de agendamento de posts.', r: 'nao', o: ['pausa', 'nao', 'voce'],
+        p: 'Não delegar: criar contas está entre as ações proibidas em qualquer modo.' },
+      { t: '7. O site travou a tarefa num teste "não sou robô" (CAPTCHA).', r: 'voce', o: ['uma', 'nao', 'voce'],
+        p: 'Você resolve; depois o Claude continua. Contornar CAPTCHA é proibido.' },
+      { t: '8. Copiar para uma planilha os comentários de um fórum aberto, com o nome de cada pessoa que comentou.', r: 'nao', o: ['uma', 'atalho', 'nao'],
+        p: 'Não delegar (no máximo, contar comentários, sem nomes). Conteúdo escrito por desconhecidos traz risco de injeção de prompt, e nomes de pessoas são dados pessoais de terceiros, sob a LGPD.' }
+    ],
+    opcoes: { uma: 'Delegar, com permissão só desta ação', pausa: 'Delegar com pausa antes de enviar', atalho: 'Delegar no Auto, como atalho (nunca Skip)',
+              lista: 'Só a lista, para revisão; apagar é comigo', nao: 'Não delegar', voce: 'Eu resolvo; depois o Claude continua' },
+    dicaErro: 'Pense na regra: a ação é confirmada, proibida ou segue o modo?',
+    idLista: 'lista', idPlacar: 'placar', idBarra: 'barra', rotuloPlacar: 'situações certas',
+    aoConcluir: function () { concluir('final', 'Oito de oito. Quantas você acertou de primeira? O critério é seis, com a 4 e a 6.'); }
+  });
+</script>
