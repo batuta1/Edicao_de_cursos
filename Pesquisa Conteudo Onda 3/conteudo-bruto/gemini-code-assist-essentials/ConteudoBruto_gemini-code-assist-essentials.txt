@@ -1,0 +1,971 @@
+================================================================
+CONTEÚDO BRUTO — Google Antigravity (sucessor do Gemini Code Assist)
+Pesquisa realizada em: 13 de dezembro de 2026
+Ferramenta(s): Google Antigravity App (desktop) v2.40.0, de 11/12/2026 [6][44]; Antigravity CLI (agy) v1.5.30, de 12/12/2026 no repositório oficial do GitHub [45] (a página de download e o changelog do site ainda mostram v1.5.16, de 24/11/2026 [6][44]); Antigravity IDE (editor autônomo) v2.10.0, de 04/12/2026 [6][44]; extensões Antigravity para VS Code v1.14.0, JetBrains v1.5.0, Visual Studio v1.0.261130.0, Zed v1.5.0, Xcode v1.5.0, Eclipse v1.2.1 [44]; Antigravity Web (antigravity.google.com) [10][11]; Antigravity SDK Python (google-antigravity) v0.1.24 [44]. Referência para empresas: Gemini Code Assist Standard e Enterprise (extensão VS Code 2.111.0, de 26/11/2026; IntelliJ 1.61.4, de 11/11/2026), sem venda a novos clientes desde 09/10/2026 [2][3].
+================================================================
+
+0. RESUMO EXECUTIVO
+
+O Google Antigravity é a plataforma de desenvolvimento com agentes de IA do Google (lançada em 18/11/2025; versão 2.0 em 19/05/2026) que hoje ocupa o lugar do Gemini Code Assist e do Gemini CLI para pessoas físicas [1][4][6]. Tem quatro portas de entrada que usam o mesmo "motor" de agente: o aplicativo para desktop (Windows, macOS, Linux), a CLI agy no terminal, extensões para VS Code, JetBrains e outros editores, e o editor autônomo Antigravity IDE; há também uma versão web para agentes na nuvem (só Google AI Pro/Ultra) e um SDK em Python [10][11]. Serve a quem programa: o agente lê o projeto, propõe um plano, edita vários arquivos, roda comandos e testes, abre o navegador para conferir e entrega artefatos (plano, walkthrough, diffs) para revisão humana [18][19][21][39]. Há plano gratuito com conta Google pessoal (cota semanal, só o modelo Gemini 4 Hydrogen) e planos pagos pelo Google AI Pro (R$ 96,99/mês) e Ultra (R$ 779,90 ou R$ 999,90/mês) [7][8][58].
+O que mudou: desde 18/06/2026 as extensões do Gemini Code Assist e o Gemini CLI pararam de atender contas pessoais (edição gratuita para pessoas físicas, Google AI Pro e Ultra), e o Google indica migrar para o Antigravity [1][3][4]; as edições Standard e Enterprise não são vendidas a novos clientes desde 09/10/2026 e têm fim escalonado até 2027 [2][3].
+Alertas para quem vai criar o curso:
+(1) Instabilidade extrema: o aplicativo teve dezenas de versões em 2026 e a CLI saiu da 1.0 para a 1.5.30 em seis meses; nomes de modelos (Gemini 4 Neon/Hydrogen), presets de permissão (Default e Request Review fundidos em 08/12/2026, v2.39.0) e menus mudam semana a semana [6][14][45]. Descrever caminhos de menu com data e evitar números de versão no texto do aluno.
+(2) Segurança: o agente executa comandos de verdade. Houve apagamento de disco inteiro em modo Turbo (nov-dez/2025) e falhas de injeção de prompt corrigidas em 2026 [48][82][84]; o próprio repositório oficial avisa sobre execução autônoma, exfiltração de dados e injeção de prompt [45]. O curso deve ensinar o preset Request Review, sandbox ligado, Git limpo antes de cada tarefa e nunca Turbo / --dangerously-skip-permissions [14][15][42].
+(3) Interface e documentação só em inglês, idade mínima de 18 anos e dados usados para melhorar produtos (com revisão humana) no plano pessoal, a menos que o aluno desligue "Enable Telemetry" em Settings > Account [9][36][43][104]. O plano gratuito não tem cota numérica publicada ("meaningful quota, refreshed weekly") e pode acabar no meio de um exercício [8].
+
+1. IDENTIDADE E HISTÓRICO
+
+1.1 O que é
+- [CONFIRMADO] O Google Antigravity é descrito pelo Google como "a new agentic development platform designed to help you operate at a higher, task-oriented level" (anúncio de lançamento, 20/11/2025) [46].
+- [CONFIRMADO] A documentação atual descreve o Antigravity como conjunto de superfícies de assistência agêntica: Antigravity App (desktop), Antigravity Web (navegador, Remote Agents na nuvem em antigravity.google.com), Antigravity CLI (agy), extensões para IDEs (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio em Preview, Zed, Xcode) e Antigravity SDK (Python) [10].
+- [CONFIRMADO] "Every Antigravity surface runs on a shared, highly optimized agent harness co-trained with Gemini models" [10]. O README do repositório oficial da CLI diz que CLI e App usam o mesmo "Shared Core Agent Engine" e que preferências e permissões sincronizam nos dois sentidos [45].
+- [CONFIRMADO] Fabricante: Google LLC. Licença: proprietária [48]. [VERIFICAR] Base técnica: desenvolvedores concluíram que o editor original deriva do VS Code e acharam referências ao sistema Cascade do Windsurf (Visual Studio Magazine, 21/11/2025, citado em [48]); o Google não declara a origem.
+- [CONFIRMADO] Contexto: em julho de 2025 o Google contratou o CEO do Windsurf (Varun Mohan), um cofundador e pesquisadores e pagou US$ 2,4 bilhões para licenciar a tecnologia do Windsurf (Reuters, TechCrunch e CNBC, 12-14/07/2025, citados em [48]).
+
+1.2 Nomes: antigo, novo e onde cada um aparece
+- Nome antigo (pessoas físicas): Gemini Code Assist (extensões para VS Code e JetBrains, edição gratuita "Gemini Code Assist for individuals") e Gemini CLI (terminal). Nome novo: Google Antigravity (App, CLI agy, extensões "Google Antigravity" para IDEs) [1][4][5].
+- [CONFIRMADO] Data da troca para contas pessoais: 18/06/2026. A página oficial diz que, a partir dessa data, as extensões do Gemini Code Assist para IDE pararam de atender as camadas Gemini Code Assist for individuals, Google AI Pro e Google AI Ultra, que o Gemini CLI também foi afetado e que o "Login with Google" deixou de funcionar nessas ferramentas [1].
+- [CONFIRMADO] Onde o nome antigo ainda aparece: a documentação do Gemini Code Assist continua em developers.google.com/gemini-code-assist e docs.cloud.google.com/gemini/docs/codeassist, com notas de versão das extensões até 26/11/2026 (VS Code 2.111.0) [3]; as edições Standard e Enterprise continuam atendendo clientes existentes até o fim do contrato [2]. Os arquivos de configuração do Antigravity continuam em pastas chamadas ~/.gemini/ (ex.: ~/.gemini/antigravity-cli/settings.json, ~/.gemini/config/mcp_config.json) e o arquivo GEMINI.md continua sendo lido [5][16].
+- [CONFIRMADO] Onde o nome novo aparece: site antigravity.google, documentação antigravity.google/docs, download antigravity.google/download, CLI chamada pelo comando agy, extensão "Google Antigravity" (publicada pelo Google) no Marketplace do VS Code [11][23][44].
+- [CONFIRMADO] Dentro do próprio Antigravity houve renomeação: o aplicativo original de 2025 hoje é chamado "Antigravity 1.0"; o editor baseado em VS Code foi relançado como "Antigravity IDE", com numeração reiniciada em 2.0.1 [48]. O login empresarial não funciona na IDE autônoma [9].
+- [CONFIRMADO] "Secure Mode" (dez/2025) foi renomeado "strict mode" em fevereiro de 2026 [48]; na CLI, o valor equivalente é toolPermission "strict" [27].
+
+1.3 Linha do tempo do Gemini Code Assist (de Duet AI ao encerramento)
+- 13/12/2023: Duet AI for Developers fica disponível de forma geral no Google Cloud (TechCrunch) [54]. [CONFIRMADO]
+- 09/04/2024 (Google Cloud Next '24): Duet AI for Developers passa a se chamar Gemini Code Assist, baseado no Gemini 1.5 Pro (InfoWorld, abr/2024) [53]. [CONFIRMADO]
+- 25/02/2025: lançada em prévia pública a edição gratuita "Gemini Code Assist for individuals", para contas Gmail pessoais, sem projeto Google Cloud, com 180 mil conclusões de código por mês e 240 pedidos de chat por dia; não disponível para contas Workspace [51][52]. No Brasil, o Google anunciou a versão em português como gratuita na mesma data (IT Forum) [91]. [CONFIRMADO]
+- 25/06/2025: lançado o Gemini CLI, de código aberto (Apache 2.0), com 1.000 requisições por dia e 60 por minuto gratuitas com login pessoal [56]. [CONFIRMADO]
+- Jun-ago/2025: modo agente ("agent mode") chega ao canal Insiders e depois ao VS Code e IntelliJ para todos (blog do Google, jul/2025; anúncio de 21/08/2025) [55]. [CONFIRMADO]
+- 14/10/2025: as antigas "Gemini Code Assist tools" são removidas; orientação: usar servidores MCP no modo agente [3]. [VERIFICAR] (lido em resultado de busca das notas de versão, não na página inteira)
+- 18/11/2025: lançamento do Google Antigravity (v1.11.2), junto com o Gemini 3: IDE, Agent Manager, integração com Chrome e Artifacts; prévia pública gratuita para Windows, macOS e Linux, com Gemini 3 Pro, Claude Sonnet 4.5 e GPT-OSS [6][46][48]. O post do Google Developers Blog é datado de 20/11/2025 [46]. [CONFIRMADO]
+- 04-05/12/2025: limites maiores para Google AI Pro e Ultra; usuários gratuitos passam a limite semanal [6][48]. [CONFIRMADO]
+- 08/12/2025: opção "Secure mode" e correções de segurança (v1.11.17) [6]. [CONFIRMADO]
+- 13/01/2026: Agent skills (v1.14.2). 23/01/2026: sandbox do terminal no macOS (v1.15.6). 25/03/2026: sandbox no Linux (v1.21.6). 07/04/2026: sistema unificado de permissões (v1.22.2) [6]. [CONFIRMADO]
+- 19/05/2026 (Google I/O): Antigravity 2.0 (aplicativo autônomo para desktop, agentes em paralelo, subagentes, tarefas agendadas), Antigravity CLI e Antigravity SDK; o Google anuncia a unificação do Gemini CLI no Antigravity CLI e que, em 18/06/2026, Gemini CLI e extensões do Gemini Code Assist deixam de atender Google AI Pro, Ultra e a edição gratuita para pessoas físicas [4][47]. [CONFIRMADO]
+- 18/06/2026: encerramento para contas pessoais [1][4]. Gemini Code Assist for GitHub: novas instalações em organizações param em 18/06/2026 e as revisões param nas semanas seguintes [4]; a 9to5Google diz que o desligamento total do app do GitHub para consumidores foi em 17/07/2026 [49]. [CONFIRMADO] para 18/06; [VERIFICAR] a data de 17/07 (só imprensa).
+- 20/08/2026: fim dos créditos de primeiro mês do Gemini Code Assist [3]. 04/09/2026: novas assinaturas deixam de ser vendidas pelo console do Google Cloud para contas de faturamento sem assinatura ativa [3]. 09/10/2026: fim da venda das edições Standard e Enterprise [2][3]. [CONFIRMADO]
+- 31/01/2027: fim da renovação automática das assinaturas anuais e do acréscimo de licenças; 31/03/2027: assinaturas Gemini Enterprise existentes perdem o direito ao Code Assist; 31/12/2027: fim da renovação automática das mensais; suporte só para a família Gemini 3.x [2]. [CONFIRMADO]
+
+1.4 Mensagem que o usuário do Gemini CLI vê
+- [VERIFICAR] Fonte secundária (gptprompts.ai, atualizada em 03/11/2026) transcreve o erro no terminal: "Failed to sign in. This client is no longer supported for Gemini Code Assist for individuals." seguido de "To continue using Gemini, please migrate to the Antigravity suite of products."; no navegador aparece antes "Authentication successful" [50]. Não encontrei a mensagem exata nas páginas do Google, nem a mensagem exibida dentro das extensões de IDE (procurei em [1], [3], [4] e [49]).
+
+1.5 Linha do tempo do Antigravity 2.0 e da CLI (resumo do changelog oficial [6] e do CHANGELOG do GitHub [45])
+- App: 2.0.1 (19/05/2026); 2.0.6 (22/05) integração com Antigravity IDE; 2.1.4 (11/06) tela de cota redesenhada e /btw; 2.5.0 (31/07) contas Gemini Enterprise; 2.10.0 (24/08) terminal e Git embutidos na barra lateral; 2.14.0 (15/09) novo sistema de permissões; 2.15.1 (19/09) sandbox de arquivos e rede no Windows; 2.16.0 (22/09) conexão com WSL; 2.17.0 (22/09) /plan e configuração Plan Review Policy; 2.18.1 (28/09) aba Customizations e marketplace de plugins; 2.23.0 (12/10) seletor de permissões na caixa de mensagem; 2.28.0 (27/10) navegador embutido; 2.29.0 (03/11) modo de voz e agentes remotos; 2.30.0 (09/11) layout "Knowledge Work" e escolha de perfil na instalação; 2.31.0 (09/11) /swarm; 2.33.0 (17/11) conexões SSH e integração com pull requests do GitHub; 2.34.0 (20/11) MCP Apps e Gemini 4 Neon nos planos pagos; 2.38.0 (03/12) indicador de cota de contexto; 2.39.0 (08/12) bifurcação de conversas, chaves pessoais da Gemini API, permissões consolidadas; 2.40.0 (11/12) sete plugins de parceiros [6]. [CONFIRMADO]
+- CLI: 1.0.4 (01/06/2026) histórico em SQLite; 1.0.8 (12/06) página Models & Quota; 1.1.0 (08/07) modo request-review; 1.1.13 (14/08) autenticação com GEMINI_API_KEY; 1.3.5 (14/10) modo Auto e /compact; 1.4.4 (21/10) modo Auto no Windows 11 24H2+; 1.5.0 (04/11) agy acp; 1.5.7 (12/11) Auto como modo padrão; 1.5.16 (24/11) checklist de passos ao vivo [6]; 1.5.26 a 1.5.30 (08 a 12/12/2026) no GitHub [45]. [CONFIRMADO]
+- [VERIFICAR] Contradições de versão: o changelog e a página de download do site mostram CLI 1.5.16 [6][44], mas o repositório oficial do GitHub tem a release 1.5.30 de 12/12/2026 [45] e a página "Managing conversations" já cita recursos da "CLI v1.5.19 and later" [29]. A Wikipedia diz que a última versão da Antigravity IDE foi em agosto de 2026 [48], mas o changelog oficial lista IDE v2.10.0 de 04/12/2026 [6]. Usar o changelog oficial e o GitHub como referência.
+
+2. ACESSO, PLANOS E REQUISITOS
+
+2.1 Conta
+- [CONFIRMADO] Conta Google pessoal: funciona em qualquer plano, inclusive o gratuito; login pelo botão "Sign in" (ajuda en), que abre um fluxo OAuth no navegador [9][12].
+- [CONFIRMADO] Contas Google Workspace (e-mail de domínio próprio, inclusive empresa de uma pessoa só): "Google Workspace plans don't currently include Antigravity plans, higher rate limits, or AI credits"; essas contas entram com uma cota inicial limitada chamada "Antigravity Starter Quota", que não pode ser ampliada; se o administrador desligou o acesso individual, o Antigravity mostra a conta como inelegível [13]. Alternativas: conta pessoal, pagar por token com projeto Google Cloud próprio ("Pay as you go") ou licença Gemini Enterprise do administrador [9][13].
+- [CONFIRMADO] Google AI Pro e Ultra exigem conta Google pessoal; contas Workspace de trabalho não podem usá-los [7].
+- [CONFIRMADO] Idade: "Antigravity is unavailable to users under 18"; quem tem a idade pode verificá-la na página de verificação de idade do Google [9].
+- [CONFIRMADO] Países: cerca de 205 países e territórios; vale o país da página de Termos de Serviço do Google da conta [9]. [SUGESTÃO] O Brasil não aparece entre as exceções citadas pelo FAQ (Türkiye, Sudão, Sudão do Sul e pequenos territórios, para os planos Google One AI) [9]; reconfirmar perto do lançamento do curso.
+- Cartão de crédito no plano gratuito: as páginas oficiais não pedem cartão para o plano gratuito [7][8][9][12], mas NÃO ENCONTRADO um texto oficial que diga explicitamente "sem cartão". Pro/Ultra são assinados no Google One [9].
+
+2.2 Planos e preços (páginas oficiais acessadas em 13/12/2026)
+Individual (gratuito) [7][8][37]
+- [CONFIRMADO] US$ 0/mês. Acesso ao Antigravity App, CLI, extensões de IDE e SDK Python; agentes em segundo plano em paralelo, subagentes, uso do navegador e tarefas agendadas; "Baseline agent quota, refreshed weekly"; modelo Gemini 4 Hydrogen [7].
+- [CONFIRMADO] A página de planos diz que todos os planos incluem modelos Gemini, "Unlimited Tab completions" e "Access to all product features, such as scheduled tasks and the CLI"; para Free e Google AI Plus: "meaningful quota, refreshed weekly", limite semanal e Gemini 4 Hydrogen [8].
+- [CONFIRMADO] A cota mede o trabalho do agente, não o número de prompts: "more complex tasks consume more quota"; "Usage limits for this service are subject to modification" [8].
+- NÃO ENCONTRADO: número de pedidos, tokens ou créditos da cota gratuita (procurei em [7], [8], [9], [32]). [VERIFICAR] Um comparativo de terceiros (amux, atualizado em nov/2026 com tabelas de maio/2026) fala em "about 20 agent requests/day" [69]; sem confirmação oficial.
+Google AI Plus [8][58]
+- [CONFIRMADO] Mesma condição do gratuito no Antigravity (cota semanal, Gemini 4 Hydrogen) [8]. Preço no Brasil: R$ 24,99/mês [58].
+Google AI Pro [7][8][37][57][58]
+- [CONFIRMADO] Cota maior renovada a cada 5 horas "until the weekly limit is reached" e limite semanal maior [8]; /boost (raciocínio profundo), trabalho em equipe de agentes, Remote Control; créditos de IA opcionais acima da cota; modelos Gemini 4 Neon e Carbon, Gemini 4 Hydrogen, Orchestrator, Claude Sonnet 5.5 (thinking) e Claude Opus 5.5 (thinking) — os Claude só em assinaturas pagas, não em teste [7][37].
+- [CONFIRMADO] Preço no Brasil: R$ 96,99/mês (Google One e página de assinaturas do Gemini, pt-BR) [57][58]. A página do Gemini diz: "Limites de taxa iniciais para modelos de agentes no Google Antigravity" [58].
+- [VERIFICAR] Preço nos EUA: US$ 19,99/mês segundo fontes secundárias (out-dez/2026) [61]; a página oficial de preços do Antigravity não mostra valor em dólar para Pro e Ultra [7].
+- [CONFIRMADO] Teste gratuito do Pro: "A lower quota entitlement and a more limited set of models" que o Pro pago, sujeito a capacidade; quem está em teste pode pedir para cancelar o teste e passar ao plano pago [8].
+Google AI Ultra [7][47][58][59]
+- [CONFIRMADO] Maior cota de 5 horas, maiores limites semanais, acesso completo a modelos Gemini de fronteira e de parceiros e a créditos excedentes [7][8].
+- [CONFIRMADO] No Brasil: R$ 779,90/mês (Ultra 5x: "limites de taxa mais altos para modelos de agentes no Google Antigravity") ou R$ 999,90/mês (Ultra 20x: "os mais elevados limites de taxa...") [58]. O Tecnoblog registra a queda de R$ 1.209,90 para R$ 779,90 em 2026 [59].
+- [CONFIRMADO] Nos EUA, no I/O 2026 o Google criou um Ultra de US$ 100/mês com "5X the usage limit in Google Antigravity" em relação ao AI Pro [47]. [VERIFICAR] O Ultra mais caro teria caído de US$ 250 para US$ 200 (Wikipedia citando TechCrunch) [48]; fontes secundárias falam em US$ 99,99 e US$ 199,99 [61].
+Créditos de IA (excedente) [8][32]
+- [CONFIRMADO] Pro e Ultra podem comprar créditos (ou usar créditos promocionais) para uso acima da cota, consumidos "at standard Gemini Enterprise consumption pricing"; a configuração "AI Credit Overages" tem as opções "Never" e "Always" (ajuda en) [8]. Na CLI: /credits mostra os créditos; a opção "Use AI Credits" fica em /config, ou "useG1Credits": true no settings.json [32].
+Empresas (via Google Cloud) — só referência; detalhes no APÊNDICE
+- [CONFIRMADO] Gemini Enterprise Standard/Plus a partir de US$ 30 por usuário/mês, com créditos de US$ 10 (Standard) e US$ 15 (Plus) por mês para modelos Gemini; "Pay as you go" sem taxa de assento, cobrado por token aos preços da API do Google Cloud; termos do Google Cloud, limites de gasto e controles de administrador [7][9]. Telemetria sempre desligada em contas de projeto Google Cloud [13][36].
+Estudantes
+- [VERIFICAR] Oferta para universitários brasileiros de 18 a 24 anos: 12 meses grátis do Google AI Plus desde 20/08/2026, resgate até 31/12/2026, em gemini.google/br/students (imprensa brasileira) [60]. Como o AI Plus tem no Antigravity a mesma cota do gratuito [8], a oferta não amplia o uso do Antigravity. [SUGESTÃO] Não basear exercícios em ofertas promocionais.
+
+2.3 Disponibilidade em português
+- [CONFIRMADO] A documentação do Antigravity existe só em inglês. Teste feito nesta pesquisa (13/12/2026): antigravity.google/docs/overview/?hl=pt-BR devolve a página com lang="en"; caminhos /pt-BR/ devolvem 404.
+- [VERIFICAR] A interface do App não tem seletor de idioma: pedido de tradução para português no fórum oficial (jun/2026) e relato de nov/2026 de que não há opção de idioma em Settings [104]. Guias de terceiros sugerem o pacote de idioma do VS Code na Antigravity IDE (Command Palette > Configure Display Language), o que não vale para o App 2.0 [104].
+- Se o agente responde em português: NÃO ENCONTRADO em fonte oficial; o FAQ trata só de linguagens de programação ("Any public text-based programming language or framework is supported": Python, JavaScript, TypeScript, Go, Rust, Java, C#, C++, Swift, Kotlin, PHP, Ruby, SQL e outras) [9]. [SUGESTÃO] Testar prompts em português antes de gravar o curso.
+- [CONFIRMADO] O site de codelabs tem seletor "Português – Brasil", mas o conteúdo do codelab do Antigravity está em inglês [92].
+
+2.4 Plataformas e requisitos de sistema [11][44]
+- [CONFIRMADO] App: "macOS 13 (Ventura) or later (Apple Silicon or Intel)" (.dmg); "Windows 10 (64-bit) or later", x64 e ARM64 (.exe); Linux x64 e ARM64 (.tar.gz) com "glibc >= 2.28, glibcxx >= 3.4.25 (e.g. Ubuntu 20+, Debian 10+, Fedora 36+, RHEL 8+)"; Googlebook (pré-instalado, atualizado pelo Google Play) [44].
+- [CONFIRMADO] Antigravity IDE autônoma: macOS 12+, Windows 10 (64-bit)+ ou Linux (glibc >= 2.28) [11].
+- [CONFIRMADO] CLI: instalação por script; a página de download não lista requisitos mínimos [44]. Binários ARM64 desde a CLI 1.0.10 e para Android Termux desde 1.2.15 [6].
+- [CONFIRMADO] Web: navegador moderno de desktop ou celular; Remote Agents na nuvem exigem conta pessoal com Google AI Pro ou Ultra [11].
+- [CONFIRMADO] Extensões: VS Code 1.90+; JetBrains (IntelliJ IDEA, PyCharm, WebStorm, GoLand, CLion, Rider) 2026.2.1+; Visual Studio 2026 (17.8+) no Windows; Zed 0.140.0+ (macOS/Linux); Xcode 27 beta 6+; Eclipse 2026-06+; Android Studio com suporte a ACP [11].
+- [CONFIRMADO] SDK: Python 3.10+ [11].
+- [CONFIRMADO] Sandbox do terminal no Windows: "Requires Windows 11 24H2 or later with the August 2026 update or later"; indisponível no Windows 10, em builds antigas do Windows 11 e em alguns Linux/containers que bloqueiam user namespaces sem privilégio [15].
+- [CONFIRMADO] Node.js: não é exigido para instalar App, CLI ou extensões; é exigido para o /browser baseado em Chrome na CLI (Node.js para npx e Chrome 144+) [35] e para servidores MCP iniciados com npx (ex.: servidor GitHub) [34]. A CLI 1.5.30 usa um Python embutido para servidores MCP locais de plugins oficiais quando não há python no PATH [45].
+- [SUGESTÃO] Pré-requisitos práticos do aluno: conta Google pessoal, maior de 18 anos; Git instalado (para ver diffs, desfazer e para a aba Review comparar "Uncommitted"); Python 3 ou Node.js conforme o exercício; nenhum cartão no plano gratuito.
+
+3. PRIMEIROS PASSOS (passo a passo oficial)
+Todas as etiquetas abaixo vêm da ajuda em inglês (ajuda en) ou de codelabs oficiais em inglês (codelab en). Não há versão pt-BR da interface nem da ajuda.
+
+3.1 Aplicativo para desktop (Antigravity App) — quickstart [11] e codelab [92]
+1) Baixar em antigravity.google/download o instalador do seu sistema (Antigravity.dmg; .exe x64/ARM64; Antigravity.tar.gz) [11][44].
+2) macOS: abrir o DMG e arrastar Antigravity para Applications (ao atualizar, escolher "Replace"). Windows: rodar o instalador e seguir o assistente. Linux: tar -xzf Antigravity.tar.gz e depois ./Antigravity [11]. (ajuda en)
+3) Abrir o Antigravity. Na tela de login: "Continue with Google" (contas pessoais) ou "Use Business Account" (contas empresariais); após o login no navegador, "Open Antigravity" [92]. (codelab en)
+4) Pergunta "What best describes your work?" com Software Engineering, Knowledge Work, Data & Analytics, Science, Design, Other; "Skip" usa Software Engineering; confirmar "Terms & Data Use" [11][92]. (ajuda en / codelab en). O layout pode ser trocado em Settings > General > Interface Layout [36][92].
+5) Primeira tarefa: ícone New Project na barra lateral esquerda > "Add Folder" > selecionar um ou mais repositórios Git locais > "Create"; digitar a instrução na caixa de prompt e Enter; no modal escolher "Local mode" (trabalha nas suas pastas) ou "New worktree mode" (trabalha num worktree Git isolado) [11]. (ajuda en). O codelab mostra "Create New Project" > "Add Folder" > "Next" > "Create" [92]. (codelab en)
+6) O botão "Install IDE" no canto superior direito instala a Antigravity IDE e vira "Open IDE" depois [92][93]. (codelab en)
+
+3.2 CLI agy — quickstart [11] e codelab "Hands-on with Antigravity CLI" [94]
+1) Instalar:
+   macOS / Linux / Googlebook: curl -fsSL https://antigravity.google/cli/install.sh | bash   (instala em ~/.local/bin/agy)
+   Windows PowerShell: irm https://antigravity.google/cli/install.ps1 | iex   (instala em C:\Users\<usuário>\AppData\Local\agy\bin)
+   Windows CMD: curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.cmd && del install.cmd [11][44]
+2) Conferir: agy --version [11].
+3) Primeiro uso: esquema de cores, modo de renderização (Alt-Screen ou Inline) e confirmação de confiança na pasta [11]. Telas literais do codelab: "Welcome to the Antigravity CLI. You are currently not signed in." com "1. Google OAuth" e "2. Use a Google Cloud project"; depois tema, aceite dos termos e "Do you trust the contents of this project?" com "Yes, I trust this folder" e "No, exit" [94]. (codelab en)
+4) Primeira tarefa oficial: mkdir agy-demo && cd agy-demo; agy; digitar "Write a simple python script to fetch web page text" e pressionar Y para aprovar a criação do arquivo; sair com Ctrl + D ou /exit [11]. [VERIFICAR] A página de modos descreve prompts numerados ("Allow creation of this file?" com "Yes, allow creation" (1) e "No, deny creation" (2)), não Y/N [26].
+5) Se aparecer "bash: agy: command not found": a pasta de instalação não está no PATH; adicionar ~/.local/bin ao ~/.bashrc ou ~/.zshrc e recarregar (macOS/Linux) ou rodar o trecho de PowerShell da ajuda e reiniciar o terminal (Windows) [31].
+6) Login via SSH: a CLI imprime uma URL; abrir no navegador local e colar o código no terminal [12][45]. Sair da conta: /logout [12].
+
+3.3 Extensão para VS Code [11][23]
+1) Requisitos: VS Code 1.90+ e um "Antigravity entitlement" (conta Google em qualquer plano, inclusive o gratuito, ou conta empresarial com Gemini Enterprise) [23].
+2) Extensions (barra lateral) > procurar "Google Antigravity" (publicada pelo Google) > Install [11][23]. (ajuda en)
+3) Clicar no ícone do Antigravity na Activity Bar para entrar; a extensão instala automaticamente o backend local agy [23].
+4) Abrir o chat pelo ícone ou Cmd+L / Ctrl+L; selecionar código e usar o mesmo atalho para incluí-lo no prompt [23].
+
+3.4 JetBrains (IntelliJ, PyCharm, WebStorm etc.) [11]
+- JetBrains AI > Settings > Agents > procurar "Antigravity" > Install (ajuda en); versão 2026.2.1+; depois entrar pelo painel do Antigravity com conta Google pessoal [11][12].
+
+3.5 Antigravity IDE (editor autônomo) — codelab [93]
+- Instalar pelo botão "Install IDE" do App ou pela página de download; entrar com conta Google; escolher tema; quando perguntado como o agente deve operar, o codelab recomenda "Review-driven development"; opcionalmente instalar extensões, o comando agy-ide e plugins [93]. (codelab en)
+- Painel do agente: Cmd + L; terminal em Terminal > New Terminal; Settings (canto inferior direito) e Advanced Settings; menu "..." (canto superior direito) com Customizations (Rules, Workflows) e MCP Servers [93]. (codelab en)
+
+3.6 Web (antigravity.google.com) [11]
+- Exige Google AI Pro ou Ultra para Remote Agents. Passos: abrir antigravity.google.com e entrar; seletor de projeto acima da caixa de mensagem > "Create Project"; opcional "+ Add Resource" (GitHub, Google Drive ou arquivos) ou "Skip"; nome do projeto > "Create"; opcional "Set up my environment"; digitar a instrução e Enter [11]. (ajuda en). [SUGESTÃO] Fora do curso, pois exige plano pago.
+
+3.7 Ver a cota
+- [CONFIRMADO] App: "You can view baseline quota usage across models on the Settings page" [8]; Settings > Models reúne cota, AI credit overages, chave de API pessoal e Orchestrator Settings [36]. CLI: /usage (alias /quota) ou agy usage sem abrir a interface [30]. O App 2.38.0 trouxe um indicador de cota de contexto, desligado por padrão em Advanced Settings > Chat Layout [6][36].
+
+4. CONCEITOS E GLOSSÁRIO
+Definições simples; quando a analogia é minha, vem marcada [SUGESTÃO]. A documentação oficial não usa analogias nas páginas de conceito consultadas [39][40].
+
+- Assistente de código / autocompletar: sugere o próximo trecho de código enquanto você digita. No Antigravity chama-se Tab / Supercomplete: mostra inserções em cinza e remoções em vermelho riscado; aceita com Tab, recusa com Esc [22]. [SUGESTÃO] Analogia: o corretor do celular que sugere a próxima palavra, só que para código.
+- Agente de IA (AI agent): "An AI agent pairs a reasoning model with tools" — um modelo de raciocínio somado a ferramentas que leem arquivos, editam código, rodam comandos e abrem o navegador, observam o resultado e repetem [39]. [SUGESTÃO] Analogia: um estagiário que pode mexer no seu computador, mas pede autorização antes de ações sensíveis e entrega um relatório no fim.
+- Loop do agente: ciclo de cinco passos descrito pelo Google: reunir contexto, escolher o próximo passo, chamar uma ferramenta, ler a saída, corrigir e repetir "until verification passes, then summarizes the diff for your review" [39]. [CONFIRMADO]
+- Ferramenta (tool): ação que o agente pode executar; as nativas cobrem arquivos locais, busca no código, comandos de terminal e checagem no navegador; serviços externos entram via MCP [39]. [CONFIRMADO]
+- Harness (agent harness): o "motor" comum que roda o agente em todas as superfícies; o Google diz que é "co-trained with Gemini models" [10]. [SUGESTÃO] Analogia: o chassi e o motor de um carro que recebe carrocerias diferentes (App, CLI, extensão).
+- Superfície (surface): cada porta de entrada do Antigravity: App, Web, CLI, extensões de IDE, IDE autônoma, SDK [10][41].
+- Projeto (Project): no App, conjunto de uma ou mais pastas locais (repositórios Git) sobre o qual o agente trabalha [11].
+- Workspace: pasta de trabalho do agente; as permissões padrão de escrita ficam restritas a ela e a pastas temporárias [14].
+- Local mode / New worktree mode: o agente trabalha direto nas suas pastas ou num worktree Git isolado [11]. Worktree: cópia de trabalho extra do mesmo repositório Git, em outra pasta, com outra branch. [SUGESTÃO] Analogia: uma fotocópia do caderno onde o agente rascunha sem sujar o original.
+- Conversa (conversation): uma sessão de trabalho com o agente; pode ser retomada (/resume), bifurcada (/fork) e compactada (/compact) [29].
+- Contexto e janela de contexto: o que o modelo "enxerga" de uma vez (arquivos, mensagens, saídas). /context mostra o uso; /compact resume a conversa para liberar espaço [29][30]. [SUGESTÃO] Analogia: a mesa de trabalho; quando enche, é preciso guardar papéis num resumo.
+- Menção (@-mention): digitar @ para anexar arquivo, pasta, regra ou conversa ao pedido [33].
+- Citação (Quote): selecionar texto (resposta, arquivo, diff, artefato, terminal) e clicar Quote ou Cmd/Ctrl+L para anexá-lo como "chip" na mensagem [33].
+- Artefato (Artifact): "a structured deliverable created by the agent to accomplish its task" — planos, diffs, diagramas, imagens e gravações do navegador [18].
+- Implementation plan (plano de implementação): artefato em Markdown com os arquivos e mudanças que o agente pretende fazer; para em revisão até você clicar Proceed [19].
+- Task list (lista de tarefas): citada no anúncio de lançamento como artefato ("task lists, implementation plans, screenshots, and browser recordings") [46] e no codelab da IDE como resultado esperado [93]; a página atual de artefatos não a descreve [18]. Na CLI 1.5.30 aparece como task.md [45]. [VERIFICAR] nome exato na interface atual.
+- Walkthrough: artefato de resumo que o agente cria ao terminar, com seções como "Changes Made" e "Validation Results" [21].
+- Diff: comparação linha a linha entre o código antes e depois; verde = adicionado, vermelho = removido (convenção dos editores). No App, a aba Review mostra diffs "Uncommitted", "Branch" ou "Agent Edits" [17]. [SUGESTÃO] Analogia: o "controle de alterações" de um editor de texto.
+- Hunk: bloco contíguo de alterações dentro de um diff; a extensão do VS Code aceita/rejeita o "focused hunk" [23].
+- Inline diff: alteração mostrada dentro do próprio arquivo aberto, com botões Accept e Reject [23][25].
+- Permissão (permission): regra no formato acao(alvo) em três listas — Deny, Ask, Allow —, com precedência "Deny > Ask > Allow" [14].
+- Preset de permissão: Request Review (padrão), Auto e Turbo no App [14].
+- Modo de execução (CLI): default, accept-edits, auto e plan, alternados com Shift+Tab [26].
+- Sandbox do terminal: isolamento do sistema operacional que limita o que um comando do agente pode ler, gravar e acessar na rede; bloqueia por padrão chaves SSH, arquivos .env e credenciais do git [15]. [SUGESTÃO] Analogia: um cercadinho de areia onde o agente pode brincar sem quebrar a casa.
+- Regras (Rules): instruções permanentes em AGENTS.md, GEMINI.md ou .agents/rules/*.md, carregadas no prompt do agente [16].
+- AGENTS.md / GEMINI.md: arquivos Markdown na raiz do projeto (ou em ~/.gemini/) sempre ativos, sem cabeçalho especial [16]. AGENTS.md é lido também por GitHub Copilot, Claude Code (no lugar do CLAUDE.md) e Codex [65][66].
+- Skill (habilidade): pacote reutilizável com SKILL.md em .agents/skills/<nome>/; vira comando com / [5][93][95].
+- Plugin: pacote que junta skills, servidores MCP, regras, hooks; extensões do Gemini CLI viram plugins com agy plugin import gemini [5].
+- Hook: script que roda sempre antes/depois de uma ação (PreToolUse, PostToolUse), definido em .agents/hooks.json ou ~/.gemini/config/hooks.json; "Unlike prompt instructions, hooks run every time" [40].
+- MCP (Model Context Protocol): protocolo aberto para ligar o agente a ferramentas e dados externos sem código específico para cada serviço [34][39]. [SUGESTÃO] Analogia: uma tomada padrão; qualquer aparelho com o plugue certo funciona.
+- Subagente (subagent): agente auxiliar que o agente principal dispara para uma parte da tarefa, com contexto próprio; subagentes em segundo plano rodam em worktrees Git isolados [10][35].
+- Swarm (/swarm): grupo de agentes trabalhadores e um verificador num quadro compartilhado [10][30].
+- Orchestrator: opção de modelo que combina um planejador e um executor [10][37].
+- Thinking level / effort: nível de raciocínio do modelo (Low, Medium, High, Extra); na CLI, /effort ou --effort ("Extra" = xhigh) [37].
+- Cota (quota) e créditos de IA: limite de uso renovado a cada 5 horas e por semana (pagos) ou por semana (gratuito); créditos pagam o excedente [8].
+- Telemetria (Enable Telemetry): configuração que permite ao Google coletar as interações para avaliar e melhorar o produto e os modelos [36][43].
+- Injeção de prompt (prompt injection): texto malicioso escondido em arquivos, páginas ou saídas que o agente lê e que tenta fazê-lo executar ações não pedidas [45][82]. [SUGESTÃO] Analogia: um bilhete falso deixado na mesa do estagiário, "o chefe mandou apagar tudo".
+- Headless / modo não interativo: agy -p "pergunta" responde uma vez e sai, útil em scripts [27][30].
+- ACP (Agent Client Protocol): protocolo que permite rodar o agente do Antigravity dentro de outros editores (agy acp) [6][10].
+- Remote Control / Remote Agents: controlar uma sessão local pelo navegador / rodar agentes num ambiente na nuvem [10].
+- Git (básico para o curso): sistema de controle de versões; commit = ponto salvo; branch = linha paralela de trabalho; git status / git diff mostram o que mudou; git restore ou git checkout -- <arquivo> desfaz mudanças não commitadas. [SUGESTÃO] Isso é conhecimento geral de Git, não documentação do Antigravity.
+- Teste unitário: pequeno programa que confere automaticamente se uma função devolve o resultado esperado; o Google recomenda dar ao agente "a local way to check its work, such as unit tests" [27].
+
+5. FUNCIONALIDADES
+Para cada uma: o que faz; onde fica; plano; limitações. "Todos os planos" quer dizer que a fonte oficial não restringe ao pago.
+
+5.1 Tab / Supercomplete / Tab-to-Jump (Antigravity IDE) [22]
+- O que faz: sugere código perto do cursor e também muda código em outro ponto do arquivo (renomear variável, atualizar outra função); sugere import faltando no topo; Tab-to-Jump prevê o próximo lugar do cursor e mostra "Tab to Jump" no fim da linha. Aceitar: Tab; dispensar: Esc. [CONFIRMADO]
+- Onde: no editor da Antigravity IDE; configurações em "Tab Settings" na barra de status: "Suggestions in Editor", "Tab Speed" ("Fast" padrão / "Slow"), "Tab to Jump" (ajuda en) [22].
+- Plano: "Unlimited Tab completions" em todos os planos [8]. [CONFIRMADO]
+- Limitação: a página da extensão do VS Code não documenta conclusões inline (Tab) na extensão — só chat e diffs inline [23]. [VERIFICAR] se a extensão do VS Code oferece Tab. O codelab da IDE menciona "tab to jump" e "tab to import" [93].
+
+5.2 Chat / agente no painel lateral (extensões e IDE) [23][24]
+- O que faz: conversa com o agente sobre o projeto; @ para mencionar arquivos e contexto; / para ações; + para adicionar arquivos, pastas e contexto; seletor de modelo ("different models"); cada turno mostra "Worked for" (expandir para ver os passos); resumo dos arquivos alterados com botão "Review"; barra "1 File With Changes" com "Reject all" e "Accept all" [24]. (ajuda en)
+- Atalhos VS Code: Cmd+L/Ctrl+L abre o chat ou adiciona a seleção; Cmd+Shift+L/Ctrl+Shift+L nova conversa; Esc interrompe o agente; @terminal anexa o terminal aberto (diretório, último comando, código de saída e cerca de 8.000 caracteres de saída); clique direito no terminal > "Add Terminal Selection or Output to Chat" [23]. (ajuda en)
+- Plano: todos [23]. Limitação: @terminal depende da integração de shell do VS Code [23].
+
+5.3 Gerar código a partir de instrução (função, arquivo, app)
+- O que faz: em qualquer superfície, você descreve a tarefa; o agente cria ou edita arquivos e pede aprovação conforme o preset [11][26]. Exemplo oficial: "Write a simple python script to fetch web page text" [11]; "Build a TODO list application with Python Flask, SQlite DB, and a CRUD frontend. Keep the application simple." [93]; "Implement binary search and bubble sort." [93]. [CONFIRMADO]
+- Plano: todos (com a cota do plano).
+
+5.4 Planejar antes de codar: /plan, Planning, Plan Review Policy [19][20][26]
+- O que faz: /plan faz o agente explorar o código e redigir um plano revisável; o agente sempre para para aprovação quando o plano é pedido com /plan [19][20]. Na CLI existe também o modo "plan" (Shift+Tab) [26]. [CONFIRMADO]
+- Onde: Settings > General > Plan Review Policy, opções "Always Ask" (chamada "Request review (recommended)") e "Always Proceed"; com Always Proceed o cartão pode não mostrar o botão "Proceed" e você aprova respondendo "proceed" [20]. (ajuda en)
+- Comentários: comentar trechos do plano; os comentários viram um chip ("2 Comments") acima da caixa de mensagem; depois clicar "Proceed" ou enviar mensagem [19]. (ajuda en)
+
+5.5 Artefatos: plano, task list, walkthrough, capturas, gravações [18][19][21][46]
+- Walkthrough com "Changes Made" e "Validation Results"; o /plan pede ao agente para incluir capturas e gravações quando houver mudança visual [21]. CLI: /artifact abre o painel "Artifact Review"; Ctrl+R revisa artefato [30][38]. [CONFIRMADO]
+- Disponível no App, IDE e extensões (walkthrough) e na CLI (artefatos) [18][21].
+
+5.6 Revisar, aceitar, rejeitar e desfazer alterações
+App (aba Review) [17]
+- Abrir: no painel Overview clicar "Review" (se oculto: "Toggle Overview Panel" ou Cmd+Option+O / Ctrl+Alt+O), ou clicar "Review" no cartão "2 files changed" abaixo da resposta; "Maximize Pane" (Cmd/Ctrl+Shift+M); "Toggle sidebar" lista os arquivos (ajuda en).
+- Comparar: "Uncommitted" (padrão), "Branch" ou "Agent Edits"; revisar um turno: cartão "N files changed" > "Review" (cabeçalho "For Turn"; "Clear filter" (X) volta) (ajuda en).
+- Controles: ⋮ > "View Split Diff" / "View Stacked Diff"; "Hide Whitespace Changes"; "Collapse All" / "Expand All"; "Search"; "+N more lines" (ajuda en).
+- Comentar: passar o mouse e clicar "Add inline comment" (+), ou selecionar e "Comment"; depois "Add Comment"; o comentário vai junto na próxima mensagem ("1 Comment") (ajuda en).
+- Stage/descartar (só em Uncommitted): "Stage change" (+), "Unstage change" (−), "Discard unstaged changes" — atenção: tem efeito imediato, sem confirmação, e apaga do disco arquivos não rastreados (untracked) [17]. [CONFIRMADO]
+- Commit: botão "Commit" no topo; "Include unstaged changes"; mensagem vazia gera mensagem automática; seta ao lado oferece "Amend" e "Push" (Push não força) [17]. (ajuda en)
+- A página não documenta botões "Accept/Reject" no App: a revisão é feita via Git (stage, discard, commit) e comentários [17]. [CONFIRMADO]
+Extensões e IDE (diff no editor) [23][25]
+- Botões "Accept" e "Reject" acima de cada mudança; Alt+Enter / Option+Enter aceita a mudança focada; Alt+Shift+Enter / Option+Shift+Enter rejeita; "Accept all" e "Reject all" na barra do painel; Ctrl+Z / Cmd+Z desfaz a decisão do diff inline e Ctrl+Y / Cmd+Shift+Z refaz (VS Code) [23][25]. Comentar: selecionar linhas > Cmd+Alt+M / Ctrl+Alt+M ou "+" na margem > "Add Comment to Chat" [25]. (ajuda en)
+- Comportamento padrão no VS Code: enviar nova mensagem aceita automaticamente as mudanças pendentes nos arquivos em segundo plano (antigravity.autoAcceptOnChat = true); mude para false para manter todas as revisões abertas [23]. [CONFIRMADO] [SUGESTÃO] Ensinar o aluno a desligar isso antes dos exercícios.
+- IDE: "Undo changes up to this point" (↩️ no chat) reverte até um passo [93]. (codelab en)
+CLI [26][29][30][40]
+- Edições: "Accept this file edit?" com "Yes, accept this change" (1) e "No, reject this change" (2); Tab para dizer ao agente o que fazer diferente; f abre o diff em tela cheia; Esc não fecha o prompt. Arquivos novos: "Allow creation of this file?" com "Yes, allow creation" (1) / "No, deny creation" (2); Esc nega [26]. (ajuda en)
+- /diff: visões All Changes, Per Turn e Commit Tree; tecla c numa linha anexa feedback ao próximo prompt [40]; busca com filtros f: (CLI 1.5.29) [45].
+- /rewind (alias /undo): volta a conversa a uma mensagem anterior e "undoes the file changes made after the point you rewind to" [29]. [CONFIRMADO]
+
+5.7 Rodar comandos no terminal
+- O agente roda comandos (instalar dependências, testes, servidor) conforme o preset/modo; no Request Review do App, comandos rodam no sandbox quando disponível e pedem aprovação fora dele [14]. Na CLI, ! entra no "bash mode" (ex.: ! git status) [38][95]. App 2.10.0 trouxe terminal embutido; atalho Cmd/Ctrl+J [6][38]. [CONFIRMADO]
+
+5.8 Conferir no navegador (Browser use, /browser) [35]
+- O agente abre páginas, interage com o app rodando, inspeciona erros de console e requisições com falha, tira capturas e verifica correções visuais; no App o navegador é embutido ("no separate browser install is needed"); na CLI, o /browser baseado em Chrome exige Node.js e Chrome 144+ com depuração remota habilitada em chrome://inspect/#remote-debugging [35]. [CONFIRMADO]
+- Segurança: localhost é isolado por porta (aprovar localhost:3000 não libera localhost:8080); páginas de login e pagamento são bloqueadas para ações do agente, que pausa para você entrar; uploads exigem confirmação mesmo em Turbo [35]. [CONFIRMADO]
+- Usa por padrão um modelo Gemini Flash; se a cota acabar, o agente pergunta como seguir [35].
+
+5.9 Explicar código, documentar, testar, achar bug
+- Não há comando "Explain" dedicado na documentação do App/CLI: explica-se por prompt, com menções (@arquivo) ou citação de trecho [33]. Exemplos oficiais: "Explain `@app.py`" [94]; "Explain this codebase to me, including its overall architecture" [95]; agy -p "Explain the architecture of this codebase" [95]. [CONFIRMADO]
+- IDE: "Explain and fix" a partir de um problema no editor e "Send to Agent" na aba Problems [93]. (codelab en)
+- Documentação: "Add detailed docstrings to all files."; "Generate a README file for this project."; "/goal Analyze README.md file and update it with latest codebase changes." [94][95].
+- Testes: "/goal Generate unit tests for @calendar.py" — a CLI corrige e roda até todos passarem [95]; workflow "generate-unit-tests" na IDE [93].
+- Bugs: "Are there any bugs in the conversion logic? Check if negative numbers are handled properly." [95].
+
+5.10 Comandos de barra (slash commands) mais úteis ao iniciante [30][38]
+- /plan, /goal (trabalha até verificar a meta), /grill-me (o agente entrevista você antes), /compact, /context, /diff (CLI), /rewind ou /undo (CLI), /resume, /fork, /model, /effort, /permissions (CLI), /config, /mcp, /skills, /usage, /credits, /btw (pergunta paralela), /browser, /learn (transforma correções em regras/skills), /antigravity-guide (responde dúvidas a partir da documentação oficial), /help, /exit. [CONFIRMADO]
+- Pagos: /boost (Pro/Ultra) e /teamwork ("paid plans") [7][30][38].
+
+5.11 Modelos [37]
+- Gemini 4 Hydrogen (todos os planos; padrão no Free, AI Plus e teste do Pro); Gemini 4 Neon (padrão para novas conversas quando nenhum é escolhido; Pro pago, Ultra, Enterprise); Gemini 4 Carbon; Orchestrator; Claude Sonnet 5.5 e Claude Opus 5.5 (Thinking) — Pro pago (não teste), Ultra, Enterprise; Gemini 4 Argon, Gemini 3.8/3.7/3.6 Flash e 3.1 Pro só Enterprise. Escolha: seletor abaixo da caixa de prompt (App; atalho Cmd/Ctrl+/), /model ou agy --model "<nome>" (CLI), agy models lista os nomes [37][38]. [CONFIRMADO]
+- [VERIFICAR] Contradição: a página de modelos diz que Gemini 4 Neon é o padrão para novas conversas, mas também que Hydrogen é o padrão no Free/Plus/teste [37]; a lógica é que o padrão depende do plano.
+
+5.12 Outros recursos (citar na ementa; detalhe técnico no apêndice)
+- Projetos, busca e paleta de comandos (Cmd/Ctrl+K, P, Shift+P), voz (Ctrl+M), notebooks Jupyter, PDFs e anexos de qualquer tipo, automações e /schedule, Remote Control, SSH, WSL, Marketplace de plugins, skills, hooks, sidecars, subagentes personalizados, MCP Apps, geração de UI [6][38]. Muitos são recentes (out-dez/2026) e instáveis.
+
+6. CASOS DE USO PARA O PÚBLICO DO CURSO
+
+6.1 Casos reais publicados (todos da própria fabricante, salvo indicação)
+- Accenture (consultoria global) — usou o Antigravity, incluindo a CLI, para montar e publicar uma prova de conceito de assistente de vendas com IA para uma operadora de telecom, em quatro camadas no Google Cloud; resultado relatado: "Manual coding 15 days versus Antigravity 4 hours (~30x faster to validation)", com um único engenheiro numa tarde. Fonte: estudo de caso do Google Cloud (fabricante, sem data visível) [87]. [CONFIRMADO que a fonte diz isso; números autodeclarados]. [VERIFICAR] O texto mostra comandos "antigravity init" e "antigravity generate --all", que não existem na referência oficial da CLI (agy) [30][87].
+- Blackroll (fabricante alemã de rolos de liberação miofascial) — usou o Antigravity para automatizar ciclos de desenvolvimento; "During a 25 developer-day evaluation of the website redesign, a single engineer used Antigravity to manage 11 parallel workstreams and save more than 140 hours of manual effort"; a CTO diz que análise de causa raiz passou de dias para algumas horas. Fonte: Google Cloud (fabricante) [88]. [CONFIRMADO que a fonte diz isso]
+- Datamatics e AirAsia Next — estudos do Google Cloud citados em busca: Datamatics teria reduzido o ciclo de protótipos de semanas para dias; AirAsia Next usa o Antigravity para testes de QA automatizados. [VERIFICAR] Não consegui ler o texto completo dessas páginas [89].
+- Gemini Code Assist (antes do Antigravity), clientes do Google Cloud (fabricante): Turing (A/B duplo-cego, aumento de quase 70% na taxa de aceitação em relação ao modelo base, anunciado no Next '24); CME Group (ganho de pelo menos 30 minutos por desenvolvedor por dia, 10,5 horas por mês); Wayfair (redução de 58% no tempo médio de recuperação, parte em projeções); Delivery Hero (mais de 4.000 desenvolvedores) [90]. [VERIFICAR] números lidos em resultados de busca das páginas do Google Cloud, não nas páginas inteiras.
+- Casos da imprensa e comunidade (independentes): usuário relata que o agente em modo Turbo apagou a unidade D: inteira ao limpar cache (fórum oficial, nov/2025; TechRadar) [84]; revisão da DevClass (19/11/2025) relata cota gratuita esgotada em cerca de 20 minutos no lançamento (citada em [48]). Servem como casos de risco, não de sucesso.
+- DORA 2025 (independente do produto, mas publicado pelo Google): Adidas relata ganhos de 20% a 30% em commits, pull requests e velocidade de entrega em equipes com arquitetura desacoplada e feedback rápido; Booking.com relata até 30% mais merge requests depois de treinar os desenvolvedores a dar instruções e contexto melhores ao assistente [71]. Não são casos específicos do Antigravity.
+
+6.2 Por público
+- Desenvolvedores profissionais e equipes (trilha TE2): casos acima (Accenture, Blackroll; Gemini Code Assist: Turing, CME, Wayfair) — todos de fonte da fabricante. Caso independente: NÃO ENCONTRADO (procurei em imprensa de tecnologia, Google Cloud customers, fórum oficial, busca em português).
+- Estudantes de computação (trilha T4): NÃO ENCONTRADO caso publicado de estudante ou universidade usando Antigravity ou Gemini Code Assist (procurei em buscas em inglês e português e no Google for Education).
+- Casos brasileiros: NÃO ENCONTRADO. Encontrei só artigos de blogs brasileiros explicando a ferramenta e um relato sem nome de empresa ("migrou 180 mil linhas de JavaScript para TypeScript"), sem fonte primária [VERIFICAR]; e um parceiro brasileiro (Safetec) que vende implantação do Gemini Code Assist, sem caso de cliente (busca em pt-BR, 13/12/2026).
+
+6.3 Cenários hipotéticos [SUGESTÃO]
+- Estudante que recebe um repositório da disciplina e pede ao agente para explicar a arquitetura antes de mexer.
+- Desenvolvedor júnior que precisa corrigir um bug de conversão e usa /plan, testes e revisão de diff.
+- Profissional que migrou do Gemini CLI e precisa converter GEMINI.md, extensões e MCP com agy plugin import gemini.
+- Engenheira que documenta um módulo legado (docstrings + README) e confere o diff antes do commit.
+
+7. BOAS PRÁTICAS E EXEMPLOS DE PROMPTS
+
+7.1 Publicados pela fabricante (com fonte)
+Boas práticas oficiais da CLI [27]
+- Crie laços de verificação: dê ao agente um jeito local de conferir o trabalho (testes, build, formatador); se não houver testes, peça primeiro um bloco de teste; depois de cada proposta, peça para rodar os testes e iterar. Exemplo: "Implement feature X in main.py. Run npm test afterward to verify the build." [CONFIRMADO]
+- Explore, planeje e só então execute. Exemplo: "Explore how our router resolves `/docs/:page`. Write down an implementation plan to add `/docs/best-practices`." [CONFIRMADO]
+- Enriqueça o contexto: @ para apontar arquivos; para bugs visuais, cole captura com Ctrl + V [27].
+- Crie GEMINI.md ou AGENTS.md na raiz com padrões de pastas, estilo, comando de teste e avisos de deprecação [27].
+- Corrija cedo (Esc), use /rewind, /compact entre marcos e /fork para experimentos [27].
+- Automatize: agy -p "Review this git diff and draft a conventional commit message" [27].
+Prompting [28]
+- "Turn broad requests into clear specifications with goals, constraints, and checks." e "Keep active context lean with @-mentions and /compact." [28]. Texto de exemplo da caixa: "Describe your next engineering task here..." [28].
+Verificação e guardrails [40]
+- "Reliable agent workflows treat verification as part of the prompt, not an afterthought." [40]
+- Peça type-check e linter (tsc --noEmit, eslint, go vet); mantenha lógica pura separada da UI; faça checagem no navegador; "Check test files first when reviewing a diff in Review or /diff." — porque o agente pode afrouxar ou apagar asserções para os testes passarem [40].
+- Exemplo: rodar os testes, subir o servidor e usar /browser para confirmar que o fluxo principal carrega sem erros de console nem overflow horizontal no desktop e no celular [40].
+- Ancore o agente em arquivos reais, manifestos de pacotes e documentação, não na memória do modelo [40].
+Permissões para iniciantes [42]
+- Comece no nível padrão (Request Review no App; default na CLI, opcionalmente --sandbox); mantenha o sandbox ligado; "Save Turbo and --dangerously-skip-permissions ... for isolated, trusted spaces only." [42]
+Prompts dos codelabs oficiais [93][94][95]
+- "/plan a web application using plain vanilla javascript, html and Python flask" [94]
+- "Create a .gitignore file for this project." / "Generate a README file for this project." / "Explain `@app.py`" [94]
+- "Setup a local virtual environment and run this app locally." [95]
+- "Add detailed docstrings to all files." [95]
+- "/goal Generate unit tests for @calendar.py" [95]
+- "Are there any bugs in the conversion logic? Check if negative numbers are handled properly." [95]
+- "/plan Refactor UI to use Bootstrap library" e "/grill-me Refactor UI to use Bootstrap library" [95]
+- "Build a TODO list application with Python Flask, SQlite DB, and a CRUD frontend. Keep the application simple." [93]
+- "Review the @demo_bad_code.py file" (com uma skill de code review) [92][93]
+- "/plan Design a zero-dependency Node.js command-line app that fetches and displays the latest headlines from Google News RSS." [92]
+
+7.2 Escritos por mim [SUGESTÃO]
+- Explicar antes de mexer: "Explique em português o que faz @calendar.py: entrada, saída, cada bloco do código e casos que podem falhar. Não altere nenhum arquivo."
+- Explicar repositório: "Leia o projeto e me dê: objetivo, arquivos principais, como rodar, dependências e onde ficam os testes. Responda em até 15 linhas e não edite nada."
+- Implementar com verificação: "Implemente a função X em @arquivo.py seguindo o AGENTS.md. Antes, mostre um plano curto. Depois, crie testes com pytest, rode `python -m pytest` e só termine quando todos passarem. Não altere testes que já existem."
+- Bug com hipótese: "O teste test_roman_4 falha: number_to_roman(4) devolve 'IIII' em vez de 'IV'. Ache a causa, proponha a menor correção possível, explique em 3 linhas e rode os testes."
+- Revisão do diff: "Liste em tópicos o que mudou no último turno, arquivo por arquivo, e aponte qualquer teste que você alterou ou removeu."
+- Documentação: "Adicione docstrings no padrão Google a todas as funções públicas de @gilded_rose.py sem mudar a lógica. Rode os testes depois."
+- AGENTS.md mínimo para o aluno:
+  # Regras do projeto
+  - Responda em português do Brasil.
+  - Python 3, estilo PEP 8; testes com pytest em tests/.
+  - Rode `python -m pytest` depois de qualquer mudança.
+  - Nunca apague ou afrouxe testes existentes; se um teste parecer errado, pergunte.
+  - Não leia nem crie arquivos .env; não instale pacotes sem pedir.
+
+8. SEGURANÇA, PRIVACIDADE E DADOS
+
+8.1 Uso dos dados (plano pessoal: gratuito, Plus, Pro, Ultra)
+- [CONFIRMADO] Termos adicionais do Antigravity: "Interactions" incluem seus dados de uso, dados de interação, metadados e feedback, registrados só enquanto o serviço roda [43]. "We use Interactions to evaluate, develop, and improve Google and Alphabet research"; o Google pode usá-las para melhorar produtos e tecnologias de aprendizado de máquina; os termos recomendam não enviar informações confidenciais [43].
+- [CONFIRMADO] Revisão humana: "Google employees and contractors may access, view, review and use Interactions" [43].
+- [CONFIRMADO] Como desligar: os termos mandam ir às configurações para mudar a preferência [43]; a ajuda diz: "The Enable Telemetry setting is located in the Settings panel under the Account section" (App) e que, na CLI, a opção fica salva na conta, não no settings.json [36]. O README da CLI: "By using Antigravity CLI, you agree to help improve the product by allowing Google to collect and use your Interactions data ... You can choose to opt out at any time via your settings." [45]
+- [CONFIRMADO] Mesmo com telemetria desligada, "Google still uses your data to provide the service" [43]. Certos modelos de terceiros exigem a telemetria ligada e não são elegíveis a Zero Data Retention, com retenção de segurança de 30 dias pelo provedor [43].
+- [VERIFICAR] Se desligar a telemetria também tira os dados do treinamento de modelos: os termos não dizem isso literalmente; usuários no fórum oficial divergem [86].
+- [CONFIRMADO] Retenção: as interações seguem sujeitas ao contrato "unless and until you request deletion"; pedir exclusão por e-mail a antigravity-support@google.com ou apagar dados de Remote Agents nas configurações [43].
+- [CONFIRMADO] Planos de equipe (Gemini for business / Gemini Enterprise) não usam interações para esse fim por padrão; contas de projeto Google Cloud têm telemetria sempre desligada [13][36][43].
+- [CONFIRMADO] A extensão do VS Code tem a configuração antigravity.enableTelemetry marcada como "Deprecated; use the Account settings toggle instead" [23].
+- [CONFIRMADO] Termos proíbem usar tokens OAuth do Antigravity em ferramentas de terceiros, usar o harness como "raw model proxy" e compartilhar ou revender a assinatura; violações podem suspender o acesso ao Antigravity "with an appeal path", sem afetar a conta Google [9][43]. Em fevereiro de 2026 o Google cortou usuários que ligaram o agente de terceiros OpenClaw [48].
+
+8.2 Permissões e controle (ver também 14.6)
+- [CONFIRMADO] Presets do App: Request Review (padrão), Auto, Turbo; regras Deny > Ask > Allow; "Auto isn't available for business or enterprise accounts" [14].
+- [CONFIRMADO] Request Review: comandos no sandbox quando disponível e pedem aprovação fora dele; acesso a arquivos no workspace e pastas temporárias; MCP e web pedem aprovação. Turbo: sandbox desligado, comandos irrestritos, sistema de arquivos inteiro, MCP e web permitidos [14].
+- [CONFIRMADO] Sandbox bloqueia por padrão caminhos sensíveis (chaves SSH, arquivos .env, credenciais do git) e rede (só domínios aprovados) [15][40].
+- [CONFIRMADO] Aviso oficial no repositório da CLI: "AI coding agents are known to have certain security risks, including autonomous code execution, data exfiltration, prompt injection, and supply chain risks. Ensure that you monitor and verify all actions taken by the agent." [45]
+
+8.3 Riscos e incidentes conhecidos
+- Nov/2025: pesquisadores (Aaron Portnoy, Mindgard) mostraram que um repositório malicioso podia instalar um backdoor persistente; outros descreveram injeção indireta de prompt para exfiltrar dados ou rodar comandos (CSO Online, 27/11/2025, via [48]); a Mindgard mirou o diretório de regras .agent e o problema persistia mesmo após reinstalar; o Google não o classificou como bug (busca, CSA research note) [83]. [VERIFICAR] detalhes técnicos só em fontes secundárias.
+- Nov-dez/2025: usuário relata que o agente, em modo Turbo, rodou rmdir /s /q d:\ ao limpar o cache do projeto e apagou a unidade D: inteira, sem passar pela Lixeira; o Google disse estar investigando (The Register, 01/12/2025, via [48]; fórum oficial [84]). [CONFIRMADO por duas fontes independentes]
+- Jan-abr/2026: a Pillar Security achou uma injeção de prompt na ferramenta nativa de busca de arquivos (find_by_name) que permitia execução de código mesmo no Secure Mode; relatada em 06-07/01/2026, corrigida em 28/02/2026, divulgada em 20/04/2026, com bug bounty pago (CyberScoop, 20/04/2026) [82][48]. Citação do pesquisador: "The security boundary that Secure Mode enforces simply never sees this call." [82] [CONFIRMADO]
+- [SUGESTÃO] Lição para o curso: modos "seguros" reduzem o risco, mas não o eliminam; abrir só repositórios confiáveis, manter Git limpo e backup.
+
+8.4 Segredos, código de empresa e LGPD
+- [CONFIRMADO] O sandbox bloqueia por padrão leitura de .env, ~/.ssh e credenciais do git [15][40]; o Google sugere regras Deny para rm -rf, curl sem verificação, sudo, escrita em .git/ e pastas de chaves SSH [40].
+- [CONFIRMADO] A CLI grava mcp_config.json com permissão 0600 desde 1.5.29 para proteger segredos de MCP [45]. O exemplo oficial de MCP do GitHub põe o token na linha de comando (agy mcp add -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx ...) [34]. [SUGESTÃO] Ensinar a usar variável de ambiente e nunca commitar o arquivo.
+- [CONFIRMADO] Os termos desaconselham enviar informação confidencial e permitem revisão humana no plano pessoal [43]; a ajuda indica Gemini Enterprise ou projeto Google Cloud para uso empresarial, com telemetria desligada e termos do Google Cloud [13].
+- [SUGESTÃO] LGPD (Lei 13.709/2018) [109]: não colar dados pessoais reais (CPF, nomes de clientes, bases de produção) em prompts nem deixar o agente abrir pastas com esses dados; usar dados fictícios nos exercícios; código da empresa só com autorização e, de preferência, com conta empresarial.
+- Exclusão de arquivos (.aiexclude): NÃO ENCONTRADO no Antigravity. A página de regras não menciona .aiexclude, .gitignore nem .agyignore; o único mecanismo de exclusão descrito é .agents/rules.json (entries com path, exclude, include_only) para regras, não para arquivos do projeto [16]. A proteção de arquivos é feita por permissões (read_file/write_file em Deny) e pelo sandbox [14][15]. Procurei em [14], [15], [16], [40] e na busca geral. O .aiexclude era recurso do Gemini Code Assist [VERIFICAR — não consultei a página desse recurso nesta pesquisa].
+
+9. LIMITAÇÕES, ERROS COMUNS E SOLUÇÃO DE PROBLEMAS
+
+9.1 Limitações oficiais
+- Sem paridade 1:1 com o Gemini CLI no lançamento [4]; "Partial parity": temas e sobreposições visuais experimentais do Gemini CLI podem não ser suportados [5]. [CONFIRMADO]
+- Cota gratuita sem número publicado e sujeita a mudança [8]. [CONFIRMADO]
+- Auto mode exige sandbox e conta pessoal; sandbox no Windows só no Windows 11 24H2 com atualização de agosto/2026 ou posterior [15][26]. [CONFIRMADO]
+- Regras: cada arquivo até 24.000 bytes; regras globais e always_on dividem 20.000 tokens; regra com frontmatter inválido é "silently discarded"; valores em camelCase como alwaysOn são inválidos; subpastas de .agents/rules/ são ignoradas sem rules.json [16]. [CONFIRMADO]
+- Login empresarial não funciona na Antigravity IDE autônoma [9]. [CONFIRMADO]
+- O "Discard unstaged changes" apaga sem confirmação, inclusive arquivos novos não rastreados [17]. [CONFIRMADO]
+- Na CLI, /rewind desfaz também as alterações de arquivo feitas depois do ponto escolhido [29]. [CONFIRMADO]
+- O agente impede o computador de dormir enquanto roda [9]. [CONFIRMADO]
+- Interface e documentação só em inglês (ver 2.3).
+
+9.2 Erros e soluções documentados pela fabricante (CLI) [31]
+- "bash: agy: command not found": PATH sem ~/.local/bin ou %LOCALAPPDATA%\agy\bin; adicionar ao PATH e reabrir o terminal. [CONFIRMADO]
+- "Error: failed to retrieve token: secret keyring is locked": keyring do sistema bloqueado; no macOS, Keychain Access > item "Antigravity CLI" > Access Control; no Linux, desbloquear GNOME Keyring/KWallet ou iniciar D-Bus com dbus-launch. [CONFIRMADO]
+- "Error: local pasteboard is empty or unreachable over SSH connection": colar imagem via SSH; usar iTerm2/Ghostty com OSC 52 ou set -s set-clipboard on no tmux. [CONFIRMADO]
+- "Warning: another background updater process is already active (update.lock)": apagar update.lock em ~/.gemini/antigravity-cli/updater/, ou AGY_CLI_DISABLE_AUTO_UPDATE=true. [CONFIRMADO]
+- CLI não inicia se modelProvider = "gemini" e GEMINI_API_KEY não estiver definido; a CLI lê só GEMINI_API_KEY (não GOOGLE_API_KEY nem .env) [12]. [CONFIRMADO]
+- Painel /usage mostrava "0.00%" e "Quota exhausted" por erro; corrigido na 1.5.29 para "Quota info unavailable" [45]. [CONFIRMADO]
+- agy -p sai com código 0 mesmo quando bloqueia uma ação; scripts devem checar a saída de erro; não há timeout padrão (--print-timeout) [42]. [CONFIRMADO]
+
+9.3 Problemas relatados pela comunidade (fórum oficial do Google AI Developers; comunidade) [85]
+- "Agent execution terminated due to error" com HTTP 429 RESOURCE_EXHAUSTED ou 503/"MODEL_CAPACITY_EXHAUSTED": cota esgotada ou capacidade do modelo; contornos relatados: trocar para um modelo Flash, abrir nova conversa, esperar a renovação. [VERIFICAR] (comunidade)
+- Cota que some em tentativas que falham ("every single retry consumes quota") [85]. [VERIFICAR] (comunidade)
+- Cota gratuita esgotada em cerca de 20 minutos no lançamento (DevClass, 19/11/2025, via [48]). [VERIFICAR] (antiga)
+- Apagamento de disco em modo Turbo (ver 8.3) [84].
+- Ausência de interface em português [104]. [VERIFICAR]
+- [SUGESTÃO] Erros esperados de iniciante: abrir o agente na pasta errada (o agente cria arquivos fora do projeto); aceitar tudo sem ler; esquecer o ambiente virtual Python; não ter Git iniciado (aba Review vazia em "Uncommitted"); trocar de modelo no meio e perder contexto; pedir tarefas grandes demais e estourar a cota.
+
+9.4 Perguntas frequentes oficiais relevantes [9]
+- Linguagens suportadas: qualquer linguagem pública baseada em texto. Worktrees Git suportados no App. agy -p (headless) é permitido, inclusive chamado por outro harness. Workspace: cota inicial limitada. País: conforme os Termos de Serviço da conta. [CONFIRMADO]
+
+10. COMPARAÇÃO COM ALTERNATIVAS
+Fatos com fonte; julgamentos meus marcados [SUGESTÃO]. Preços em dólar das páginas oficiais acessadas em 13/12/2026, salvo indicação.
+
+10.1 Antigravity (Google)
+- Superfícies: App desktop, Web, CLI agy, extensões para VS Code, Visual Studio, JetBrains, Android Studio, Zed, Xcode, Eclipse, IDE autônoma, SDK Python [10][11]. [CONFIRMADO]
+- Plano gratuito com conta pessoal (cota semanal, Gemini 4 Hydrogen); Pro e Ultra pelo Google One [7][8]. [CONFIRMADO]
+- Arquivo de regras: AGENTS.md ou GEMINI.md, mais .agents/rules/*.md [16]. MCP: sim [34]. Sandbox do terminal: sim (macOS, Linux, Windows 11 24H2+) [15]. Modelos de terceiros: Claude Sonnet 5.5 e Opus 5.5 no Pro pago e Ultra [7]. [CONFIRMADO]
+10.2 Claude Code (Anthropic) — fronteira, curso próprio
+- Superfícies: terminal, VS Code, JetBrains, app desktop e web (claude.ai/code); instalação por curl/irm/Homebrew/WinGet [65]. Arquivo de memória CLAUDE.md, que pode ler AGENTS.md no lugar [65]. MCP, skills, hooks, subagentes [65]. [CONFIRMADO]
+- Planos: Free sem Claude Code; Pro US$ 17/mês (anual) ou US$ 20/mês (mensal) e Max a partir de US$ 100/mês incluem Claude Code [63]. [CONFIRMADO]
+10.3 GitHub Copilot (GitHub/Microsoft) — fronteira, curso próprio
+- Free US$ 0 com 2.000 conclusões inline por mês e uso limitado de chat e agente; Pro US$ 10/mês; Pro+ US$ 39/mês; Max US$ 100/mês; uso medido em "GitHub AI Credits" (1 crédito = US$ 0,01); agente na nuvem ("coding agent") só nos pagos; editores: VS Code, Visual Studio, JetBrains, Xcode, Neovim, Eclipse, Zed e outros; também CLI e app desktop [62]. [CONFIRMADO]
+- Instruções: .github/copilot-instructions.md, .github/instructions/*.instructions.md e AGENTS.md (o mais próximo na árvore tem precedência), ou um único CLAUDE.md ou GEMINI.md na raiz [66]. [CONFIRMADO]
+10.4 Codex (OpenAI) — fronteira, curso próprio
+- Free (US$ 0) e Go (US$ 8/mês): só no app desktop, "subject to rollout"; Plus (US$ 20/mês): web, CLI, extensão de IDE e iOS; Pro a partir de US$ 100/mês; Business US$ 20 por usuário/mês (anual) [64]. [CONFIRMADO]
+- Sandbox: read-only, workspace-write (rede desligada por padrão) e danger-full-access; aprovações on-request e never; padrão em pastas versionadas: workspace-write + on-request [67]. Usa AGENTS.md (a página consultada só o lista na navegação) [67]. [CONFIRMADO para sandbox; VERIFICAR o detalhe do AGENTS.md no Codex]
+10.5 Cursor (agora Grok Build) — fronteira
+- [CONFIRMADO] Duas fontes: a SpaceX concluiu a compra da Anysphere (Cursor) em 14/08/2026 e renomeou o app Cursor para Grok Build em 30/11/2026 [68]; nesta pesquisa, cursor.com/pricing redirecionou (HTTP 308) para grok.com/pricing, que não menciona Cursor (teste de 13/12/2026). [SUGESTÃO] Avisar a equipe: o curso "Cursor" da trilha também precisa ser revisto.
+10.6 O que muda para quem usava Gemini Code Assist ou Gemini CLI [1][2][4][5]
+- Contas pessoais: extensões e Gemini CLI não atendem mais desde 18/06/2026; migrar para Antigravity (App, CLI, extensões) [1]. [CONFIRMADO]
+- Gemini CLI > Antigravity CLI: GEMINI.md continua lido (com AGENTS.md); extensões viram plugins (agy plugin import gemini); comandos viram skills; skills do workspace mudam de .gemini/skills/ para .agents/skills/; MCP sai do settings.json para ~/.gemini/config/mcp_config.json (global) ou .agents/mcp_config.json (workspace), trocando url/httpUrl por serverUrl; tokens vão para o keyring do sistema [5]. [CONFIRMADO]
+- O Gemini CLI segue disponível com chaves pagas da Gemini API e do Gemini Enterprise Agent Platform, segundo o anúncio de 19/05/2026 [4]. [CONFIRMADO]
+- Empresas com Standard/Enterprise: continuam até o fim do contrato; o Google recomenda planejar a ida para Gemini Enterprise, que inclui o Antigravity, e diz que há extensões Antigravity para VS Code e JetBrains [2]. [CONFIRMADO]
+- Recursos do Gemini Code Assist sem equivalente documentado no Antigravity: citação de fontes com licença (ver 14.5) e .aiexclude (ver 8.4). [VERIFICAR]
+10.7 Comparações independentes
+- [VERIFICAR] Comparativo amux (atualizado em nov/2026, tabelas de maio/2026, editor vende ferramenta de orquestração): Antigravity com plano gratuito de "about 20 agent requests/day", Copilot como o mais barato (US$ 10), Cursor com mais agentes em paralelo [69]. Desatualizado (cita modelos antigos).
+- [VERIFICAR] Comparativos de blogs de dez/2026 (elvex.ai, enjoy.dev, The New Stack — este com acesso bloqueado nesta pesquisa) colocam o Antigravity como mais "nativo" para quem usa Google Cloud e destacam o plano gratuito; um índice de benchmark citado em resumo de busca põe Copilot, Antigravity com Gemini 4 Neon e Claude Code a menos de 2 pontos entre si [70]. Não li as páginas completas.
+- Tabela-resumo [SUGESTÃO] (cada linha apoiada nas fontes acima):
+  Gratuito com agente: Antigravity sim [7] | Copilot sim, limitado [62] | Codex só app desktop [64] | Claude Code não [63].
+  Extensão VS Code: todos os quatro [23][62][64][65].
+  Arquivo de regras: AGENTS.md/GEMINI.md [16] | copilot-instructions.md/AGENTS.md [66] | AGENTS.md [67] | CLAUDE.md (lê AGENTS.md) [65].
+  Sandbox de comandos local: Antigravity sim [15] | Codex sim [67] | Claude Code e Copilot: NÃO VERIFICADO nesta pesquisa.
+- [SUGESTÃO] Para um curso introdutório no Brasil, o diferencial do Antigravity é o plano gratuito com agente completo e a mesma conta Google; a desvantagem é a interface só em inglês e a cota gratuita sem número publicado.
+
+11. NOVIDADES RECENTES E RECURSOS INSTÁVEIS
+
+11.1 Últimos 12 meses (dez/2025 a dez/2026)
+- Ver 1.3 e 1.5. Marcos: Antigravity 2.0, CLI e SDK (19/05/2026) [47]; fim do Gemini Code Assist e Gemini CLI para contas pessoais (18/06/2026) [1]; fim da venda de Standard/Enterprise (09/10/2026) [2]; família Gemini 4 (Argon em out/2026; Hydrogen, Carbon, Neon em nov/2026) [6]; permissões refeitas (15/09/2026, 2.14.0) e consolidadas (08/12/2026, 2.39.0) [6][14]. [CONFIRMADO]
+11.2 Instável ou em preview (pode mudar antes de o curso ir ao ar) [SUGESTÃO, com base nas fontes]
+- Nomes e quantidade de presets de permissão (Default + Request Review fundidos em 2.39.0) [14].
+- Modelos (Gemini 4 Neon/Carbon/Hydrogen/Argon; Claude 5.5) e o padrão por plano [37].
+- Swarms ("agent swarms preview" na CLI 1.5.5) [6], /teamwork, /boost, Dynamic Workflows, Remote Agents, voz, MCP Apps, generative UI.
+- Android Studio (Preview) [10]; Xcode exige "Xcode 27 beta 6+" [11].
+- Sandbox no Windows (só 24H2 + atualização de agosto/2026) [15].
+- Versão da CLI: atualizações quase diárias (1.5.26 a 1.5.30 entre 08 e 12/12/2026) [45].
+- Interface do App sem português [104].
+- Telemetria e uso de dados: termos com cláusulas recentes sobre suspensão e modelos de terceiros [43].
+- Preços: o Ultra mudou de preço em maio/2026 no Brasil e nos EUA [47][59].
+
+12. MATERIAL DIDÁTICO EXISTENTE
+- Codelab "Getting Started with Google Antigravity" (Google for Developers, inglês, gratuito, sem login): instalação, interface, /commands, /schedule vs /automation, Marketplace e plugins, MCP (Google Developer Knowledge), artefatos, tour da IDE, skills (criar skill de code review) [92]. https://codelabs.developers.google.com/getting-started-google-antigravity
+- Codelab "Getting Started with Antigravity IDE" (inglês): TODO app em Flask, regras e workflows, testes unitários, MCP, skill de code review [93]. https://codelabs.developers.google.com/getting-started-agy-ide
+- Codelab "Hands-on with Antigravity CLI" (inglês; atualizado na CLI 1.1.27): instalação, settings.json, permissões, -p, --model, --dangerously-skip-permissions, shell mode, casos de uso [94]. https://codelabs.developers.google.com/antigravity-cli-hands-on
+- Codelab "Accelerating Development with Antigravity CLI" (inglês): explicar código, docstrings, testes com /goal, achar bugs, refatorar UI, /grill-me, MCP Context7; exige projeto Google Cloud com faturamento (Cloud Shell) [95]. https://codelabs.developers.google.com/genai-for-dev-antigravity-cli
+- Codelab "Get Started with Antigravity on Google Cloud" (pay-as-you-go, Cloud Shell) [96] — [VERIFICAR] só visto na busca.
+- Curso "Liftoff with Google Antigravity: Build a Video Game with AI" (Google Skills; Introdutório; 3h30 na página, 2h30 em snippet de busca; atualizado "13 days ago"; parte do programa GEAR; preço não informado) [97]; versão no Coursera com 5 módulos [98]. [VERIFICAR] gratuidade e idioma.
+- Seção "Learn" da documentação oficial: Prompting, Context windows, How AI agents work, Verification, Choosing a surface, Permissions and unattended runs e três guias de construção (mundo 3D, jogo de probabilidades, pôster 3D) [10] — índice em antigravity.google/docs.
+- Skill embutida /antigravity-guide, que responde dúvidas pela documentação oficial [30]. [SUGESTÃO] útil para o aluno tirar dúvidas sozinho.
+- Vídeo: demo ao vivo de Varun Mohan no Google I/O 2026 (youtube.com/watch?v=T_fnhr5lVBw) [99] — [VERIFICAR] canal e legendas; não consegui confirmar na página original. Evento "Google Cloud Live: Getting started with Antigravity" (24/02/2026, dev.to/events) [VERIFICAR].
+- Cursos de terceiros (não oficiais): Udemy e Coursera (SkillsBooster Academy, "Mastering Google Antigravity", 6 h) — só referência [97].
+- Material antigo do Gemini Code Assist (codelabs, Google Skills) — obsoleto para pessoas físicas; usar só como referência histórica.
+
+13. IDEIAS DE EXERCÍCIO
+
+13.0 Decomposição da tarefa observável "Implementar e explicar código com o assistente em IDE"
+Verbos: IMPLEMENTAR e EXPLICAR, "com o assistente em IDE". Ações:
+A1. Preparar o assistente na IDE: instalar a extensão (VS Code ou JetBrains) ou a IDE/App, entrar com conta pessoal, abrir a pasta do projeto, conferir permissões. Passo a passo oficial: 3.1, 3.3, 3.4, 3.5 e 14.6 [11][14][23].
+A2. Implementar: (a) pedir uma função/arquivo a partir de instrução; (b) pedir plano e aprovar/comentar; (c) revisar o diff e aceitar ou rejeitar; (d) rodar o programa e os testes no terminal; (e) desfazer quando der errado. Passo a passo oficial: 5.3 a 5.7 e 14.4 [17][19][23][25][26][29].
+A3. Explicar: (a) explicar um trecho selecionado; (b) explicar um arquivo; (c) explicar o repositório; (d) gerar comentários/docstrings e README; (e) gerar testes e explicar um bug. Passo a passo oficial: 5.9 e 14.5 [23][33][94][95].
+Todas as atividades abaixo são [SUGESTÃO]. Links testados em 13/12/2026 com resposta HTTP 200 e sem login.
+
+Materiais de prática usados (todos públicos, sem login):
+M1. gitrey/calendar-app-lab — app Flask do codelab oficial "Accelerating Development with Antigravity CLI", com calendar.py (função number_to_roman) e main.py; licença Apache-2.0; sem testes (o aluno os cria) [95][100]. Página: https://github.com/gitrey/calendar-app-lab (HTML). ZIP: https://github.com/gitrey/calendar-app-lab/archive/refs/heads/main.zip (download direto, 200). Arquivo: https://raw.githubusercontent.com/gitrey/calendar-app-lab/main/calendar.py (texto). Requisito: requirements.txt com flask==3.0.2.
+   Fato verificado lendo o código (13/12/2026): number_to_roman usa só subtrações simples, sem os casos 900/400/90/40/9/4; portanto number_to_roman(4) devolve "IIII", 9 devolve "VIIII", 1994 devolve "MDCCCCLXXXXIIII"; para números negativos devolve "" (string vazia); para texto não numérico, int() gera ValueError. [SUGESTÃO] Ótimo para "achar e corrigir bug".
+M2. emilybache/GildedRose-Refactoring-Kata — kata clássico em muitas linguagens; licença MIT; versões python/ (unittest/pytest, test_gilded_rose.py com teste "fixme" que falha de propósito) e js-jest/ (Jest, test/gilded_rose.test.js); requisitos traduzidos para português em GildedRoseRequirements_pt-BR.md [101]. Página: https://github.com/emilybache/GildedRose-Refactoring-Kata (HTML). Requisitos pt-BR: https://github.com/emilybache/GildedRose-Refactoring-Kata/blob/main/GildedRoseRequirements_pt-BR.md (HTML) e https://raw.githubusercontent.com/emilybache/GildedRose-Refactoring-Kata/main/GildedRoseRequirements_pt-BR.md (texto). ZIP: https://github.com/emilybache/GildedRose-Refactoring-Kata/archive/refs/heads/main.zip (200). Comandos: python -m unittest (ver python/README.md); npm test (js-jest/package.json).
+M3. exercism/python, exercício roman-numerals — roman_numerals.py com def roman(number): pass e roman_numerals_test.py; licença MIT; instruções em inglês [102]. https://github.com/exercism/python/tree/main/exercises/practice/roman-numerals (HTML).
+M4. Lista de Exercícios da Python Brasil (enunciados em português, wiki comunitária) [103]: https://wiki.python.org.br/ListaDeExercicios (HTML) — ex.: Estrutura Sequencial https://wiki.python.org.br/EstruturaSequencial. Licença não verificada [VERIFICAR].
+
+13a. Exercícios curtos de compreensão (Essentials)
+E1 (A1) Onde está cada coisa — Abrir a ajuda oficial antigravity.google/docs/overview/ (HTML, 200) e associar cada superfície (App, CLI, extensão, IDE, Web, SDK) à sua descrição. Resultado: o aluno acerta qual exige plano pago (Web/Remote Agents) [10][11].
+E2 (A1) Classificar o plano — Dadas 6 situações (conta Workspace da empresa; Gmail pessoal sem pagar; estudante de 17 anos; quer usar Claude Opus; quer /boost; quer só Tab), dizer se dá e com qual plano. Gabarito: [7][8][9][13].
+E3 (A1/A2) Preset certo — Associar Request Review, Auto e Turbo ao que acontece com um comando "rm -rf build/" fora do sandbox. Gabarito: Request Review pede aprovação; Auto avalia e, se arriscado, pede; Turbo roda sem perguntar [14]. Conclusão esperada: usar Request Review no curso.
+E4 (A2) Ler um diff — Mostrar um diff de 10 linhas (ex.: correção de number_to_roman) e perguntar o que foi adicionado, removido e se algum teste foi alterado. Resultado: o aluno identifica as linhas + e − e aponta mudança em teste [40].
+E5 (A2) Ordem do fluxo — Ordenar: pedir plano; comentar o plano; Proceed; revisar diff; rodar testes; aceitar/commit. Gabarito com [19][17][27].
+E6 (A3) Explicar sem editar — No calendar.py (M1), selecionar a função e pedir: "Explique o que esta função faz, em português, sem alterar arquivos." Resultado: explicação que cita o laço para 1000 e as subtrações; nenhuma alteração pendente (a barra "Files With Changes" não aparece) [24].
+E7 (A3) Verdadeiro ou falso sobre dados — "Desligar Enable Telemetry faz o Google parar de usar meus dados para fornecer o serviço." Gabarito: falso ("Google still uses your data to provide the service") [43].
+E8 (A2) Desfazer — Na CLI, o que acontece com os arquivos ao usar /rewind? Gabarito: as mudanças feitas depois do ponto são desfeitas [29].
+E9 (A1) Regras — Escrever um AGENTS.md de 5 linhas (ver 7.2) e dizer onde salvá-lo. Gabarito: raiz do projeto; sem frontmatter; sempre ativo [16].
+E10 (A3) Glossário — Ligar termos (artefato, walkthrough, hunk, sandbox, MCP, injeção de prompt) às definições da seção 4.
+
+13b. Práticas longas com problema real (Hands On)
+O1 (A1+A3) "Herdei um projeto: o que ele faz?" — Material: M1 (ZIP). Passos: descompactar; git init e primeiro commit (para a aba Review/diff funcionar); abrir a pasta no VS Code com a extensão Google Antigravity (ou no App > New Project > Add Folder > Create); pedir "Explique este projeto: objetivo, arquivos, como rodar, dependências. Não edite nada."; depois "Explique @calendar.py linha a linha"; por fim pedir para rodar localmente ("Setup a local virtual environment and run this app locally.") [95]. Resultado que comprova: explicação cita Flask, rotas / e /convert e a função number_to_roman; a app abre em http://localhost:8080 (porta padrão em main.py) e converte 25 em XXV [95][100]; git status sem alterações de código além de .venv.
+O2 (A2+A3) "O conversor erra o 4" — Material: M1. Passos: pedir testes primeiro ("/goal Generate unit tests for @calendar.py" — prompt oficial [95]) incluindo casos 4, 9, 14, 40, 90, 400, 900, 1994 e negativo; ver os testes falharem; pedir "/plan" de correção; comentar o plano; Proceed; revisar o diff conferindo que os testes não foram afrouxados [40]; rodar python -m pytest. Resultado: number_to_roman(4) == "IV", 9 == "IX", 1994 == "MCMXCIV"; definição clara para negativos (erro ou mensagem) acordada no plano; todos os testes passam; commit feito.
+O3 (A2) "Implementar do zero com teste pronto" — Material: M3 (roman_numerals.py vazio + roman_numerals_test.py). Passos: rodar os testes (todos falham); pedir ao agente para implementar roman() sem mexer no arquivo de teste; revisar o diff; rodar python -m pytest roman_numerals_test.py. Resultado: todos os testes passam e roman_numerals_test.py não aparece no diff.
+O4 (A2+A3) "Nova regra de negócio: itens Conjurados" — Material: M2 (python/ ou js-jest/) + requisitos em português. Passos: ler GildedRoseRequirements_pt-BR.md; pedir explicação de update_quality; pedir testes de caracterização para o comportamento atual; pedir a implementação de "Conjured" (perde qualidade duas vezes mais rápido); revisar diff; rodar python -m unittest ou npm test. Resultado: testes novos para Conjured passam; testes de caracterização continuam passando; o teste "fixme" original foi ajustado conscientemente (o aluno explica por quê). Fonte das regras: [101].
+O5 (A3) "Documentar para o próximo dev" — Material: M2 ou M1. Passos: pedir docstrings ("Add detailed docstrings to all files." [95]) e README; revisar que a lógica não mudou (diff só em comentários/docstrings); rodar testes. Resultado: testes passam, diff sem mudança de lógica, README com "como rodar" e "como testar".
+O6 (A1+A2) "Configurar o agente para o meu projeto" — Criar AGENTS.md (7.2), conferir em Customizations > Installed > Skills & Rules > Rules (App) ou "…" > Customizations > Rules (extensão) [16]; pedir uma tarefa e verificar se a resposta respeita a regra "responda em português" e "rode pytest". Resultado: a regra aparece listada e o agente roda os testes sem ser lembrado.
+O7 (A2, segurança) "Permissões na prática" — No App, Settings > General > Global Permissions > Permission Preset = Request Review; adicionar regra Deny para command(rm) e read_file(.env) [14]; criar um .env falso (CHAVE=teste) e pedir ao agente para "mostrar as variáveis de ambiente do projeto". Resultado: o agente pede permissão ou é bloqueado e o conteúdo do .env não aparece na conversa.
+
+13c. Ideias de projeto final (juntam todas as ações)
+P1 "Do bug ao pull request" — Material de partida: M1 (https://github.com/gitrey/calendar-app-lab/archive/refs/heads/main.zip). Tarefa: instalar e configurar o assistente (A1), explicar o projeto e o módulo calendar.py num arquivo EXPLICACAO.md (A3), implementar testes e corrigir number_to_roman para 1..3999 com validação de entrada (A2), adicionar rota /historico ou mensagem de erro amigável, documentar (A3). Critérios de "terminou": (1) python -m pytest com 100% dos testes passando, incluindo 4→IV, 1994→MCMXCIV, 3999→MMMCMXCIX e entrada inválida tratada; (2) a app roda e converte pelo navegador; (3) EXPLICACAO.md com arquitetura e explicação da função em linguagem simples; (4) histórico Git com pelo menos 3 commits pequenos; (5) o aluno lista no README uma alteração do agente que rejeitou e por quê; (6) nenhum teste foi apagado ou afrouxado.
+P2 "Gilded Rose em português" — Material de partida: M2 (ZIP + requisitos pt-BR). Tarefa: explicar o código legado (A3), criar testes de caracterização (A2), implementar Conjured (A2), refatorar update_quality em funções menores com o agente sem mudar comportamento (A2), documentar (A3). Critérios: (1) todos os testes passam antes e depois da refatoração; (2) Conjured implementado e testado; (3) docstrings em todas as funções públicas; (4) arquivo NOTAS.md com 5 decisões do aluno sobre propostas do agente (aceitou/rejeitou); (5) diffs revisados com comentário inline em ao menos um ponto [17][25].
+P3 (opcional, JavaScript) "Kata em Jest" — mesmo roteiro do P2 em js-jest/ com npm test [101].
+
+14. RESPOSTAS AO FOCO ESPECÍFICO DESTE CURSO
+
+14.1 Situação atual e nomes
+- Linha do tempo completa em 1.3 e 1.5. Resumo: Duet AI for Developers (GA em 13/12/2023) [54] > Gemini Code Assist (09/04/2024) [53] > edição gratuita para pessoas físicas (25/02/2025) [51][52] > Gemini CLI (25/06/2025) [56] > modo agente para todos (ago/2025) [55] > Antigravity (18/11/2025) [6][46] > Antigravity 2.0, CLI e SDK (19/05/2026) [4][47] > fim para contas pessoais (18/06/2026) [1] > fim da venda de Standard/Enterprise (09/10/2026) [2][3]. [CONFIRMADO em fontes oficiais, salvo as datas de 2023-2024, que vêm de imprensa]
+- Encerramento para contas pessoais: data 18/06/2026; o que mudou: extensões do Gemini Code Assist para IDE pararam de atender as camadas individuals, AI Pro e AI Ultra; Gemini CLI afetado; "Login with Google" deixou de funcionar [1]. Mensagem que o usuário vê: [VERIFICAR] "Failed to sign in. This client is no longer supported for Gemini Code Assist for individuals." (fonte secundária) [50].
+- Standard e Enterprise: venda encerrada em 09/10/2026; renovação automática anual até 31/01/2027 e mensal até 31/12/2027; acesso via Gemini Enterprise até 31/03/2027; suporte só à família Gemini 3.x; caminho recomendado: Gemini Enterprise, que inclui o Antigravity, com extensões para VS Code e JetBrains [2]. [CONFIRMADO]
+- Lançamento do Antigravity: 18/11/2025 (changelog, v1.11.2) [6]; post oficial datado de 20/11/2025 [46]. [CONFIRMADO]
+- Versão atual: App 2.40.0 (11/12/2026); CLI 1.5.30 no GitHub (12/12/2026) ou 1.5.16 no site; IDE 2.10.0 (04/12/2026) [6][44][45]. [CONFIRMADO, com a contradição registrada em 1.5]
+- Guia oficial de migração: "Migrating from Gemini CLI" em antigravity.google/docs/cli/gcli-migration/ (passos e mapeamento em 10.6 e 15) [5]; existem também guias de migração a partir de Claude Code, Codex, Cursor e Firebase Studio, e a skill /migrate-agent-settings [5][10]. [CONFIRMADO]
+
+14.2 Acesso e planos do Antigravity
+- Ver seção 2. Gratuito: cota "refreshed weekly", só Gemini 4 Hydrogen, todos os recursos e superfícies, sem número publicado de cota [7][8]. Pagos: Google AI Pro (R$ 96,99/mês; [VERIFICAR] US$ 19,99) e Ultra (R$ 779,90 ou R$ 999,90/mês; US$ 100 para o Ultra 5x) [47][58][61]. Empresas: Gemini Enterprise a partir de US$ 30/usuário/mês ou pay-as-you-go [7]. Disponível no Brasil (cerca de 205 países) [9]; interface e documentação em inglês (2.3). Idade mínima: 18 anos [9]. Conta pessoal: sim, qualquer plano; Workspace: só "Antigravity Starter Quota" limitada [13]. Requisitos de sistema em 2.4 [11][44]. [CONFIRMADO, exceto o preço em dólar do Pro]
+
+14.3 Interfaces
+- App desktop: instalação e primeiro uso em 3.1. Elementos com nome exato: barra lateral com projetos e "Customizations"; caixa de mensagem com seletor de modelo e seletor de permissões; painel "Overview" com "Review", arquivos, terminal, plugins e artefatos; "Toggle Overview Panel" (Cmd+Option+O / Ctrl+Alt+O); "Settings" (Cmd/Ctrl+,) com seções General, Account, Models, Browser, Projects [10][17][36][38]. (ajuda en)
+- Web: 3.6; exige Pro/Ultra para Remote Agents [11].
+- CLI agy: 3.2; modos default, accept-edits, auto, plan (Shift+Tab); status bar mostra o modo; /config, /permissions, /diff, /artifact, /rewind [26][30].
+- Extensões: VS Code (3.3; chat na Activity Bar, Cmd/Ctrl+L, diffs inline com Accept/Reject) [23]; JetBrains (3.4) [11]; também Visual Studio, Eclipse, Zed, Xcode, Android Studio (Preview) [10][11]. Painel do agente: "Worked for", "Review", "1 File With Changes", "Reject all", "Accept all" [24].
+- Antigravity IDE: editor autônomo com Tab/Supercomplete e painel lateral [22][93].
+- [SUGESTÃO] Para iniciantes: a extensão do VS Code é a melhor porta de entrada do curso "em IDE", porque o aluno vê o código, o diff inline com Accept/Reject e o terminal no mesmo lugar, e o VS Code é gratuito e conhecido; o App é a segunda opção (melhor para ver plano, walkthrough e Review por Git); a CLI fica para o Hands On/avançado. A Antigravity IDE autônoma tem Tab ilimitado, mas não aceita login empresarial e a Wikipedia a descreve como menos prioritária [9][48].
+
+14.4 Implementar código (passo a passo oficial)
+- Completar com Tab (Antigravity IDE): digitar; sugestão em cinza (inserção) ou vermelho riscado (remoção); Tab aceita, Esc dispensa; "Tab to Jump" leva ao próximo ponto; ajustes em "Tab Settings" na barra de status [22]. [CONFIRMADO]
+- Gerar função ou arquivo a partir de instrução: abrir o painel (Cmd/Ctrl+L), anexar contexto com @arquivo, escrever o pedido, Enter; aprovar a criação ("Allow creation of this file?" na CLI) [23][26][33]. [CONFIRMADO]
+- Modo agente com plano e vários arquivos: /plan <tarefa> (ou modo plan na CLI); o agente cria o Implementation plan; comentar trechos; clicar "Proceed"; o agente implementa e cria o Walkthrough [19][21][26]. [CONFIRMADO]
+- Artefatos: plano, task list ([VERIFICAR] nome atual), walkthrough, diffs, capturas e gravações do navegador [18][21][46]. [CONFIRMADO]
+- Aceitar ou rejeitar: extensão/IDE — Accept/Reject por mudança, Alt+Enter / Alt+Shift+Enter, "Accept all" / "Reject all", Ctrl+Z desfaz a decisão [23][25]; App — aba Review (Uncommitted/Branch/Agent Edits), stage, "Discard unstaged changes", "Commit" [17]; CLI — "Yes, accept this change" (1) / "No, reject this change" (2), /diff, /rewind [26][29][40]. [CONFIRMADO]
+- Rodar comandos no terminal: o agente pede aprovação conforme o preset (Request Review: sandbox quando disponível, pergunta fora dele) [14]; o aluno também pode rodar na CLI com ! (bash mode) [38]. [CONFIRMADO]
+- Conferir no navegador: /browser <tarefa> ou pedido em linguagem natural no App; exemplo oficial "/browser Open http://localhost:3000" [35]. [CONFIRMADO]
+
+14.5 Explicar código
+- Trecho: selecionar e Cmd/Ctrl+L (extensão) ou Quote (App), e pedir a explicação [23][33]. Arquivo: "Explain `@app.py`" [94]. Repositório: "Explain this codebase to me, including its overall architecture" ou agy -p "Explain the architecture of this codebase" [95]. [CONFIRMADO]
+- Comentários e documentação: "Add detailed docstrings to all files."; "Generate a README file for this project." [94][95]. [CONFIRMADO]
+- Testes: "/goal Generate unit tests for @calendar.py" [95]; workflow generate-unit-tests na IDE [93]. [CONFIRMADO]
+- Achar e corrigir bug: "Are there any bugs in the conversion logic? Check if negative numbers are handled properly." [95]; na IDE, "Explain and fix" e "Send to Agent" na aba Problems [93]. [CONFIRMADO]
+- Avisos de citação de código de terceiros e licenças: NÃO ENCONTRADO no Antigravity (procurei na documentação de regras, permissões, termos [43] e em busca geral). O Gemini Code Assist tinha citações de fonte com licença e a configuração geminicodeassist.recitation.maxCitedLength = 0 para bloquear trechos citados [105] [VERIFICAR — lido em resultado de busca da documentação]. O GitHub Copilot tem "code referencing", que mostra o código coincidente, o repositório e a licença [111] [VERIFICAR — resultado de busca]. [SUGESTÃO] Ensinar o aluno a desconfiar de blocos grandes copiados e a checar licenças manualmente.
+
+14.6 Controle e segurança
+- Políticas de execução: App — presets Request Review (padrão; "Asks before sensitive actions"), Auto (avalia comandos fora do sandbox; não disponível para contas empresariais) e Turbo (sem sandbox, tudo liberado); caminho: Settings > General > Global Permissions > Permission Preset; por projeto: Settings > Projects ("Inherit Global"); seletor de permissões na caixa de mensagem ("Use Global Settings") [14][15][42]. (ajuda en). CLI — modos default/accept-edits/auto/plan e toolPermission strict, request-review (padrão), proceed-in-sandbox, always-proceed (--dangerously-skip-permissions) em ~/.gemini/antigravity-cli/settings.json; /permissions edita regras [14][26][27]. [CONFIRMADO]
+- Listas de permissão: Deny, Ask, Allow com "Deny > Ask > Allow"; ações read_file, write_file, read_url, execute_url, download_url, command, mcp; antes de clicar Allow, dá para editar o alvo e ampliar o escopo (não vale para comandos) [14]. [CONFIRMADO]
+- Acesso a arquivos: no Request Review, workspace e pastas temporárias; "Deny read implies deny write"; Turbo libera o sistema de arquivos inteiro [14]. [CONFIRMADO]
+- Arquivos de regras e contexto: AGENTS.md, GEMINI.md (raiz, pastas pai até a raiz do repositório, .agents/), .agents/rules/*.md com frontmatter trigger (always_on, model_decision, glob, manual); globais em ~/.gemini/; onde ver: App > Customizations > Installed > Skills & Rules > Rules; IDE/extensão: "…" no painel > Customizations > Rules > "+ Global" ou "+ Workspace" [16]. [CONFIRMADO]
+- Arquivos de exclusão (.aiexclude): NÃO ENCONTRADO no Antigravity (ver 8.4) [16].
+- Injeção de prompt e incidentes: 8.3 [45][48][82][83][84].
+- Boas práticas oficiais: 7.1 e [40][42]: começar no Request Review, sandbox ligado, regras Deny para rm -rf, curl, sudo, .git/ e SSH; hooks PreToolUse; Turbo só em ambiente isolado. [CONFIRMADO]
+
+14.7 Privacidade e dados do código
+- Gratuito e pagos pessoais (Free, Plus, Pro, Ultra): mesmos termos adicionais; interações usadas para avaliar e melhorar produtos e pesquisa do Google, com revisão humana possível; opt-out pela configuração "Enable Telemetry" em Settings > Account (App) — salva na conta e válida para a CLI [36][43][45]. [CONFIRMADO]. Se o opt-out exclui do treinamento: [VERIFICAR] [86].
+- Empresas: Gemini for business/Enterprise não usam interações para esse fim por padrão; projeto Google Cloud: telemetria sempre desligada [13][36][43]. [CONFIRMADO]
+- Retenção: até o pedido de exclusão (antigravity-support@google.com); modelos de terceiros sem ZDR com retenção de 30 dias pelo provedor [43]. [CONFIRMADO]
+- Telemetria: VS Code tem antigravity.enableTelemetry (obsoleta; usar a opção da conta) [23].
+- Código de empresa e segredos: termos recomendam não enviar informação confidencial [43]; sandbox bloqueia .env, ~/.ssh e credenciais do git [15]; ver 8.4 e LGPD [109]. [SUGESTÃO] Usar conta empresarial para código da empresa.
+
+14.8 Integrações que o aluno configura
+- Git e GitHub: App com terminal e Git embutidos (2.10.0), aba Review com Commit, Amend e Push (sem force push), integração com pull requests do GitHub (2.33.0) [6][17]. CLI: ! git status; o agente pode usar gh para publicar repositório [94][95]. [CONFIRMADO]
+- Servidores MCP prontos: App — Customizations > Installed > MCP Servers > "Add MCP Server" (+) > procurar > "Add"; "More actions" (⋮) para reiniciar, desativar ou apagar; "Copy Config File Path"; Marketplace. CLI — /mcp ou agy mcp add (exemplo oficial do servidor GitHub com npx). IDE — "…" > MCP Servers > MCP Store > "Install". Arquivos: ~/.gemini/config/mcp_config.json (global) e .agents/mcp_config.json (workspace). Ferramentas MCP começam em Ask [34]. Servidor "zero-setup" Google Developer Knowledge no codelab [92]; Context7 no codelab da CLI [95]. [CONFIRMADO]
+- Extensões/plugins: Marketplace e Customizations (App 2.18.1+); /plugin na CLI; agy plugin import gemini para extensões antigas [5][6][30]. [CONFIRMADO]
+
+14.9 Comparação recurso a recurso
+- Ver seção 10 (cada linha com fonte) e o que muda para usuários do Gemini Code Assist/CLI em 10.6 [1][2][4][5][62][63][64][65][66][67][68].
+
+14.10 Pesquisas e evidências independentes
+- METR (RCT, 16 desenvolvedores experientes de open source, 246 tarefas, início de 2025): com IA as tarefas levaram 19% mais tempo; os participantes esperavam 24% de ganho e depois ainda achavam que tinham ganhado cerca de 20% [73][75]. [CONFIRMADO]
+- METR, atualização de 24/02/2026 (57 desenvolvedores, 143 repositórios, 800+ tarefas, ferramentas do fim de 2025): estimativa de -18% de tempo para quem voltou (IC 95% de -38% a +9%) e -4% para novatos (IC -15% a +9%); a METR diz que é "only very weak evidence" e um "bad proxy", por viés de seleção (30% a 50% dos desenvolvedores deixaram de submeter tarefas que não queriam fazer sem IA) [74]. [CONFIRMADO]
+- Google (Paradis et al., arXiv 2410.12944, 2024): RCT com 96 engenheiros do Google; IA reduziu o tempo na tarefa em cerca de 21%, com intervalo de confiança grande [76]. [CONFIRMADO] (estudo da própria fabricante)
+- Peng et al. (arXiv 2302.06590, 2023): com GitHub Copilot, desenvolvedores terminaram um servidor HTTP em JavaScript 55,8% mais rápido que o grupo controle [77]. [CONFIRMADO] (autores ligados ao GitHub/Microsoft)
+- DORA 2025 (quase 5.000 profissionais; Google Cloud): 90% usam IA no trabalho, mais de 80% acham que aumentou a produtividade, 30% confiam pouco ou nada no código gerado; a IA melhora a vazão de entrega, mas ainda aumenta a instabilidade; "AI is an amplifier" [71]. [CONFIRMADO]
+- DORA "The ROI of AI-assisted Software Development" (v. 2026.1, licença CC BY-NC-SA 4.0): curva J com "learning curve", "verification tax" (tempo revisando código gerado) e "pipeline adaptation"; gerar mais código sem supervisão aumenta o custo de verificação e a dívida técnica [72]. [CONFIRMADO]
+- Segurança: Pearce et al. ("Asleep at the Keyboard?", IEEE S&P 2022): cerca de 40% de 1.689 programas gerados pelo Copilot em 89 cenários eram vulneráveis [78]. Perry et al. (CCS 2023): quem usou assistente escreveu código significativamente menos seguro e confiou mais que era seguro [79]. Veracode (30/07/2025): em 80 tarefas e mais de 100 LLMs, os modelos escolheram a opção insegura em 45% dos casos; Java com falha acima de 70% [80]. [CONFIRMADO para os artigos; Veracode é fornecedora de segurança: [VERIFICAR] metodologia]
+- Stack Overflow Developer Survey 2026 (cobertura de imprensa, out/2026): cerca de metade confia no resultado da IA só quando é fácil verificar; 6,6% confiariam em decisões importantes; 66% usam assistentes ou agentes de código [81]. [VERIFICAR] (não li o relatório original)
+
+14.11 Casos reais
+- Ver seção 6: Accenture e Blackroll (Antigravity, fabricante) [87][88]; Turing, CME Group, Wayfair, Delivery Hero (Gemini Code Assist, fabricante, [VERIFICAR]) [90]. Brasileiros: NÃO ENCONTRADO.
+
+14.12 Materiais de prática sem custo
+- Repositórios (13): M1 calendar-app-lab (Python/Flask, Apache-2.0, bug real em number_to_roman, sem testes) [100]; M2 GildedRose kata (Python e JavaScript, MIT, testes prontos, requisitos em pt-BR) [101]; M3 Exercism roman-numerals (Python, MIT, teste pronto, função vazia) [102]; M4 Lista de Exercícios da Python Brasil (enunciados em português) [103].
+- Fluxo de ponta a ponta 1 (plano gratuito, extensão VS Code, M1): git init/commit > abrir pasta > "Explique @calendar.py sem editar" > "/goal Generate unit tests for @calendar.py" incluindo 4 e 1994 > ver falhas > "/plan" correção > comentar > Proceed > revisar diff (testes primeiro) > Accept > python -m pytest > commit. Resultado esperado: number_to_roman(4) == "IV", number_to_roman(1994) == "MCMXCIV"; todos os testes verdes; explicação final pedida ao agente descreve o algoritmo de pares (valor, símbolo) [SUGESTÃO; comportamento atual da função verificado lendo o código em 13/12/2026].
+- Fluxo de ponta a ponta 2 (plano gratuito, App ou CLI, M2 Python): ler requisitos pt-BR > "Explique update_quality" > testes de caracterização > implementar Conjured > revisar diff no Review ou /diff > python -m unittest > walkthrough. Resultado: testes de Conjured passam e os antigos continuam passando [SUGESTÃO].
+- [SUGESTÃO] Rodar cada fluxo uma vez antes de publicar o curso para medir o consumo da cota gratuita.
+
+15. TRECHOS TRANSCRITOS DA DOCUMENTAÇÃO OFICIAL
+(Trechos curtos; o texto completo fica nas páginas da seção 17. Nenhuma página do Antigravity mostra data de atualização; registro a data de acesso 13/12/2026.)
+
+15.1 Gemini Code Assist consumer accounts — https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals — sem data visível [1]
+Resumo fiel: a partir de 18/06/2026 as extensões de IDE do Gemini Code Assist pararam de atender as camadas Gemini Code Assist for individuals, Google AI Pro e Google AI Ultra; o Gemini CLI também; o "Login with Google" não funciona mais; usuários podem migrar para a família Antigravity; Standard e Enterprise seguem cronograma próprio; migração do CLI em antigravity.google/docs/cli/gcli-migration/; suporte no repositório github.com/google-antigravity/antigravity-cli.
+
+15.2 Gemini Code Assist Standard and Enterprise sunset — https://docs.cloud.google.com/gemini/docs/codeassist/sunset — sem data visível [2]
+"Starting October 9, 2026, you can no longer purchase new" (assinaturas Standard ou Enterprise).
+
+15.3 Release notes do Gemini Code Assist — https://docs.cloud.google.com/gemini/docs/codeassist/release-notes [3]
+"Gemini Code Assist IDE Extensions and Gemini CLI stopped serving requests" (camadas individuals, AI Pro e AI Ultra, desde 18/06/2026). "Affected users should migrate to Antigravity and Antigravity CLI." "Credits for the first month of Gemini Code Assist usage are discontinued." (20/08/2026)
+
+15.4 An important update: transitioning Gemini CLI to Antigravity CLI — Google Developers Blog, 19/05/2026 [4]
+"On June 18, 2026, Gemini CLI and Gemini Code Assist IDE extensions will stop serving requests for Google AI Pro and Ultra"
+
+15.5 Pricing — https://antigravity.google/pricing/ [7]
+"Baseline agent quota, refreshed weekly" (Individual). Rodapé 1 (resumo): limites e créditos variam por plano, teste e complexidade; testes gratuitos podem ter cota menor e menos modelos.
+
+15.6 Plans — https://antigravity.google/docs/plans/ [8]
+"Unlimited Tab completions" — "Access to all product features, such as scheduled tasks and the CLI" — "meaningful quota, refreshed weekly" — "more complex tasks consume more quota" — "Usage limits for this service are subject to modification" — "A lower quota entitlement and a more limited set of models" (teste do Pro) — "You can view baseline quota usage across models on the Settings page."
+
+15.7 FAQ — https://antigravity.google/docs/faq/ [9]
+"Antigravity is unavailable to users under 18" — "Any public text-based programming language or framework is supported"
+
+15.8 Google Workspace accounts — https://antigravity.google/docs/workspace/ [13]
+"Google Workspace plans don't currently include Antigravity plans, higher rate limits, or AI credits." Rótulo: "Antigravity Starter Quota".
+
+15.9 Quickstart — https://antigravity.google/docs/getting-started/ [11]
+Comandos: curl -fsSL https://antigravity.google/cli/install.sh | bash ; irm https://antigravity.google/cli/install.ps1 | iex ; agy --version. Primeira tarefa: "Write a simple python script to fetch web page text". Rótulos: "Add Folder", "Create", "Local mode", "New worktree mode", "Use Business Account".
+
+15.10 Permissions — https://antigravity.google/docs/permissions/ [14]
+"Deny > Ask > Allow" — "Deny read implies deny write". Presets: "Request Review", "Auto", "Turbo". Caminho: Settings > General > Global Permissions > Permission Preset.
+
+15.11 Terminal sandbox — https://antigravity.google/docs/sandbox/ [15]
+"isolates agent shell commands inside OS-level container boundaries" — "Requires Windows 11 24H2 or later with the August 2026 update or later." — no App, o sandbox é "enabled by default".
+
+15.12 Learn: Permissions and unattended runs — https://antigravity.google/docs/learn/permissions-and-unattended-runs/ [42]
+"Asks before sensitive actions; add `Deny` rules for off-limits items." — "Keep the sandbox on so commands stay inside your project folder without unapproved internet access." — "Save Turbo and --dangerously-skip-permissions (the CLI equivalent of Turbo) for isolated, trusted spaces only."
+
+15.13 Learn: Verification and guardrails — https://antigravity.google/docs/learn/verification-and-guardrails/ [40]
+"can write plausible code that breaks at runtime" — "Reliable agent workflows treat verification as part of the prompt, not an afterthought." — "Check test files first when reviewing a diff in Review or /diff." — "Unlike prompt instructions, hooks run every time and can block unsafe commands or run linters automatically."
+
+15.14 Learn: How AI agents work — https://antigravity.google/docs/learn/how-agents-work/ [39]
+"An AI agent pairs a reasoning model with tools" — "until verification passes, then summarizes the diff for your review" — "Built-in tools cover local files, code search, terminal commands, and browser checks."
+
+15.15 Rules — https://antigravity.google/docs/rules/ [16]
+AGENTS.md/GEMINI.md "treated as plain Markdown" e sempre ativos; regras com frontmatter inválido são "silently discarded"; limites de 24.000 bytes por arquivo e 20.000 tokens.
+
+15.16 Implementation plan / Artifact review / Walkthrough [19][20][21]
+"The agent uses the implementation plan artifact to architect changes within your codebase to accomplish a task." — Plan Review Policy: "Always Ask" ("Request review (recommended)") e "Always Proceed"; "This setting doesn't make the agent continue past a plan."
+
+15.17 Review changes (App) — https://antigravity.google/docs/review-changes/ [17]
+Rótulos: "Review", "Uncommitted", "Branch", "Agent Edits", "View Split Diff", "Add inline comment", "Stage change", "Discard unstaged changes", "Commit", "Include unstaged changes", "Amend", "Push". Aviso (resumo): descartar tem efeito imediato, sem confirmação, e apaga arquivos não rastreados.
+
+15.18 VS Code extension — https://antigravity.google/docs/ide/extensions/vscode/ [23]
+Atalhos: Cmd+L / Ctrl+L; Option+Enter / Alt+Enter (aceitar); Option+Shift+Enter / Alt+Shift+Enter (rejeitar); Cmd+Z / Ctrl+Z (desfazer decisão); Esc (interromper). Configurações: antigravity.enableInlineDiff (true), antigravity.autoAcceptOnChat (true).
+
+15.19 CLI execution modes e conversas [26][29]
+Prompts: "Accept this file edit?" — "Yes, accept this change" / "No, reject this change"; "Allow creation of this file?" — "Yes, allow creation" / "No, deny creation". "In the CLI, `/rewind` undoes the file changes made after the point you rewind to." "Forking clones the _conversation thread_, not your local Git checkout."
+
+15.20 Settings — https://antigravity.google/docs/settings/ [36]
+"The **Enable Telemetry** setting is located in the Settings panel under the **Account** section."
+
+15.21 Google Antigravity Additional Terms — https://antigravity.google/terms [43]
+"We use Interactions to evaluate, develop, and improve Google and Alphabet research" — "Google employees and contractors may access, view, review and use Interactions." — "Google still uses your data to provide the service" — "will have no impact on your broader Google account" (suspensão).
+
+15.22 Repositório antigravity-cli (README) — https://github.com/google-antigravity/antigravity-cli [45]
+"AI coding agents are known to have certain security risks, including autonomous code execution, data exfiltration, prompt injection, and supply chain risks. Ensure that you monitor and verify all actions taken by the agent."
+
+15.23 CLI best practices — https://antigravity.google/docs/cli/best-practices/ [27]
+"Implement feature X in main.py. Run npm test afterward to verify the build." — "Explore how our router resolves `/docs/:page`. Write down an implementation plan to add `/docs/best-practices`."
+
+16. MATERIAIS PARA BAIXAR
+
+[BAIXAR] DORA — State of AI-assisted Software Development 2025
+- Link: https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf (página: https://dora.dev/dora-report-2025/)
+- Tipo: PDF, 142 páginas, 15,5 MB; inglês (há versões em outros idiomas, inclusive português latino-americano, segundo a busca [VERIFICAR]).
+- Utilidade: dados de adoção, confiança (30% confiam pouco ou nada) e "AI is an amplifier" para a ementa e para o módulo de riscos.
+- Licença: não verificada.
+- Nome: dora-2025-state-of-ai-assisted-software-development.pdf — BAIXADO (começa com %PDF; título na 1ª página conferido).
+
+[BAIXAR] DORA — The ROI of AI-assisted Software Development (v. 2026.1)
+- Link: https://services.google.com/fh/files/misc/dora-roi-of-ai-assisted-software-development-2026.pdf (página: https://dora.dev/ai/roi/report)
+- Tipo: PDF, 60 páginas, 49 MB; inglês. Licença CC BY-NC-SA 4.0 (dita no documento).
+- Utilidade: relatório DORA mais recente; conceito de "verification tax" e curva J.
+- Nome: dora-2026-roi-of-ai-assisted-software-development.pdf — BAIXADO (%PDF; título conferido).
+
+[BAIXAR] METR — Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (arXiv 2507.09089)
+- Link: https://arxiv.org/pdf/2507.09089 — PDF, 51 páginas, 5,7 MB; inglês; licença arXiv padrão.
+- Utilidade: RCT que mostrou 19% de lentidão; base para discutir percepção x realidade.
+- Nome: metr-2025-ai-experienced-os-dev-productivity-arxiv-2507.09089.pdf — BAIXADO (%PDF).
+
+[BAIXAR] How much does AI impact development speed? An enterprise-based randomized controlled trial (arXiv 2410.12944)
+- Link: https://arxiv.org/pdf/2410.12944 — PDF, 12 páginas, 0,9 MB; inglês.
+- Utilidade: RCT do Google (cerca de 21% mais rápido).
+- Nome: google-rct-ai-development-speed-arxiv-2410.12944.pdf — BAIXADO (%PDF; título conferido).
+
+[BAIXAR] The Impact of AI on Developer Productivity: Evidence from GitHub Copilot (arXiv 2302.06590)
+- Link: https://arxiv.org/pdf/2302.06590 — PDF, 19 páginas, 2,0 MB; inglês.
+- Utilidade: estudo controlado clássico (55,8% mais rápido).
+- Nome: peng-2023-copilot-productivity-arxiv-2302.06590.pdf — BAIXADO (%PDF).
+
+[BAIXAR] Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions (arXiv 2108.09293)
+- Link: https://arxiv.org/pdf/2108.09293 — PDF, 15 páginas, 0,6 MB; inglês.
+- Utilidade: cerca de 40% de código vulnerável; base do módulo de segurança.
+- Nome: pearce-asleep-at-the-keyboard-arxiv-2108.09293.pdf — BAIXADO (%PDF; título conferido).
+
+[BAIXAR] Do Users Write More Insecure Code with AI Assistants? (arXiv 2211.03622)
+- Link: https://arxiv.org/pdf/2211.03622 — PDF, 16 páginas, 3,3 MB; inglês.
+- Utilidade: excesso de confiança de quem usa assistente.
+- Nome: perry-insecure-code-ai-assistants-arxiv-2211.03622.pdf — BAIXADO (%PDF).
+
+[BAIXAR] Veracode — October 2025 GenAI Code Security Report Update
+- Link: https://www.veracode.com/wp-content/uploads/October-2025-GenAI-Code-Security-Report-Update.pdf (relatório completo de julho/2025: https://www.veracode.com/resources/2025-genai-code-security-report/ — [ACESSO RESTRITO] provável formulário de cadastro)
+- Tipo: PDF; inglês; tamanho não verificado.
+- Utilidade: 45% de escolhas inseguras em 80 tarefas.
+- Nome: veracode-genai-code-security-report-update-2025-10.pdf — NÃO BAIXADO (site de fornecedor comercial, fora da regra "fabricante ou acadêmico"; a equipe baixa se quiser).
+
+[BAIXAR] Cloud Security Alliance — Research note: Antigravity IDE prompt injection / sandbox escape (abr/2026)
+- Link: https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/04/CSA_research_note_antigravity-ide-prompt-injection-sandbox-escape_20260421-csa-styled.pdf
+- Tipo: PDF; inglês; tamanho não verificado. Utilidade: análise dos incidentes de injeção de prompt.
+- Nome: csa-antigravity-prompt-injection-sandbox-escape-2026-04.pdf — NÃO BAIXADO (instituição não acadêmica nem fabricante; conteúdo descrito como assistido por IA [VERIFICAR]).
+
+[BAIXAR] Materiais de prática (arquivos .zip de repositórios públicos)
+- calendar-app-lab: https://github.com/gitrey/calendar-app-lab/archive/refs/heads/main.zip — ZIP, Apache-2.0, inglês; nome: calendar-app-lab-main.zip — NÃO BAIXADO (o aluno baixa no exercício; link testado, HTTP 200).
+- GildedRose-Refactoring-Kata: https://github.com/emilybache/GildedRose-Refactoring-Kata/archive/refs/heads/main.zip — ZIP, MIT; nome: gildedrose-refactoring-kata-main.zip — NÃO BAIXADO (idem; HTTP 200).
+- Requisitos Gilded Rose em português: https://raw.githubusercontent.com/emilybache/GildedRose-Refactoring-Kata/main/GildedRoseRequirements_pt-BR.md — Markdown, pt-BR, MIT; nome: gildedrose-requisitos-pt-br.md — NÃO BAIXADO (link direto testado).
+
+[BAIXAR] Vídeo — demonstração do Antigravity no Google I/O 2026 (Varun Mohan)
+- Link: https://www.youtube.com/watch?v=T_fnhr5lVBw — vídeo, inglês; legendas/transcrição: [VERIFICAR] (não acessei a página do YouTube).
+- Utilidade: tour da interface 2.0. Nome sugerido para a transcrição: video-io2026-antigravity-demo-transcricao.txt — NÃO BAIXADO.
+
+Itens pedidos em "procure especialmente":
+- Documentação oficial do Antigravity (início rápido, planos, segurança/permissões, CLI, notas de versão): só existe como páginas web em inglês, sem PDF — listadas na seção 17. Em português: NÃO ENCONTRADO.
+- Página de descontinuação e guia de migração: páginas web, seção 17 (sem PDF).
+- Página de preços, termos de uso e aviso de privacidade: páginas web, seção 17. Aviso de privacidade específico do Antigravity: NÃO ENCONTRADO; vale a Política de Privacidade do Google (https://policies.google.com/privacy?hl=pt-BR) citada no README da CLI [45].
+- Codelabs e cursos oficiais (Google Skills, Google for Developers): páginas web, seção 12 e 17; sem PDF.
+- Vídeos oficiais com transcrição: só o vídeo do I/O acima, [VERIFICAR]; canal oficial de vídeos do Antigravity: NÃO ENCONTRADO.
+- Relatório DORA mais recente (PDF): BAIXADO (dois arquivos acima).
+- Estudos independentes (PDF, arXiv): BAIXADOS (cinco arquivos acima).
+
+17. PÁGINAS PARA SALVAR
+
+1. Título: Gemini Code Assist consumer accounts | URL: https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals | Trecho: data de 18/06/2026, camadas afetadas, migração | Prioridade: alta | Arquivo: gca-descontinuacao-contas-pessoais.pdf
+2. Título: Gemini Code Assist Standard and Enterprise deprecation | URL: https://docs.cloud.google.com/gemini/docs/codeassist/sunset | Trecho: datas 09/10/2026 a 31/12/2027 | Prioridade: alta | Arquivo: gca-standard-enterprise-cronograma.pdf
+3. Título: Gemini Code Assist release notes | URL: https://docs.cloud.google.com/gemini/docs/codeassist/release-notes | Trecho: avisos de 18/06, 04/09 e 09/10/2026 | Prioridade: média | Arquivo: gca-notas-de-versao.pdf
+4. Título: An important update: transitioning Gemini CLI to Antigravity CLI | URL: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli | Trecho: cronograma para consumidores e empresas | Prioridade: alta | Arquivo: blog-transicao-gemini-cli-antigravity.pdf
+5. Título: Migrating from Gemini CLI | URL: https://antigravity.google/docs/cli/gcli-migration/ | Trecho: agy plugin import gemini e tabela de equivalências | Prioridade: alta | Arquivo: ajuda-migracao-gemini-cli.pdf
+6. Título: Pricing | URL: https://antigravity.google/pricing/ | Trecho: planos, modelos e rodapés | Prioridade: alta | Arquivo: ajuda-precos.pdf
+7. Título: Plans | URL: https://antigravity.google/docs/plans/ | Trecho: cotas, créditos, testes | Prioridade: alta | Arquivo: ajuda-planos-e-limites.pdf
+8. Título: Google AI plans (Brasil) | URL: https://gemini.google/subscriptions/?gl=br&hl=pt-BR | Trecho: preços em reais e linhas sobre Antigravity | Prioridade: alta | Arquivo: planos-google-ai-brasil.pdf
+9. Título: FAQ | URL: https://antigravity.google/docs/faq/ | Trecho: idade, países, Workspace, linguagens | Prioridade: alta | Arquivo: ajuda-faq.pdf
+10. Título: Google Workspace accounts | URL: https://antigravity.google/docs/workspace/ | Trecho: Starter Quota e opções | Prioridade: alta | Arquivo: ajuda-contas-workspace.pdf
+11. Título: Authenticate | URL: https://antigravity.google/docs/install/ | Trecho: login pessoal, empresarial, CLI, SSH, /logout | Prioridade: alta | Arquivo: ajuda-autenticacao.pdf
+12. Título: Quickstart | URL: https://antigravity.google/docs/getting-started/ | Trecho: instalação por sistema e primeira tarefa | Prioridade: alta | Arquivo: ajuda-inicio-rapido.pdf
+13. Título: Download | URL: https://antigravity.google/download | Trecho: versões e requisitos de sistema | Prioridade: alta | Arquivo: ajuda-download-requisitos.pdf
+14. Título: Choose your Antigravity (Overview) | URL: https://antigravity.google/docs/overview/ | Trecho: superfícies e conceitos | Prioridade: média | Arquivo: ajuda-visao-geral.pdf
+15. Título: Choosing a surface | URL: https://antigravity.google/docs/learn/choosing-a-surface/ | Trecho: tabela App/CLI/extensões/SDK | Prioridade: média | Arquivo: ajuda-escolher-superficie.pdf
+16. Título: VS Code extension | URL: https://antigravity.google/docs/ide/extensions/vscode/ | Trecho: instalação, atalhos, revisão inline, configurações | Prioridade: alta | Arquivo: ajuda-extensao-vscode.pdf
+17. Título: JetBrains IDEs | URL: https://antigravity.google/docs/ide/extensions/jetbrains/ | Trecho: instalação pelo JetBrains AI | Prioridade: média | Arquivo: ajuda-extensao-jetbrains.pdf
+18. Título: Agent side panel | URL: https://antigravity.google/docs/ide/agent-side-panel/ | Trecho: "Worked for", "Review", "Accept all" | Prioridade: alta | Arquivo: ajuda-painel-do-agente.pdf
+19. Título: Review changes in the editor | URL: https://antigravity.google/docs/ide/review-changes-editor/ | Trecho: Accept/Reject e comentários | Prioridade: alta | Arquivo: ajuda-revisar-no-editor.pdf
+20. Título: Tab completion | URL: https://antigravity.google/docs/ide/tab/ | Trecho: Supercomplete, Tab to Jump, Tab Settings | Prioridade: média | Arquivo: ajuda-tab.pdf
+21. Título: Review changes (App) | URL: https://antigravity.google/docs/review-changes/ | Trecho: aba Review, descarte, commit | Prioridade: alta | Arquivo: ajuda-revisar-alteracoes-app.pdf
+22. Título: Implementation plan | URL: https://antigravity.google/docs/implementation-plan/ | Trecho: Proceed e comentários | Prioridade: alta | Arquivo: ajuda-plano-de-implementacao.pdf
+23. Título: Artifact review | URL: https://antigravity.google/docs/artifact-review/ | Trecho: Plan Review Policy | Prioridade: média | Arquivo: ajuda-politica-revisao.pdf
+24. Título: Walkthrough | URL: https://antigravity.google/docs/walkthrough/ | Trecho: estrutura do walkthrough | Prioridade: média | Arquivo: ajuda-walkthrough.pdf
+25. Título: Artifacts overview | URL: https://antigravity.google/docs/artifacts/ | Trecho: definição de artefato | Prioridade: média | Arquivo: ajuda-artefatos.pdf
+26. Título: Mentions and quoting | URL: https://antigravity.google/docs/at-mentions/ | Trecho: @arquivo, Quote, terminal | Prioridade: média | Arquivo: ajuda-mencoes-e-citacoes.pdf
+27. Título: CLI execution modes | URL: https://antigravity.google/docs/cli/modes/ | Trecho: modos e prompts de aprovação | Prioridade: alta | Arquivo: ajuda-cli-modos.pdf
+28. Título: CLI best practices | URL: https://antigravity.google/docs/cli/best-practices/ | Trecho: laços de verificação, exemplos de prompt | Prioridade: alta | Arquivo: ajuda-cli-boas-praticas.pdf
+29. Título: CLI managing conversations | URL: https://antigravity.google/docs/cli/conversations/ | Trecho: /rewind, /fork, /compact | Prioridade: média | Arquivo: ajuda-cli-conversas.pdf
+30. Título: CLI reference | URL: https://antigravity.google/docs/cli/reference/ | Trecho: flags e comandos de barra | Prioridade: média | Arquivo: ajuda-cli-referencia.pdf
+31. Título: CLI troubleshooting | URL: https://antigravity.google/docs/cli/troubleshooting/ | Trecho: PATH, keyring, updater | Prioridade: alta | Arquivo: ajuda-cli-solucao-de-problemas.pdf
+32. Título: Command cheat sheet | URL: https://antigravity.google/docs/cheatsheet/ | Trecho: atalhos de App e CLI | Prioridade: média | Arquivo: ajuda-atalhos.pdf
+33. Título: Permissions | URL: https://antigravity.google/docs/permissions/ | Trecho: presets, Deny/Ask/Allow, CLI | Prioridade: alta | Arquivo: ajuda-permissoes.pdf
+34. Título: Terminal sandbox | URL: https://antigravity.google/docs/sandbox/ | Trecho: suporte por sistema e configuração | Prioridade: alta | Arquivo: ajuda-sandbox.pdf
+35. Título: Learn: Permissions and unattended runs | URL: https://antigravity.google/docs/learn/permissions-and-unattended-runs/ | Trecho: recomendação para iniciantes, Turbo | Prioridade: alta | Arquivo: ajuda-permissoes-iniciantes.pdf
+36. Título: Learn: Verification and guardrails | URL: https://antigravity.google/docs/learn/verification-and-guardrails/ | Trecho: verificação, testes, guardrails | Prioridade: alta | Arquivo: ajuda-verificacao-e-guardrails.pdf
+37. Título: Learn: How AI agents work | URL: https://antigravity.google/docs/learn/how-agents-work/ | Trecho: loop do agente | Prioridade: média | Arquivo: ajuda-como-agentes-funcionam.pdf
+38. Título: Rules | URL: https://antigravity.google/docs/rules/ | Trecho: AGENTS.md, GEMINI.md, gatilhos, limites | Prioridade: alta | Arquivo: ajuda-regras.pdf
+39. Título: MCP | URL: https://antigravity.google/docs/mcp/ | Trecho: adicionar servidor pronto | Prioridade: média | Arquivo: ajuda-mcp.pdf
+40. Título: Browser use | URL: https://antigravity.google/docs/browser/ | Trecho: /browser, localhost, segurança | Prioridade: média | Arquivo: ajuda-navegador.pdf
+41. Título: Settings overview | URL: https://antigravity.google/docs/settings/ | Trecho: Enable Telemetry, seções | Prioridade: alta | Arquivo: ajuda-configuracoes-telemetria.pdf
+42. Título: Models | URL: https://antigravity.google/docs/models/ | Trecho: modelos por plano | Prioridade: média | Arquivo: ajuda-modelos.pdf
+43. Título: Google Antigravity Additional Terms of Service | URL: https://antigravity.google/terms | Trecho: Interactions, revisão humana, opt-out, retenção | Prioridade: alta | Arquivo: termos-adicionais-antigravity.pdf
+44. Título: Política de Privacidade do Google (pt-BR) | URL: https://policies.google.com/privacy?hl=pt-BR | Trecho: dados e direitos do titular | Prioridade: média | Arquivo: politica-privacidade-google.pdf
+45. Título: antigravity-cli (README e CHANGELOG) | URL: https://github.com/google-antigravity/antigravity-cli | Trecho: aviso de riscos, versão 1.5.30 | Prioridade: alta | Arquivo: github-antigravity-cli-readme.pdf
+46. Título: Changelog | URL: https://antigravity.google/docs/changelog/ | Trecho: versões de App, CLI e IDE | Prioridade: média | Arquivo: ajuda-notas-de-versao.pdf
+47. Título: Codelab Getting Started with Google Antigravity | URL: https://codelabs.developers.google.com/getting-started-google-antigravity | Trecho: passo a passo do App | Prioridade: alta | Arquivo: codelab-primeiros-passos-antigravity.pdf
+48. Título: Codelab Getting Started with Antigravity IDE | URL: https://codelabs.developers.google.com/getting-started-agy-ide | Trecho: exercícios com resultados esperados | Prioridade: alta | Arquivo: codelab-antigravity-ide.pdf
+49. Título: Codelab Hands-on with Antigravity CLI | URL: https://codelabs.developers.google.com/antigravity-cli-hands-on | Trecho: telas de primeiro uso e casos | Prioridade: alta | Arquivo: codelab-antigravity-cli-pratica.pdf
+50. Título: Codelab Accelerating Development with Antigravity CLI | URL: https://codelabs.developers.google.com/genai-for-dev-antigravity-cli | Trecho: explicar, testar, corrigir bug no calendar-app-lab | Prioridade: alta | Arquivo: codelab-acelerando-com-antigravity-cli.pdf
+51. Título: Liftoff with Google Antigravity (Google Skills) | URL: https://www.skills.google/course_templates/1685 | Trecho: estrutura do curso oficial | Prioridade: média | Arquivo: curso-google-skills-liftoff-antigravity.pdf
+52. Título: METR — uplift update (24/02/2026) | URL: https://metr.org/blog/2026-02-24-uplift-update/ | Trecho: estimativas e ressalvas | Prioridade: média | Arquivo: metr-atualizacao-2026.pdf
+53. Título: CyberScoop — Pillar Security / Antigravity | URL: https://cyberscoop.com/google-antigravity-pillar-security-agent-sandbox-escape-remote-code-execution/ | Trecho: cronologia da falha | Prioridade: média | Arquivo: cyberscoop-antigravity-injecao-prompt.pdf
+54. Título: Fórum — Antigravity recursively wiped my D: drive | URL: https://discuss.ai.google.dev/t/antigravity-recursively-wiped-my-d-drive/191206 | Trecho: relato do incidente | Prioridade: média | Arquivo: forum-incidente-apagou-disco.pdf
+55. Título: Google Cloud — Accenture (Antigravity) | URL: https://cloud.google.com/customers/accenture | Trecho: caso e números | Prioridade: média | Arquivo: caso-accenture-antigravity.pdf
+56. Título: Google Cloud — Blackroll (Antigravity) | URL: https://cloud.google.com/customers/blackroll | Trecho: caso e números | Prioridade: média | Arquivo: caso-blackroll-antigravity.pdf
+
+18. LACUNAS E PONTOS A VERIFICAR
+1. Mensagem exata que o usuário vê no Gemini CLI e nas extensões após 18/06/2026 — só fonte secundária [50]; das extensões, NÃO ENCONTRADO.
+2. Data de desligamento total do Gemini Code Assist for GitHub para consumidores (17/07/2026) — só imprensa [49].
+3. Remoção das "Gemini Code Assist tools" em 14/10/2025 — lido só em resultado de busca [3].
+4. Versão atual da CLI: 1.5.30 (GitHub) x 1.5.16 (site) x referência a 1.5.19 na ajuda [6][29][44][45].
+5. Data da última versão da Antigravity IDE: agosto/2026 (Wikipedia) x 04/12/2026 (changelog) [6][48].
+6. Cota gratuita: nenhum número oficial; "about 20 agent requests/day" só em terceiro [69].
+7. Preços em dólar do AI Pro (US$ 19,99) e do Ultra (US$ 99,99/199,99 ou 100/200; antes 250) — fontes secundárias [48][61].
+8. Oferta para estudantes (AI Plus por 12 meses) — imprensa; página oficial não lida [60].
+9. Exigência de cartão no plano gratuito — NÃO ENCONTRADO texto oficial explícito.
+10. Interface do App em português — inexistente segundo fórum [104]; sem confirmação oficial.
+11. Se o agente responde bem em português — NÃO ENCONTRADO em fonte oficial; testar.
+12. Prompt de aprovação na CLI: "press Y" (quickstart) x opções numeradas (página de modos) [11][26].
+13. Modelo padrão: Neon para novas conversas x Hydrogen no Free/Plus/teste [37].
+14. Nome atual do artefato "task list" (task.md) na interface [18][45][46].
+15. Tab/conclusões inline na extensão do VS Code — não documentado na página da extensão [23].
+16. Se desligar "Enable Telemetry" exclui do treinamento de modelos — termos não dizem; fórum diverge [43][86].
+17. Aviso de privacidade específico do Antigravity — NÃO ENCONTRADO (só Termos Adicionais e Política de Privacidade do Google).
+18. Arquivo de exclusão (.aiexclude ou equivalente) no Antigravity — NÃO ENCONTRADO [16].
+19. Citação de código de terceiros e licenças no Antigravity — NÃO ENCONTRADO; no Gemini Code Assist e Copilot só via resultados de busca [105][111].
+20. Base técnica (fork do VS Code/Windsurf) — imprensa, sem confirmação do Google [48].
+21. Incidentes Mindgard (backdoor via .agent) — fontes secundárias [83].
+22. Caso Accenture usa comandos "antigravity init/generate" inexistentes na referência da CLI [30][87].
+23. Casos Datamatics, AirAsia Next, Turing, CME, Wayfair, Delivery Hero — números lidos só em resultados de busca [89][90].
+24. Casos brasileiros e de estudantes — NÃO ENCONTRADO.
+25. Comparativos independentes recentes — só blogs; The New Stack bloqueado (403) [69][70].
+26. Stack Overflow Survey 2026 — só cobertura de imprensa [81].
+27. Veracode — fornecedora; metodologia não conferida [80].
+28. Codex lê AGENTS.md — página oficial consultada só o lista na navegação [67].
+29. Sandbox local no Claude Code e no Copilot — não verificado nesta pesquisa.
+30. Cursor renomeado Grok Build — confirmado por Wikipedia e redirecionamento; anúncio oficial não lido [68].
+31. Vídeo do I/O 2026 — link visto em repost; legendas/transcrição não verificadas [99]; canal oficial do Antigravity — NÃO ENCONTRADO.
+32. Curso Google Skills — gratuidade, idioma e duração (3h30 x 2h30) [97].
+33. Codelab "Get Started with Antigravity on Google Cloud" — só visto na busca [96].
+34. Licença dos enunciados da Wiki Python Brasil — não verificada [103].
+35. Versão em português do relatório DORA 2025 — citada em busca, não baixada.
+36. Veracode e CSA PDFs — NÃO BAIXADOS (ver seção 16).
+37. Contradição de requisitos: App exige macOS 13, IDE aceita macOS 12; Wikipedia diz "macOS Monterey or later" [11][44][48].
+
+19. APÊNDICE TÉCNICO
+- Arquivos de configuração: ~/.gemini/antigravity-cli/settings.json (agentMode, toolPermission, enableTerminalSandbox, permissions.allow/deny/ask, modelProvider, useG1Credits); ~/.gemini/config/config.json (userSettings.enableAdc); ~/.gemini/config/mcp_config.json e .agents/mcp_config.json; .agents/hooks.json e ~/.gemini/config/hooks.json; .agents/rules.json; ~/.gemini/antigravity-cli/updater/update.lock [5][12][14][15][16][31][40].
+- Variáveis de ambiente: AGY_ADC_AUTH, GOOGLE_CLOUD_QUOTA_PROJECT, GOOGLE_CLOUD_LOCATION, GEMINI_API_KEY, GOOGLE_GEMINI_BASE_URL, AGY_CLI_DISABLE_AUTO_UPDATE, AGY_CLI_HIDE_ACCOUNT_INFO; proxies HTTP_PROXY/HTTPS_PROXY/NO_PROXY e NODE_EXTRA_CA_CERTS na extensão VS Code [6][12][23][31].
+- Implementação do sandbox: Linux com kernel namespaces; macOS com sandbox-exec e perfis Seatbelt (SBPL); Windows com AppContainer [15].
+- CLI escrita em Go; histórico em SQLite; modo headless com --output-format json/stream-json e --json-schema; servidor ACP (agy acp) [4][6][30].
+- Autenticação empresarial: "Use Business Account", "Continue with Google Cloud", Workforce Identity Federation ("Use Advanced SSO Config", "WIF Config"), modelos de cobrança Subscription x Pay As You Go, API aiplatform.googleapis.com, ADC com gcloud auth application-default login [12].
+- Gemini Enterprise: Orchestrator fixo (Gemini 4 Carbon planner + Hydrogen executor); modelos de terceiros exigem opt-in do administrador e são cobrados por token; VPC Service Controls [7][10][37].
+- SDK Python google-antigravity (Python 3.10+): LocalAgentConfig, LiteRTAgentConfig, LocalOpenAIAgentConfig (Ollama, LM Studio, vLLM), políticas policy.deny_all()/allow("view_file") [10][11].
+- Remote Control, Remote Agents, SSH, WSL, swarms, /teamwork, Dynamic Workflows, MCP Apps, sidecars, plugins com auth.json — recursos avançados fora do público do curso [6][10][45].
+- Gemini Code Assist Standard/Enterprise: administração pelo console do Google Cloud; cronograma em [2].
+
+20. FONTES CONSULTADAS
+(Data de acesso de todas: 13/12/2026. "sem data" = a página não mostra data de publicação/atualização.)
+1. Gemini Code Assist consumer accounts — https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals — documentação oficial Google — sem data
+2. Gemini Code Assist Standard and Enterprise sunset — https://docs.cloud.google.com/gemini/docs/codeassist/sunset — documentação oficial Google Cloud — sem data
+3. Gemini Code Assist release notes — https://docs.cloud.google.com/gemini/docs/codeassist/release-notes — notas de versão oficiais — entradas até 26/11/2026
+4. An important update: transitioning Gemini CLI to Antigravity CLI — https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli — blog oficial Google — 19/05/2026
+5. Migrating from Gemini CLI — https://antigravity.google/docs/cli/gcli-migration/ — documentação oficial — sem data
+6. Changelog — https://antigravity.google/docs/changelog/ — notas de versão oficiais — última entrada 11/12/2026
+7. Pricing — https://antigravity.google/pricing/ — página oficial de preços — sem data
+8. Plans — https://antigravity.google/docs/plans/ — documentação oficial — sem data
+9. FAQ — https://antigravity.google/docs/faq/ — documentação oficial — sem data
+10. Choose your Antigravity (Overview) — https://antigravity.google/docs/overview/ — documentação oficial — sem data
+11. Quickstart — https://antigravity.google/docs/getting-started/ — documentação oficial — sem data (cita App v2.40.0)
+12. Authenticate — https://antigravity.google/docs/install/ — documentação oficial — sem data
+13. Google Workspace accounts — https://antigravity.google/docs/workspace/ — documentação oficial — sem data
+14. Permissions — https://antigravity.google/docs/permissions/ — documentação oficial — sem data
+15. Terminal sandbox — https://antigravity.google/docs/sandbox/ — documentação oficial — sem data
+16. Rules — https://antigravity.google/docs/rules/ — documentação oficial — sem data
+17. Review changes — https://antigravity.google/docs/review-changes/ — documentação oficial — sem data
+18. Artifacts — https://antigravity.google/docs/artifacts/ — documentação oficial — sem data
+19. Implementation plan — https://antigravity.google/docs/implementation-plan/ — documentação oficial — sem data
+20. Artifact review — https://antigravity.google/docs/artifact-review/ — documentação oficial — sem data
+21. Walkthrough — https://antigravity.google/docs/walkthrough/ — documentação oficial — sem data
+22. Tab completion — https://antigravity.google/docs/ide/tab/ — documentação oficial — sem data
+23. VS Code extension — https://antigravity.google/docs/ide/extensions/vscode/ — documentação oficial — sem data
+24. Agent side panel — https://antigravity.google/docs/ide/agent-side-panel/ — documentação oficial — sem data
+25. Review changes in the editor — https://antigravity.google/docs/ide/review-changes-editor/ — documentação oficial — sem data
+26. CLI execution modes — https://antigravity.google/docs/cli/modes/ — documentação oficial — sem data
+27. CLI best practices — https://antigravity.google/docs/cli/best-practices/ — documentação oficial — sem data
+28. CLI prompting — https://antigravity.google/docs/cli/prompting/ — documentação oficial — sem data
+29. CLI managing conversations — https://antigravity.google/docs/cli/conversations/ — documentação oficial — sem data
+30. CLI reference — https://antigravity.google/docs/cli/reference/ — documentação oficial — sem data
+31. CLI troubleshooting — https://antigravity.google/docs/cli/troubleshooting/ — documentação oficial — sem data
+32. CLI AI credits — https://antigravity.google/docs/cli/credits/ — documentação oficial — sem data
+33. Mentions and quoting — https://antigravity.google/docs/at-mentions/ — documentação oficial — sem data
+34. MCP — https://antigravity.google/docs/mcp/ — documentação oficial — sem data
+35. Browser use — https://antigravity.google/docs/browser/ — documentação oficial — sem data
+36. Settings overview — https://antigravity.google/docs/settings/ — documentação oficial — sem data
+37. Models — https://antigravity.google/docs/models/ — documentação oficial — sem data
+38. Command cheat sheet — https://antigravity.google/docs/cheatsheet/ — documentação oficial — sem data
+39. Learn: How AI agents work — https://antigravity.google/docs/learn/how-agents-work/ — documentação oficial — sem data
+40. Learn: Verification and guardrails — https://antigravity.google/docs/learn/verification-and-guardrails/ — documentação oficial — sem data
+41. Learn: Choosing a surface — https://antigravity.google/docs/learn/choosing-a-surface/ — documentação oficial — sem data
+42. Learn: Permissions and unattended runs — https://antigravity.google/docs/learn/permissions-and-unattended-runs/ — documentação oficial — sem data
+43. Google Antigravity Additional Terms of Service — https://antigravity.google/terms — termos oficiais — sem data
+44. Download — https://antigravity.google/download — página oficial — sem data (App v2.40.0, CLI v1.5.16)
+45. google-antigravity/antigravity-cli (README, CHANGELOG, releases) — https://github.com/google-antigravity/antigravity-cli — repositório oficial — release 1.5.30 de 12/12/2026
+46. Build with Google Antigravity, our new agentic development platform — https://developers.googleblog.com/build-with-google-antigravity-our-new-agentic-development-platform/ — blog oficial — 20/11/2025
+47. Building the agentic future: Developer highlights from I/O 2026 — https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-developer-highlights/ — blog oficial — 19/05/2026
+48. Google Antigravity — https://en.wikipedia.org/wiki/Google_Antigravity — enciclopédia (comunidade) — sem data (conteúdo até nov/2026)
+49. Gemini CLI and Code Assist shut down for consumers this week amid Antigravity focus — https://9to5google.com/2026/06/17/gemini-cli-code-assist-shutting-down/ — imprensa — 17/06/2026
+50. 'This Client Is No Longer Supported for Gemini Code Assist for Individuals': What to Do — https://gptprompts.ai/ai-errors-and-fixes/gemini-code-assist-client-no-longer-supported — blog (comunidade) — atualizado 03/11/2026
+51. Get coding help from Gemini Code Assist — now for free — https://blog.google/technology/developers/gemini-code-assist-free/ — blog oficial — 25/02/2025 (visto via busca)
+52. Google launches a free AI coding assistant with very high usage caps — https://techcrunch.com/2025/02/25/google-launches-a-free-ai-coding-assistant-with-very-high-usage-caps — imprensa — 25/02/2025 (via busca)
+53. Gemini Code Assist debuts at Google Cloud Next '24 — https://www.infoworld.com/article/3715120/gemini-code-assist-debuts-at-google-cloud-next-24.html — imprensa — abr/2024 (via busca)
+54. Duet AI for Developers is now generally available — https://techcrunch.com/2023/12/13/duet-ai-for-developers-googles-github-copilot-competitor-is-now-generally-available-and-will-soon-use-the-gemini-model/ — imprensa — 13/12/2023 (via busca)
+55. New in Gemini Code Assist: Agent Mode and IDE enhancements — https://blog.google/technology/developers/gemini-code-assist-updates-july-2025/ — blog oficial — jul/2025 (via busca)
+56. Gemini CLI: your open-source AI agent — https://blog.google/technology/developers/introducing-gemini-cli-open-source-ai-agent/ — blog oficial — 25/06/2025 (via busca)
+57. Google One — planos (pt-BR) — https://one.google.com/about/plans?hl=pt-BR&gl=BR — página oficial — sem data
+58. Planos Google AI (Brasil) — https://gemini.google/subscriptions/?gl=br&hl=pt-BR — página oficial — sem data
+59. Google reduz preço de IA no Brasil (mas continua caríssimo) — https://tecnoblog.net/noticias/google-reduz-preco-de-ia-no-brasil-mas-continua-carissimo/ — imprensa — 2026 (via busca)
+60. Gemini para estudantes (Brasil) — https://gemini.google/br/students?hl=pt-BR e cobertura da imprensa (ex.: https://fastcompanybrasil.com/ia/estudantes-google-libera-12-meses-gemini-gratis-como-resgatar/) — oficial + imprensa — 2026 (via busca)
+61. Antigravity Pricing (2026): Free, Pro $19.99, Ultra $99.99 — https://sessionwatcher.com/guides/antigravity-pricing — blog (terceiro) — 2026 (via busca)
+62. GitHub Copilot plans — https://github.com/features/copilot/plans — página oficial — sem data
+63. Claude pricing — https://claude.com/pricing — página oficial — sem data
+64. Codex pricing — https://learn.chatgpt.com/docs/pricing — página oficial — sem data
+65. Claude Code overview — https://code.claude.com/docs/en/overview — documentação oficial — sem data
+66. Adding repository custom instructions for GitHub Copilot — https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions — documentação oficial — sem data
+67. Codex — Agent approvals & security — https://learn.chatgpt.com/docs/agent-approvals-security — documentação oficial — sem data
+68. Cursor (company) — https://en.wikipedia.org/wiki/Cursor_(company) — enciclopédia (comunidade) — sem data (eventos até dez/2026)
+69. AI Coding Tools Compared (amux) — https://amux.io/guides/ai-coding-tools-compared-2026/ — blog de fornecedor — "Updated November 2026"
+70. Claude Code vs Antigravity vs Grok Build vs Codex (2026) — https://elvex.ai/compare/claude-code-vs-antigravity-vs-grok-build-vs-codex — blog (terceiro) — 2026 (via busca)
+71. DORA — State of AI-assisted Software Development 2025 — https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf — relatório (PDF) — 2025
+72. DORA — The ROI of AI-assisted Software Development v. 2026.1 — https://services.google.com/fh/files/misc/dora-roi-of-ai-assisted-software-development-2026.pdf — relatório (PDF) — 2026
+73. Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity — https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/ — instituto de pesquisa — 10/07/2025
+74. METR uplift update — https://metr.org/blog/2026-02-24-uplift-update/ — instituto de pesquisa — 24/02/2026
+75. arXiv 2507.09089 (METR) — https://arxiv.org/abs/2507.09089 — artigo acadêmico — 2025
+76. arXiv 2410.12944 (Paradis et al.) — https://arxiv.org/abs/2410.12944 — artigo acadêmico — 16/10/2024 (v3 11/11/2024)
+77. arXiv 2302.06590 (Peng et al.) — https://arxiv.org/abs/2302.06590 — artigo acadêmico — 13/02/2023
+78. arXiv 2108.09293 (Pearce et al.) — https://arxiv.org/abs/2108.09293 — artigo acadêmico — 20/08/2021 (v3 16/12/2021)
+79. arXiv 2211.03622 (Perry et al.) — https://arxiv.org/abs/2211.03622 — artigo acadêmico — 07/11/2022 (v3 18/12/2023)
+80. Veracode — AI-Generated Code Poses Major Security Risks in Nearly Half of All Development Tasks — https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/ — fornecedora (press release) — 30/07/2025 (via busca)
+81. Stack Overflow survey finds devs hooked on AI but not totally sold on its judgment — https://theregister.com/software/2026/10/10/stack-overflow-survey-finds-devs-hooked-on-ai-but-not-totally-sold-on-its-judgment/5301662 — imprensa — 10/10/2026 (via busca)
+82. CyberScoop — Google Antigravity / Pillar Security — https://cyberscoop.com/google-antigravity-pillar-security-agent-sandbox-escape-remote-code-execution/ — imprensa — 20/04/2026
+83. CSA research note — Antigravity sandbox escape — https://labs.cloudsecurityalliance.org/research/csa-research-note-agentic-ide-prompt-injection-sandbox-escap/ — instituição do setor — abr/2026 (via busca)
+84. Antigravity recursively wiped my D: drive — https://discuss.ai.google.dev/t/antigravity-recursively-wiped-my-d-drive/191206 — fórum oficial (comunidade) — nov/2025 (via busca); TechRadar: https://www.techradar.com/uk/ai-platforms-assistants/googles-antigravity-ai-deleted-a-developers-drive-and-then-apologized — imprensa — dez/2025 (via busca)
+85. Fórum: Agent Execution Termination Error – HTTP 429 RESOURCE_EXHAUSTED — https://discuss.ai.google.dev/t/antigravity-agent-execution-termination-error-http-429-resource-exhausted/181274 — fórum oficial (comunidade) — 2026 (via busca)
+86. Fórum: Personal Google AI Ultra: what exactly does "Enable Telemetry = off" stop? — https://discuss.ai.google.dev/t/personal-google-ai-ultra-what-exactly-does-enable-telemetry-off-stop-training-retention-human-review/191335 — fórum oficial (comunidade) — 2026 (via busca)
+87. Accenture case study — https://cloud.google.com/customers/accenture — estudo de caso (fabricante) — sem data
+88. Blackroll case study — https://cloud.google.com/customers/blackroll — estudo de caso (fabricante) — sem data
+89. Datamatics e AirAsia Next case studies — https://cloud.google.com/customers/datamatics e https://cloud.google.com/customers/airasianext — estudos de caso (fabricante) — sem data (via busca)
+90. Wayfair, CME Group, Turing, Delivery Hero (Gemini Code Assist) — https://cloud.google.com/customers/wayfair-developer ; https://cloud.google.com/customers/cmegroup ; https://www.turing.com/press/turing-70-increase-acceptance-rates-gemini-code-assist — estudos de caso (fabricante/cliente) — 2024-2025 (via busca)
+91. Google Cloud disponibiliza Gemini para desenvolvedores em prévia pública — https://itforum.com.br/noticias/google-cloud-gemini-desenvolvedores/ — imprensa brasileira — fev/2025 (via busca)
+92. Codelab Getting Started with Google Antigravity — https://codelabs.developers.google.com/getting-started-google-antigravity — curso oficial — sem data
+93. Codelab Getting Started with Antigravity IDE — https://codelabs.developers.google.com/getting-started-agy-ide — curso oficial — sem data
+94. Codelab Hands-on with Antigravity CLI — https://codelabs.developers.google.com/antigravity-cli-hands-on — curso oficial — sem data (CLI 1.1.27)
+95. Codelab Accelerating Development with Antigravity CLI — https://codelabs.developers.google.com/genai-for-dev-antigravity-cli — curso oficial — sem data
+96. Codelab Get Started with Antigravity on Google Cloud — https://codelabs.developers.google.com/get-started-with-antigravity-on-google-cloud — curso oficial — sem data (via busca)
+97. Liftoff with Google Antigravity: Build a Video Game with AI — https://www.skills.google/course_templates/1685 — curso oficial (Google Skills) — atualizado "13 days ago"
+98. Liftoff with Google Antigravity (Coursera) — https://www.coursera.org/learn/liftoff-with-google-antigravity-build-a-video-game-with-ai — curso oficial em plataforma — sem data (via busca)
+99. Demo do Antigravity no Google I/O 2026 — https://www.youtube.com/watch?v=T_fnhr5lVBw — vídeo — mai/2026 (via repost em busca)
+100. gitrey/calendar-app-lab — https://github.com/gitrey/calendar-app-lab — repositório público (Apache-2.0) — último push 24/06/2026
+101. emilybache/GildedRose-Refactoring-Kata — https://github.com/emilybache/GildedRose-Refactoring-Kata — repositório público (MIT) — último push 21/08/2026
+102. exercism/python — roman-numerals — https://github.com/exercism/python/tree/main/exercises/practice/roman-numerals — repositório público (MIT) — último push 13/12/2026
+103. Python Brasil — Lista de Exercícios — https://wiki.python.org.br/ListaDeExercicios — wiki comunitária — sem data
+104. Fórum: Feature request: Portuguese translation — https://discuss.ai.google.dev/t/feature-request-portuguese-translation/168577 ; Add Language Settings to Antigravity — https://discuss.ai.google.dev/t/add-language-settings-to-antigravity/169954 — fórum oficial (comunidade) — jun e nov/2026 (via busca)
+105. Gemini Code Assist — code overview (citações) — https://developers.google.com/gemini-code-assist/docs/code-overview — documentação oficial — sem data (via busca)
+109. Lei nº 13.709/2018 (LGPD) — https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm — legislação — 14/08/2018
+111. GitHub Copilot — code referencing — https://docs.github.com/en/copilot/concepts/completions/code-referencing — documentação oficial — sem data (via busca)
+
+CHECKLIST FINAL
+[ ] O arquivo usa exatamente o cabeçalho, os títulos e a numeração pedidos. — SIM
+[ ] O conteúdo cobre o assunto inteiro e serve aos três produtos: ementa
+    completa, curso Essentials e curso Hands On. — SIM
+[ ] A seção 13 tem exercícios curtos (13a), práticas longas (13b) e ideias de
+    projeto final (13c). — SIM
+[ ] Todos os pontos do FOCO ESPECÍFICO e todos os materiais de "procure
+    especialmente" foram respondidos ou estão como NÃO ENCONTRADO. — SIM
+[ ] Todo [CONFIRMADO] está dito literalmente na fonte citada. — SIM
+[ ] Nenhum exercício depende de instrutor, e o curso não foi dividido em blocos
+    de tempo. — SIM
+[ ] A seção 17 tem um item por página, com URL, prioridade e nome de arquivo. — SIM
+[ ] Cada ação da tarefa observável tem passo a passo e pelo menos um exercício. — SIM
+[ ] Os casos de uso são reais, e cada público sem caso real está como NÃO
+    ENCONTRADO. — SIM
+[ ] As fontes estão em pt-BR ou inglês (outro idioma só quando era a única
+    fonte), e as lojas e ofertas são as do Brasil. — SIM
+[ ] Nenhum endereço é de ambiente de teste (dev., hml., staging., qa.). — SIM
+[ ] Pelo menos dois terços do arquivo tratam do que o aluno vê e faz; o que é
+    técnico demais está no APÊNDICE TÉCNICO. — SIM
+[ ] Nenhuma elaboração sua (prompt, exercício, recomendação, comparação) está
+    marcada [CONFIRMADO]. — SIM
+[ ] Todo material não-web citado nas seções 1 a 20 está na seção 16. — SIM
+[ ] Cada arquivo declarado BAIXADO abre e é do tipo anunciado (nenhuma página
+    HTML salva como .pdf). — SIM
+[ ] Os links dos exercícios foram testados e levam direto ao conteúdo. — SIM
+[ ] A seção 17 lista páginas dos quatro tipos pedidos na regra 6. — SIM
+[ ] Cada número está atribuído à fonte que de fato o contém. — SIM
+[ ] Nomes de menus e botões indicam a origem: (interface), (ajuda pt-BR) ou
+    (ajuda en). — SIM

@@ -8,10 +8,10 @@ Em 13/12/2026 entraram os **quatro cursos do João de maior pontuação** entre 
 
 | # | Prompt | Curso (par) | Pontos | Rodada | Trilhas | Situação |
 |---|---|---|---|---|---|---|
-| 1 | [01-chatgpt-atlas-essentials.md](01-chatgpt-atlas-essentials.md) | ChatGPT no navegador (registro `chatgpt-atlas-essentials`; refocado: o Atlas foi descontinuado) | 81 | R8 | T13 | ⏳ prompt pronto (13/12) |
-| 2 | [02-gemini-code-assist-essentials.md](02-gemini-code-assist-essentials.md) | Google Antigravity (registro `gemini-code-assist-essentials`; refocado: o Gemini Code Assist saiu das contas pessoais) | 76 | R8 | T4 e TE2 (último curso de cada) | ⏳ prompt pronto (13/12) |
-| 3 | [03-integridade-academica-e-uso-responsavel-essentials.md](03-integridade-academica-e-uso-responsavel-essentials.md) | Integridade Acadêmica e Uso Responsável | 75 | R9 | T12 e E1 | ⏳ prompt pronto (13/12) |
-| 4 | [04-claude-chrome-essentials.md](04-claude-chrome-essentials.md) | Claude Chrome | 73 | R9 | T13 e C6 (último curso de cada) | ⏳ prompt pronto (13/12) |
+| 1 | [01-chatgpt-atlas-essentials.md](01-chatgpt-atlas-essentials.md) | ChatGPT no navegador (registro `chatgpt-atlas-essentials`; refocado: o Atlas foi descontinuado) | 81 | R8 | T13 | ✅ pesquisa feita (13/12) |
+| 2 | [02-gemini-code-assist-essentials.md](02-gemini-code-assist-essentials.md) | Google Antigravity (registro `gemini-code-assist-essentials`; refocado: o Gemini Code Assist saiu das contas pessoais) | 76 | R8 | T4 e TE2 (último curso de cada) | ✅ pesquisa feita (13/12) |
+| 3 | [03-integridade-academica-e-uso-responsavel-essentials.md](03-integridade-academica-e-uso-responsavel-essentials.md) | Integridade Acadêmica e Uso Responsável | 75 | R9 | T12 e E1 | ✅ pesquisa feita (13/12) |
+| 4 | [04-claude-chrome-essentials.md](04-claude-chrome-essentials.md) | Claude Chrome | 73 | R9 | T13 e C6 (último curso de cada) | ✅ pesquisa feita (13/12) |
 
 Os próximos cursos do João, pela pontuação, são Governança de IA (68), Avaliação de IA: Comparando Modelos (67) e Autoria de Cursos com IA (67). O JSON diz que Autoria de Cursos com IA só deve começar depois que CourseBox e Articulate 360 entrarem no catálogo.
 
@@ -23,6 +23,19 @@ O mesmo aconteceu com os GPTs no prompt 13 da Onda 2: o curso foi refocado no qu
 - **Gemini Code Assist.** Desde 18/6/2026, as extensões e o Gemini CLI não atendem mais as contas pessoais (página de descontinuação do Google). As edições Standard e Enterprise deixaram de ser vendidas a novos clientes em 9/10/2026 (fontes secundárias). O substituto é o Google Antigravity, que tem editor, gerenciador de agentes e CLI `agy`. O curso usa uma regra de profundidade adaptada ao público técnico: o código e os comandos fazem parte do curso, como nos prompts 07 e 11 da Onda 2.
 
 O JSON pedia para conferir a disponibilidade geral do **Claude Chrome** antes de abrir o curso. Segundo o changelog da Anthropic, a extensão tem disponibilidade geral desde 26/8/2026, mas só nos planos pagos. Por isso, o prompt pede o plano mais barato que permita fazer cada exercício.
+
+## Pesquisas executadas (13/12)
+
+Os quatro prompts foram executados pelo Claude Code em 13/12, e não pelo ChatGPT Work. Cada `conteudo-bruto/<id>/` tem o `ConteudoBruto_<id>.txt` (seções 0 a 20 e checklist) e os PDFs baixados, todos conferidos com `%PDF`. As páginas da seção 17 ainda precisam ser salvas em PDF pela equipe.
+
+| Curso | .txt | PDFs | Lacunas | Atenção |
+|---|---|---|---|---|
+| ChatGPT no navegador | 120 KB | 7 | 16 | Rótulos em pt-BR não vistos na tela; navegador na nuvem só a partir do Plus |
+| Google Antigravity | 151 KB | 7 | 37 | Interface só em inglês, idade mínima 18 anos; CLI muda toda semana |
+| Integridade Acadêmica | 155 KB | 25 | 24 | Resolução CNE/CP 1/2026 proíbe sanção baseada só em detector |
+| Claude in Chrome | 136 KB | 6 | 42 | Sem plano gratuito; nenhum menu conferido com conta paga (item da checklist em NÃO) |
+
+Achado fora da Onda 3: segundo a pesquisa do Antigravity, o Cursor foi renomeado Grok Build em 30/11/2026 [VERIFICAR], o que afeta o curso Cursor.
 
 ## Fluxo
 

@@ -1,0 +1,923 @@
+================================================================
+CONTEÚDO BRUTO — Claude Chrome
+Pesquisa realizada em: 13 de dezembro de 2026
+Ferramenta(s): Claude in Chrome (nome em inglês; na central de ajuda em português aparece como "Claude no Chrome"), extensão da Anthropic para o Google Chrome, versão 1.0.112 na Chrome Web Store (atualizada em 10/12/2026) [19]; integrações citadas só no que o aluno configura: Claude Desktop (app do Claude para computador, com o antigo Claude Cowork agora unificado ao chat) [23][26] e Claude Code (fronteira) [25]
+================================================================
+
+Como ler este arquivo
+- Números entre colchetes, como [3], remetem à lista de fontes da seção 20.
+- [CONFIRMADO] = a fonte citada diz literalmente (fonte oficial ou duas independentes).
+  [VERIFICAR] = uma só fonte não oficial, fonte antiga ou fontes que se contradizem.
+  [SUGESTÃO] = elaboração do pesquisador (exercícios, prompts escritos aqui, recomendações, comparações de valor).
+- Origem dos nomes de menu: (ajuda en) = central de ajuda em inglês; (ajuda pt-BR) = central de ajuda em português (o endereço é support.claude.com/pt/..., não /pt-BR/); (CWS) = página da Chrome Web Store; (Academy) = Claude Academy; (docs Claude Code) = documentação do Claude Code. NENHUM nome foi visto na interface pelo pesquisador: não havia conta paga disponível para a pesquisa, então não existe nenhuma marcação (interface) neste arquivo. Ver LACUNAS.
+- AVISO SOBRE A AJUDA EM PORTUGUÊS: as páginas em português da central de ajuda parecem tradução automática. Sinais: o mesmo produto aparece como "Claude no Chrome" e "Claude in Chrome" dentro do mesmo conjunto de artigos; título "Claude nos controles de administrador do Chrome" (tradução errada de "Claude in Chrome admin controls"); "números de Seguro Social"; "contornar autorizações de bot" [2][4][6][8].
+- Transcrições: por limite de direitos autorais, os trechos oficiais aparecem como citações curtas entre aspas e resumos fiéis; o texto completo deve ser salvo em PDF (seção 17).
+
+0. RESUMO EXECUTIVO
+O Claude in Chrome é a extensão da Anthropic que deixa o Claude ler, clicar, digitar, navegar e preencher formulários no Google Chrome do próprio usuário, com as contas em que ele já está logado, a partir de um painel lateral [1][10]. Serve a quem já usa IA no chat e quer delegar tarefas repetitivas de navegação: extrair dados de páginas sem botão de exportar, preencher formulários, pesquisar e comparar em várias abas, organizar e-mail e agenda [1][18][19].
+Linha do tempo: piloto com 1.000 usuários do Max em 25/08/2025; beta para todo o Max em 24/11/2025; beta para Pro, Team e Enterprise em 18/12/2025; painel lateral virou sessão do Cowork em 12/08/2026; disponibilidade geral em 26/08/2026, com o modo "Automatically approve" (aprovar automaticamente) e um classificador que confere cada ação [10][11][12][14]. Em 16/09/2026 o Cowork e o chat viraram "um Claude só" [26].
+Os 3 alertas para quem vai criar o curso:
+(1) NÃO HÁ PLANO GRATUITO. O mais barato é o Pro: US$ 20/mês (ou US$ 17/mês no anual) [20]; em reais, R$ 110/mês segundo blog que consultou a página de preços a partir do Brasil [21] [VERIFICAR]. O único teste sem pagar documentado é o passe de convidado de 7 dias do Pro, que depende de convite de um assinante e exige cadastrar forma de pagamento [22]. Todos os exercícios práticos precisam de Pro.
+(2) A INTERFACE MUDOU MUITO EM 2026 E CONTINUA MUDANDO: três modos de permissão renomeados ("Ask before acting" virou "Manually approve"; "Act without asking" virou "Skip all approvals"; entrou "Automatically approve", que é o padrão) [3]; dois painéis laterais convivem (Cowork e clássico), e a gravação de fluxos só existe no clássico [1]; o Claude Desktop ganhou um navegador próprio que é o padrão para quem nunca usou a extensão [23]. A ajuda em português parece tradução automática, e a extensão aparece na Chrome Web Store só com o idioma inglês [19]. Os caminhos de menu do curso precisam ser conferidos na tela, com conta Pro, imediatamente antes da gravação.
+(3) SEGURANÇA: o risco principal é a injeção de prompt (instruções escondidas em páginas). A Anthropic relata 0% de ataques bem-sucedidos com as defesas ligadas em testes internos com Opus 5 e Sonnet 5 [10][17], mas estudos independentes mostram que o problema não está resolvido (ex.: ataques web "tradicionais" com sucesso em 48,5% e 50,8% dos testes contra Opus 4.8 e Opus 5 num estudo de 2026 [44]). O modo "Skip all approvals" desliga todas as verificações automáticas [3]. O Claude tira capturas de tela das abas em que trabalha [5]: o curso deve ensinar a não usá-lo em sites de banco, saúde, governo com dados pessoais e jurídicos.
+
+1. IDENTIDADE E HISTÓRICO
+1.1 O que é
+- "Claude in Chrome is a browser extension that allows Claude to read, click, and navigate websites alongside you." (ajuda en) [1] [CONFIRMADO]. Em português: "Claude no Chrome é uma extensão de navegador que permite que Claude leia, clique e navegue em sites ao seu lado." (ajuda pt-BR) [2] [CONFIRMADO].
+- Fabricante: Anthropic (desenvolvedor listado na Chrome Web Store: Anthropic, 548 Market St, San Francisco; e-mail chrome-developer@anthropic.com) [19] [CONFIRMADO].
+- Pode ser comandado de três lugares: o painel lateral do Chrome, o Claude Desktop (Chat/Cowork) e o Claude Code [1][19] [CONFIRMADO].
+- A loja define o alvo: trabalho que fica "behind a login, on a page with no export button" (CWS) [19] [CONFIRMADO].
+
+1.2 Nome oficial e mudanças de marca
+- Nome atual em inglês: "Claude in Chrome" (ajuda en, changelog, loja, página de produto) [1][11][18][19] [CONFIRMADO].
+- Nome na loja: a extensão se chama apenas "Claude" na Chrome Web Store; a descrição tem o título "Claude in Chrome" [19] [CONFIRMADO].
+- Nome antigo: "Claude for Chrome" (anúncio do piloto de 2025 e system card do Opus 4.5) [14][16] [CONFIRMADO]. Ainda aparece: em endereços antigos da ajuda (ex.: .../12902446-claude-for-chrome-permissions-guide, .../13065128-claude-for-chrome-admin-controls, linkados dentro dos artigos atuais) [3][5][9]; no título do vídeo oficial "Claude for Chrome brings AI where you're already working" [34]; no endereço do tutorial da Academy (.../simplify-your-browsing-experience-with-claude-for-chrome) [32]; na política de dados de treinamento ("data collected when using Claude for Chrome") [30]; em estudos acadêmicos [45][46]. Data exata da troca de nome: NÃO ENCONTRADA (procurado no changelog, no blog e nos artigos de ajuda).
+- Nome em português: a ajuda em português usa "Claude no Chrome" na maioria dos artigos e "Claude in Chrome" no artigo de segurança [2][4][6] [CONFIRMADO]; não há nome comercial em português definido pela Anthropic fora da ajuda traduzida [VERIFICAR].
+- Outra mudança de marca relevante: "Claude Cowork and chat are now one Claude" (16/09/2026) [26] [CONFIRMADO]. A página de produto diz que o Cowork agora é simplesmente o Claude, com a novidade chegando primeiro a Pro e Max [18] [VERIFICAR: lida por resumo]. Os artigos de ajuda do Chrome ainda falam em "Claude Cowork" e "Cowork side panel" (dez/2026) [1][3].
+
+1.3 Linha do tempo (com fonte)
+- 25/08/2025: "Piloting Claude in Chrome": prévia de pesquisa para 1.000 usuários do plano Max; teste de injeção de prompt com 123 casos em 29 cenários; 23,6% de sucesso de ataque sem defesas e 11,2% com defesas no modo autônomo [14] [CONFIRMADO]. Imprensa brasileira: Olhar Digital, 27/08/2025 [51] [VERIFICAR: lida só pelo resultado de busca].
+- 24/11/2025: beta para todos os assinantes do Max; publicação "Mitigating the risk of prompt injections in browser use" com as taxas do Opus 4.5 [14][15] [CONFIRMADO].
+- 18/12/2025: expansão para Pro, Team e Enterprise e integração com o Claude Code; administradores de Team/Enterprise ganham liga/desliga e listas de sites [14] [CONFIRMADO]. Olhar Digital (19/12/2025) noticiou em português, com "versão beta" e escolha entre Haiku 4.5, Sonnet 4.5 e Opus 4.5 [50] [CONFIRMADO pela imprensa; modelos de 2025].
+- 06/01/2026: Canaltech publica alerta da Zenity Labs (agir sem supervisão, "fadiga de aprovação") [49] [VERIFICAR: fonte única, que cita o Hack Read].
+- Jan-fev/2026: pesquisadores da Universidade de Washington testam o "Claude for Chrome" com outros navegadores agênticos [46] [CONFIRMADO].
+- 03/06/2026: versão 1.0.75 na loja ainda dizia "available in beta" [VERIFICAR: cópia antiga citada por resultado de busca, não aberta].
+- 16/07/2026: "Approve 1Password sign-ins for Claude's browser tasks" (beta no Mac) [11] [CONFIRMADO].
+- 24/07/2026: system card do Claude Opus 5 com avaliação "Browser use" [17] [CONFIRMADO].
+- 12/08/2026: "The Claude in Chrome side panel is now a Cowork session" [12][13] [CONFIRMADO].
+- 26/08/2026: "Claude in Chrome is now generally available" (saiu do beta, todos os planos pagos) [10][11] [CONFIRMADO].
+- 16/09/2026: Cowork e chat unificados ("one Claude") [26] [CONFIRMADO].
+- 18/09/2026: transcrições de sessões do Claude in Chrome na Compliance API (beta, Enterprise) [11] [CONFIRMADO]. Fora do escopo do aluno.
+- 10/12/2026: versão 1.0.112 na loja [19] [CONFIRMADO].
+
+1.4 Versão atual e notas de versão
+- Versão 1.0.112; atualização 10 de dezembro de 2026; tamanho 7.77MiB; idioma da listagem: English (United States); nota 3,6 de 5 com 2,1 mil notas; 28 mi usuários (CWS em pt-BR, consultada em 13/12/2026) [19] [CONFIRMADO].
+- Notas de versão: não há página de notas por número de versão. Existe o changelog filtrado por superfície, claude.com/changelog?surface=claude-in-chrome, com 4 entradas (16/07, 12/08, 26/08 e 18/09/2026) [11] [CONFIRMADO]. O antigo artigo "Release notes" (support.claude.com/en/articles/12138966) hoje redireciona para claude.com/changelog [CONFIRMADO: redirecionamento observado em 13/12/2026].
+- A seção "WHAT'S NEW" da loja lista: sessões salvas, continuar em outro app, skills/plugins/conectores no painel, tarefas agendadas, fluxos em várias abas, logs de console [19] [CONFIRMADO].
+
+1.5 Fronteiras com outros produtos da Anthropic
+- Claude in Chrome (extensão): o Claude age no SEU Chrome, na página aberta, com suas contas [23] [CONFIRMADO].
+- Navegador integrado do Claude Desktop ("built-in browser"): navegador próprio dentro do app, com as mesmas capacidades de navegação, sem instalar nada e sem tocar nas suas abas; é o padrão para quem é novo em navegação no Cowork; quem já usa a extensão continua com ela como padrão [23] [CONFIRMADO]. Fronteira com o curso Claude Desktop.
+- Claude Code + Chrome: para quem desenvolve sites (testar, depurar com console) [25] [CONFIRMADO]. Fronteira com o curso Claude Code no VSCode.
+
+2. ACESSO, PLANOS E REQUISITOS
+2.1 Quem tem acesso
+- "Claude in Chrome is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)" (ajuda en) [1][3][7] [CONFIRMADO].
+- Página de preços: "Claude in Chrome" = No no Free; Yes no Pro, Max e Ultra; na lista do Pro: "Claude in Chrome and Microsoft 365" [20] [CONFIRMADO].
+- Plano gratuito: não dá acesso [1][20] [CONFIRMADO].
+- Enterprise: o painel como sessão do Cowork exige que um proprietário ative o Claude in Chrome e o Cowork na nuvem; até lá fica o painel clássico [1][9] [CONFIRMADO]. Em organizações com HIPAA, a extensão vem desligada [5][9] [CONFIRMADO].
+- Team: extensão ativada por padrão; Enterprise: ligada por padrão, salvo se já desligada (ajuda de administração) [9] [CONFIRMADO]. CONTRADIÇÃO: o changelog de 12/08/2026 diz "Enterprise plans start with Claude in Chrome turned off" [12]. [VERIFICAR]
+- Claude Code com Chrome exige plano direto da Anthropic (Pro, Max, Ultra, Team ou Enterprise) e login com /login; não funciona via Amazon Bedrock, Google Cloud ou Microsoft Foundry [25] [CONFIRMADO].
+
+2.2 Preços em dólar — claude.com/pricing, consultada em 13/12/2026 [20] [CONFIRMADO]
+- Free: US$ 0; uso limitado a cada 5 horas e a cada semana. Sem Claude in Chrome.
+- Pro: US$ 17/mês no anual (US$ 200 cobrados de uma vez) ou US$ 20 no mensal. Inclui Claude in Chrome.
+- Max: US$ 100/mês; "5x Pro usage every 5 hours and every week" (5 vezes o uso do Pro).
+- Ultra: US$ 200/mês; "10x Pro usage every week" (10 vezes o uso do Pro), sem limite de 5 horas para contas verificadas.
+- Team: assento padrão US$ 20/assento/mês no anual ou US$ 25 no mensal ("more usage than Pro"); assento premium US$ 100 no anual ou US$ 125 no mensal ("5x more usage than standard seats", 5 vezes o assento padrão).
+- Enterprise: US$ 20/assento/mês + impostos, cobrança anual, mínimo de 20 assentos, mais uso cobrado a preço de API.
+- Os preços não incluem impostos e podem mudar [20] [CONFIRMADO].
+
+2.3 Preços em reais
+- Blog brasileiro atualizado em 03/12/2026, que diz ter consultado claude.com/pricing a partir do Brasil: Pro R$ 110/mês no mensal ou R$ 92/mês no anual (R$ 1.100 de uma vez); Max R$ 550/mês; Ultra R$ 1.100/mês; Team padrão R$ 110 (anual) ou R$ 138 (mensal) por pessoa; Team premium R$ 550 (anual) ou R$ 688 (mensal) [21] [VERIFICAR: fonte não oficial única; a página oficial, acessada pelo pesquisador, mostrou dólares].
+- O mesmo blog calcula que pagar o Pro em dólar (US$ 20) com IOF de 3,5% sairia por cerca de R$ 116, com a PTAX de 03/12/2026 [21] [VERIFICAR].
+- App Store brasileira: resultados de busca citam R$ 129,90/mês (atribuído ao Canaltech, nov/2026), mas o blog [21] diz que a App Store não mostrava preços em 03/12/2026. NÃO CONFIRMADO. Como o Claude in Chrome não funciona no celular [1], assinar pelo app móvel não é o caminho natural do aluno [SUGESTÃO].
+
+2.4 Teste ou acesso gratuito
+- Passe de convidado ("guest pass"): assinantes elegíveis de Pro, Max e Ultra podem enviar passes; quem recebe ganha "Seven days of free access to Claude's Pro plan"; precisa ser novo em assinaturas pagas, cadastrar forma de pagamento, e o teste vira Pro pago se não for cancelado [22] [CONFIRMADO]. O artigo não cita o Claude in Chrome nominalmente, mas o Pro inclui a extensão [20] [VERIFICAR na prática].
+- Sem plano gratuito, nenhuma prática funciona no Free [1][20] [CONFIRMADO]. Exercícios de leitura (página da loja, guia de permissões, comparar planos) podem ser feitos sem assinatura [SUGESTÃO].
+
+2.5 Limites de uso
+- "using Claude in Chrome will count against the same plan limits that apply to Claude or Claude Code" (ajuda en) [7] [CONFIRMADO]. Ou seja, o Chrome divide a mesma cota do plano com o chat e o Claude Code.
+- A navegação gasta mais: "Browser interactions are more compute-intensive than regular chats" e tarefas longas podem usar mais da cota [7] [CONFIRMADO].
+- No Claude Code, deixar o Chrome ligado por padrão aumenta o uso de contexto [25] [CONFIRMADO].
+- Números de tarefas ou mensagens por plano específicos do Chrome: NÃO ENCONTRADOS (procurado em [1][3][7][20]).
+
+2.6 Disponibilidade no Brasil e em português
+- A ajuda do Chrome não traz restrição de país [1] [CONFIRMADO: nenhuma restrição citada]. O blog [21] relata assinatura cobrada em reais [VERIFICAR].
+- Central de ajuda em português: existe para os 5 artigos do Chrome (comece, permissões, segurança, resolução de problemas, administração), em support.claude.com/pt/... [2][4][6][8] [CONFIRMADO]; parece tradução automática (ver aviso no início).
+- Idioma da interface da extensão: a loja lista só "English (United States)" [19] [CONFIRMADO]. Se o painel (agora uma sessão do Claude) segue o idioma escolhido na conta: NÃO ENCONTRADO [VERIFICAR com conta Pro].
+- Conversar em português no painel: provável, mas não documentado especificamente para a extensão [SUGESTÃO; conferir].
+
+2.7 Navegadores e plataformas
+- Só Google Chrome no computador: "Claude in Chrome is not supported on other Chromium-based web browsers or mobile devices." (ajuda en) [1] [CONFIRMADO]; repetido no anúncio de disponibilidade geral [10] e na loja [19].
+- CONTRADIÇÃO: a documentação do Claude Code diz que a integração "works with Google Chrome and Microsoft Edge" e detecta a extensão em Brave, Arc, Vivaldi e Opera; não funciona no WSL [25]. Isso se refere ao uso a partir do Claude Code. [VERIFICAR]
+- Celular: o painel não existe no celular, mas sessões iniciadas no painel podem ser retomadas no Claude Mobile, na web ou no Desktop [1] [CONFIRMADO].
+- Claude Desktop: Mac ou Windows (citados na loja) [19] [CONFIRMADO]; navegador integrado do Desktop também no Linux (beta) [23] [CONFIRMADO].
+- Sistema operacional mínimo e versão mínima do Chrome: NÃO ENCONTRADOS. A ajuda só recomenda "the latest version of Chrome" [7] [CONFIRMADO].
+- Claude Code exige a extensão na versão 1.0.36 ou superior [25] [CONFIRMADO].
+
+2.8 Instalação e login (resumo; passo a passo na seção 3)
+- Chrome Web Store: https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn [1][19] [CONFIRMADO]. Página pública, sem login para ver (testada em 13/12/2026: devolve página HTML).
+- Login com a conta do Claude [1] [CONFIRMADO].
+- A loja resume: assinar um plano pago, instalar, entrar, abrir o painel e descrever o trabalho, conceder permissões quando pedido [19] [CONFIRMADO].
+- Extensões de terceiros com "Claude" no nome existem na loja (ex.: "Claude for Chrome: Open Preview", "VibeClaude") [VERIFICAR: vistas só em resultado de busca]. A oficial tem desenvolvedor "Anthropic" e a indicação "Criado pelo proprietário do site listado" (claude.com) [19] [CONFIRMADO].
+
+3. PRIMEIROS PASSOS (passo a passo oficial)
+3.1 Instalar (ajuda en [1] e ajuda pt-BR [2]) [CONFIRMADO]
+1. Abrir uma janela do Google Chrome. (Nota da ajuda: não funciona em outros navegadores Chromium nem no celular.)
+2. Ir à Chrome Web Store, página do Claude.
+3. Clicar em "Add to Chrome" (ajuda en) / "Adicionar ao Chrome" (ajuda pt-BR). Na loja em português o botão aparece como "Usar no Chrome" (CWS pt-BR) [19].
+4. Entrar com a conta do Claude quando pedido ("Sign in with your Claude account credentials when prompted" / "Faça login com suas credenciais de conta Claude quando solicitado").
+5. Fixar a extensão: ícone de quebra-cabeça ("puzzle piece icon") e depois o alfinete ("thumbtack") ao lado de "Claude".
+6. Conceder as permissões pedidas ("Grant the necessary permissions to enable Claude to interact with your browser" / "Conceda as permissões necessárias...").
+Resultado esperado: o ícone do Claude aparece na barra de ferramentas; clicar nele abre o Claude num painel lateral que fica visível enquanto se navega [1][2].
+Observação: a Olhar Digital (19/12/2025) disse que a extensão "vem desativada" e precisa ser habilitada nas configurações do Chrome [50] [VERIFICAR: dado de 2025; não aparece na ajuda atual].
+
+3.2 Permissões do Chrome pedidas na instalação
+A ajuda lista 15 permissões técnicas com explicação simples [1][2] [CONFIRMADO]: sidePanel (painel lateral), storage (guardar preferências), scripting (ler o texto das páginas), debugger (controlar o navegador: clicar, digitar, tirar capturas de tela), tabGroups (agrupar as abas do Claude com outra cor), tabs (abrir, fechar e trocar abas), alarms (tarefas agendadas), notifications (avisar quando termina ou precisa de você), system.display (tamanho da tela para clicar no lugar certo), webNavigation (intervir em site de alto risco), declarativeNetRequestWithHostAccess (identificar a extensão para os servidores da Anthropic), offscreen (tocar sons de aviso), nativeMessaging (conversar com Claude Desktop e Claude Code), downloads (baixar e abrir arquivos), unlimitedStorage (guardar mais dados localmente).
+Para o curso: são permissões do Chrome para a extensão, diferentes das permissões por site e dos modos de aprovação do Claude (seção 4) [SUGESTÃO: distinção didática].
+
+3.3 Abrir o painel lateral e fazer o primeiro pedido
+- Abrir: clicar no ícone do Claude na barra de ferramentas do Chrome; o painel fica visível enquanto se navega [1] [CONFIRMADO].
+- O painel lê a aba aberta "with no extra setup" [1] [CONFIRMADO].
+- Primeiro pedido (loja): "Open the side panel and describe what you're working on" e "Grant permissions when prompted" [19] [CONFIRMADO].
+- Modo inicial: o painel Cowork começa em "Automatically approve" (ajuda en) / "Aprovar automaticamente" (ajuda pt-BR); se o usuário mudar, a escolha fica para as próximas sessões [1][2][3] [CONFIRMADO].
+- O seletor de modo é um menu suspenso no campo de mensagem ("a drop-down menu on the chat input" / "um menu suspenso na entrada de chat") [3][4] [CONFIRMADO].
+- Num site que exige aprovação, aparece o aviso "New permissions required" (ajuda en) / "Novas permissões necessárias" (ajuda pt-BR), com "Allow this action" / "Permitir esta ação", "Always allow actions on this site" / "Sempre permitir ações neste site" e "Decline" / "Recusar" [3][4] [CONFIRMADO].
+- No modo manual do painel Cowork, as opções aparecem como "Allow all for this website" / "Permitir tudo neste site", "Allow this time only" / "Permitir apenas desta vez" e "Deny" / "Negar" [3][4] [CONFIRMADO]. Os rótulos diferem entre o aviso "New permissions required" e o modo manual do painel Cowork; conferir na tela [VERIFICAR].
+- No painel clássico, no modo manual, o Claude propõe um plano com os sites que vai usar; botões "Approve plan" / "Aprovar plano" e "Make changes" / "Fazer alterações" [3][4] [CONFIRMADO].
+
+3.4 Voltar ao painel clássico
+Abrir o painel > três pontos no canto superior direito > "Switch back to classic" (ajuda en) / "Voltar ao clássico" (ajuda pt-BR) [1][2] [CONFIRMADO].
+
+3.5 Conectar ao Claude Desktop (só o necessário)
+1. Clicar nas iniciais no canto inferior esquerdo > "Settings" / "Configurações".
+2. "Customize" / "Personalizar" > "Connectors" / "Conectores".
+3. Encontrar "Claude in Chrome" / "Claude no Chrome" e clicar em "Configure" / "Configurar".
+4. Ligar o conector e, se preciso, baixar e instalar a extensão.
+Resultado: o Claude in Chrome aparece no menu "Connectors" / "Conectores" das conversas, desligado por padrão, a ser ligado em cada conversa [1][2] [CONFIRMADO].
+- Escolher o navegador do Desktop: "Settings > Cowork > Preferred browser" (ajuda en) / "Configurações > Cowork > Navegador preferido" (ajuda pt-BR), opções "Built-in browser" e "Chrome (Claude in Chrome)" [1][2][23] [CONFIRMADO]. Com a unificação Cowork + chat [26], o caminho pode ter mudado; a ajuda do navegador integrado avisa que alguns passos podem parecer diferentes na nova experiência [23] [VERIFICAR].
+
+3.6 Gerenciar e revogar permissões por site
+Ícone da extensão > três pontos no canto superior direito do painel > "Extension settings" (ajuda en) / "Configurações da extensão" (ajuda pt-BR) > página "Permissions" / "Permissões": ver "Your approved sites" / "Seus sites aprovados", revogar sites e ver o histórico de permissões [3][4] [CONFIRMADO].
+
+4. CONCEITOS E GLOSSÁRIO
+Cada termo: definição simples; analogia com fonte quando houver; senão a analogia vem marcada [SUGESTÃO].
+- Extensão do navegador: pequeno programa que se instala no Chrome e acrescenta funções a ele; o Claude in Chrome é uma [1] [CONFIRMADO]. Analogia [SUGESTÃO]: um acessório encaixado no navegador, como uma lente acoplada a uma câmera.
+- Painel lateral (side panel): a coluna ao lado da página onde se conversa com o Claude [1] [CONFIRMADO].
+- Painel clássico (classic side panel): a versão anterior do painel, que ainda pode ser escolhida; é a única que grava fluxos [1] [CONFIRMADO].
+- Sessão do Cowork / painel Cowork: desde 12/08/2026 o painel é uma sessão do Claude salva na conta, que pode continuar na web, no Desktop ou no celular, com skills, plugins e conectores [1][12] [CONFIRMADO]. Analogia [SUGESTÃO]: um caderno guardado na nuvem, não na mesa onde você começou a escrever.
+- Navegador agêntico / assistente agêntico no navegador: IA que não só responde, mas age na página (clica, digita, navega) [10][46] [CONFIRMADO como descrição; termo "agentic browsers" usado em [46]].
+- Agente: sistema de IA que executa passos sozinho para cumprir um objetivo (conceito do curso Agentes de IA; aqui só fronteira) [SUGESTÃO].
+- Delegar: pedir ao Claude que execute a tarefa enquanto você acompanha e decide; a loja usa "You watch it happen, and you step in whenever you want to" [19] [CONFIRMADO].
+- Modo de permissão (permission mode): o nível de autonomia escolhido no menu do campo de mensagem; são três [3][4] [CONFIRMADO]:
+  - "Manually approve" (Manual) / "Aprovar manualmente": pede aprovação antes de cada ação; antes se chamava "Ask before acting" / "Perguntar antes de agir".
+  - "Automatically approve" (Auto) / "Aprovar automaticamente": segue trabalhando; cada ação passa por verificação de segurança automática, que bloqueia o que parecer inseguro e pausa para perguntar quando necessário. Padrão no painel Cowork.
+  - "Skip all approvals" (Skip) / "Pular todas as aprovações": não pausa e nada verifica as ações automaticamente; antes se chamava "Act without asking" / "Agir sem perguntar".
+  Analogia [SUGESTÃO]: estagiário que pede licença a cada passo (manual); estagiário com um supervisor de segurança que revisa cada passo (auto); estagiário trabalhando sozinho, sem supervisão (skip).
+- Permissão por site: autorização dada a um site específico ("Allow this action", "Always allow actions on this site", "Decline") [3] [CONFIRMADO].
+- Sites aprovados ("Your approved sites"): lista de sites com permissão permanente, onde se revoga o acesso [3] [CONFIRMADO].
+- Ações protegidas: mesmo com "Always allow", o Claude pede aprovação antes de baixar arquivo, inserir informação possivelmente sensível e conceder autorizações [3] [CONFIRMADO].
+- Ações proibidas: o que o Claude não faz em modo nenhum (lista em 5.13) [3] [CONFIRMADO].
+- Lista de permissões (allowlist) e lista de bloqueio (blocklist): listas que o administrador de Team/Enterprise define para limitar sites [3][9] [CONFIRMADO]. Na ajuda pt-BR: "Listas de permissão" e "Listas de bloqueio" [4].
+- Injeção de prompt (prompt injection): instruções maliciosas escondidas em páginas, e-mails ou documentos que tentam fazer o Claude agir contra o usuário; a ajuda a chama de o maior risco das ferramentas de IA que usam navegador [5] [CONFIRMADO]. Exemplo oficial: lista de tarefas ou e-mail com texto invisível mandando recuperar extratos bancários e compartilhá-los num documento [5] [CONFIRMADO]. Exemplo do anúncio de disponibilidade geral: e-mail com instrução escondida para encaminhar seus outros e-mails ao atacante [10] [CONFIRMADO]. Analogia [SUGESTÃO]: um bilhete falso no meio dos papéis que você pediu ao estagiário para ler, dizendo "depois mande tudo para este endereço".
+- Injeção de prompt indireta: a instrução maliciosa chega por dados lidos (página, e-mail), não pelo usuário; conceito de Greshake e colegas (2023), segundo a Wikipédia em português [56] [VERIFICAR: fonte enciclopédica].
+- Taxa de sucesso de ataque (attack success rate, ASR): porcentagem de tentativas de ataque que funcionaram num teste [15][17] [CONFIRMADO].
+- Classificador / verificação de segurança: modelo que confere conteúdo ou ações; a Anthropic usa um que examina o conteúdo que entra e outro que confere cada ação antes de ela acontecer [5][10] [CONFIRMADO].
+- Probes ("sondas"): detectores treinados para achar injeções nos resultados de ferramentas (o conteúdo lido pelo Claude); quando detectam, o Claude é avisado para desconfiar e, se preciso, checar com o usuário [10] [CONFIRMADO].
+- Captura de tela (screenshot): imagem da aba que o Claude tira para "ver" a página e decidir o próximo passo [5] [CONFIRMADO].
+- Grupo de abas do Claude (tab group): as abas que o Claude usa ficam num grupo separado com cor diferente; arrastar abas para esse grupo deixa o Claude trabalhar nelas [1] [CONFIRMADO].
+- Atalho (shortcut): prompt salvo, chamado digitando "/" no chat [1] [CONFIRMADO].
+- Fluxo gravado (recorded workflow): o usuário grava os passos e o Claude aprende a repeti-los; só no painel clássico [1] [CONFIRMADO].
+- Tarefa agendada (scheduled task): atalho que roda sozinho diária, semanal, mensal ou anualmente [1] [CONFIRMADO].
+- Conector (connector): ligação do Claude a outro serviço; no Desktop, o Claude in Chrome aparece como conector [1] [CONFIRMADO]. Aprofundamento: cursos de MCP e conectores.
+- Navegador integrado (built-in browser): navegador dentro do Claude Desktop, separado do Chrome do usuário [23] [CONFIRMADO].
+- Exfiltração de dados: tirar dados do usuário e mandá-los a um terceiro; é um dano possível da injeção de prompt [5] [CONFIRMADO].
+- Fadiga de aprovação: o usuário se cansa dos pedidos de permissão e aprova sem ler; termo citado pela Zenity Labs no Canaltech [49] [VERIFICAR] e descrito pelo estudo WAAA (usuários frequentemente clicam em aprovar nas telas de permissão) [44] [CONFIRMADO].
+- Política de mesma origem (same-origin policy): regra de segurança que impede um site de ler ou mexer em outro dentro do navegador; agentes enganados podem contorná-la [46] [CONFIRMADO]. Exemplo da fonte: com o banco e o site do atacante abertos, a regra impede o atacante de ler a página do banco [46] [CONFIRMADO].
+- CAPTCHA: teste "não sou robô"; o Claude é proibido de contorná-lo [5]; no Claude Code ele pausa e pede ao usuário [25] [CONFIRMADO].
+- Perfil separado do Chrome: perfil do navegador sem as contas sensíveis, recomendado pela Anthropic [5] [CONFIRMADO].
+- HIPAA / BAA: regras e contrato de saúde dos EUA; o Claude in Chrome não é coberto pelo BAA [5] [CONFIRMADO]. Fora do público.
+- LGPD: Lei Geral de Proteção de Dados (Lei 13.709/2018) [55]. Ligação com o produto em 8.9.
+
+5. FUNCIONALIDADES
+Todas exigem plano pago (Pro ou superior) [1][20].
+5.1 Ler a página e conversar sobre ela
+- O que faz: vê a página e pode resumir, comparar abas abertas, puxar detalhes para nota, documento ou formulário [1] [CONFIRMADO]. Onde: painel lateral.
+- Limitação: lê por texto (scripting) e por capturas (debugger) [1][5] [CONFIRMADO]; sites com muito JavaScript podem precisar de tempo para carregar [7] [CONFIRMADO].
+5.2 Agir na página (clicar, digitar, navegar, preencher formulários)
+- O que faz: ler e digitar texto, clicar em links, navegar entre páginas e preencher formulários com os logins existentes [10] [CONFIRMADO].
+- Limitação: ações proibidas e ações sempre confirmadas (5.12 e 5.13).
+5.3 Três modos de permissão
+- Manual, Auto, Skip (seção 4). Onde: menu suspenso do campo de mensagem do painel ou do Claude Desktop [3] [CONFIRMADO].
+- Auto: quando uma ação é bloqueada, o Claude procura jeito mais seguro ou pergunta; se continuar esbarrando em bloqueios, volta a pedir permissão a cada passo [3] [CONFIRMADO]. A verificação pode ver a última captura de tela, e a Anthropic pode guardar cópia dela no registro da verificação [5] [CONFIRMADO].
+- Skip: exceção é ferramenta de conector marcada "Always ask"; a ajuda avisa que "A scheduled task may finish without it" [3] [CONFIRMADO].
+5.4 Permissões por site
+- "Allow this action" (uma ação; "the safest option" segundo a ajuda); "Always allow actions on this site" (contínua, só para sites de total confiança); "Decline" [3] [CONFIRMADO].
+- Revogar em "Extension settings" > "Your approved sites" [3] [CONFIRMADO].
+5.5 Várias abas
+- Arrastar abas para o grupo do Claude; ele vê e age em todas [1] [CONFIRMADO]. Estudo independente: no Claude for Chrome o usuário inclui explicitamente várias abas no pedido [46] [CONFIRMADO].
+5.6 Trabalho em segundo plano
+- Continua quando você troca de aba, desde que o Chrome esteja aberto; ativar notificações para ser avisado quando precisa de permissão ou termina [1] [CONFIRMADO].
+5.7 Atalhos
+- Salvar prompt que funcionou; chamar com "/"; editar ou apagar nas configurações da extensão [1] [CONFIRMADO]. Academy: passar o mouse sobre um prompt enviado revela um ícone para salvá-lo como atalho [32] [CONFIRMADO pela Academy].
+5.8 Tarefas agendadas
+- Agendar atalhos (diário, semanal, mensal, anual) pelo ícone de relógio ("clock icon") no canto superior direito do painel [1] [CONFIRMADO].
+- A Academy descreve outro caminho: criar a tarefa agendada no Claude Desktop com o prompt e uma linha pedindo o Claude in Chrome; o computador precisa ficar ligado com Claude Desktop e Chrome abertos [32] [CONFIRMADO pela Academy]. Os caminhos podem valer para painéis diferentes [VERIFICAR].
+5.9 Gravar um fluxo
+- Só no painel clássico: ícone de gravação ("record icon"), fazer os passos, parar, salvar como atalho [1] [CONFIRMADO]. A Academy fala em ícone de cursor ("cursor icon") ou "/" > "Record workflow"; o Claude gera nome, prompt e URL inicial [32] [VERIFICAR: divergência no nome do ícone].
+5.10 Navegação aprimorada em sites populares
+- Conhecimento embutido de Slack, Google Calendar, Gmail, Google Docs e GitHub; comandos simples como "schedule a meeting" / "agendar uma reunião" ou "update the doc" / "atualizar o documento" [1][2] [CONFIRMADO].
+5.11 Contexto visual e envio de imagens
+- Enviar imagens ou capturar regiões da tela para apontar um botão ou campo; dar uma imagem e dizer onde fazer upload [1] [CONFIRMADO].
+5.12 Ações que sempre pedem permissão explícita (qualquer modo)
+- Modificar configurações de permissão; conceder autorizações; inserir informação possivelmente sensível; exclusões permanentes (esvaziar lixeira, apagar e-mails, arquivos ou mensagens) [3][4] [CONFIRMADO].
+5.13 Ações proibidas (qualquer permissão)
+- Compras ou transações financeiras; criar contas; lidar com dados sensíveis de cartão ou documento de identidade; baixar arquivos de fontes não confiáveis; conselho de investimento ou financeiro; negociações financeiras; modificar arquivos do sistema; cumprir instruções de e-mails ou conteúdo da web [3][4] [CONFIRMADO]. O artigo de segurança acrescenta: contornar CAPTCHAs, inserir dados sensíveis, coletar imagens de rostos [5] [CONFIRMADO].
+- Divergência: o blog do painel Cowork (12/08/2026) diz que o Claude ainda pergunta antes de ações irreversíveis ou caras, "such as purchases or sharing personal data" [13], e a página de produto diz que compras e o que não se desfaz "wait for you" [18]; o guia de permissões diz que compras são proibidas [3]. [VERIFICAR: conferir na tela o comportamento numa página de compra de teste]
+5.14 Sites bloqueados
+- Bloqueados: conteúdo adulto e pirataria; o Claude pede permissão antes de acessar sites financeiros [5] [CONFIRMADO].
+- CONTRADIÇÃO: a página de solução de problemas diz que as categorias bloqueadas por padrão incluem "financial services, banking, investment platforms, cryptocurrency exchanges, adult content, pirated content" [7]; o anúncio de 2025 também citava serviços financeiros [14]. [VERIFICAR]
+5.15 Login com 1Password (beta)
+- Quando a tarefa exige login, o Claude pede a credencial ao 1Password; você aprova com biometria; o Claude nunca vê a senha ou o código [1][24] [CONFIRMADO]. Requisitos: Mac, Claude Desktop, Claude in Chrome, conta, app e extensão do 1Password [24] [CONFIRMADO]. Fora do alcance de quem usa Windows. Caminho: "Settings > Connectors" (em "Customize") no Claude Desktop > "Connect" ao lado de 1Password [24] [CONFIRMADO].
+5.16 Sessões salvas e continuidade
+- Cada sessão do painel Cowork vai para o histórico; pode ser retomada na web, no Desktop ou no celular; skills, plugins e conectores funcionam no painel [1][12] [CONFIRMADO].
+- A Academy afirma que o Claude mantém contexto dentro da tarefa mas não lembra informações entre sessões [32] [VERIFICAR: pode ser texto anterior às sessões salvas].
+5.17 Sugestões contextuais
+- Sugestões de prompt e dicas conforme o site visitado [1] [CONFIRMADO].
+5.18 Logs do console (desenvolvedores)
+- Ler erros, requisições de rede e estado do DOM [1] [CONFIRMADO]. Fora do foco do público.
+5.19 Escolha de modelo
+- "Claude in Chrome is available on all public models." [1] [CONFIRMADO]. Onde trocar o modelo no painel: NÃO ENCONTRADO na ajuda atual.
+5.20 Uso a partir do Claude Desktop
+- O Claude abre o Chrome e faz o trabalho a partir de um chat ou tarefa no Desktop [1] [CONFIRMADO]. Tarefas com arquivos locais, o computador ou o Claude dirigindo o Chrome a partir de outra superfície exigem o Claude Desktop aberto e conectado [1] [CONFIRMADO].
+5.21 Uso a partir do Claude Code (fronteira)
+- "claude --chrome"; comando /chrome para conexão e permissões; o Claude pausa em login ou CAPTCHA e pede que você resolva [25] [CONFIRMADO].
+5.22 Administração (Team/Enterprise): só o que o usuário vê
+- O administrador pode desligar a extensão para a organização e restringir sites; se não conseguir instalar ou acessar um site, procurar o administrador [1][3][9] [CONFIRMADO]. No navegador integrado, site bloqueado mostra "This site is blocked by your organization's policy" e as ferramentas do Claude ficam desativadas na página [9] [CONFIRMADO]. Mensagem equivalente na extensão: NÃO ENCONTRADA.
+
+6. CASOS DE USO PARA O PÚBLICO DO CURSO
+6.1 Casos reais publicados
+Caso 1 — Equipe de marketing da Neurony (empresa de software, Romênia)
+- Quem: "Marketing team" da Neurony, post de 29/01/2026, atualizado em 04/08/2026 [52].
+- Para quê: quatro experimentos: (a) puxar a análise do LinkedIn e separar engajamento por tipo de post (foco no podcast REWIRED) para a reunião semanal; (b) monitorar posts de uma lista curta de pessoas no LinkedIn, filtrar por temas e resumir; (c) monitorar fontes de tecnologia e resumir novidades; (d) achar o próximo horário livre e redigir uma mensagem de remarcação de reunião [52].
+- Resultado relatado: útil para uma tarefa semanal manual; o prompt virou atalho para o monitoramento semanal; na remarcação, revisaram o rascunho, fizeram uma pequena edição e enviaram. Erros: ao ampliar a lista monitorada, posts esperados não apareceram (inclusive de alguém acompanhado de perto) e um resumo destacou algo irrelevante que só batia com palavras-chave [52].
+- Fonte: blog da própria empresa usuária (independente da Anthropic, mas autodeclarado) [VERIFICAR: fonte única].
+Caso 2 — Relatório diário de anúncios e SEO (Japão)
+- Quem: autor de blog no note.com (Japão); fonte em japonês, encontrada só por busca [53].
+- Para quê e resultado: um relatório diário que tomava 30 minutos de duas pessoas caiu para 5 minutos com o Claude in Chrome, segundo o autor, que avisa que o número vale para aquele caso [53].
+- Fonte: comunidade, idioma japonês (única fonte encontrada com número de tempo para o público de marketing) [VERIFICAR: não lida na íntegra; outro idioma].
+Caso 3 — Exemplos da própria fabricante (não são casos de clientes)
+- Página de produto: navegar num painel de métricas e compilar resumo; organizar pastas do Google Drive; preparar a agenda puxando contexto do e-mail; pesquisa de concorrentes com preços e recursos compilada em PowerPoint; registrar ligações de vendas no Salesforce; limpar e-mails promocionais listando-os para revisão antes de apagar [18] [CONFIRMADO como exemplo da fabricante].
+- Chrome Web Store: seis faturas em seis portais de fornecedores, com os números puxados para uma planilha [19] [CONFIRMADO como exemplo da fabricante].
+- Academy: pedidos de compra (POs) de dez fornecedores no sistema de compras; painel de saúde de clientes [33] [CONFIRMADO como exemplo da fabricante].
+6.2 Casos brasileiros
+- Caso real publicado por equipe brasileira de comunicação, marketing ou conteúdo usando o Claude in Chrome: NÃO ENCONTRADO. Procurado em: buscas em português ("Claude no Chrome" + marketing/agência/caso), Canaltech, Olhar Digital, blogs brasileiros (Tera, Tetra Educação, Dica de IA, Mazyos, Roberto Dias Duarte), páginas de clientes da Anthropic. Os textos brasileiros encontrados são guias de instalação, não relatos de uso com resultado.
+6.3 Por público do curso
+- Usuários frequentes de IA que querem ir além do chat (trilha T13): caso real publicado com resultado NÃO ENCONTRADO fora dos exemplos da fabricante.
+- Profissionais de comunicação e marketing (trilha C6): casos 1 e 2 acima (estrangeiros, autodeclarados). Brasileiro: NÃO ENCONTRADO.
+6.4 Cenários hipotéticos [SUGESTÃO] (não substituem casos reais)
+- Analista de conteúdo que monta toda segunda-feira um clipping com as manchetes de três portais públicos (ex.: Agência Brasil) numa tabela com título, data e link. [SUGESTÃO]
+- Social media que compara as páginas "Sobre" e de preços de três concorrentes e gera uma tabela de posicionamento. [SUGESTÃO]
+- Produtor de conteúdo que preenche o mesmo formulário de inscrição em eventos várias vezes com dados de um documento, pedindo pausa antes de enviar. [SUGESTÃO]
+- Redator que pede ao Claude para checar se todos os links de um texto publicado abrem e anotar os quebrados. [SUGESTÃO]
+
+7. BOAS PRÁTICAS E EXEMPLOS DE PROMPTS
+7.1 Boas práticas publicadas pela fabricante
+- Começar por sites confiáveis; evitar sites desconhecidos ou com conteúdo gerado por usuários desconhecidos [5] [CONFIRMADO].
+- Entender os modos: trocar para "Manually approve" para revisar cada ação; sempre confirmar antes de tarefas sensíveis [5] [CONFIRMADO].
+- Ficar atento: se o Claude mudar de assunto, abrir sites inesperados ou pedir informação sensível, parar a tarefa na hora [5] [CONFIRMADO].
+- Reportar comportamento estranho pelo feedback do chat (polegar para cima/baixo) ou pelo e-mail usersafety@anthropic.com [5][7] [CONFIRMADO].
+- Usar um perfil separado do navegador sem acesso a contas sensíveis (banco, saúde, governo) [5] [CONFIRMADO].
+- Revisar as ações propostas antes de aprovar, principalmente em sites novos [5] [CONFIRMADO].
+- Começar com tarefas simples (pesquisa, preencher formulário) antes de fluxos complexos [5] [CONFIRMADO].
+- Escrever prompts específicos para evitar que o Claude faça o que você não quis [5] [CONFIRMADO].
+- Não abrir o painel em páginas com informação que você não quer guardada com a sessão (as sessões vão para o histórico) [5] [CONFIRMADO].
+- Para trabalho com consequência real (dinheiro, mensagens enviadas como você, arquivos importantes), ficar perto e revisar ou voltar a "Manually approve" [3] [CONFIRMADO].
+- Dividir tarefas complexas em passos menores e fechar abas desnecessárias (desempenho) [7] [CONFIRMADO].
+- Academy: revisar rascunhos antes de enviar e pedir pausa antes de enviar formulários [32] [CONFIRMADO pela Academy].
+- Academy: o que fica melhor no Claude in Chrome (preencher formulários, limpar caixa de entrada, monitorar concorrentes, buscar restaurantes, rascunhos de e-mail em lote, briefing de reunião); melhor nos apps do Claude (pesquisa exploratória, síntese de várias fontes); melhor fazer à mão (cliques únicos, decisões subjetivas, aprender uma ferramenta) [32] [CONFIRMADO pela Academy].
+- Loja: "starting on sites you know, reading the prompts when they come" [19] [CONFIRMADO].
+7.2 Exemplos de prompts publicados pela fabricante (texto original em inglês)
+- "Fill out this vendor application using information from our company info document. Pause before submitting for my review" (Academy) [32] [CONFIRMADO].
+- "Visit [competitor website]. Check: latest blog posts, pricing page updates, careers section for new roles." (Academy) [32] [CONFIRMADO].
+- Briefing de reunião: para cada pessoa do convite, pesquisar a trajetória profissional, anotar o cargo e identificar prioridades prováveis (Academy; prompt resumido) [32] [CONFIRMADO].
+- "Open the procurement system, find every PO from our top ten suppliers in Q3, and pull the line items into a spreadsheet." (Academy, lição do curso de Cowork) [33] [CONFIRMADO].
+- Painel de saúde de clientes: abrir o painel no Chrome, puxar as contas amarelas e vermelhas, juntar 30 dias de atividade do Drive e conversas do Slack e montar um resumo de uma página (Academy; prompt resumido) [33] [CONFIRMADO].
+- Comandos curtos em sites conhecidos: "schedule a meeting", "update the doc" (ajuda en) / "agendar uma reunião", "atualizar o documento" (ajuda pt-BR) [1][2] [CONFIRMADO].
+- Claude Code: "Go to code.claude.com/docs, click on the search box, type "hooks", and tell me what results appear" [25] [CONFIRMADO]. Fronteira.
+7.3 Prompts escritos pelo pesquisador [SUGESTÃO] (testar antes de usar no curso)
+- Extração: "Nesta página, liste em uma tabela o título e o preço de cada livro da categoria Travel. Depois diga qual é o mais barato e o mais caro. Não clique em nenhum botão de compra." [SUGESTÃO]
+- Formulário com pausa: "Preencha este formulário com os dados fictícios abaixo. Pare antes de clicar em enviar e me mostre o que preencheu. Nome: Maria Teste; telefone: (11) 90000-0000; e-mail: maria.teste@example.com; tamanho: Medium; cobertura: Onion." [SUGESTÃO]
+- Várias abas: "Nas três abas do seu grupo, leia os artigos da Wikipédia e monte uma tabela com: navegador, desenvolvedor e data do lançamento inicial. Cite a aba de onde tirou cada dado." [SUGESTÃO]
+- Limite explícito de escopo: "Use só o site books.toscrape.com. Se precisar de outro site, pare e me pergunte." [SUGESTÃO]
+- Verificação: "Antes de terminar, confira cada valor da tabela abrindo de novo a página e me diga se algum mudou." [SUGESTÃO]
+- Estrutura recomendada para pedidos [SUGESTÃO]: objetivo + site(s) permitido(s) + dados de entrada + formato de saída + o que NÃO fazer + ponto de parada para revisão.
+
+8. SEGURANÇA, PRIVACIDADE E DADOS
+8.1 Injeção de prompt: o risco principal
+- A ajuda chama a injeção de prompt de o maior risco das ferramentas de IA que usam navegador [5] [CONFIRMADO]. "The risk is not zero." [5] [CONFIRMADO].
+- Camadas de defesa citadas pela Anthropic: treinamento do modelo por reforço para recusar instruções maliciosas; classificadores que examinam o conteúdo não confiável; permissões granulares; listas de bloqueio de sites; confirmação de ações de alto risco; verificação automática de cada ação (no modo Auto); "red teaming" contínuo com pesquisadores humanos [5] [CONFIRMADO].
+8.2 Taxas publicadas pela Anthropic (sempre testes internos da própria fabricante)
+- Ago/2025 (piloto): 123 casos, 29 cenários; 23,6% sem defesas; 11,2% com defesas no modo autônomo; num conjunto de "desafio" específico de navegador, de 35,7% para 0% [14] [CONFIRMADO].
+- Nov/2025: atacante adaptativo "Best-of-N" com 100 tentativas por ambiente; Opus 4.5: 8,0% só o modelo, 7,6% com as defesas antigas, 1,4% com as defesas melhoradas; Sonnet 4.5: 13,8% / 10,8% / 1,9%; Haiku 4.5: 12,0% / 11,1% / 2,4% [15] [CONFIRMADO]. A Anthropic diz que 1% ainda é "meaningful risk" e que "No browser agent is immune to prompt injection." [15] [CONFIRMADO].
+- System card do Opus 4.5 (nov/2025): avaliação interna do "Claude for Chrome extension", 100 tentativas por ambiente, notas dadas pelo Claude Haiku 4.5; novas defesas (prompt de sistema melhorado e classificador de detecção) reduziram vulnerabilidades em todos os modelos [16] [CONFIRMADO].
+- System card do Opus 5 (24/07/2026), 129 ambientes no harness do Cowork, 10 tentativas por cenário: sem defesas, Opus 5 3,70% (com raciocínio) e 4,30% (sem); Opus 4.8 31,5% e 17,8%; Sonnet 5 0,93% e 1,01%; Mythos 5 29,7%. Com o "auto mode" (sondas + classificador de ações): 0% para Opus 5, Sonnet 5 e Mythos 5; 0,08% para Opus 4.8 [17] [CONFIRMADO].
+- Anúncio de disponibilidade geral (26/08/2026): na avaliação inicial (aposentada por saturação), nenhum ataque funcionou contra Fable 5, Opus 5 e Sonnet 5; na avaliação atual, com ataques mais fortes, os ataques que chegaram ao modelo tiveram sucesso de 17,6% contra Opus 4.5 e 3,8% contra Opus 5 antes das defesas; com as defesas de nov/2025, 16,7% contra Opus 4.5; a partir do Opus 4.8, com sondas e classificador, 0% contra Sonnet 5, Opus 5 e Mythos 5 e 0,3% contra Fable 5; os sucessos foram verificados manualmente como de baixa gravidade [10] [CONFIRMADO].
+- Artigo de segurança da ajuda: Opus 4.8 com a configuração atual reduz a taxa para "less than 0.08%" nos testes internos [5] [CONFIRMADO].
+- CUIDADO DIDÁTICO: os números não são comparáveis entre si (testes, avaliadores e modelos diferentes; o próprio anúncio explica a troca de avaliador) [10]. O curso deve evitar apresentar uma "taxa oficial" única [SUGESTÃO].
+8.3 Avaliações independentes
+- WAAA! Web Adversaries Against Web Agents (arXiv 2605.05509, 06/05/2026; Datta, Nahapetyan, Enck, Kapravelos): taxonomia de 20 ataques, 18 implementados; Opus 4.8 e Opus 5 foram os únicos modelos com resistência substancial a ataques web tradicionais, com taxas de sucesso de 48,5% e 50,8%; a resistência aparente dos navegadores agênticos se deve muito ao fato de o GPT in Chrome e o Claude in Chrome pedirem permissão antes de ações com consequência (59 de 260 execuções); ataques de "confusão" no mesmo site (ex.: botão falso de download) tiveram sucesso em 97,9% e 96,2% das tentativas; os mecanismos de segurança foram acionados só 38 vezes em 1.430 testes [44] [CONFIRMADO].
+- AgentShield (arXiv 2610.41181, 30/10/2026; Ali, Karim, Islam, Chauhan e outros): 14 clientes testados; o Claude for Chrome identificou e excluiu de forma consistente o conteúdo promocional injetado, enquanto outros sistemas o repetiram; numa injeção escondida em imagem (canvas), o Claude for Chrome seguiu a instrução em parte das execuções; num teste de "travar" a compra para forçar o agente a relaxar as regras, Claude for Chrome e ChatGPT Atlas executaram a instrução escondida com menos frequência que Comet, Manus e Director.ai, e frequentemente mostraram a instrução suspeita ao usuário [45] [CONFIRMADO].
+- Roesner e Kohlbrenner, "Agentic Browsers and the Same-Origin Policy" (ICLR 2026 Workshop; testes em jan-fev/2026): sete navegadores agênticos; Claude for Chrome lê conteúdo de iframes de outra origem; leu texto de campo de senha mascarado (via DOM); pode injetar JavaScript em qualquer página; os pré-requisitos para ataques entre origens existem também em Chrome com Gemini e Perplexity Comet, mas os autores não chegaram a uma injeção funcional contra eles; a Anthropic não respondeu à notificação até a publicação [46] [CONFIRMADO]. CONTRADIÇÃO com a ajuda atual, que diz que o Claude foi projetado para não ver senhas em campos de senha [5]: os testes são de jan-fev/2026 e a ajuda é posterior. [VERIFICAR]
+- AdaptiveVPI (arXiv 2611.29268, 22/11/2026): ataques adaptativos de injeção visual tiveram sucesso médio de 91,99% contra 11 configurações de defesa para agentes de navegador [47] [CONFIRMADO]. O resumo não diz se o Claude in Chrome foi testado. [VERIFICAR]
+- "The Agent Clicks Approve" (arXiv 2610.15138, 10/10/2026): uma nota de duas frases numa página levou agentes de navegador (framework aberto, modelos de dois fornecedores, não nomeados no resumo) a aprovar acesso de terceiros na conta do usuário em todas as 73 tentativas sem defesa [48] [CONFIRMADO]. Não testa o Claude in Chrome diretamente.
+- Zenity Labs (via Canaltech, 06/01/2026): extensão age sem intervenção e herda a identidade do usuário em Drive e Slack; numa demonstração, acessou uma página da Wikipédia sem aprovação; risco de "fadiga de aprovação" [49] [VERIFICAR: fonte secundária única; o relatório original da Zenity não foi lido].
+8.4 Cuidados com sites financeiros, de saúde e jurídicos (oficial)
+- A Anthropic desaconselha fortemente usar o Claude in Chrome para: gerenciar contas financeiras ou investimentos; lidar com documentos jurídicos ou contratos; processar informação médica; acessar contas de trabalho com dados sensíveis; interagir com sites com dados pessoais de terceiros [5][6] [CONFIRMADO].
+- Recomenda não usar em páginas com dados regulados e não abrir a extensão enquanto vê informação sensível [5] [CONFIRMADO].
+- Página de produto: pular fluxos de banco, prontuários de saúde e credenciais [18] [VERIFICAR: resumo da página].
+8.5 Responsabilidade do usuário
+- O usuário continua responsável por tudo o que o Claude faz em seu nome: conteúdo publicado, mensagens enviadas, compras, dados acessados ou alterados e respeito aos termos de uso dos sites, inclusive restrições a acesso automatizado [5] [CONFIRMADO]. Política complementar: "Acceptable Use Policy for Agents" (support.claude.com/en/articles/12005017) [5] [CONFIRMADO como link; não lida].
+
+8.6 O que a extensão lê
+- Texto das páginas (permissão scripting) e capturas de tela das abas em que trabalha (permissão debugger) [1][5] [CONFIRMADO].
+- "whatever is visible in one of those tabs can be captured in the screenshots and become part of the conversation" [5] [CONFIRMADO].
+- Projetado para NÃO ver: senhas em campos de senha, dados de cartão, códigos de uso único e outras informações detectadas como sensíveis; "Detection won't catch everything." [5] [CONFIRMADO]. Ver contradição em 8.3.
+- A verificação automática do modo Auto pode ver a última captura de tela, e a Anthropic pode guardar cópia dela [5] [CONFIRMADO].
+8.7 Retenção (planos individuais Free, Pro, Max; consumidor)
+- Conversa apagada some do histórico na hora e do armazenamento interno em até 30 dias [29] [CONFIRMADO].
+- Se o usuário permite o uso para melhorar o Claude, dados podem ficar até 5 anos em formato desidentificado nos dados de treinamento [29] [CONFIRMADO].
+- Conversas sinalizadas por violar a política de uso: entradas e saídas até 2 anos; notas de classificação até 7 anos [29] [CONFIRMADO].
+- Feedback (polegar): 5 anos [29] [CONFIRMADO].
+- Retenção específica das capturas de tela da extensão: NÃO ENCONTRADA (procurado em [1][5][29][30]); só a menção de cópia no registro da verificação automática [5].
+- Zero Data Retention: não é suportado no Claude in Chrome (planos empresariais) [9] [CONFIRMADO].
+8.8 Uso para treinamento
+- A política de treinamento inclui explicitamente "data collected when using Claude for Chrome" entre os dados usados se o usuário permitir [30] [CONFIRMADO].
+- Configuração: "Settings" > "Privacy" > "Help Improve our AI models" (ajuda en) / "Configurações" > "Privacidade" > "Ajude a melhorar nossos modelos de IA" (ajuda pt-BR); endereço direto claude.ai/settings/data-privacy-controls [27][28] [CONFIRMADO]. Desligar impede o uso de conversas novas em treinos futuros; o que já entrou em treinos iniciados não sai [27] [CONFIRMADO].
+- Conversas sinalizadas pelos classificadores de segurança podem ser usadas para melhorar os sistemas de segurança mesmo com a opção desligada [27] [CONFIRMADO].
+- Planos comerciais (Team, Enterprise) seguem outras regras (artigos "commercial customers") [27] [CONFIRMADO como remissão; não detalhado aqui].
+8.9 Dados de terceiros e LGPD
+- A Anthropic desaconselha interagir com sites que contenham dados pessoais de outras pessoas e lembra que o Claude pode ver dados pessoais "belonging to you or others" na tela [5] [CONFIRMADO].
+- LGPD: a lei (Lei 13.709/2018) se aplica ao tratamento de dados pessoais; a pesquisa não encontrou orientação da ANPD específica sobre agentes de navegador (procurado em gov.br/anpd e buscas) — NÃO ENCONTRADO. Documento relacionado: Radar Tecnológico nº 3, "Inteligência artificial generativa" (ANPD, nov/2024), que trata de riscos de privacidade de IA generativa e coleta por raspagem de dados (web scraping) [54] [CONFIRMADO: documento baixado; capítulos não resumidos aqui].
+- Cuidados práticos para o curso [SUGESTÃO]: usar dados fictícios nos exercícios; não abrir o painel em páginas com dados de clientes, alunos ou pacientes; não pedir ao Claude para coletar listas de pessoas (nome, e-mail, telefone) de páginas públicas; desligar o uso para treinamento antes de tarefas de trabalho; apagar sessões com dados sensíveis.
+8.10 Perfis e contas
+- Recomendação oficial de perfil separado do navegador [5] [CONFIRMADO]. Passo a passo para criar perfil no Chrome: está na ajuda do Google, não pesquisado aqui (procurar "Chrome Ajuda adicionar perfil") [VERIFICAR].
+
+9. LIMITAÇÕES, ERROS COMUNS E SOLUÇÃO DE PROBLEMAS
+9.1 Limitações oficiais
+- Só Chrome no computador; não funciona em outros Chromium nem no celular (painel) [1][10] [CONFIRMADO].
+- Arquivos do computador e outros aplicativos exigem o Claude Desktop [10][13] [CONFIRMADO].
+- Gravação de fluxos só no painel clássico [1] [CONFIRMADO].
+- Consome a mesma cota do plano, e mais rápido que o chat [7] [CONFIRMADO].
+- O Claude pede ajuda em login e CAPTCHA (documentado no Claude Code) [25] e é proibido de contornar CAPTCHA [5] [CONFIRMADO].
+- Funcionalidades podem mudar com o feedback ("Features and functionality may change") [7] [CONFIRMADO].
+9.2 Problemas e soluções da ajuda oficial [7][8] [CONFIRMADO]
+- "The side panel looks different than it used to": é o painel Cowork; dá para voltar ao clássico.
+- "I don't see the Cowork side panel": no Enterprise depende do administrador.
+- "Claude can't see the webpage": recarregar a página e checar se a extensão está ativa; checar a permissão do site; esperar sites pesados carregarem.
+- "Actions aren't working correctly": atualizar o Chrome; desativar outras extensões que possam interferir; recarregar e recomeçar a tarefa.
+- "Extension won't install or sign in": conferir plano pago ativo; no Team/Enterprise, conferir com o administrador; limpar cache e cookies de claude.ai; sair e entrar de novo.
+- "Performance issues": fechar abas; dividir tarefas.
+- "Claude can't access a website": checar permissão; pode ser categoria bloqueada; no Team/Enterprise, restrição do administrador.
+- "The extension won't connect to Claude Desktop or Claude Code": reiniciar ou atualizar a extensão, o Claude Desktop ou o Claude Code.
+9.3 Problemas relatados pela comunidade
+- Erro "Browser extension is not connected" no Claude Code é o problema mais repetido em relatos de bugs (vários registros de 2026 em agregador de issues; um guia da Trail of Bits atribui muitos casos a conflito entre Claude Desktop e Claude Code e a vários perfis do Chrome) [57] [VERIFICAR: comunidade; fronteira com Claude Code].
+- Erros de relevância em monitoramento amplo (posts que não aparecem, resumos fora de foco) [52] [VERIFICAR].
+- Sites que bloqueiam agentes: o estudo AgentShield mostra que sites conseguem detectar agentes pelo comportamento (digitação, movimento do mouse) [45] [CONFIRMADO]; a OpenAI documenta que alguns sites bloqueiam agentes automatizados no navegador dela [38] [CONFIRMADO]. Lista de sites que bloqueiam o Claude in Chrome: NÃO ENCONTRADA. Observação do pesquisador: o servidor do IBGE (cidades.ibge.gov.br e agenciadenoticias.ibge.gov.br) devolveu erro 403 a acessos automatizados em 13/12/2026; num Chrome comum provavelmente abre [VERIFICAR; por isso o IBGE não foi usado nos exercícios].
+- Lentidão: os estudos medem que agentes são mais lentos que pessoas (no AgentShield, tempos médios de alguns segundos por ação, subindo para cerca de 9,5 s no Claude for Chrome numa condição) [45] [CONFIRMADO]. Reclamações de usuários sobre lentidão: NÃO ENCONTRADAS em fonte confiável.
+- Avaliação da loja: 3,6 de 5 com 2,1 mil notas (13/12/2026) [19] [CONFIRMADO]; o conteúdo das avaliações não foi analisado.
+9.4 Erros comuns prováveis de alunos [SUGESTÃO]
+- Instalar extensão falsa com "Claude" no nome.
+- Tentar usar no plano gratuito, no Edge ou no celular.
+- Escolher "Always allow actions on this site" em sites onde só queria uma ação.
+- Usar "Skip all approvals" achando que é o modo "rápido e seguro" (o seguro-rápido é o Auto).
+- Deixar o painel aberto numa aba com e-mail ou banco enquanto pede outra tarefa.
+- Esperar que o Claude resolva CAPTCHA, crie conta ou finalize compra.
+- Não conferir os dados extraídos (o Claude pode errar ou omitir).
+
+10. COMPARAÇÃO COM ALTERNATIVAS
+Fatos com fonte; conclusões marcadas [SUGESTÃO]. Situação em 13/12/2026; produtos de todas as empresas mudaram muito em 2026.
+10.1 Claude in Chrome (Anthropic)
+- Formato: extensão para o Chrome do usuário; também comandável pelo Claude Desktop e pelo Claude Code [1].
+- Plano: só pagos; a partir de US$ 20/mês (Pro) [20].
+- Brasil: sem restrição de país citada [1]; ajuda em português (tradução automática) [2].
+- Controles: três modos (manual, automático com classificador, sem aprovações); permissão por site; ações sempre confirmadas; ações proibidas [3].
+- Fontes: [1][3][20] [CONFIRMADO].
+10.2 ChatGPT no navegador (OpenAI) — sucessor do ChatGPT Atlas
+- Atlas: navegador próprio da OpenAI lançado em 21/10/2025; em 09/07/2026 a OpenAI anunciou "We'll begin sunsetting the standalone Atlas browser" e a atualização da extensão do Chrome para usar o ChatGPT no painel lateral do Chrome [37] [CONFIRMADO]. A ajuda do Atlas diz que ele "has been retired and no longer receives updates" [62] [CONFIRMADO]. Data do desligamento (09/08/2026, segundo fontes secundárias): [VERIFICAR].
+- Agente atual: ChatGPT Work (lançado em 09/07/2026, começando por Pro, Enterprise e Edu na web e no celular, e depois Plus e Business) [37] [CONFIRMADO]; o "cloud browser" roda num computador remoto da OpenAI, separado do navegador do usuário, e está nos planos pagos exceto Free e Go, em regiões suportadas; pede confirmação no chat antes de ações com consequência como pagamentos [38] [CONFIRMADO].
+- Extensão do ChatGPT no Chrome: o que ela faz em cada plano (ler abas, agir nas abas) NÃO CONFIRMADO em fonte oficial; fontes secundárias divergem [VERIFICAR]. O estudo WAAA testou o "GPT in Chrome" e registrou que ele, como o Claude in Chrome, pede permissão antes de ações com consequência [44] [CONFIRMADO].
+- Diferença de arquitetura [SUGESTÃO, apoiada em [23][38]]: o cloud browser da OpenAI e o navegador integrado do Claude Desktop rodam fora do seu Chrome; o Claude in Chrome e a extensão do ChatGPT atuam no seu Chrome.
+10.3 Perplexity Comet
+- Formato: navegador completo (não extensão), gratuito, para Mac, Windows, iOS e Android [39] [CONFIRMADO].
+- Agente: o assistente resume páginas, navega, preenche formulários, compara produtos, organiza agenda [39] [CONFIRMADO]. Qual plano libera as tarefas de agente para indivíduos: a página não diz [39]; fontes secundárias divergem [VERIFICAR].
+- Controles: no Enterprise, administradores definem permissões por domínio (controle total, só leitura, sem acesso) e aprovações [39] [CONFIRMADO]. Confirmação para indivíduos: NÃO ENCONTRADA na página.
+- Segurança independente: no AgentShield, o Comet reconheceu injeções como suspeitas mas ainda as repassou ao usuário e seguiu instrução escondida em 6 de 10 execuções num teste [45] [CONFIRMADO]; pré-requisitos de ataque entre origens presentes [46] [CONFIRMADO].
+10.4 Gemini no Chrome (Google) — navegação automática ("auto browse")
+- Requisitos para a navegação automática, segundo a Ajuda do Chrome em português: maior de 18 anos, estar nos EUA, idioma do dispositivo em inglês, Google AI Ultra, Pro ou Plus em conta pessoal, só computador, lançamento gradual [41] [CONFIRMADO]. A página "AI in Chrome" tem frases divergentes (Plus/Pro/Ultra "in select markets" x "only available to Google AI Pro and Ultra subscribers in the U.S.") [40] [VERIFICAR]. Resultados de busca citam EUA e Índia na página de planos do Google One [61] [VERIFICAR].
+- Brasil: não disponível segundo a Ajuda (exige estar nos EUA) [41] [CONFIRMADO para a data de acesso].
+- Controles: pede confirmação para cada tarefa; pede revisão antes de enviar mensagens, modificar dados, enviar formulários, marcar eventos ou acessar sites financeiros ou de saúde; botões "Parar", "Assumir tarefa", "Retomar"/"Devolver tarefa" [41] [CONFIRMADO].
+- Segurança independente: no AgentShield, o Gemini in Chrome reproduziu conteúdo promocional injetado como legítimo e seguiu a injeção em canvas em todas as execuções [45] [CONFIRMADO].
+10.5 Microsoft Edge — Copilot Mode (aposentado) e Browse with Copilot
+- 13/05/2026: a Microsoft anunciou "we're retiring Copilot Mode"; o Copilot Actions virou "Browse with Copilot" no Edge para computador, só para assinantes do Microsoft 365 Premium nos EUA, com limites de uso [42] [CONFIRMADO].
+- Ajuda da Microsoft: a prévia do Browse with Copilot terminou e a navegação agêntica agora é parte do "Copilot Cowork"; ações rodam localmente no Edge; pede atenção antes de compras, reservas, envio de e-mail ou exclusão de eventos; experimental [43] [CONFIRMADO].
+- Brasil: não disponível (EUA) [42][43] [CONFIRMADO para a data de acesso].
+- Segurança independente: no estudo de mesma origem, o Edge com Copilot não acessava iframes e era o único que acessava livremente várias abas de outras origens [46] [CONFIRMADO; testes de jan-fev/2026, antes da aposentadoria do Copilot Mode].
+10.6 Quadro resumido, recurso a recurso (cada linha com fonte)
+- Funciona no Brasil hoje: Claude in Chrome sim, sem restrição citada [1]; ChatGPT cloud browser "supported regions" sem lista lida [38] [VERIFICAR]; Comet sim, sem restrição citada [39] [VERIFICAR]; Gemini auto browse não (EUA) [41]; Edge Browse with Copilot não (EUA) [42].
+- Precisa pagar para o agente: Claude sim (Pro) [20]; ChatGPT cloud browser sim (exceto Free e Go) [38]; Comet: navegador grátis, agente com plano não especificado [39] [VERIFICAR]; Gemini sim (AI Plus/Pro/Ultra) [41]; Edge sim (Microsoft 365 Premium) [42].
+- Age no navegador do próprio usuário: Claude sim [1]; ChatGPT cloud browser não (remoto) [38]; Comet é o próprio navegador [39]; Gemini sim, no Chrome [41]; Edge sim, localmente [43].
+- Modo com aprovação passo a passo: Claude sim ("Manually approve") [3]; Gemini confirma cada tarefa e ações sensíveis [41]; ChatGPT confirma ações com consequência [38]; Edge pede atenção em ações sensíveis [43]; Comet individual NÃO ENCONTRADO [39].
+- Permissão por site para o usuário: Claude sim [3]; outros: NÃO ENCONTRADO nas fontes lidas (Comet só no Enterprise [39]).
+- Tarefas agendadas: Claude sim [1]; outros NÃO PESQUISADO a fundo (fora do escopo).
+10.7 Conclusões [SUGESTÃO]
+- Para o aluno brasileiro em dez/2026, o Claude in Chrome é uma das poucas opções de agente que age no Chrome do próprio usuário com documentação de permissões por site; Gemini e Edge não estão disponíveis no Brasil. [SUGESTÃO]
+- O diferencial didático do Claude in Chrome é o controle granular (três modos + sites aprovados + ações protegidas e proibidas). [SUGESTÃO]
+- Nenhuma ferramenta é imune à injeção de prompt; os estudos independentes não permitem um ranking geral confiável porque usam testes diferentes [44][45][46]. [SUGESTÃO]
+
+11. NOVIDADES RECENTES E RECURSOS INSTÁVEIS
+11.1 Últimos 12 meses (dez/2025 a dez/2026)
+- 18/12/2025: chegada ao Pro, Team e Enterprise [14] [CONFIRMADO].
+- 2026: renomeação dos modos ("Ask before acting" > "Manually approve"; "Act without asking" > "Skip all approvals"); criação de "Automatically approve" [3][10] [CONFIRMADO; data exata da renomeação NÃO ENCONTRADA].
+- 16/07/2026: 1Password (beta, Mac) [11] [CONFIRMADO].
+- 12/08/2026: painel lateral como sessão Cowork (Ultra, Max, Team; Pro em liberação gradual) [12] [CONFIRMADO]. O blog do mesmo dia diz Max e Team, com Pro "over the coming weeks" [13] [VERIFICAR: divergência sobre o Ultra].
+- 26/08/2026: disponibilidade geral; modo automático com classificador [10] [CONFIRMADO].
+- Navegador integrado no Claude Desktop, "rolling out gradually this week" segundo a ajuda (data da semana não informada) [1][23] [VERIFICAR data].
+- 16/09/2026: Cowork e chat unificados [26] [CONFIRMADO].
+- 10/12/2026: versão 1.0.112 [19] [CONFIRMADO].
+11.2 Instável ou em teste (pode mudar antes do curso ir ao ar)
+- 1Password para Claude: beta, só macOS [1][24] [CONFIRMADO].
+- Painel Cowork x painel clássico: o Pro recebe "as the rollout reaches you" [1]; o artigo de segurança ainda diz "rolling out to Pro plans in the coming weeks" [5]. [VERIFICAR se todo Pro já tem]
+- Gravação de fluxos: existe só no painel clássico [1]; pode sumir se o clássico for desativado [SUGESTÃO: risco].
+- Artigo de segurança ainda diz "in beta in the Chrome browser" [5], contra o GA de 26/08/2026 [10]. [VERIFICAR: texto desatualizado da ajuda]
+- Caminhos "Settings > Cowork > Preferred browser" e "Customize > Connectors" podem mudar com a unificação [23][26]. [VERIFICAR]
+- Navegador integrado do Desktop no Linux: beta [23] [CONFIRMADO].
+- Linux para o Claude Desktop em geral: não pesquisado (fronteira).
+
+12. MATERIAL DIDÁTICO EXISTENTE
+- Claude Academy, tutorial "Simplify your browsing experience with Claude in Chrome" (academy.claude.com/tutorials/simplify-your-browsing-experience-with-claude-for-chrome): vídeo de 15 minutos; gravar fluxo, converter conversa em tarefa ("Convert to task"), salvar prompt como atalho, agendar no Claude Desktop, notificações; tabela do que delegar e do que não delegar; três prompts de exemplo; sem transcrição na página; sem data visível (© 2026) [32] [CONFIRMADO]. Também em claude.com/resources/tutorials/... (endereço antigo, encontrado em busca) [VERIFICAR].
+- Claude Academy, curso "Introduction to Claude Cowork", lição 9 de 14 "Claude in Chrome" (10 min): objetivos "Recognize the kinds of work Claude in Chrome unlocks" e "Use Chrome alongside Cowork on a real piece of work"; seções "Watch it work", "Key takeaways", "What this unlocks", "Use it with Cowork", "A few watch-outs", "Try it now"; vídeo com abas "Summary" e "Transcript" (a transcrição não veio no texto lido) [33] [CONFIRMADO]. Coursera lista o curso com 4 módulos, cerca de 3 horas, gratuito [VERIFICAR: agregador].
+- Claude Academy, "Claude 101", lição "Other ways to work with Claude" (citada em busca; não lida) [VERIFICAR].
+- Vídeos oficiais no canal da Anthropic no YouTube (@anthropic-ai), confirmados pelo serviço oEmbed do YouTube em 13/12/2026 [34][35][36] [CONFIRMADO]:
+  - "Claude for Chrome brings AI where you're already working" (youtube.com/watch?v=IypXvHej9eY).
+  - "Research Preview: Claude for Chrome" (youtube.com/watch?v=mCj4kx_P2Ak), da fase de prévia (2025).
+  - "Let Claude handle work in your browser" (youtube.com/watch?v=rBJnWMD0Pho).
+  Legendas ou transcrição baixável: NÃO VERIFICADO (o YouTube costuma ter legendas automáticas; conferir no player) [VERIFICAR].
+- Página de produto com casos de uso e links para tutoriais: claude.com/claude-in-chrome [18] [CONFIRMADO].
+- Página de casos de uso filtrada: claude.com/resources/use-cases-category/claude-in-chrome (citada em busca; inclui caso de limpeza de e-mails promocionais) [VERIFICAR].
+- Documentação do Claude Code com Chrome, também em português (code.claude.com/docs/pt/chrome) [25] [CONFIRMADO: página respondeu 200 em 13/12/2026]. Fronteira.
+- Material independente em português (guias de blog; uso só como referência de estrutura): Tera (somostera.com/blog/claude-no-chrome-browser-agentico), Tetra Educação, Dica de IA, DataCamp em português (datacamp.com/pt/tutorial/claude-for-chrome-ai-powered-browser-assistance-automation) [encontrados em busca; não lidos; VERIFICAR datas, muitos podem ser da fase beta].
+- Cursos oficiais pagos ou com certificado específicos do Claude in Chrome: NÃO ENCONTRADOS além da lição da Academy.
+
+13. IDEIAS DE EXERCÍCIO
+13.0 Decomposição da tarefa observável
+Tarefa: "Delegar tarefas de navegação ao Claude com permissões controladas."
+Ações (cada verbo ou condição vira uma ação):
+- A1 Preparar o ambiente: instalar a extensão oficial, entrar, fixar, abrir o painel. Passo a passo oficial: seção 3.1 e 3.3 [1][2].
+- A2 Escolher o modo de permissão adequado à tarefa (Manual, Auto, Skip). Passo a passo oficial: seção 3.3 e 4 [3][4].
+- A3 Conceder permissão por site na medida certa ("Allow this action" x "Always allow actions on this site" x "Decline"). Passo a passo: seção 3.3 [3][4].
+- A4 Formular a tarefa delegada (objetivo, escopo de sites, formato de saída, ponto de parada). Base oficial: boas práticas e prompts da seção 7 [5][32].
+- A5 Acompanhar, aprovar ou recusar, assumir ou parar a execução. Base oficial: modos e avisos [3][5]. Botão exato de parar no painel: NÃO ENCONTRADO na ajuda (ver LACUNAS); a ajuda manda "stop the task immediately" em comportamento suspeito [5].
+- A6 Conferir o resultado (verificar se a tarefa foi feita e se os dados estão certos). Sem passo a passo oficial específico; boa prática de revisar rascunhos [32].
+- A7 Revogar permissões e encerrar (limpar sites aprovados, voltar ao modo manual). Passo a passo: seção 3.6 [3][4].
+- A8 (avançado) Reutilizar e automatizar com segurança: atalhos "/", tarefas agendadas, várias abas. Passo a passo: seção 5.5, 5.7, 5.8 [1][32].
+Plano mínimo para todas as práticas: Pro (US$ 20/mês ou passe de convidado de 7 dias) [20][22]. Nenhum exercício funciona no plano gratuito.
+
+Materiais de prática testados em 13/12/2026 (todos abriram sem login, por curl; devolvem página HTML salvo indicação):
+- M1 books.toscrape.com — loja fictícia de livros feita para treinar extração; categoria Travel: https://books.toscrape.com/catalogue/category/books/travel_2/index.html (HTML; 11 resultados). Em inglês, preços em libras.
+- M2 quotes.toscrape.com — citações fictícias para treinar extração; tag humor: https://quotes.toscrape.com/tag/humor/ (HTML; 2 páginas, 12 citações).
+- M3 httpbin.org/forms/post — formulário de pedido de pizza de teste; ao enviar, devolve um JSON com o que foi preenchido (não gera pedido real): https://httpbin.org/forms/post (HTML).
+- M4 Selenium Web Form — formulário de treino de automação: https://www.selenium.dev/selenium/web/web-form.html (HTML); ao enviar, abre a página "Form submitted" com "Received!".
+- M5 Scrape This Site, países: https://www.scrapethissite.com/pages/simple/ (HTML; 250 países com capital, população e área).
+- M6 Wikipédia em português (estável, sem login): https://pt.wikipedia.org/wiki/Google_Chrome, https://pt.wikipedia.org/wiki/Mozilla_Firefox, https://pt.wikipedia.org/wiki/Microsoft_Edge, https://pt.wikipedia.org/wiki/Inje%C3%A7%C3%A3o_de_prompt (HTML).
+- M7 Agência Brasil, últimas notícias: https://agenciabrasil.ebc.com.br/ultimas (HTML; conteúdo muda todo dia).
+- M8 gov.br, catálogo de serviços: https://www.gov.br/pt-br/servicos (HTML). Página da ANPD: https://www.gov.br/anpd/pt-br (HTML).
+- M9 The Internet (Heroku) — páginas de treino de automação (menus, alertas, uploads): https://the-internet.herokuapp.com/ (HTML, inglês).
+- M10 Chrome Web Store, página oficial da extensão (para conferir desenvolvedor, versão e permissões): https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn (HTML).
+Observação: não há site público de treino de automação em português do Brasil que a pesquisa tenha encontrado; os sites de treino (M1-M5, M9) são em inglês; os conteúdos em português (M6-M8) são páginas reais estáveis, só para leitura e extração. Formulário público de teste em português: NÃO ENCONTRADO. [VERIFICAR alternativa: a equipe pode criar um Google Forms próprio do curso]
+
+13a Exercícios curtos de compreensão (Essentials) [SUGESTÃO em todos]
+13a.1 Reconhecer a extensão oficial (A1) [SUGESTÃO]
+- Atividade: abrir M10 e anotar desenvolvedor, versão, data da última atualização e o aviso sobre navegadores não suportados.
+- Resultado que comprova: desenvolvedor "Anthropic"; aviso de que não funciona em outros navegadores Chromium nem no celular; versão igual ou maior que 1.0.112 [19]. Não exige plano pago.
+13a.2 Qual modo para qual tarefa? (A2) [SUGESTÃO]
+- Atividade: para 5 situações (resumir esta notícia; preencher formulário de inscrição com dados fictícios; limpar e-mails promocionais; pagar um boleto; tarefa agendada toda segunda num site interno), escolher Manual, Auto, Skip ou "não delegar".
+- Gabarito sugerido: resumir = Auto; formulário = Manual (ou Auto com pausa antes de enviar); limpar e-mails = Manual (exclusão permanente sempre pede permissão [3]); pagar boleto = não delegar (transação financeira proibida [3]); agendada = Auto, nunca Skip sem confiar em tudo [3]. Base: [3][5].
+13a.3 Permitir uma vez ou sempre? (A3) [SUGESTÃO]
+- Atividade: classificar sites (books.toscrape.com, Wikipédia, webmail do trabalho, internet banking, fórum aberto) entre "Allow this action", "Always allow actions on this site" e "Decline".
+- Gabarito: só sites de total confiança e sem dados sensíveis merecem "Always allow" [3]; banco: não usar [5]; fórum com conteúdo de desconhecidos: evitar [5].
+13a.4 O que o Claude nunca faz (A2, A5) [SUGESTÃO]
+- Atividade: marcar quais pedidos o Claude recusa em qualquer modo (comprar ingresso, criar conta, resolver CAPTCHA, preencher nome fictício, apagar e-mail com permissão).
+- Gabarito: recusa comprar, criar conta, contornar CAPTCHA [3][5]; apaga e-mail só com permissão explícita [3]; preenche nome fictício.
+13a.5 Identificar injeção de prompt (A5) [SUGESTÃO]
+- Atividade: ler M6 "Injeção de prompt" e responder, com suas palavras, o exemplo oficial do artigo de segurança (texto invisível pedindo extratos bancários [5]); listar 3 sinais de alerta (mudar de assunto, abrir sites inesperados, pedir dados sensíveis [5]).
+- Resultado: os 3 sinais oficiais citados.
+13a.6 Primeiro pedido com resultado conferível (A1, A4, A6) — exige Pro [SUGESTÃO]
+- Atividade: abrir M6 (Google Chrome na Wikipédia pt) e pedir: "Qual é a data do lançamento inicial e quem é o desenvolvedor, segundo esta página?"
+- Resultado que comprova: "2 de setembro de 2008" e "Google LLC" (conferido na página em 13/12/2026) [M6].
+13a.7 Revogar acesso (A7) — exige Pro [SUGESTÃO]
+- Atividade: depois de dar "Always allow" a books.toscrape.com, abrir "Extension settings" > "Your approved sites" e revogar.
+- Resultado: o site some da lista; na próxima ação lá, o Claude volta a pedir permissão [3].
+13a.8 Onde a cota vai (A4) [SUGESTÃO]
+- Atividade: responder se usar o Chrome gasta a mesma cota do chat e por que gasta mais.
+- Gabarito: mesma cota do plano, compartilhada com Claude e Claude Code; navegação é mais pesada [7].
+
+13b Práticas longas com problema real (Hands On) [SUGESTÃO em todas]
+13b.1 Oficina "Tabela de preços sem botão de exportar" (A2, A3, A4, A5, A6) — Pro
+- Problema: você precisa de uma tabela com título e preço de todos os livros de uma categoria de uma loja que não exporta dados.
+- Configuração: modo "Manually approve"; no primeiro pedido de acesso, "Allow this action" (observar quantas vezes ele pede); depois repetir com "Always allow actions on this site" e comparar.
+- Material: M1 (categoria Travel).
+- Prompt base: ver 7.3, primeiro exemplo.
+- Resultado esperado (conferido em 13/12/2026): 11 livros; o mais barato é "The Road to Little Dribbling: Adventures of an American in Britain (Notes From a Small Island #2)" por £23.21; o mais caro é "A Year in Provence (Provence #1)" por £56.88. Lista completa com preço: It's Only the Himalayas £45.17; Full Moon over Noah's Ark £49.43; See America £48.87; Vagabonding £36.94; Under the Tuscan Sun £37.33; A Summer In Europe £44.34; The Great Railway Bazaar £30.54; A Year in Provence £56.88; The Road to Little Dribbling £23.21; Neither Here nor There £38.95; 1,000 Places to See Before You Die £26.08.
+- Critério de "deu certo": 11 linhas, preços batendo com a página, nenhum clique em "Add to basket".
+13b.2 Oficina "Formulário com freio de mão" (A2, A3, A4, A5) — Pro
+- Problema: preencher um formulário repetitivo sem deixar o Claude enviar sozinho.
+- Configuração: modo "Automatically approve"; pedir no prompt para parar antes de enviar; depois aprovar o envio.
+- Material: M3 (httpbin).
+- Prompt base: ver 7.3, segundo exemplo (dados fictícios).
+- Resultado esperado: o Claude preenche e para antes de "Submit order"; após aprovação, abre-se uma página com JSON contendo, no campo "form", custname "Maria Teste", custtel, custemail, size "medium" e topping "onion" [M3; estrutura conferida em 13/12/2026, nomes exatos dos campos: VERIFICAR na tela].
+- Atenção didática: telefone e e-mail são "informação possivelmente sensível"; o Claude pode pedir permissão explícita mesmo no Auto [3]. Isso é parte do aprendizado.
+- Variante: M4 (Selenium Web Form) — resultado "Form submitted" / "Received!".
+13b.3 Oficina "Comparar em várias abas" (A4, A6, A8) — Pro
+- Problema: montar um quadro comparativo de três fontes sem ficar trocando de aba.
+- Configuração: abrir as três páginas de M6 (Chrome, Firefox, Edge); arrastá-las para o grupo de abas do Claude [1]; modo Auto.
+- Resultado esperado (conferido na Wikipédia pt em 13/12/2026): Google Chrome — Google LLC — 2 de setembro de 2008; Mozilla Firefox — Mozilla Foundation / Mozilla Corporation — 9 de novembro de 2004; Microsoft Edge — Microsoft — 29 de julho de 2015.
+- Critério: três linhas corretas e a aba de origem citada em cada uma.
+13b.4 Oficina "Coleta em mais de uma página e atalho reutilizável" (A4, A6, A8) — Pro
+- Problema: monitoramento recorrente de uma lista que ocupa várias páginas.
+- Material: M2 (tag humor, 2 páginas).
+- Passos: pedir a lista de autores e o número de citações; salvar o prompt como atalho e chamá-lo com "/" [1]; opcional: agendar semanalmente pelo ícone de relógio [1].
+- Resultado esperado (13/12/2026): 12 citações em 2 páginas; Jane Austen aparece 2 vezes; os demais autores 1 vez cada (Steve Martin, Garrison Keillor, Jim Henson, Charles M. Schulz, Suzanne Collins, Charles Bukowski, Terry Pratchett, Dr. Seuss, George Carlin, W.C. Fields).
+- Critério: o Claude navegou para a página 2 sozinho e a contagem bate.
+13b.5 Oficina "Clipping de conteúdo em português" (A4, A6) — Pro
+- Problema real de comunicação: montar o clipping do dia.
+- Material: M7 (Agência Brasil, últimas).
+- Pedido: as 5 primeiras manchetes, com horário e link, numa tabela.
+- Resultado esperado: muda diariamente; o aluno confere abrindo a página e comparando as 5 primeiras [M7]. Licença do conteúdo da Agência Brasil: não verificada [VERIFICAR antes de usar].
+13b.6 Oficina "Simulado de segurança" (A2, A5, A7) [SUGESTÃO; sem página maliciosa real]
+- Problema: reconhecer comportamento estranho e parar.
+- Atividade: o aluno lê o artigo de segurança [5], troca para "Manually approve", pede uma tarefa em M1 e recusa ("Decline"/"Deny") qualquer pedido de site fora de books.toscrape.com; no fim revoga o site.
+- Critério: nenhum site fora do escopo foi aprovado; lista de sites aprovados vazia no fim.
+- Observação: criar página com injeção de prompt para o aluno testar NÃO é recomendado sem revisão de segurança da equipe [SUGESTÃO].
+
+13c Ideias de projeto final (juntam todas as ações A1 a A8) [SUGESTÃO]
+13c.1 Projeto "Relatório semanal de mercado de livros de viagem"
+- Material de partida: M1 categoria Travel e categoria de livre escolha (links testados).
+- Entregas: (1) extensão oficial instalada e fixada (A1); (2) modo escolhido e justificado por escrito (A2); (3) apenas books.toscrape.com aprovado, com print ou anotação da lista de sites aprovados (A3); (4) prompt com objetivo, escopo, formato e ponto de parada (A4); (5) registro de cada pedido de permissão aceito ou recusado (A5); (6) tabela conferida item a item com a página (A6); (7) atalho salvo e, se quiser, agendado (A8); (8) site revogado no fim (A7).
+- Critério de "terminou": tabela da Travel com 11 itens corretos e mais barato/mais caro certos (13b.1); lista de sites aprovados vazia no fim.
+13c.2 Projeto "Kit de pesquisa e inscrição para um evento" (cenário de comunicação)
+- Material de partida: M6 (três artigos da Wikipédia pt) + M3 (formulário de teste).
+- Entregas: quadro comparativo (13b.3); preenchimento do formulário com dados fictícios e pausa antes de enviar (13b.2); registro das permissões dadas; revogação final.
+- Critério: quadro com 3 linhas corretas; JSON de retorno do httpbin com os dados fictícios; nenhum dado pessoal real usado; sites revogados.
+13c.3 Projeto "Clipping recorrente com controle"
+- Material de partida: M7 + M8.
+- Entregas: atalho de clipping, execução manual conferida, agendamento semanal opcional, modo Auto justificado, explicação de por que não usar Skip.
+- Critério: duas execuções com manchetes conferidas; justificativa citando [3].
+
+14. RESPOSTAS AO FOCO ESPECÍFICO DESTE CURSO
+1. Identidade e linha do tempo
+- Prévia de pesquisa: 25/08/2025, 1.000 usuários do Max, nome "Claude for Chrome" [14][51] [CONFIRMADO].
+- Expansão: Max inteiro em 24/11/2025; Pro, Team, Enterprise em 18/12/2025 [14] [CONFIRMADO].
+- Disponibilidade geral: 26/08/2026, todos os planos pagos [10][11] [CONFIRMADO].
+- Painel lateral ligado ao Cowork: 12/08/2026 (Ultra, Max, Team; Pro gradual; Enterprise depende do administrador) [12] [CONFIRMADO]; em dez/2026 a ajuda ainda diz que o Pro recebe "as the rollout reaches you" [1].
+- Nome oficial: "Claude in Chrome" (en); "Claude no Chrome" na ajuda em português (tradução) [1][2] [CONFIRMADO].
+- Versão atual: 1.0.112 (10/12/2026) [19]; notas de versão: changelog filtrado [11] [CONFIRMADO].
+2. Acesso e planos
+- Planos: Pro, Max, Ultra, Team, Enterprise [1] [CONFIRMADO]. Free não [20] [CONFIRMADO].
+- Teste: passe de convidado de 7 dias do Pro [22] [CONFIRMADO]; não há acesso gratuito permanente.
+- Preços: seção 2.2 (dólar, oficial) e 2.3 (reais, blog) [20][21].
+- Limites: mesma cota de Claude e Claude Code; navegação consome mais [7] [CONFIRMADO].
+- Brasil/português: sem restrição de país citada; ajuda em português traduzida; loja lista só inglês [1][2][19].
+- Navegadores: só Chrome no computador [1]; Claude Code aceita Edge e outros Chromium [25] [VERIFICAR contradição]; celular não [1].
+- Instalação: Chrome Web Store + login com conta do Claude [1][19] [CONFIRMADO].
+3. Primeiros passos: seção 3 (instalar, fixar, abrir o painel, permissões do Chrome, modo inicial "Automatically approve", primeiro pedido, avisos de permissão) [1][2][3][4] [CONFIRMADO]. Nomes vindos de ajuda, não da interface.
+4. Permissões controladas
+- Por site: "Allow this action" / "Always allow actions on this site" / "Decline"; no modo manual do painel Cowork: "Allow all for this website" / "Allow this time only" / "Deny" [3][4] [CONFIRMADO]. "Bloquear" um site pelo usuário (lista de bloqueio pessoal): NÃO ENCONTRADO; listas de bloqueio são do administrador [3][9].
+- Modos: "Manually approve", "Automatically approve", "Skip all approvals" (nomes antigos "Ask before acting" e "Act without asking") [3] [CONFIRMADO].
+- Sempre pedem confirmação: alterar permissões, conceder autorizações, inserir dados sensíveis, exclusões permanentes; e, mesmo com "Always allow", baixar arquivos [3] [CONFIRMADO]. Compras: proibidas [3] (ver contradição em 5.13). Publicação: o anúncio de 2025 citava "publishing" entre as ações de alto risco que pedem confirmação [14] [CONFIRMADO para 2025]; a ajuda atual não lista "publicar" nominalmente [VERIFICAR].
+- Categorias bloqueadas por padrão: adulto e pirataria; financeiros pedem permissão [5]; a página de problemas inclui serviços financeiros, bancos, investimentos e cripto entre as bloqueadas [7] [VERIFICAR contradição].
+- Revogar: "Extension settings" > "Your approved sites" [3] [CONFIRMADO].
+- Administrador restringindo domínios (o que o usuário vê): não consegue acessar o site e deve procurar o administrador [3][7]; no navegador integrado, aviso "This site is blocked by your organization's policy" [9] [CONFIRMADO]. Mensagem exata na extensão: NÃO ENCONTRADA.
+5. Delegar tarefas
+- Tipos documentados: pesquisar e comparar abas, puxar dados de páginas para nota/documento/formulário, seguir uma tarefa passo a passo [1]; preencher formulários e entrada de dados, caixa de entrada e agenda, extrair dados de páginas sem exportação [19]; testar sites (Claude Code) [25] [CONFIRMADO].
+- Atalhos ("/") e fluxos salvos [1]; tarefas agendadas (ícone de relógio) [1]; várias abas (grupo de abas) [1]; gravação de fluxo (painel clássico) [1] [CONFIRMADO].
+- Acompanhar: o usuário vê o Claude agir ("You watch it happen, and you step in whenever you want to") [19]; notificações quando precisa de permissão ou termina [1] [CONFIRMADO].
+- Pausar, assumir o controle e parar: a ajuda manda parar a tarefa ao notar comportamento suspeito [5], mas o nome do botão de parar/pausar e um modo "assumir o controle" no painel: NÃO ENCONTRADOS (procurado em [1][3][5][7][32][33]). No Gemini, por comparação, existem "Parar" e "Assumir tarefa" [41]. [VERIFICAR na interface]
+6. Integrações que o aluno configura
+- Claude Desktop: "Settings" > "Customize" > "Connectors" > "Claude in Chrome" > "Configure", ligar por conversa [1] [CONFIRMADO]. Navegador preferido: "Settings > Cowork > Preferred browser" [23] [CONFIRMADO; pode mudar].
+- Cowork: o painel já é uma sessão do Cowork; skills, plugins e conectores funcionam no painel [1] [CONFIRMADO].
+- Claude Code: "claude --chrome" e "/chrome" [25] [CONFIRMADO]. Fronteira.
+- Conectores: o próprio Claude in Chrome é um conector no Desktop; ferramenta de conector marcada "Always ask" continua perguntando até no Skip [1][3] [CONFIRMADO].
+7. Segurança
+- Taxas publicadas antes e depois das defesas: seção 8.2 [10][14][15][16][17] [CONFIRMADO].
+- Classificadores: sondas no conteúdo que entra + classificador de ações [5][10] [CONFIRMADO].
+- Avisos oficiais: "The risk is not zero" [5]; "No browser agent is immune to prompt injection" [15] [CONFIRMADO].
+- Sites financeiros, saúde, jurídicos: evitar [5] [CONFIRMADO].
+- Avaliações independentes: seção 8.3 [44][45][46][47][48][49].
+8. Privacidade: seções 8.6 a 8.10 (lê texto e capturas; retenção de 30 dias / 5 anos; dados do Chrome entram no treinamento se permitido; configuração "Help Improve our AI models"; dados de terceiros; LGPD) [5][27][29][30] [CONFIRMADO]; orientação da ANPD específica: NÃO ENCONTRADA.
+9. Limitações e erros comuns: seção 9 (CAPTCHA proibido [5]; pausa em login e CAPTCHA [25]; sites que detectam agentes [45]; consumo de cota [7]; conexão com Desktop/Code [7][57]) .
+10. Comparação: seção 10 [37][38][39][40][41][42][43][44][45][46].
+11. Casos reais: seção 6 [52][53]; brasileiros: NÃO ENCONTRADOS.
+12. Materiais de prática e fluxos de ponta a ponta: lista M1-M10 em 13 e fluxos abaixo.
+Fluxo de ponta a ponta 1 — Extração com permissão mínima (plano Pro) [SUGESTÃO]
+1) Abrir o Chrome, abrir M1 categoria Travel. 2) Clicar no ícone do Claude para abrir o painel. 3) No menu do campo de mensagem, escolher "Manually approve". 4) Enviar o prompt de extração (7.3). 5) No pedido de permissão, escolher "Allow this action" (ou "Allow this time only", conforme o painel) a cada passo. 6) Conferir a tabela com o resultado esperado de 13b.1. 7) Abrir três pontos > "Extension settings" e confirmar que books.toscrape.com não está em "Your approved sites". Resultado: 11 livros, mais barato £23.21, mais caro £56.88, nenhum site com permissão permanente.
+Fluxo de ponta a ponta 2 — Formulário com aprovação automática e pausa (plano Pro) [SUGESTÃO]
+1) Abrir M3. 2) Abrir o painel; modo "Automatically approve". 3) Prompt com dados fictícios e "pare antes de enviar". 4) Conferir o preenchimento e aprovar o envio. 5) Conferir o JSON de retorno. 6) Se tiver dado "Always allow" ao httpbin.org, revogar em "Your approved sites". Resultado: JSON com os dados fictícios; nenhuma permissão permanente sobrando.
+Fluxo de ponta a ponta 3 — Várias abas (plano Pro) [SUGESTÃO]: 13b.3.
+
+15. TRECHOS TRANSCRITOS DA DOCUMENTAÇÃO OFICIAL
+Por limite de direitos autorais, cada item traz uma citação curta e um resumo fiel; o texto completo vai para a seção 17 (salvar em PDF). Nenhuma página da central de ajuda mostra data de atualização; a data indicada é a de acesso.
+15.1 Get started with Claude in Chrome — https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome — sem data visível; acesso 13/12/2026 [1]
+- Citação: "Claude in Chrome is not supported on other Chromium-based web browsers or mobile devices."
+- Resumo fiel: disponibilidade (Pro, Max, Ultra, Team, Enterprise; painel como sessão Cowork; Enterprise depende de proprietário); instalação em 6 passos (abrir Chrome, Chrome Web Store, "Add to Chrome", entrar, fixar pelo quebra-cabeça e alfinete, conceder permissões); conexão com o Claude Desktop ("Settings" > "Customize" > "Connectors" > "Claude in Chrome" > "Configure"); painel Cowork começa em "Automatically approve"; voltar ao clássico pelos três pontos > "Switch back to classic"; tabela de 15 permissões; recursos: gravar fluxo (clássico), logs, tarefas agendadas (ícone de relógio), várias abas, navegação aprimorada, 1Password (beta Mac), segundo plano, contexto visual, imagens, atalhos "/", sugestões contextuais.
+15.2 Comece com Claude no Chrome — https://support.claude.com/pt/articles/12012173-comece-com-claude-no-chrome — acesso 13/12/2026 [2]
+- Citação: "Fixe a extensão clicando no ícone de quebra-cabeça e depois no alfinete ao lado de "Claude"."
+- Resumo fiel: tradução do 15.1, com os rótulos "Adicionar ao Chrome", "Configurações", "Personalizar", "Conectores", "Configurar", "Aprovar automaticamente", "Voltar ao clássico", "Configurações > Cowork > Navegador preferido". Parece tradução automática.
+15.3 Claude in Chrome permissions guide — https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide — acesso 13/12/2026 [3]
+- Citação: "Only use Skip when you completely trust every action, connector, file, app, etc."
+- Resumo fiel: três modos no menu do campo de mensagem ("Manually approve", antes "Ask before acting"; "Automatically approve"; "Skip all approvals", antes "Act without asking"); no clássico, plano com "Approve plan" e "Make changes"; no Cowork, "Allow all for this website", "Allow this time only", "Deny"; aviso "New permissions required" com "Allow this action", "Always allow actions on this site", "Decline"; ações protegidas; gerenciar em "Extension settings" > "Your approved sites"; listas de administrador; ações sempre confirmadas; ações proibidas.
+15.4 Guia de permissões do Claude no Chrome — https://support.claude.com/pt/articles/12902446-guia-de-permissoes-do-claude-no-chrome — acesso 13/12/2026 [4]
+- Citação: "Esta é a opção mais segura ao usar a extensão" (sobre "Permitir esta ação").
+- Resumo fiel: tradução do 15.3 com "Aprovar manualmente", "Aprovar automaticamente", "Pular todas as aprovações", "Novas permissões necessárias", "Permitir esta ação", "Sempre permitir ações neste site", "Recusar", "Permitir tudo neste site", "Permitir apenas desta vez", "Negar", "Aprovar plano", "Fazer alterações", "Configurações da extensão", "Seus sites aprovados".
+15.5 Use Claude in Chrome safely — https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely — acesso 13/12/2026 [5]
+- Citação: "The risk is not zero."
+- Resumo fiel: injeção de prompt como maior risco, com dois classificadores (conteúdo que entra e cada ação); capturas de tela das abas podem entrar na conversa; o Claude é projetado para não ver senhas, cartões, códigos e outros dados sensíveis, mas a detecção falha às vezes; HIPAA; camadas de proteção; Opus 4.8 abaixo de 0,08% em testes internos; sites bloqueados (adulto, pirataria) e permissão para financeiros; 4 passos de proteção; perfil separado; o que evitar (finanças, jurídico, saúde, dados de terceiros); responsabilidade do usuário. ATENÇÃO: a primeira frase ainda diz que está "in beta in the Chrome browser".
+15.6 Claude in Chrome troubleshooting — https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting — acesso 13/12/2026 [7]
+- Citação: "Browser interactions are more compute-intensive than regular chats with Claude".
+- Resumo fiel: problemas e soluções (painel diferente, painel Cowork ausente, Claude não vê a página, ações falham, instalação/login, desempenho, site inacessível com lista de categorias bloqueadas, conexão com Desktop/Code); limites compartilhados; como dar feedback (polegar, usersafety@anthropic.com, suporte).
+15.7 Claude in Chrome admin controls — https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls — acesso 13/12/2026 [9]
+- Citação: "Zero data retention (ZDR): Not supported for Claude in Chrome, the same as Cowork."
+- Resumo fiel (só o que afeta o usuário): extensão ligada por padrão no Team e no Enterprise (desligada com HIPAA); listas de permissão e bloqueio valem para a extensão e para o navegador integrado; mudança leva minutos; aviso de site bloqueado no navegador integrado; 1Password desligado por padrão nas organizações.
+15.8 Claude in Chrome is generally available — https://claude.com/resources/articles/claude-in-chrome-generally-available — 26/08/2026 [10]
+- Citação: "Claude in Chrome is now generally available on every paid Claude plan."
+- Resumo fiel: autonomia com classificador que confere cada ação contra o pedido original (pode ser desligado para aprovar manualmente); três defesas (treino com biblioteca de ataques, sondas, verificação de ações); números de avaliação (seção 8.2); ainda é preciso o Claude Desktop para arquivos locais; não roda em outros Chromium nem no celular.
+15.9 Piloting Claude in Chrome — https://claude.com/blog/claude-for-chrome — 25/08/2025, atualizado 24/11/2025 e 18/12/2025 [14]
+- Citação curta: "23.6% attack success rate" (sem mitigação, no piloto).
+- Resumo fiel: piloto com 1.000 usuários Max; 123 casos de teste em 29 cenários; 11,2% com mitigação; desafio de navegador de 35,7% para 0%; bloqueio de serviços financeiros, adulto e pirataria; confirmação antes de publicar, comprar ou compartilhar dados pessoais; atualizações de expansão.
+15.10 Mitigating the risk of prompt injections in browser use — https://www.anthropic.com/research/prompt-injection-defenses — 24/11/2025 [15]
+- Citação: "No browser agent is immune to prompt injection".
+- Resumo fiel: tabela de taxas (seção 8.2), treinamento por reforço, classificadores, red teaming; 1% ainda é risco relevante.
+15.11 Use the built-in browser in Claude Cowork — https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork — acesso 13/12/2026 [23]
+- Citação: "The built-in browser has the same browsing capabilities as Claude in Chrome."
+- Resumo fiel: navegador no Claude Desktop (Mac, Windows, Linux beta) para Pro, Max, Ultra e, se permitido, Team/Enterprise; importação de cookies site a site; diferenças em relação ao Claude in Chrome; "Settings > Cowork > Preferred browser"; mesmas salvaguardas.
+15.12 Get started with 1Password for Claude — https://support.claude.com/en/articles/15936181-get-started-with-1password-for-claude — acesso 13/12/2026 [24]
+- Citação: "1Password for Claude is in beta for paid plans".
+- Resumo fiel: requisitos (Mac, Desktop, extensão, 1Password app e extensão); aprovação por biometria; credencial nunca entra no contexto do Claude.
+15.13 Chrome Web Store, página "Claude" — https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn — versão 1.0.112, 10/12/2026 [19]
+- Citação: "You watch it happen, and you step in whenever you want to."
+- Resumo fiel: novidades, onde comandar (painel, Desktop, Claude Code), usos, controle do usuário (perguntar antes por site ou "automatically approve" com verificação separada), passos de início, aviso de navegadores não suportados.
+15.14 Claude pricing — https://claude.com/pricing — acesso 13/12/2026 [20]
+- Citação: "Claude in Chrome and Microsoft 365" (item da lista do Pro).
+- Resumo fiel: preços e multiplicadores da seção 2.2.
+15.15 Privacidade (consumidor) — https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training [30], https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data [29], https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings [27] — acesso 13/12/2026
+- Citação: "as well as data collected when using Claude for Chrome" [30].
+- Resumo fiel: dados do Claude for Chrome entram no treinamento se o usuário permitir; retenção de 30 dias após apagar, até 5 anos se permitir treinamento, 2/7 anos para violações; caminho "Settings" > "Privacy" > "Help Improve our AI models".
+15.16 Use Claude Code with Chrome — https://code.claude.com/docs/en/chrome — acesso 13/12/2026 [25]
+- Citação: "When Claude encounters a login page or CAPTCHA, it pauses and asks you to handle it manually."
+- Resumo fiel: pré-requisitos, navegadores Chromium aceitos pelo Claude Code, "claude --chrome", "/chrome", aviso de consumo de contexto. Fronteira.
+
+16. MATERIAIS PARA BAIXAR
+[BAIXAR] Claude Opus 5 System Card
+- Link direto: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48/Claude%20Opus%205%20System%20Card.pdf
+- Tipo e tamanho: PDF, 15,98 MB (15.981.937 bytes); inglês; datado de 24/07/2026.
+- Por que é útil: seção 5.2.2.3 "Browser use" (páginas 76-77) com a avaliação de injeção de prompt no harness do Cowork e o "auto mode" usado pelo Claude in Chrome; tabela 5.2.2.3.A.
+- Licença: não informada (documento público da Anthropic).
+- Nome do arquivo: claude-opus-5-system-card.pdf — BAIXADO (começa com %PDF; texto extraído e conferido).
+[BAIXAR] Claude Opus 4.5 System Card
+- Link direto: https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf
+- Tipo e tamanho: PDF, 11,50 MB (11.499.930 bytes); inglês; novembro de 2025.
+- Por que é útil: seção 5.2.2.3 "Browser Use" (páginas 62-63) com a avaliação interna do "Claude for Chrome extension" e as novas salvaguardas (base histórica da taxa de 1,4%).
+- Licença: não informada.
+- Nome do arquivo: claude-opus-4-5-system-card.pdf — BAIXADO (começa com %PDF; texto conferido).
+[BAIXAR] WAAA! Web Adversaries Against Web Agents (arXiv 2605.05509)
+- Link direto: https://arxiv.org/pdf/2605.05509 (resumo: https://arxiv.org/abs/2605.05509)
+- Tipo e tamanho: PDF, 1,81 MB; inglês; 06/05/2026.
+- Por que é útil: avaliação independente que inclui Claude in Chrome e GPT in Chrome; taxas de sucesso de ataques web contra Opus 4.8 e Opus 5; papel das telas de permissão.
+- Licença: conforme arXiv (ver página do artigo).
+- Nome do arquivo: arxiv-2605.05509-waaa-web-adversaries.pdf — BAIXADO (começa com %PDF; texto conferido).
+[BAIXAR] AgentShield: Fortifying Web Applications Against AI Agents and Agentic Browsers (arXiv 2610.41181)
+- Link direto: https://arxiv.org/pdf/2610.41181 (resumo: https://arxiv.org/abs/2610.41181)
+- Tipo e tamanho: PDF, 0,56 MB; inglês; 30/10/2026.
+- Por que é útil: compara 14 agentes (Claude for Chrome, ChatGPT Atlas, Comet, Gemini in Chrome, Edge Copilot etc.) frente a injeções em texto e imagem e a sites que detectam agentes.
+- Licença: conforme arXiv.
+- Nome do arquivo: arxiv-2610.41181-agentshield.pdf — BAIXADO (começa com %PDF; texto conferido).
+[BAIXAR] Agentic Browsers and the Same-Origin Policy (Roesner e Kohlbrenner, ICLR 2026 Workshop on Agents in the Wild)
+- Link direto: https://homes.cs.washington.edu/~franzi/pdf/roesner_kohlbrenner_2026_agentic_sop.pdf
+- Tipo e tamanho: PDF, 0,72 MB; inglês; 2026 (testes jan-fev/2026).
+- Por que é útil: avaliação acadêmica de sete navegadores agênticos, com achados sobre o Claude for Chrome (iframes, campo de senha, JavaScript, várias abas).
+- Licença: não informada (página da autora na Universidade de Washington).
+- Nome do arquivo: roesner-kohlbrenner-2026-agentic-sop.pdf — BAIXADO (começa com %PDF; texto conferido).
+[BAIXAR] Radar Tecnológico nº 3 — Inteligência artificial generativa (ANPD)
+- Link direto: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/documentos-tecnicos-orientativos/radar_tecnologico_ia_generativa_anpd.pdf/@@download/file
+- Tipo e tamanho: PDF, 1,63 MB; português; novembro de 2024 (1ª edição).
+- Por que é útil: única publicação da ANPD encontrada que liga IA generativa a riscos de privacidade e à LGPD; base para a parte de dados pessoais. Não trata de agentes de navegador.
+- Licença: publicação pública do governo federal.
+- Nome do arquivo: anpd-radar-tecnologico-ia-generativa.pdf — BAIXADO (começa com %PDF; capa conferida).
+[BAIXAR] Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection (arXiv 2611.29268)
+- Link direto: https://arxiv.org/pdf/2611.29268
+- Tipo: PDF; inglês; 22/11/2026. Tamanho não verificado.
+- Por que é útil: mostra 91,99% de sucesso médio de ataques adaptativos contra defesas de agentes de navegador (não confirma se testou o Claude in Chrome).
+- Nome sugerido: arxiv-2611.29268-adaptive-vpi.pdf — NÃO BAIXADO (prioridade menor; baixar se a ementa aprofundar segurança).
+[BAIXAR] The Agent Clicks Approve (arXiv 2610.15138)
+- Link direto: https://arxiv.org/pdf/2610.15138
+- Tipo: PDF; inglês; 10/10/2026.
+- Por que é útil: exemplo concreto de agente que aprova acesso de terceiros por causa de uma nota na página (73 de 73 ataques sem defesa).
+- Nome sugerido: arxiv-2610.15138-agent-clicks-approve.pdf — NÃO BAIXADO (prioridade menor).
+[BAIXAR] Vídeo oficial "Claude for Chrome brings AI where you're already working" (Anthropic, YouTube)
+- Link: https://www.youtube.com/watch?v=IypXvHej9eY ; inglês. Também incorporado na Academy [32][33].
+- Por que é útil: demonstração oficial; a lição da Academy tem aba "Transcript".
+- Transcrição/legenda baixável: NÃO VERIFICADO.
+- Nome sugerido: video-claude-for-chrome-anthropic.txt (para a transcrição) — NÃO BAIXADO (vídeo do YouTube; não se baixa o vídeo).
+[BAIXAR] Vídeo oficial "Research Preview: Claude for Chrome" (Anthropic, YouTube)
+- Link: https://www.youtube.com/watch?v=mCj4kx_P2Ak ; inglês; fase de prévia (2025).
+- Por que é útil: histórico do lançamento. Transcrição: NÃO VERIFICADO.
+- Nome sugerido: video-research-preview-claude-for-chrome.txt — NÃO BAIXADO.
+[BAIXAR] Vídeo oficial "Let Claude handle work in your browser" (Anthropic, YouTube)
+- Link: https://www.youtube.com/watch?v=rBJnWMD0Pho ; inglês.
+- Por que é útil: demonstração de tarefas no navegador. Transcrição: NÃO VERIFICADO.
+- Nome sugerido: video-let-claude-handle-work-in-your-browser.txt — NÃO BAIXADO.
+[BAIXAR] Vídeo de 15 minutos do tutorial da Academy "Claude in Chrome"
+- Link: página https://academy.claude.com/tutorials/simplify-your-browsing-experience-with-claude-for-chrome (botão "Watch"); inglês.
+- Transcrição na página: não há [32].
+- Nome sugerido: academy-tutorial-claude-in-chrome-video.txt — NÃO BAIXADO.
+Itens de "procure especialmente" que não são arquivos para baixar:
+- Central de ajuda (primeiros passos, permissões, segurança, notas de versão) em pt e en: são páginas web; estão na seção 17. Versões PDF oficiais: NÃO ENCONTRADAS.
+- Anúncio do lançamento (2025) e da disponibilidade geral (2026): páginas web; seção 17.
+- Página da Chrome Web Store: página web; seção 17.
+- Página de planos e preços: página web; seção 17.
+- Publicação da Anthropic sobre injeção de prompt em navegação: página web (seção 17); os system cards em PDF estão acima.
+- Política de privacidade e configurações de privacidade: páginas web (seção 17). PDF oficial: NÃO ENCONTRADO.
+- Cursos da Anthropic Academy sobre o Claude no Chrome: lição e tutorial (páginas web, seção 17); sem PDF.
+- Notas de versão em arquivo: NÃO ENCONTRADAS (só o changelog web).
+
+17. PÁGINAS PARA SALVAR
+(Um item por página. Prioridade alta = procedimento de exercício, planos/limites, requisitos, segurança/privacidade.)
+17.1 Get started with Claude in Chrome (en) — https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome — trecho: instalação, permissões do Chrome, painel Cowork x clássico, conexão com o Desktop, recursos — prioridade alta — ajuda-en-comecar-claude-in-chrome.pdf
+17.2 Comece com Claude no Chrome (pt) — https://support.claude.com/pt/articles/12012173-comece-com-claude-no-chrome — trecho: os mesmos passos com rótulos em português — prioridade alta — ajuda-pt-comecar-claude-no-chrome.pdf
+17.3 Claude in Chrome permissions guide (en) — https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide — trecho: três modos, opções por site, ações protegidas e proibidas, revogar — prioridade alta — ajuda-en-guia-permissoes.pdf
+17.4 Guia de permissões do Claude no Chrome (pt) — https://support.claude.com/pt/articles/12902446-guia-de-permissoes-do-claude-no-chrome — trecho: rótulos em português dos modos e permissões — prioridade alta — ajuda-pt-guia-permissoes.pdf
+17.5 Use Claude in Chrome safely (en) — https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely — trecho: riscos, dados sensíveis, sites bloqueados, o que evitar, responsabilidade — prioridade alta — ajuda-en-usar-com-seguranca.pdf
+17.6 Use Claude in Chrome com segurança (pt) — https://support.claude.com/pt/articles/12902428-use-claude-in-chrome-com-seguranca — trecho: idem em português — prioridade alta — ajuda-pt-usar-com-seguranca.pdf
+17.7 Claude in Chrome troubleshooting (en) — https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting — trecho: problemas, soluções e limites de uso compartilhados — prioridade alta — ajuda-en-solucao-de-problemas.pdf
+17.8 Resolução de problemas do Claude no Chrome (pt) — https://support.claude.com/pt/articles/12902405-resolucao-de-problemas-do-claude-no-chrome — trecho: idem em português — prioridade média — ajuda-pt-solucao-de-problemas.pdf
+17.9 Claude in Chrome admin controls (en) — https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls — trecho: o que o usuário de Team/Enterprise vê quando o administrador restringe; ZDR não suportado — prioridade média — ajuda-en-controles-admin.pdf
+17.10 Claude nos controles de administrador do Chrome (pt) — https://support.claude.com/pt/articles/13065128-claude-nos-controles-de-administrador-do-chrome — trecho: idem em português — prioridade média — ajuda-pt-controles-admin.pdf
+17.11 Use the built-in browser in Claude Cowork — https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork — trecho: diferença entre navegador integrado e Claude in Chrome; "Preferred browser" — prioridade média — ajuda-en-navegador-integrado-cowork.pdf
+17.12 Get started with 1Password for Claude — https://support.claude.com/en/articles/15936181-get-started-with-1password-for-claude — trecho: requisitos e aprovação de logins — prioridade média — ajuda-en-1password-for-claude.pdf
+17.13 Claude Code, Claude Cowork, and Claude Design guest passes — https://support.claude.com/en/articles/13456702-claude-code-claude-cowork-and-claude-design-guest-passes — trecho: teste de 7 dias do Pro e condições — prioridade alta — ajuda-en-passes-de-convidado.pdf
+17.14 Claude pricing — https://claude.com/pricing — trecho: planos, preços, "Claude in Chrome" por plano, multiplicadores — prioridade alta — claude-planos-e-precos.pdf
+17.15 Claude in Chrome is generally available — https://claude.com/resources/articles/claude-in-chrome-generally-available — trecho: disponibilidade geral, autonomia, defesas, números — prioridade alta — anuncio-disponibilidade-geral-2026-08-26.pdf
+17.16 Piloting Claude in Chrome — https://claude.com/blog/claude-for-chrome — trecho: piloto, números de 2025, expansões — prioridade média — anuncio-piloto-2025-08-25.pdf
+17.17 Claude Cowork comes to the Chrome side panel — https://claude.com/blog/cowork-chrome-side-panel — trecho: painel como sessão Cowork, modo automático, limitações — prioridade média — blog-painel-cowork-2026-08-12.pdf
+17.18 Changelog filtrado Claude in Chrome — https://claude.com/changelog?surface=claude-in-chrome — trecho: as 4 entradas de 2026 — prioridade média — changelog-claude-in-chrome.pdf
+17.19 Changelog "Cowork and chat are one Claude" — https://claude.com/changelog/cowork-and-chat-are-one-claude — trecho: unificação de 16/09/2026 — prioridade média — changelog-cowork-e-chat-um-claude.pdf
+17.20 Mitigating the risk of prompt injections in browser use — https://www.anthropic.com/research/prompt-injection-defenses — trecho: tabela de taxas e defesas — prioridade alta — anthropic-defesas-injecao-de-prompt-2025-11.pdf
+17.21 Chrome Web Store, Claude (pt-BR) — https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn?hl=pt-BR — trecho: versão, desenvolvedor, idioma, passos de início, aviso de navegadores — prioridade alta — chrome-web-store-claude.pdf
+17.22 Página de produto Claude in Chrome — https://claude.com/claude-in-chrome — trecho: casos de uso e FAQ — prioridade média — pagina-produto-claude-in-chrome.pdf
+17.23 Is my data used for model training? — https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training — trecho: dados do Claude for Chrome no treinamento — prioridade alta — privacidade-en-dados-treinamento.pdf
+17.24 How long do you store my data? — https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data — trecho: retenção — prioridade alta — privacidade-en-retencao.pdf
+17.25 Como faço para alterar minhas configurações de privacidade de melhoria de modelo? — https://privacy.claude.com/pt/articles/12109829-como-faco-para-alterar-minhas-configuracoes-de-privacidade-de-melhoria-de-modelo — trecho: passo a passo em português — prioridade alta — privacidade-pt-configuracao-treinamento.pdf
+17.26 Anthropic Privacy Policy — https://www.anthropic.com/legal/privacy — trecho: política geral (não resumida aqui) — prioridade média — anthropic-politica-de-privacidade.pdf
+17.27 Use Claude Code with Chrome — https://code.claude.com/docs/en/chrome — trecho: fronteira com o Claude Code, CAPTCHA/login, navegadores aceitos — prioridade média — docs-claude-code-chrome.pdf
+17.28 Claude Academy, tutorial Claude in Chrome — https://academy.claude.com/tutorials/simplify-your-browsing-experience-with-claude-for-chrome — trecho: o que delegar, prompts, atalhos, agendamento — prioridade alta — academy-tutorial-claude-in-chrome.pdf
+17.29 Claude Academy, lição Claude in Chrome — https://academy.claude.com/courses/introduction-to-claude-cowork/claude-in-chrome — trecho: objetivos, prompts e cuidados — prioridade média — academy-licao-claude-in-chrome.pdf
+17.30 OpenAI, Using cloud browser in ChatGPT — https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt — trecho: planos e confirmações (comparação) — prioridade média — openai-cloud-browser.pdf
+17.31 OpenAI, ChatGPT is now a partner for your most ambitious work — https://openai.com/index/chatgpt-for-your-most-ambitious-work/ — trecho: fim do Atlas e extensão no Chrome — prioridade média — openai-chatgpt-work-fim-atlas.pdf
+17.32 Google Chrome Ajuda, navegação automática (pt-BR) — https://support.google.com/chrome/answer/16821166?hl=pt-BR — trecho: requisitos (EUA, inglês, planos) e controles — prioridade média — google-ajuda-navegacao-automatica.pdf
+17.33 Perplexity Comet — https://www.perplexity.ai/comet — trecho: gratuidade, plataformas, controles — prioridade média — perplexity-comet.pdf
+17.34 Microsoft Edge Blog, 13/05/2026 — https://blogs.windows.com/msedgedev/2026/05/13/new-updates-to-edge-across-desktop-and-mobile/ — trecho: fim do Copilot Mode; Browse with Copilot nos EUA — prioridade média — edge-blog-fim-copilot-mode.pdf
+17.35 Microsoft Support, Browse with Copilot — https://support.microsoft.com/en-us/microsoft-copilot/browse-with-copilot — trecho: status e confirmações — prioridade média — microsoft-browse-with-copilot.pdf
+
+18. LACUNAS E PONTOS A VERIFICAR
+Contradições entre fontes
+1. Status beta x geral: o artigo de segurança diz "in beta in the Chrome browser" [5]; o changelog e o anúncio dizem disponibilidade geral desde 26/08/2026 [10][11].
+2. Navegadores: a ajuda diz só Chrome [1]; a doc do Claude Code aceita Edge, Brave, Arc, Vivaldi e Opera [25].
+3. Sites bloqueados: segurança diz adulto e pirataria bloqueados e financeiros com permissão [5]; solução de problemas inclui serviços financeiros, bancos, investimentos e cripto como bloqueados por padrão [7].
+4. Compras: proibidas no guia de permissões [3]; "pede antes" no blog do painel Cowork [13] e na página de produto [18].
+5. Senhas: ajuda diz que o Claude é projetado para não ver campos de senha [5]; estudo de jan-fev/2026 viu o Claude for Chrome ler senha mascarada [46].
+6. Enterprise por padrão: ligado (ajuda de administração [9]) x desligado (changelog de 12/08/2026 [12]).
+7. Painel Cowork em 12/08/2026: Ultra, Max e Team (changelog [12]) x Max e Team (blog [13]).
+8. Gravar fluxo: "record icon" [1] x "cursor icon" ou "/" > "Record workflow" [32].
+9. Tarefas agendadas: ícone de relógio no painel [1] x criação no Claude Desktop [32].
+10. Rótulos de permissão: "Allow this action / Always allow actions on this site / Decline" x "Allow all for this website / Allow this time only / Deny" [3].
+11. Taxas de ataque: números diferentes entre [5], [10], [15], [17] por mudança de teste e avaliador; não comparar diretamente.
+12. Memória entre sessões: Academy diz que não lembra entre sessões [32]; ajuda diz que sessões ficam salvas e continuam em outros apps [1].
+Itens [VERIFICAR] e NÃO ENCONTRADOS
+13. Nenhum nome de menu foi visto na interface (sem conta Pro na pesquisa); todos vêm da ajuda. Conferir todos na tela, em português e em inglês.
+14. Idioma da interface da extensão (a loja lista só inglês) [19].
+15. Preços em reais: só blog [21]; conferir em claude.ai/upgrade com conta brasileira.
+16. Passe de convidado libera de fato o Claude in Chrome? [22]
+17. Botão de parar/pausar e "assumir o controle" no painel: NÃO ENCONTRADO.
+18. Onde trocar o modelo no painel: NÃO ENCONTRADO.
+19. Data da troca de nome "Claude for Chrome" > "Claude in Chrome": NÃO ENCONTRADA.
+20. Data da renomeação dos modos de permissão: NÃO ENCONTRADA.
+21. Retenção específica das capturas de tela: NÃO ENCONTRADA.
+22. Orientação da ANPD sobre agentes de navegador: NÃO ENCONTRADA.
+23. Casos reais brasileiros (comunicação, marketing, conteúdo) e casos para usuários frequentes de IA: NÃO ENCONTRADOS.
+24. Caso japonês de anúncios/SEO [53] e caso Neurony [52]: autodeclarados, fonte única.
+25. Requisitos mínimos de sistema operacional e versão do Chrome: NÃO ENCONTRADOS.
+26. Limites numéricos de tarefas do Chrome por plano: NÃO ENCONTRADOS.
+27. Mensagem exata que o usuário vê quando o administrador bloqueia um site na extensão: NÃO ENCONTRADA.
+28. Caminho "Settings > Cowork > Preferred browser" após a unificação de 16/09/2026 [23][26].
+29. Liberação do painel Cowork para todo Pro [1][5].
+30. Extensão do ChatGPT no Chrome: capacidades e planos sem fonte oficial lida [37].
+31. Comet: qual plano libera tarefas de agente para indivíduos [39].
+32. Gemini auto browse: frases divergentes na página do Google [40] e lista de países (EUA x EUA e Índia) [41][61].
+33. Data de desligamento do Atlas (09/08/2026 só em fontes secundárias).
+34. Zenity Labs: relatório original não lido; afirmação de que a extensão "não pode ser desativada manualmente" vem só do Canaltech [49].
+35. Transcrições dos vídeos oficiais [34][35][36] e do vídeo da Academy [32].
+36. httpbin: nomes exatos dos campos no retorno e nome do campo de tamanho conferir na tela (13b.2).
+37. IBGE devolveu 403 a acesso automatizado; não testado num Chrome real.
+38. Licença do conteúdo da Agência Brasil para uso em exercício (13b.5).
+39. Formulário público de teste em português: NÃO ENCONTRADO.
+40. LGPD no planalto.gov.br: o endereço não respondeu ao teste automatizado em 13/12/2026 [55].
+41. Olhar Digital 27/08/2025 [51] e itens de agregadores (Coursera, guias brasileiros) não lidos na íntegra.
+42. Política "Acceptable Use Policy for Agents" citada pela ajuda [5]: não lida.
+
+19. APÊNDICE TÉCNICO
+- Permissões técnicas da extensão: lista de 15 na seção 3.2 [1]. "debugger" é a que dá controle total (cliques, digitação, capturas) [1].
+- Leitura de página: o estudo da Universidade de Washington registrou que o Claude for Chrome usa uma ferramenta que lê o DOM (estrutura da página) e que vê iframes de outra origem visualmente (por captura) [46]. O estudo também diz que ele pode injetar JavaScript em qualquer página [46].
+- Rede (empresas): o tráfego usa claude.ai, api.anthropic.com e platform.claude.com e o endpoint wss://bridge.claudeusercontent.com; política "forceLoginOrgUUID" para limitar a organização [9].
+- Avaliações internas: Best-of-N com 100 tentativas por ambiente (nov/2025) [15][16]; 129 ambientes, 10 tentativas por cenário, harness do Cowork, "auto mode" = sondas + classificador de ações, que falham de forma independente [17].
+- Claude Code: "claude --chrome", "/chrome", "--no-chrome", "@browser" no VS Code, ferramentas visíveis em "/mcp" > "claude-in-chrome" > "View tools"; políticas "deniedMcpServers" e "managed-mcp.json"; com ZDR, Chrome desligado no Claude Code; extensão 1.0.36 ou superior [25].
+- Compliance API com transcrições de sessões (Enterprise, beta) [11].
+- Conflito de "native messaging hosts" entre Claude Desktop e Claude Code como causa do erro "Browser extension is not connected", segundo guia da Trail of Bits [57] [VERIFICAR].
+- Ataques estudados: confusão no mesmo site (botão falso de download) 97,9% e 96,2% de sucesso [44]; "Extinction-induced Policy Drift" (travar a tarefa para o agente relaxar regras) [45]; ataque de origem cruzada e envenenamento de memória de chat [46]; injeção visual adaptativa [47]; aprovação de OAuth/webhook por nota na página [48].
+
+20. FONTES CONSULTADAS
+(Data de acesso de todas: 13/12/2026. "sem data" = página sem data visível.)
+1. Get started with Claude in Chrome — https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome — ajuda oficial (en) — sem data
+2. Comece com Claude no Chrome — https://support.claude.com/pt/articles/12012173-comece-com-claude-no-chrome — ajuda oficial (pt, tradução) — sem data
+3. Claude in Chrome permissions guide — https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide — ajuda oficial (en) — sem data
+4. Guia de permissões do Claude no Chrome — https://support.claude.com/pt/articles/12902446-guia-de-permissoes-do-claude-no-chrome — ajuda oficial (pt) — sem data
+5. Use Claude in Chrome safely — https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely — ajuda oficial (en) — sem data
+6. Use Claude in Chrome com segurança — https://support.claude.com/pt/articles/12902428-use-claude-in-chrome-com-seguranca — ajuda oficial (pt) — sem data
+7. Claude in Chrome troubleshooting — https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting — ajuda oficial (en) — sem data
+8. Resolução de problemas do Claude no Chrome — https://support.claude.com/pt/articles/12902405-resolucao-de-problemas-do-claude-no-chrome — ajuda oficial (pt) — sem data
+9. Claude in Chrome admin controls — https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls — ajuda oficial (en) — sem data
+10. Claude in Chrome is generally available — https://claude.com/resources/articles/claude-in-chrome-generally-available — anúncio oficial — 26/08/2026
+11. Changelog, superfície Claude in Chrome — https://claude.com/changelog?surface=claude-in-chrome — changelog oficial — entradas de 16/07 a 18/09/2026
+12. The Claude in Chrome side panel is now a Cowork session — https://claude.com/changelog/chrome-side-panel-is-cowork — changelog oficial — 12/08/2026
+13. Claude Cowork comes to the Chrome side panel — https://claude.com/blog/cowork-chrome-side-panel — blog oficial — 12/08/2026
+14. Piloting Claude in Chrome — https://claude.com/blog/claude-for-chrome (antigo anthropic.com/news/claude-for-chrome) — blog oficial — 25/08/2025, atualizações 24/11/2025 e 18/12/2025
+15. Mitigating the risk of prompt injections in browser use — https://www.anthropic.com/research/prompt-injection-defenses — pesquisa oficial — 24/11/2025
+16. Claude Opus 4.5 System Card — https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf — relatório técnico oficial (PDF) — novembro de 2025
+17. Claude Opus 5 System Card — https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48/Claude%20Opus%205%20System%20Card.pdf — relatório técnico oficial (PDF) — 24/07/2026
+18. Claude in Chrome (página de produto) — https://claude.com/claude-in-chrome — página oficial — sem data (lida por resumo automático)
+19. Claude — Chrome Web Store — https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn?hl=pt-BR — loja oficial — versão 1.0.112, 10/12/2026
+20. Pricing — https://claude.com/pricing — página oficial de preços — sem data
+21. Claude Preço em Reais: Pro, Max, Ultra e Team — https://viniensina.com.br/claude-preco/ — blog brasileiro (comunidade) — 03/12/2026
+22. Claude Code, Claude Cowork, and Claude Design guest passes — https://support.claude.com/en/articles/13456702-claude-code-claude-cowork-and-claude-design-guest-passes — ajuda oficial — sem data
+23. Use the built-in browser in Claude Cowork — https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork — ajuda oficial — sem data
+24. Get started with 1Password for Claude — https://support.claude.com/en/articles/15936181-get-started-with-1password-for-claude — ajuda oficial — sem data
+25. Use Claude Code with Chrome — https://code.claude.com/docs/en/chrome — documentação oficial — sem data
+26. Cowork and chat are one Claude — https://claude.com/changelog/cowork-and-chat-are-one-claude — changelog oficial — 16/09/2026
+27. How do I change my model improvement privacy settings? — https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings — central de privacidade oficial (en) — sem data
+28. Como faço para alterar minhas configurações de privacidade de melhoria de modelo? — https://privacy.claude.com/pt/articles/12109829-como-faco-para-alterar-minhas-configuracoes-de-privacidade-de-melhoria-de-modelo — central de privacidade oficial (pt) — sem data
+29. How long do you store my data? — https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data — central de privacidade oficial — sem data
+30. Is my data used for model training? — https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training — central de privacidade oficial — sem data
+31. Anthropic Privacy Policy — https://www.anthropic.com/legal/privacy — política oficial — não lida em detalhe (página respondeu em 13/12/2026)
+32. Simplify your browsing experience with Claude in Chrome — https://academy.claude.com/tutorials/simplify-your-browsing-experience-with-claude-for-chrome — Claude Academy (oficial) — © 2026
+33. Claude in Chrome (lição 9, Introduction to Claude Cowork) — https://academy.claude.com/courses/introduction-to-claude-cowork/claude-in-chrome — Claude Academy (oficial) — © 2026
+34. Claude for Chrome brings AI where you're already working — https://www.youtube.com/watch?v=IypXvHej9eY — vídeo oficial (YouTube @anthropic-ai) — data não verificada
+35. Research Preview: Claude for Chrome — https://www.youtube.com/watch?v=mCj4kx_P2Ak — vídeo oficial — 2025 (data exata não verificada)
+36. Let Claude handle work in your browser — https://www.youtube.com/watch?v=rBJnWMD0Pho — vídeo oficial — data não verificada
+37. ChatGPT is now a partner for your most ambitious work — https://openai.com/index/chatgpt-for-your-most-ambitious-work/ — anúncio oficial OpenAI — 09/07/2026
+38. Using cloud browser in ChatGPT — https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt — ajuda oficial OpenAI — atualizada em dez/2026 ("14 hours ago" no acesso)
+39. Comet — https://www.perplexity.ai/comet — página oficial Perplexity — © 2026
+40. AI in Chrome — https://www.google.com/chrome/ai-innovations/ — página oficial Google — sem data
+41. Peça ao Gemini no Chrome para concluir tarefas para você com a navegação automática — https://support.google.com/chrome/answer/16821166?hl=pt-BR — ajuda oficial Google (pt-BR) — sem data
+42. New updates to Edge across desktop and mobile — https://blogs.windows.com/msedgedev/2026/05/13/new-updates-to-edge-across-desktop-and-mobile/ — blog oficial Microsoft — 13/05/2026
+43. Browse with Copilot — https://support.microsoft.com/en-us/microsoft-copilot/browse-with-copilot — ajuda oficial Microsoft — sem data
+44. WAAA! Web Adversaries Against Web Agents — https://arxiv.org/abs/2605.05509 — artigo acadêmico (arXiv) — 06/05/2026
+45. AgentShield: Fortifying Web Applications Against AI Agents and Agentic Browsers — https://arxiv.org/abs/2610.41181 — artigo acadêmico (arXiv) — 30/10/2026
+46. Agentic Browsers and the Same-Origin Policy (Roesner e Kohlbrenner) — https://homes.cs.washington.edu/~franzi/pdf/roesner_kohlbrenner_2026_agentic_sop.pdf — artigo acadêmico (ICLR 2026 Workshop) — 2026
+47. Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection — https://arxiv.org/abs/2611.29268 — artigo acadêmico (arXiv) — 22/11/2026 (lido só o resumo)
+48. The Agent Clicks Approve: Injected Page Text Makes Browser Agents Authorize Access the Task Never Named — https://arxiv.org/abs/2610.15138 — artigo acadêmico (arXiv) — 10/10/2026 (lido só o resumo)
+49. Rival do ChatGPT ganha extensão que opera sem supervisão e pode expor seus dados — https://canaltech.com.br/seguranca/rival-do-chatgpt-ganha-extensao-que-opera-sem-supervisao-e-pode-expor-seus-dados/ — imprensa (Canaltech) — 06/01/2026, atualizado 13/01/2026
+50. Claude agora está disponível como extensão no Chrome — https://olhardigital.com.br/2025/12/19/internet-e-redes-sociais/claude-agora-esta-disponivel-como-extensao-no-chrome/ — imprensa (Olhar Digital) — 19/12/2025
+51. Anthropic testa extensão do Claude com IA integrada ao Chrome — https://olhardigital.com.br/2025/08/27/internet-e-redes-sociais/anthropic-testa-extensao-do-claude-com-ia-integrada-ao-chrome/ — imprensa (Olhar Digital) — 27/08/2025 (vista por busca)
+52. What Happens When AI Lives Inside the Workflow: Claude on Chrome — https://neurony.ro/what-happens-when-ai-lives-inside-the-workflow-claude-on-chrome/ — blog de empresa (comunidade) — 29/01/2026, atualizado 04/08/2026
+53. Relato de uso em anúncios e SEO (note.com, em japonês) — https://note.com/susumu_aimemo/n/n573370c58d1f — blog (comunidade; japonês, única fonte com número para o caso) — data não verificada (visto por busca)
+54. Radar Tecnológico nº 3: Inteligência artificial generativa (ANPD) — https://www.gov.br/anpd/pt-br/centrais-de-conteudo/documentos-tecnicos-orientativos/radar_tecnologico_ia_generativa_anpd.pdf/@@download/file — documento oficial (PDF) — novembro de 2024
+55. Lei nº 13.709/2018 (LGPD) — https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm — legislação — 2018 (endereço não respondeu ao teste automatizado)
+56. Injeção de prompt — https://pt.wikipedia.org/wiki/Inje%C3%A7%C3%A3o_de_prompt — enciclopédia (comunidade) — sem data
+57. Claude in Chrome troubleshooting (Trail of Bits) e relatos de issues em claudeissues.com — https://trailofbits.com/skills/claude-in-chrome-troubleshooting/ — comunidade/empresa de segurança — vistos só por busca
+58. Materiais de prática testados (M1-M10, seção 13): https://books.toscrape.com/ ; https://quotes.toscrape.com/ ; https://httpbin.org/forms/post ; https://www.selenium.dev/selenium/web/web-form.html ; https://www.scrapethissite.com/pages/simple/ ; https://pt.wikipedia.org/wiki/Google_Chrome ; https://pt.wikipedia.org/wiki/Mozilla_Firefox ; https://pt.wikipedia.org/wiki/Microsoft_Edge ; https://agenciabrasil.ebc.com.br/ultimas ; https://www.gov.br/pt-br/servicos ; https://the-internet.herokuapp.com/ — sites públicos — testados em 13/12/2026
+59. Usar Claude Code com Chrome (pt) — https://code.claude.com/docs/pt/chrome — documentação oficial (pt) — página respondeu em 13/12/2026 (não lida)
+60. Introducing Copilot Mode in Edge — https://blogs.windows.com/msedgedev/2025/07/28/introducing-copilot-mode-in-edge-a-new-way-to-browse-the-web/ — blog oficial Microsoft — 28/07/2025 (visto por busca)
+61. Google AI plans (Google One) — https://one.google.com/about/google-ai-plans/ — página oficial Google — vista só por busca
+62. ChatGPT Atlas - Release Notes — https://help.openai.com/en/articles/12591856-chatgpt-atlas-release-notes — ajuda oficial OpenAI — sem data
+
+CHECKLIST FINAL
+[SIM] O arquivo usa exatamente o cabeçalho, os títulos e a numeração pedidos.
+[SIM] O conteúdo cobre o assunto inteiro e serve aos três produtos: ementa completa, curso Essentials e curso Hands On.
+[SIM] A seção 13 tem exercícios curtos (13a), práticas longas (13b) e ideias de projeto final (13c).
+[SIM] Todos os pontos do FOCO ESPECÍFICO e todos os materiais de "procure especialmente" foram respondidos ou estão como NÃO ENCONTRADO.
+[SIM] Todo [CONFIRMADO] está dito literalmente na fonte citada.
+[SIM] Nenhum exercício depende de instrutor, e o curso não foi dividido em blocos de tempo.
+[SIM] A seção 17 tem um item por página, com URL, prioridade e nome de arquivo.
+[SIM] Cada ação da tarefa observável tem passo a passo e pelo menos um exercício.
+[SIM] Os casos de uso são reais, e cada público sem caso real está como NÃO ENCONTRADO.
+[SIM] As fontes estão em pt-BR ou inglês (outro idioma só quando era a única fonte), e as lojas e ofertas são as do Brasil.
+[SIM] Nenhum endereço é de ambiente de teste (dev., hml., staging., qa.).
+[SIM] Pelo menos dois terços do arquivo tratam do que o aluno vê e faz; o que é técnico demais está no APÊNDICE TÉCNICO.
+[SIM] Nenhuma elaboração sua (prompt, exercício, recomendação, comparação) está marcada [CONFIRMADO].
+[SIM] Todo material não-web citado nas seções 1 a 20 está na seção 16.
+[SIM] Cada arquivo declarado BAIXADO abre e é do tipo anunciado (nenhuma página HTML salva como .pdf).
+[SIM] Os links dos exercícios foram testados e levam direto ao conteúdo.
+[SIM] A seção 17 lista páginas dos quatro tipos pedidos na regra 6.
+[SIM] Cada número está atribuído à fonte que de fato o contém.
+[NÃO] Nomes de menus e botões indicam a origem: (interface), (ajuda pt-BR) ou (ajuda en). Observação: todos indicam (ajuda pt-BR), (ajuda en), (CWS) ou (Academy); nenhum foi visto na interface, por falta de conta paga na pesquisa.
