@@ -39,7 +39,7 @@ Quem é dono da **ferramenta** ensinada, não quem fez o curso.
 | NotebookLM, Gemini | `Google` |
 | Perplexity | `Perplexity` |
 | Conceito sem marca (MCP, agentes de IA, vibe coding…) | `iaclube` |
-| Curso do programa ARCTEL (título «Módulo N - …») | `ARCTEL` |
+| Curso do programa ARCTEL (título «Módulo N - …»), pedido pela ARCTEL | `ARCTEL2026` |
 | Ferramenta de terceiros (Glau, Bolt, v0, Cursor, n8n, Replit…) | a própria marca, com a grafia dela |
 
 Empresa nova: crie a pasta com o nome da marca e avise o usuário.
@@ -87,13 +87,14 @@ Depois de guardar qualquer pacote, **atualize a tabela do `scorm/README.md`** (v
 
 ## 4. Material de apoio (`base/<tipo>/`)
 
-Só o que serviu para **construir** o curso, e só estes tipos de pasta:
+Só o que serviu para **construir** o curso, e só estes tipos de pasta (`plano-de-aula/` também recebe imagens do plano):
 
 | Pasta | O que vai |
 |---|---|
 | `ementa/` | Ementa consolidada |
 | `plano-de-aula/` | Plano de aula |
 | `roteiros/` | Roteiros (Essentials, Hands-on, Articulate, Rise) |
+| `slides/` | Slides da aula (ARCTEL2026) |
 | `carga-horaria/` | Carga horária e tabela MET |
 | `conteudo-bruto/` | Texto-fonte que alimentou o curso |
 | `pesquisa/` | Pesquisa sobre o assunto |
