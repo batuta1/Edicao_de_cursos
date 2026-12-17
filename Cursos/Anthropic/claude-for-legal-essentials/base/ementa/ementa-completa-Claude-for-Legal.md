@@ -2,6 +2,8 @@
 
 ## Identificação do curso
 
+[Cadu]: Teste; 
+
 - **Público-alvo:** estudantes dos anos iniciais de graduação em Direito e áreas afins, sem conhecimento prévio de inteligência artificial.
 - **Carga horária proposta:** 2 horas de atividade guiada, acompanhadas de 45 a 60 minutos de leitura autônoma prévia.
 - **Alternativa de oferta:** caso a instituição mantenha o limite total de 2 horas, os conteúdos indicados como avançados deverão ser oferecidos como material optativo. **[PONTO A VALIDAR]**
